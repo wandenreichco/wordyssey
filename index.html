@@ -373,6 +373,8 @@
   .bio{background:#fff;color:#3b3f5c;border:1px solid var(--line);margin:10px 0 14px}
   /* 지도: 스테이지 타일 */
   .mapHead h2{font-weight:900;letter-spacing:-.02em}
+  .crsSel{display:inline-flex;align-items:center;gap:4px;margin-left:auto;margin-right:6px;font-size:.8rem;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px}
+  .crsSel select{border:0;background:transparent;font:inherit;color:var(--ink,#1d2340);font-weight:800;padding:2px 2px;cursor:pointer;max-width:9.5em}
   .course{margin:4px 0 14px}
   .courseH{font-size:.8rem;font-weight:800;color:var(--sub);margin:0 2px 6px}
   .courseRow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -3031,7 +3033,7 @@ const World=(()=>{
     if(p.classList.contains("on") && p.dataset.k===kind) return hidePop();
     p.dataset.k=kind;
     if(kind==="course"){
-      p.innerHTML=`<h4>📚 시험 코스</h4><div class="w-list">${COURSES.map(c=>`<button data-c="${c.id}" class="${c.id===getCourse().id?'on':''}" ${c.soon?'disabled':''}><span>${c.em}</span><b>${c.label}</b><small>${c.soon?'준비 중':c.stages.length+'스테이지'}</small></button>`).join("")}</div>`;
+      p.innerHTML=`<h4>📚 시험 코스</h4><div class="w-list">${COURSES.filter(c=>!c.soon).map(c=>`<button data-c="${c.id}" class="${c.id===getCourse().id?'on':''}" ${c.soon?'disabled':''}><span>${c.em}</span><b>${c.label}</b><small>${c.soon?'준비 중':c.stages.length+'스테이지'}</small></button>`).join("")}</div>`;
       p.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{ store.set("vt_course",b.dataset.c); beep(true); hidePop(); renderMap(); }));
     } else {
       const adm=CUR==="__admin";
@@ -3206,15 +3208,14 @@ function renderMap(){
       <span class="nm"><b>${esc(setLabel(s.id))}</b><small class="bn">${esc(s.name)}</small><small class="dn">📍 ${esc(dungeonName(s))} · ${n}문제</small></span>
       <span class="st">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">⭐</span>`).join("")}</span></button>`;
   });
-  app.innerHTML = `${heroCard()}${dailyStrip()}<div class="course"><div class="courseH">📚 시험 코스</div><div class="courseRow">${COURSES.map(c=>`<button data-course="${c.id}" class="${c.id===course.id?'on':''}" ${c.soon?'disabled':''}><span class="ce">${c.em}</span><b>${c.label}</b><small>${c.soon?'준비 중':c.stages.length+'스테이지'}</small></button>`).join("")}</div></div>
-    <div class="mapHead"><h2>🗺️ ${esc(course.label)} 모험 지도</h2><span class="chip">⭐ ${total} / ${STAGES.length*3}</span></div>
+  app.innerHTML = `${heroCard()}${dailyStrip()}
+    <div class="mapHead"><h2>🗺️ 모험 지도</h2><label class="crsSel">${course.em} <select id="crsSel" aria-label="코스 바꾸기">${COURSES.filter(c=>!c.soon).map(c=>`<option value="${c.id}" ${c.id===course.id?"selected":""}>${c.label}</option>`).join("")}</select></label><span class="chip">⭐ ${total} / ${STAGES.length*3}</span></div>
     <p class="hint" style="margin-bottom:8px">문장 속 단어를 맞혀 보스의 HP를 깎아요. 하트를 다 잃기 전에 쓰러뜨리면 클리어!</p>
     <div class="map">${html}</div>
     <button class="teacher" id="allopen" style="display:none">${allOpen()?'🔒 스테이지 잠금 다시 켜기':'🔓 선생님용: 모든 스테이지 열기'}</button>`;
   paintPortraits();
   app.querySelectorAll(".node").forEach(b=>b.addEventListener("click",()=>{ state.stage=STAGES[+b.dataset.stage]; start(); }));
-  app.querySelectorAll("[data-course]").forEach(b=>b.addEventListener("click",()=>{ if(b.disabled) return; store.set("vt_course",b.dataset.course); beep(true); renderMap(); }));
-  { const on=app.querySelector(".courseRow .on"); if(on && on.scrollIntoView) try{ on.scrollIntoView({block:"nearest",inline:"center"}); }catch(e){} }
+  { const cs=app.querySelector("#crsSel"); if(cs) cs.addEventListener("change",()=>{ store.set("vt_course",cs.value); beep(true); renderMap(); }); }
   document.getElementById("shop").addEventListener("click",renderShop);
   document.getElementById("avBtn").addEventListener("click",renderAvatar);
   document.getElementById("allopen").addEventListener("click",()=>{ store.set("vt_allopen",allOpen()?"0":"1"); renderMap(); });
@@ -3814,7 +3815,7 @@ const Onboard=(()=>{
       el.querySelectorAll("[data-l]").forEach(b=>b.addEventListener("click",()=>{ d.level=b.dataset.l; beep(true); render(); }));
     } else if(step===2){
       el.innerHTML=`<div class="ob-in">${dots()}<div class="ob-k">STEP 1</div><h2>어떤 시험을 목표로 할까요?</h2><p class="ob-p">고른 시험의 단어로 모험 지도가 만들어져요.</p>
-        <div class="ob-cards ob-grid">${COURSES.map(c=>`<button class="ob-card sm ${d.course===c.id?'on':''}" data-c="${c.id}" ${c.soon?'disabled':''}><span class="ob-e">${c.em}</span><b>${c.label}</b><small>${c.soon?'곧 열려요':c.stages.length+'개 스테이지'}</small></button>`).join("")}</div>
+        <div class="ob-cards ob-grid">${COURSES.filter(c=>!c.soon).map(c=>`<button class="ob-card sm ${d.course===c.id?'on':''}" data-c="${c.id}" ${c.soon?'disabled':''}><span class="ob-e">${c.em}</span><b>${c.label}</b><small>${c.soon?'곧 열려요':c.stages.length+'개 스테이지'}</small></button>`).join("")}</div>
         <div class="ob-nav"><span></span><button class="ob-go" id="obNext">다음 ▶</button></div></div>`;
       el.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{ if(b.disabled) return; d.course=b.dataset.c; beep(true); render(); }));
     } else {
