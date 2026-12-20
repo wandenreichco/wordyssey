@@ -611,6 +611,45 @@
   .node .nm small.bn{font-weight:700;color:#3a4266}
   .node:disabled .nm small.bn{color:#6b7390}
   .node .nm small.dn{font-size:.72rem;opacity:.85}
+  /* ===== v20 게이미피케이션 ===== */
+  .dstrip{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;width:100%;margin:10px 0 4px;padding:11px 14px;border:0;border-radius:16px;cursor:pointer;font:inherit;color:#1d2340;text-align:left;background:linear-gradient(100deg,#fff6d6,#ffe9a8);box-shadow:0 3px 0 #f0cf6a,0 10px 22px -14px rgba(180,120,0,.5)}
+  .dstrip span{font-size:.88rem;position:relative} .dstrip b{font-weight:800} .dstrip .go{margin-left:auto;font-weight:800;color:#b47a00}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d4f;margin-left:4px;vertical-align:2px;box-shadow:0 0 0 3px rgba(255,77,79,.18)}
+  .daily .dbox{background:rgba(255,255,255,.9);border:1px solid #e6eaf5;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 10px 24px -18px rgba(30,50,120,.35)}
+  .daily h3{margin:0 0 10px;font-size:1.02rem} .daily h3 small{color:var(--sub);font-weight:500}
+  .att-track{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .att-d{border-radius:12px;background:#f1f4fb;padding:6px 2px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid transparent}
+  .att-d small{font-size:.62rem;color:var(--sub)} .att-d span{font-size:1.25rem} .att-d b{font-size:.62rem;min-height:.8em}
+  .att-d.got{background:linear-gradient(160deg,#fff3c4,#ffdf6e)} .att-d.got span{filter:none}
+  .att-d.now,.att-d.next{border-color:#3E5FFF;background:#fff}
+  .quest{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px dashed #e3e7f2}
+  .quest:first-of-type{border-top:0} .qe{font-size:1.4rem;width:32px;text-align:center}
+  .qt{flex:1;display:flex;flex-direction:column;gap:3px} .qt b{font-size:.92rem} .qt small{font-size:.72rem;color:var(--sub)}
+  .qr{font-size:.82rem;font-weight:800;text-align:right;color:#b47a00} .qr small{color:var(--sub);font-weight:600}
+  .quest.done .qt b{color:#1a9b55;text-decoration:line-through;text-decoration-thickness:2px}
+  .quest.chest{background:linear-gradient(100deg,#f3f0ff,#fff);border-radius:12px;border-top:0;margin-top:6px;padding:10px}
+  .qbar{display:block;height:8px;border-radius:6px;background:#e9edf7;overflow:hidden} .qbar>i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#5b78ff,#3E5FFF)}
+  .quest.done .qbar>i{background:linear-gradient(90deg,#34d399,#16a34a)} .qbar.big{height:10px;margin-bottom:8px}
+  .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+  .bcard{border-radius:14px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #e3e7f2;background:#f6f8fc}
+  .bcard .bc-e{font-size:2rem} .bcard b{font-size:.78rem;line-height:1.25} .bcard small{font-size:.62rem;color:var(--sub);line-height:1.3} .bcard .bc-s{font-size:.7rem;min-height:1em}
+  .bcard.none{opacity:.6} .bcard.none .bc-e{filter:grayscale(1)}
+  .bcard.bronze{border-color:#e0a872;background:linear-gradient(160deg,#fff4ea,#f6d9bf)}
+  .bcard.silver{border-color:#b5bfd3;background:linear-gradient(160deg,#ffffff,#e4e9f3)}
+  .bcard.gold{border-color:#f5b301;background:linear-gradient(160deg,#fffbe6,#ffe58a);box-shadow:0 0 0 3px rgba(255,212,59,.25),0 8px 18px -10px rgba(200,140,0,.6)}
+  .qdone{margin:10px auto 0;max-width:440px;display:flex;flex-direction:column;gap:6px} .qdone>div{background:#ecfdf3;border:1px solid #b7ebcb;color:#14663a;border-radius:12px;padding:8px 10px;font-size:.86rem}
+  .qdone .chestW{background:linear-gradient(100deg,#fff6d6,#ffe9a8);border-color:#f0cf6a;color:#7a5200}
+  #att{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(14,22,60,.55);backdrop-filter:blur(4px);padding:16px;animation:fadeIn .25s ease}
+  .att-card{width:min(420px,100%);background:#fff;border-radius:24px;padding:22px 18px 18px;text-align:center;box-shadow:0 30px 60px -20px rgba(10,20,80,.6);animation:popIn .35s cubic-bezier(.2,1.4,.4,1)}
+  .att-card h2{margin:4px 0 4px;font-size:1.5rem} .att-card p{margin:0 0 14px;color:var(--sub);font-size:.9rem}
+  .att-fire{font-size:3rem;animation:flick 1.2s ease-in-out infinite alternate}
+  .att-got{margin:14px 0;font-size:.95rem} .att-card .btn{width:100%}
+  @keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes flick{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.12) rotate(4deg)}}
+  .w-nav button{position:relative} .w-nav .dot{position:absolute;top:4px;right:10px;margin:0}
+  @media (max-width:420px){ .w-nav{gap:5px;padding:6px} .w-nav button{width:50px} .w-nav button small{font-size:.62rem} }
+  @media (prefers-reduced-motion:reduce){ .att-fire,.att-card,#att{animation:none} }
 </style>
 </head>
 <body>
@@ -2851,7 +2890,7 @@ function start(retryWords){
     const pool=poolFor(state.scope);
     words = state.count==="all" ? pool : pool.slice(0, +state.count);
   }
-  state.i=0; state.wrong=[]; state.correct=0; state.answered=false; state.pts=0; state.combo=0; state.maxCombo=0;
+  state.i=0; state.wrong=[]; state.correct=0; state.spellOk=0; state.answered=false; state.pts=0; state.combo=0; state.maxCombo=0;
   const hs=heroStats(); state.hs=hs; state.lifeUsed=0;
   if(state.stage && !state.retry){ const hh=getHero(); state.lifeUsed=hh.life||0; if(state.lifeUsed){ hh.life=0; saveHero(hh); } }
   const DV=DIFF[getDiff()]; state.diff=getDiff(); state.hints=DV.hints;
@@ -2914,6 +2953,8 @@ const World=(()=>{
       <button class="w-course" id="wCourse"></button>
       <div class="w-card" id="wCard"></div>
       <nav class="w-nav">
+        <button data-w="daily"><span>📅</span><small>퀘스트</small></button>
+        <button data-w="book"><span>📖</span><small>도감</small></button>
         <button data-w="shop"><span>🛒</span><small>상점</small></button>
         <button data-w="avatar"><span>🎨</span><small>캐릭터</small></button>
         <button data-w="practice"><span>🎯</span><small>연습</small></button>
@@ -2939,7 +2980,8 @@ const World=(()=>{
     root.addEventListener("click",()=>hidePop());
     root.querySelectorAll(".w-nav button").forEach(b=>b.addEventListener("click",()=>{
       const a=b.dataset.w; beep(true);
-      if(a==="shop"){ state.qs=[]; renderShop(); }
+      if(a==="daily"||a==="book"){ renderDaily(); if(a==="book"){ const b=document.querySelector(".bgrid"); b&&b.parentNode.scrollIntoView&&b.parentNode.scrollIntoView({block:"start"}); } }
+      else if(a==="shop"){ state.qs=[]; renderShop(); }
       else if(a==="avatar"){ state.qs=[]; renderAvatar(); }
       else if(a==="practice"){ state.mode="free"; state.stage=null; start(); }
       else if(a==="wrong"){ if(!getWrongBook().size) return toast("📕 아직 틀린 단어가 없어요"); state.mode="free"; state.stage=null; state.scope="WRONG"; start(); }
@@ -3017,6 +3059,7 @@ const World=(()=>{
     const s=heroStats(), h=s.h, lv=s.lv, cur=h.xp-lvNeed(lv), need=lvNeed(lv+1)-lvNeed(lv);
     const total=STAGES.reduce((a,x)=>a+stageStars(x.id),0), c=getCourse();
     root.querySelector("#wName").textContent=avatarOf().name||CUR;
+    { const qb=root.querySelector('[data-w=daily]'), od=qb&&qb.querySelector('.dot'); if(od) od.remove(); if(qb && CUR!=="__admin"){ const hd=ensureDaily(getHero0()); if(hd.day.done.length<3) qb.insertAdjacentHTML('beforeend','<i class="dot"></i>'); } }
     root.querySelector("#wLv").textContent=`Lv.${lv} ${heroTitle(lv)}`;
     root.querySelector("#wXp").style.width=Math.max(4,cur/need*100)+"%";
     root.querySelector("#wGold").textContent=`💰 ${h.gold.toLocaleString()}`;
@@ -3108,6 +3151,7 @@ function renderWorld(){
   useCourse();
   state.stage=null; state.qs=[]; state.mode="adv"; renderPicker(); Music.play("map");
   ui("map"); World.show();
+  setTimeout(maybeCheckIn,450);
 }
 /* 전투 화면: 장면 아래(가로 화면은 옆)에 문제 패널 */
 function wrapQ(){
@@ -3135,7 +3179,7 @@ function renderMap(){
       <span class="nm"><b>${esc(setLabel(s.id))}</b><small class="bn">${esc(s.name)}</small><small class="dn">📍 ${esc(dungeonName(s))} · ${n}문제</small></span>
       <span class="st">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">⭐</span>`).join("")}</span></button>`;
   });
-  app.innerHTML = `${heroCard()}<div class="course"><div class="courseH">📚 시험 코스</div><div class="courseRow">${COURSES.map(c=>`<button data-course="${c.id}" class="${c.id===course.id?'on':''}" ${c.soon?'disabled':''}><span class="ce">${c.em}</span><b>${c.label}</b><small>${c.soon?'준비 중':c.stages.length+'스테이지'}</small></button>`).join("")}</div></div>
+  app.innerHTML = `${heroCard()}${dailyStrip()}<div class="course"><div class="courseH">📚 시험 코스</div><div class="courseRow">${COURSES.map(c=>`<button data-course="${c.id}" class="${c.id===course.id?'on':''}" ${c.soon?'disabled':''}><span class="ce">${c.em}</span><b>${c.label}</b><small>${c.soon?'준비 중':c.stages.length+'스테이지'}</small></button>`).join("")}</div></div>
     <div class="mapHead"><h2>🗺️ ${esc(course.label)} 모험 지도</h2><span class="chip">⭐ ${total} / ${STAGES.length*3}</span></div>
     <div class="diffBox"><b>난이도</b><div class="chips">${Object.keys(DIFF).map(k=>`<button data-diff="${k}" class="${getDiff()===k?'on':''}">${DIFF[k].label}</button>`).join("")}</div><small>${DIFF[getDiff()].desc}</small></div>
     <p class="hint" style="margin-bottom:8px">문장 속 단어를 맞혀 보스의 HP를 깎아요. 하트를 다 잃기 전에 쓰러뜨리면 클리어!</p>
@@ -3149,7 +3193,9 @@ function renderMap(){
   document.getElementById("shop").addEventListener("click",renderShop);
   document.getElementById("avBtn").addEventListener("click",renderAvatar);
   document.getElementById("allopen").addEventListener("click",()=>{ store.set("vt_allopen",allOpen()?"0":"1"); renderMap(); });
+  { const ds=document.getElementById("dstrip"); if(ds) ds.addEventListener("click",()=>{ beep(true); renderDaily(); }); }
   window.scrollTo && window.scrollTo({top:0,behavior:"smooth"});
+  setTimeout(maybeCheckIn,350);
 }
 document.getElementById("tabs").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
@@ -3360,6 +3406,7 @@ function grade(ok, mine){
   const book=getWrongBook();
   if(ok){
     state.correct++; state.combo++; state.maxCombo=Math.max(state.maxCombo,state.combo);
+    if(q.type==="cspell"||q.type==="spell") state.spellOk=(state.spellOk||0)+1;
     const gain = 10 + Math.min(state.combo-1,5)*2;
     state.pts += gain;
     beep(true); if(!state.stage||state.retry) floatText(`+${gain}`+(state.combo>=2?` 🔥x${state.combo}`:""));
@@ -3415,6 +3462,117 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ===== 결과 화면 ===== */
+/* ===== v20 게이미피케이션: 출석 · 일일 퀘스트 · 보스 도감 · 주간 점수 ===== */
+const dayKey = (d=new Date()) => { const z=new Date(d.getTime()-d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); };
+const dayGap = (a,b) => Math.round((Date.parse(b)-Date.parse(a))/86400000);
+function weekKey(d=new Date()){ const x=new Date(d); x.setHours(12,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return dayKey(x); }
+const ATT=[{g:30},{g:40},{k:"hp",em:"🍷",n:"회복 포션"},{g:60},{k:"life",em:"💖",n:"생명의 열매"},{g:80},{g:200,k:"pot",em:"🧪",n:"부활 물약"}];
+const attLabel = r => [r.g?`💰 ${r.g}G`:"", r.k?`${r.em} ${r.n}`:""].filter(Boolean).join(" + ");
+const QUESTS=[
+  {id:"a30", em:"✅", t:"문제 30개 맞히기", goal:30, key:"correct", g:60, xp:40},
+  {id:"a50", em:"✅", t:"문제 50개 맞히기", goal:50, key:"correct", g:90, xp:60},
+  {id:"b1",  em:"👑", t:"보스 1마리 쓰러뜨리기", goal:1, key:"wins", g:70, xp:50},
+  {id:"b2",  em:"👑", t:"보스 2마리 쓰러뜨리기", goal:2, key:"wins", g:120, xp:80},
+  {id:"s3",  em:"⭐", t:"별 3개로 스테이지 클리어", goal:1, key:"star3", g:100, xp:60},
+  {id:"c10", em:"🔥", t:"한 판에서 10연속 정답", goal:1, key:"combo10", g:80, xp:50},
+  {id:"sp8", em:"✍️", t:"철자 쓰기 8개 맞히기", goal:8, key:"spell", g:80, xp:50},
+  {id:"m15", em:"👾", t:"졸개 15마리 처치", goal:15, key:"minions", g:60, xp:40},
+  {id:"rv10",em:"📕", t:"다시 풀기·오답노트로 10개 맞히기", goal:10, key:"review", g:90, xp:60}
+];
+const CHEST={g:150,xp:100};
+function seedRand(str){ let h=2166136261; for(const c of str){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return ()=>{ h^=h<<13; h^=h>>>17; h^=h<<5; return ((h>>>0)%10000)/10000; }; }
+function pickQuests(day){
+  const r=seedRand(day+"|"+(typeof CUR!=="undefined"?CUR:""));
+  const first = r()<.5?"a30":"a50";
+  const rest = QUESTS.filter(q=>q.key!=="correct");
+  const out=[first], used=new Set(["correct"]);
+  while(out.length<3){ const q=rest[Math.floor(r()*rest.length)]; if(!used.has(q.key)){ used.add(q.key); out.push(q.id); } }
+  return out;
+}
+function ensureDaily(h){
+  const d=dayKey();
+  if(!h.day || h.day.d!==d) h.day={d, q:pickQuests(d), p:{}, done:[], chest:false};
+  if(!h.wk || h.wk.w!==weekKey()) h.wk={w:weekKey(), pts:0, correct:0, wins:0};
+  if(!h.cards){ h.cards={}; ALL_STAGES.forEach(st=>{ const s=stageStars(st.id); if(s) h.cards[st.id]=s; }); }
+  if(!h.att) h.att={last:"", streak:0, total:0};
+  return h;
+}
+function questInfo(h){ return h.day.q.map(id=>{ const q=QUESTS.find(x=>x.id===id); return {q, p:Math.min(q.goal,h.day.p[q.key]||0), done:h.day.done.includes(id)}; }); }
+/* 한 판이 끝나면 진행도 반영 → 새로 끝낸 퀘스트 목록 */
+function trackProgress(h, ev){
+  ensureDaily(h);
+  Object.entries(ev).forEach(([k,v])=>{ if(v) h.day.p[k]=(h.day.p[k]||0)+v; });
+  const fresh=[];
+  questInfo(h).forEach(({q,p,done})=>{ if(!done && p>=q.goal){ h.day.done.push(q.id); h.gold+=q.g; h.xp+=q.xp; fresh.push(q); } });
+  let chest=false;
+  if(!h.day.chest && h.day.done.length>=3){ h.day.chest=true; h.gold+=CHEST.g; h.xp+=CHEST.xp; chest=true; }
+  h.wk.pts+=ev.pts||0; h.wk.correct+=ev.correct||0; h.wk.wins+=ev.wins||0;
+  return {fresh, chest};
+}
+function questResultHtml(r){
+  if(!r.fresh.length && !r.chest) return "";
+  return `<div class="qdone">${r.fresh.map(q=>`<div>🎯 퀘스트 완료! ${q.em} ${esc(q.t)} <b>+${q.g}G · EXP +${q.xp}</b></div>`).join("")}${r.chest?`<div class="chestW">🎁 오늘의 퀘스트 3개 모두 완료! 보물상자 <b>+${CHEST.g}G · EXP +${CHEST.xp}</b></div>`:""}</div>`;
+}
+/* 출석 */
+function checkIn(){
+  if(typeof CUR==="undefined" || !CUR || CUR==="__admin") return null;
+  const h=ensureDaily(getHero0()), d=dayKey();
+  if(h.att.last===d) return null;
+  const gap = h.att.last ? dayGap(h.att.last,d) : 99;
+  h.att.streak = gap===1 ? h.att.streak+1 : 1; h.att.last=d; h.att.total=(h.att.total||0)+1;
+  const r=ATT[(h.att.streak-1)%7]; let note="";
+  if(r.g) h.gold+=r.g;
+  if(r.k){ const it=SHOP.find(i=>i.key===r.k); if((h[r.k]||0)<it.max) h[r.k]=(h[r.k]||0)+1; else { h.gold+=50; note="(가득 차서 50G로 바꿨어요)"; } }
+  saveHero(h);
+  return {streak:h.att.streak, idx:(h.att.streak-1)%7, r, note, broke: gap>1 && h.att.total>1};
+}
+function maybeCheckIn(){
+  if(typeof needsOnboard==="function" && needsOnboard(CUR)) return;
+  if(document.body.classList.contains("obOn")) return;
+  const c=checkIn(); if(!c) return;
+  const ov=document.createElement("div"); ov.id="att";
+  ov.innerHTML=`<div class="att-card">
+    <div class="att-fire">🔥</div>
+    <h2>출석 ${c.streak}일째!</h2>
+    <p>${c.broke?"다시 시작해요! 매일 들어오면 보상이 커져요.":c.streak>1?`${c.streak}일 연속 모험 중이에요. 내일도 오면 보상이 더 커져요.`:"오늘부터 연속 출석을 시작해요!"}</p>
+    <div class="att-track">${ATT.map((r,i)=>`<div class="att-d ${i<c.idx?'got':''} ${i===c.idx?'now':''}"><small>${i+1}일</small><span>${r.k?r.em:"💰"}</span><b>${r.g?r.g+"G":""}${r.g&&r.k?"+":""}${r.k&&!r.g?r.n.split(" ").pop():""}</b></div>`).join("")}</div>
+    <div class="att-got">오늘의 보상 <b>${attLabel(c.r)}</b> ${c.note}</div>
+    <button class="btn" id="attOk">받기 ✨</button></div>`;
+  document.body.appendChild(ov); beep(true);
+  ov.querySelector("#attOk").addEventListener("click",()=>{ ov.remove(); if(typeof confetti==="function") confetti(); (WORLD_UI?renderWorld:renderMap)(); });
+}
+/* 데일리 화면 */
+function dailyStrip(){
+  if(CUR==="__admin") return "";
+  const h=ensureDaily(getHero0()), qi=questInfo(h), done=qi.filter(x=>x.done).length;
+  return `<button class="dstrip" id="dstrip"><span>🔥 <b>${h.att.streak||0}</b>일 연속</span><span>🎯 오늘의 퀘스트 <b>${done}/3</b>${done<3?'<i class="dot"></i>':''}</span><span>📖 도감 <b>${Object.keys(h.cards).length}/${ALL_STAGES.length}</b></span><span class="go">▶</span></button>`;
+}
+function renderDaily(){
+  ui("sheet"); state.qs=[];
+  const h=ensureDaily(getHero()), qi=questInfo(h), done=qi.filter(x=>x.done).length, idx=((h.att.streak||1)-1)%7;
+  const cards=ALL_STAGES.map(st=>{ const s=h.cards[st.id]||0, tier=["","bronze","silver","gold"][s];
+    return `<div class="bcard ${s?tier:'none'}"><div class="bc-e">${s?st.boss:"❓"}</div><b>${s?esc(st.name):"???"}</b><small>${esc(setLabel(st.id))}${s?` · 📍 ${esc(dungeonName(st))}`:" · 아직 못 만났어요"}</small><span class="bc-s">${s?"⭐".repeat(s):""}</span></div>`; }).join("");
+  const got=Object.keys(h.cards).length, gold3=Object.values(h.cards).filter(v=>v>=3).length;
+  app.innerHTML=`${heroCard()}<div class="daily">
+    <div class="mapHead"><h2>📅 오늘의 모험</h2><button class="btn ghost" id="back">🗺️ 지도로</button></div>
+    <section class="dbox"><h3>🔥 연속 출석 ${h.att.streak||0}일 <small>· 총 ${h.att.total||0}일</small></h3>
+      <div class="att-track">${ATT.map((r,i)=>`<div class="att-d ${i<=idx&&h.att.streak?'got':''} ${i===idx+1||(!h.att.streak&&i===0)?'next':''}"><small>${i+1}일</small><span>${r.k?r.em:"💰"}</span><b>${r.g?r.g+"G":""}</b></div>`).join("")}</div>
+      <p class="hint">하루라도 빠지면 1일부터 다시 시작해요. 7일째에는 200G와 부활 물약!</p></section>
+    <section class="dbox"><h3>🎯 오늘의 퀘스트 <small>· ${done}/3 · 자정에 바뀌어요</small></h3>
+      ${qi.map(({q,p,done})=>`<div class="quest ${done?'done':''}"><span class="qe">${done?"✔️":q.em}</span><span class="qt"><b>${esc(q.t)}</b><i class="qbar"><i style="width:${p/q.goal*100}%"></i></i><small>${p} / ${q.goal}</small></span><span class="qr">💰${q.g}<br><small>EXP ${q.xp}</small></span></div>`).join("")}
+      <div class="quest chest ${h.day.chest?'done':''}"><span class="qe">${h.day.chest?"🎉":"🎁"}</span><span class="qt"><b>3개 모두 끝내면 보물상자</b><small>${h.day.chest?"오늘 보물상자를 열었어요!":"남은 퀘스트 "+(3-done)+"개"}</small></span><span class="qr">💰${CHEST.g}<br><small>EXP ${CHEST.xp}</small></span></div></section>
+    <section class="dbox"><h3>📖 보스 도감 <small>· ${got}/${ALL_STAGES.length} 수집 · 금빛 카드 ${gold3}장</small></h3>
+      <i class="qbar big"><i style="width:${got/ALL_STAGES.length*100}%"></i></i>
+      <p class="hint">보스를 쓰러뜨리면 카드를 얻어요. 별 1개 동, 2개 은, 3개면 금빛 카드!</p>
+      <div class="bgrid">${cards}</div></section>
+  </div>`;
+  paintPortraits();
+  document.getElementById("back").addEventListener("click",()=>{ state.stage=null; renderMap(); });
+  document.getElementById("shop").addEventListener("click",renderShop);
+  document.getElementById("avBtn").addEventListener("click",renderAvatar);
+  window.scrollTo && window.scrollTo({top:0});
+}
+
 function renderResult(){
   ui("sheet");
   renderPicker();
@@ -3458,10 +3616,17 @@ function renderResult(){
   if(score>=80 && !state.stage) setTimeout(confetti,150);
   const gm=DIFF[state.diff||"normal"].gold; gold=Math.round(gold*gm);
   Music.fanfare(state.stage&&!state.retry ? (!state.over&&state.bossHp<=0) : score>=60);
-  h0.gold+=gold; h0.xp+=xp; saveHero(h0);
+  h0.gold+=gold; h0.xp+=xp;
+  const winR = !!(state.stage && !state.retry && !state.over && state.bossHp<=0);
+  const pctR = state.i ? Math.round(state.correct/state.i*100) : 0, gotR = winR ? (pctR>=90?3:pctR>=80?2:1) : 0;
+  const qr = trackProgress(h0, {correct:state.correct, wins:winR?1:0, star3:gotR===3?1:0, combo10:state.maxCombo>=10?1:0,
+    spell:state.spellOk||0, minions:(state.stage&&!state.retry)?(state.minionKills||0):0, review:(state.retry||state.scope==="WRONG")?state.correct:0, pts:state.pts});
+  let cardHtml="";
+  if(winR){ const id=state.stage.id, before=h0.cards[id]||0; if(gotR>before){ h0.cards[id]=gotR; cardHtml=`<div class="qdone"><div class="chestW">📖 ${before?"보스 카드 등급 업!":"새 보스 카드 획득!"} ${state.stage.boss} ${esc(state.stage.name)} ${"⭐".repeat(gotR)}</div></div>`; } }
+  saveHero(h0);
   const lv1=heroLevel(h0.xp);
   const rewardHtml = `<div class="reward"><span class="chip">✨ EXP +${xp}</span><span class="chip">💰 +${gold}G${gm!==1?` <small>(${DIFF[state.diff].label} ×${gm})</small>`:""}</span></div>
-    ${lv1>lv0?`<div class="lvup">🎉 LEVEL UP! Lv.${lv1} ${heroTitle(lv1)}</div>`:""}`;
+    ${lv1>lv0?`<div class="lvup">🎉 LEVEL UP! Lv.${lv1} ${heroTitle(lv1)}</div>`:""}${questResultHtml(qr)}${cardHtml}`;
   if(lv1>lv0) setTimeout(confetti,300);
   const rows = state.wrong.map(x=>`<tr>
       <td class="no">${esc(setLabel(x.w.set))}</td>
