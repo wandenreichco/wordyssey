@@ -561,6 +561,48 @@
   }
   @media (max-width:420px){ .w-nav button{width:58px} .w-pi{min-width:0} .w-pill{font-size:.75rem;padding:5px 9px} }
   @media (prefers-reduced-motion:reduce){ .wc-go{animation:none} body.w2[data-ui=sheet] .wrap{animation:none} }
+  /* ===== 시작 화면 (가입 직후) ===== */
+  #ob{display:none}
+  body.obOn{overflow:hidden;height:100dvh}
+  body.obOn #ob{display:flex;position:fixed;inset:0;z-index:90;align-items:center;justify-content:center;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+    background:radial-gradient(900px 600px at 50% 0%,#5b78ff 0%,#2a3fd0 40%,#141a5a 100%);color:#fff}
+  .ob-in{width:min(760px,100%);margin:auto;text-align:center;animation:enter .4s both}
+  .ob-dots{display:flex;gap:6px;justify-content:center;margin:4px 0 12px} .ob-dots i{width:28px;height:6px;border-radius:9px;background:rgba(255,255,255,.25)} .ob-dots i.on{background:var(--gold);width:44px} .ob-dots i.done{background:rgba(255,224,102,.6)}
+  .ob-k{font-size:.75rem;font-weight:900;letter-spacing:.12em;color:var(--gold)}
+  .ob-in h2{font-size:clamp(1.35rem,4.5vw,1.9rem);font-weight:900;margin:4px 0 4px;letter-spacing:-.02em}
+  .ob-p{margin:0 0 18px;color:rgba(255,255,255,.75);font-size:.92rem}
+  .ob-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .ob-grid{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:640px){ .ob-cards{grid-template-columns:1fr} .ob-grid{grid-template-columns:1fr 1fr} }
+  .ob-card{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:20px;padding:18px 12px;font:inherit;cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
+  .ob-card .ob-e{font-size:2.4rem;line-height:1.1} .ob-card b{font-size:1.15rem;font-weight:900} .ob-card span{font-size:.88rem;opacity:.9} .ob-card small{font-size:.72rem;opacity:.65}
+  .ob-card.sm{padding:14px 8px} .ob-card.sm .ob-e{font-size:1.9rem} .ob-card.sm b{font-size:1rem}
+  @media (max-width:640px){ .ob-cards:not(.ob-grid) .ob-card{flex-direction:row;text-align:left;gap:12px;padding:14px 16px} .ob-cards:not(.ob-grid) .ob-card b{min-width:46px} .ob-cards:not(.ob-grid) .ob-card span{flex:1} .ob-cards:not(.ob-grid) .ob-card .ob-e{flex:none;font-size:2rem} .ob-cards:not(.ob-grid) .ob-card small{display:none} }
+  .ob-card:hover:not(:disabled){background:rgba(255,255,255,.14)}
+  .ob-card.on{border-color:var(--gold);background:rgba(255,224,102,.16);box-shadow:0 0 0 4px rgba(255,224,102,.18),0 14px 30px -12px rgba(0,0,0,.5);transform:translateY(-2px)}
+  .ob-card:disabled{opacity:.4;cursor:default}
+  .ob-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+  .ob-go{border:0;border-radius:16px;padding:14px 26px;font:inherit;font-weight:900;font-size:1.05rem;color:#3b2a00;cursor:pointer;background:linear-gradient(180deg,#ffe066,var(--gold) 55%,#f5b800);box-shadow:0 5px 0 var(--gold-d),0 14px 24px -10px rgba(0,0,0,.5);margin-left:auto}
+  .ob-go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gold-d)}
+  .ob-back{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:800;color:#fff;background:rgba(255,255,255,.14);cursor:pointer;white-space:nowrap}
+  .ob-stage{position:relative;height:min(42dvh,340px);min-height:220px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 70%,#3a4bd0,#1a2170 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+  #obcv{position:absolute;inset:0;width:100%;height:100%}
+  .ob-arw{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:1.2rem;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .ob-arw.l{left:10px} .ob-arw.r{right:10px} .ob-arw:active{transform:translateY(-50%) scale(.9)}
+  .ob-cur{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(10,14,50,.55);border-radius:999px;padding:5px 14px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+  .ob-cur small{opacity:.7;font-weight:700} .ob-cur b{font-weight:900}
+  .obsw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;box-shadow:0 0 0 2px #fff}
+  .ob-tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none} .ob-tabs::-webkit-scrollbar{display:none}
+  .ob-tabs button{flex:none;border:0;border-radius:999px;padding:7px 13px;font:inherit;font-weight:800;font-size:.85rem;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;white-space:nowrap}
+  .ob-tabs button.on{background:#fff;color:var(--brand-d)}
+  .ob-opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:44px;padding:4px 0}
+  .ob-opts button{border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:8px 14px;font:inherit;font-weight:800;color:#fff;background:rgba(255,255,255,.08);cursor:pointer}
+  .ob-opts button.on{border-color:var(--gold);background:rgba(255,224,102,.18)}
+  .ob-opts button.sw{width:36px;height:36px;padding:0;border-radius:50%;border:3px solid rgba(255,255,255,.35)} .ob-opts button.sw.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,224,102,.4)}
+  .ob-name{display:flex;gap:8px;margin-top:10px}
+  .ob-name input{flex:1;min-width:0;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:11px 14px;font:inherit;font-weight:800;font-size:1rem;outline:none}
+  .ob-name input::placeholder{color:rgba(255,255,255,.5)} .ob-name input:focus{border-color:var(--gold)}
+  @media (prefers-reduced-motion:reduce){ .ob-in{animation:none} }
 </style>
 </head>
 <body>
@@ -1862,7 +1904,7 @@ const Gfx = (()=>{
     cx.restore();
   }
   /* ---------- 용사 (아바타 설정에 따라 그림) ---------- */
-  const AV_DEF={name:"",gender:"boy",hair:"messy",hairCol:"#7a4a26",skin:"#f1c9a5",outfit:"tee",outCol:"#fbf7f0",cls:"warrior",cape:"#d4382f",glasses:true,hat:"none"};
+  const AV_DEF={name:"",race:"human",gender:"boy",hair:"messy",hairCol:"#7a4a26",skin:"#f1c9a5",outfit:"tee",outCol:"#fbf7f0",cls:"warrior",cape:"#d4382f",glasses:true,hat:"none"};
   function hairBack(a,t){ const c=a.hairCol; cx.fillStyle=c;
     if(a.hair==="long"){ cx.beginPath(); cx.moveTo(-20,-6); cx.quadraticCurveTo(-26,22,-16+Math.sin(t*2)*1.5,32); cx.lineTo(10,30); cx.quadraticCurveTo(20,14,20,-4); cx.fill(); }
     if(a.hair==="ponytail"){ cx.save(); cx.translate(-18,-10); cx.rotate(.5+Math.sin(t*4)*.12); cx.beginPath(); cx.ellipse(-4,14,7,16,0,0,7); cx.fill(); cx.restore(); cx.fillStyle="#e74c3c"; cx.beginPath(); cx.arc(-18,-10,3,0,7); cx.fill(); }
@@ -1933,6 +1975,7 @@ const Gfx = (()=>{
     cx.fillStyle="rgba(0,0,0,.25)"; cx.beginPath(); cx.ellipse(h.x,h.y+2,22*(1-(h.y-y)/150),5,0,0,7); cx.fill();
     cx.translate(x,y+bob); cx.rotate(rot);
     if(h.flashT>t){ cx.filter="brightness(1.8) sepia(1) hue-rotate(-50deg) saturate(5)"; }
+    raceBack(a,t);
     // 망토
     if(a.cape!=="none"){ cx.fillStyle=a.cape; cx.beginPath(); cx.moveTo(-8,-44); cx.quadraticCurveTo(-30-Math.sin(t*4)*4,-26,-24-Math.sin(t*5)*5,-6); cx.lineTo(-6,-14); cx.fill(); }
     if(a.outfit==="hoodie"){ cx.fillStyle=a.outCol; cx.beginPath(); cx.arc(-10,-50,10,0,7); cx.fill(); }
@@ -1949,6 +1992,7 @@ const Gfx = (()=>{
     cx.fillStyle=a.skin; cx.beginPath(); cx.arc(0,0,19,0,7); cx.fill();
     cx.beginPath(); cx.arc(-18,3,4,0,7); cx.fill();
     hairFront(a,t);
+    raceHead(a,t);
     // 눈
     const blink=(t%3.2)<.12, girl=a.gender==="girl";
     cx.fillStyle="#2b1a10";
@@ -1967,6 +2011,58 @@ const Gfx = (()=>{
     if(glow){ cx.fillStyle="rgba(255,200,80,.25)"; cx.beginPath(); cx.arc(x,y-40,40+6*Math.sin(t*20),0,7); cx.fill(); }
     // 이름표
     if(a.name){ cx.font='700 10px "Pretendard Variable",Pretendard,sans-serif'; const tw=cx.measureText(a.name).width+12; cx.fillStyle="rgba(20,20,40,.72)"; rr(h.x-tw/2,h.y+7,tw,15,5); cx.fill(); cx.fillStyle="#fff"; cx.textAlign="center"; cx.fillText(a.name,h.x,h.y+18); cx.textAlign="left"; }
+  }
+  /* 종족: 날개·꼬리 (몸 뒤) */
+  function raceBack(a,t){
+    const r=a.race; if(!r||r==="human"||r==="elf") return;
+    const flap=Math.sin(t*(r==="angel"?3.2:5))*.12;
+    if(r==="angel"){
+      cx.save(); cx.translate(-6,-38); cx.rotate(flap-.15);
+      for(let i=4;i>=0;i--){ cx.fillStyle=i%2?"#eef3ff":"#ffffff"; cx.strokeStyle="rgba(140,160,210,.6)"; cx.lineWidth=1;
+        cx.beginPath(); cx.ellipse(-12-i*5,-10+i*5,15-i*1.6,5.2,-.55+i*.2,0,7); cx.fill(); cx.stroke(); }
+      cx.restore();
+      cx.save(); cx.translate(-2,-40); cx.rotate(-flap*.8-.05); cx.globalAlpha=.85;
+      for(let i=3;i>=0;i--){ cx.fillStyle="#ffffff"; cx.beginPath(); cx.ellipse(-8-i*4,-14+i*5,11-i*1.5,4.2,-.75+i*.22,0,7); cx.fill(); }
+      cx.restore();
+    }
+    if(r==="demon"){
+      cx.save(); cx.translate(-6,-40); cx.rotate(flap);
+      cx.fillStyle="#3b1d4a"; cx.strokeStyle="#1d0b26"; cx.lineWidth=1.4;
+      cx.beginPath(); cx.moveTo(0,0); cx.lineTo(-30,-22); cx.quadraticCurveTo(-28,-10,-36,-4); cx.quadraticCurveTo(-26,-2,-28,8); cx.quadraticCurveTo(-18,4,-14,14); cx.quadraticCurveTo(-8,6,0,10); cx.closePath(); cx.fill(); cx.stroke();
+      cx.beginPath(); cx.moveTo(0,0); cx.lineTo(-36,-4); cx.moveTo(0,0); cx.lineTo(-28,8); cx.moveTo(0,0); cx.lineTo(-14,14); cx.stroke();
+      cx.restore();
+    }
+    // 꼬리
+    if(r==="dragon"||r==="demon"){
+      const sw=Math.sin(t*2.4)*4;
+      cx.save(); cx.lineCap="round";
+      cx.strokeStyle=r==="dragon"?"#2f8f6f":"#4a0f1f"; cx.lineWidth=r==="dragon"?7:3;
+      cx.beginPath(); cx.moveTo(-8,-18); cx.quadraticCurveTo(-30,-8+sw,-34,-22+sw); cx.stroke();
+      if(r==="dragon"){ cx.strokeStyle="#4fc49a"; cx.lineWidth=3; cx.beginPath(); cx.moveTo(-8,-18); cx.quadraticCurveTo(-30,-8+sw,-34,-22+sw); cx.stroke();
+        cx.fillStyle="#f3e7c8"; for(const [px,py] of [[-18,-16],[-26,-15],[-32,-19]]){ cx.beginPath(); cx.moveTo(px-2,py+sw*.6); cx.lineTo(px,py-6+sw*.6); cx.lineTo(px+2,py+sw*.6); cx.fill(); } }
+      else { cx.fillStyle="#4a0f1f"; cx.beginPath(); cx.moveTo(-34,-22+sw); cx.lineTo(-40,-30+sw); cx.lineTo(-30,-29+sw); cx.closePath(); cx.fill(); }
+      cx.restore();
+    }
+  }
+  /* 종족: 귀·뿔·후광 (머리) — 머리 중심 (0,0), 반지름 19, 오른쪽을 봄 */
+  function raceHead(a,t){
+    const r=a.race; if(!r||r==="human") return;
+    if(r==="elf"){ cx.fillStyle=a.skin; cx.beginPath(); cx.moveTo(-15,-1); cx.lineTo(-33,-13); cx.lineTo(-16,8); cx.closePath(); cx.fill();
+      cx.fillStyle="rgba(230,120,110,.35)"; cx.beginPath(); cx.moveTo(-17,1); cx.lineTo(-28,-9); cx.lineTo(-17,5); cx.fill(); }
+    if(r==="dragon"){
+      const horn=(x0,y0,cxp,cyp,tx,ty)=>{ cx.beginPath(); cx.moveTo(x0-3.5,y0); cx.quadraticCurveTo(cxp,cyp,tx,ty); cx.quadraticCurveTo(cxp+5,cyp+4,x0+3.5,y0+1); cx.closePath(); cx.fill(); cx.stroke(); };
+      cx.fillStyle="#f3e7c8"; cx.strokeStyle="#a88c55"; cx.lineWidth=1.2;
+      horn(-9,-15,-20,-26,-30,-24); horn(2,-18,-4,-32,-14,-36);
+      cx.fillStyle="#3fb08a"; for(const [px,py] of [[-12,6],[-9,10],[-14,11]]){ cx.beginPath(); cx.arc(px,py,1.6,0,7); cx.fill(); }
+    }
+    if(r==="demon"){
+      cx.fillStyle="#8f1d2c"; cx.strokeStyle="#4a0f1f"; cx.lineWidth=1.2;
+      for(const [x0,tx,ty] of [[-10,-14,-31],[2,6,-33]]){ cx.beginPath(); cx.moveTo(x0-3.5,-15); cx.quadraticCurveTo(x0-2,-26,tx,ty); cx.quadraticCurveTo(x0+3,-24,x0+3.5,-16); cx.closePath(); cx.fill(); cx.stroke(); }
+    }
+    if(r==="angel"){
+      cx.save(); cx.shadowColor="#ffd84a"; cx.shadowBlur=10; cx.strokeStyle="#ffd84a"; cx.lineWidth=2.6;
+      cx.beginPath(); cx.ellipse(-1,-30+Math.sin(t*2.5)*1.5,12,3.6,-.08,0,7); cx.stroke(); cx.restore();
+    }
   }
   function rr(x,y,w,h,r){ cx.beginPath(); cx.moveTo(x+r,y); cx.arcTo(x+w,y,x+w,y+h,r); cx.arcTo(x+w,y+h,x,y+h,r); cx.arcTo(x,y+h,x,y,r); cx.arcTo(x,y,x+w,y,r); cx.closePath(); }
   /* ---------- 보스 (음영·질감 버전) ---------- */
@@ -2444,6 +2540,7 @@ function heroCard(){
 /* ===== 아바타 꾸미기 ===== */
 const CLS_EM={warrior:"🤺",mage:"🧙",archer:"🏹",ninja:"🥷"};
 const AV_OPTS=[
+  ["race","종족",[["human","🧑 인간"],["elf","🧝 엘프"],["dragon","🐲 용인"],["angel","😇 천사"],["demon","😈 악마"]]],
   ["gender","성별",[["boy","남자"],["girl","여자"]]],
   ["cls","직업",[["warrior","⚔️ 전사"],["mage","🔮 마법사"],["archer","🏹 궁수"],["ninja","🗡️ 닌자"]]],
   ["hair","머리 스타일",[["messy","덥수룩"],["short","짧은 머리"],["spiky","삐죽 머리"],["long","긴 머리"],["ponytail","포니테일"],["twin","양갈래"],["bob","단발"]]],
@@ -2460,6 +2557,10 @@ const AV_PRESETS=[
   ["❄️ 얼음 마법사",{cls:"mage",hair:"long",hairCol:"#d9dde6",outfit:"robe",outCol:"#3b82f6",cape:"#2563eb",hat:"wizard",glasses:false}],
   ["🌑 그림자 닌자",{cls:"ninja",hair:"spiky",hairCol:"#1f1a17",outfit:"ninja",outCol:"#2b2d3a",cape:"#222222",hat:"band",glasses:false}],
   ["🌿 숲의 궁수",{cls:"archer",hair:"ponytail",hairCol:"#e0b44a",outfit:"hoodie",outCol:"#22a35a",cape:"none",hat:"none",glasses:false}],
+  ["🧝 숲의 엘프",{race:"elf",cls:"archer",hair:"long",hairCol:"#e0b44a",outfit:"hoodie",outCol:"#22a35a",cape:"none",hat:"none",glasses:false}],
+  ["🐲 용인 전사",{race:"dragon",cls:"warrior",hair:"spiky",hairCol:"#c0392b",outfit:"armor",outCol:"#22a35a",cape:"#222222",hat:"none",glasses:false}],
+  ["😇 빛의 천사",{race:"angel",cls:"mage",hair:"bob",hairCol:"#e0b44a",outfit:"robe",outCol:"#fbf7f0",cape:"none",hat:"none",glasses:false}],
+  ["😈 어둠의 악마",{race:"demon",cls:"ninja",hair:"spiky",hairCol:"#1f1a17",outfit:"ninja",outCol:"#7c3aed",cape:"none",hat:"none",glasses:false}],
   ["👑 황금 기사",{cls:"warrior",hair:"short",hairCol:"#e0b44a",outfit:"armor",outCol:"#f5c542",cape:"#e0a92e",hat:"crown",glasses:false}]
 ];
 function nickOf(id){ if(id==="__admin") return "관리자";
@@ -2468,7 +2569,7 @@ function nickOf(id){ if(id==="__admin") return "관리자";
 function avatarOf(){ const h=getHero(); const o=Object.assign({bio:""},h.avatar||{}); if(!o.name) o.name=nickOf(CUR); return o; }
 function renderAvatar(){
   ui("sheet");
-  let av=Object.assign({gender:"boy",hair:"messy",hairCol:"#7a4a26",skin:"#f1c9a5",outfit:"tee",outCol:"#fbf7f0",cls:"warrior",cape:"#d4382f",glasses:true,hat:"none"},avatarOf());
+  let av=Object.assign({race:"human",gender:"boy",hair:"messy",hairCol:"#7a4a26",skin:"#f1c9a5",outfit:"tee",outCol:"#fbf7f0",cls:"warrior",cape:"#d4382f",glasses:true,hat:"none"},avatarOf());
   const chip=(k,v,label)=>label?`<button data-k="${k}" data-v='${JSON.stringify(v)}' class="${av[k]===v?'on':''}">${label}</button>`
     :`<button data-k="${k}" data-v='${JSON.stringify(v)}' class="sw ${av[k]===v?'on':''}" style="background:${v}" aria-label="${v}"></button>`;
   app.innerHTML=`<div class="avEd"><div class="mapHead"><h2>🎨 내 캐릭터 꾸미기</h2><button class="btn ghost" id="avBack">🗺️ 지도로</button></div>
@@ -2482,7 +2583,7 @@ function renderAvatar(){
     app.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",JSON.stringify(av[b.dataset.k])===b.dataset.v)); };
   Gfx.previewMode=true; Gfx.avatar=Object.assign({},av); Gfx.weapon=heroStats().weaponEm; Gfx.mount(document.getElementById("avscene"),"L01",true);
   app.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>{ av[b.dataset.k]=JSON.parse(b.dataset.v); sync(); beep(true); }));
-  app.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{ Object.assign(av,AV_PRESETS[+b.dataset.preset][1]); sync(); beep(true); }));
+  app.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{ Object.assign(av,{race:"human"},AV_PRESETS[+b.dataset.preset][1]); sync(); beep(true); }));
   document.getElementById("avName").addEventListener("input",sync);
   const leave=()=>{ Gfx.previewMode=false; renderMap(); };
   document.getElementById("avSave").addEventListener("click",()=>{ sync(); av.bio=document.getElementById("avBio").value.trim(); const h=getHero0(); h.avatar=av; saveHero(Object.assign(getHero(),{avatar:av})); if(CUR&&CUR!=="__admin"){ const ac=getAccounts(); if(ac[CUR]){ ac[CUR].nick=av.name; saveAccounts(ac); }
@@ -3422,9 +3523,105 @@ function setMode(m){ /* "auth" | "admin" | "game" */
 }
 function logout(){ if(ONLINE){ const c=cloudSess(); cloudSave(true); if(c) rpc("vq_logout",{p_token:c.token},true).catch(()=>{}); setCloudSess(null); }
   raw.del("vt_session"); CUR=null; state.qs=[]; state.stage=null; state.mode="adv"; renderAuth("login"); }
+/* ===== 가입 직후 시작 화면: ① 수준 ② 시험 ③ 캐릭터 만들기 ===== */
+const LEVELS=[
+  {id:"easy",  em:"🌱", label:"입문", desc:"영어 단어가 아직 낯설어요", sub:"보기 3개 · 힌트 3번 · 하트 넉넉"},
+  {id:"normal",em:"⚔️", label:"중급", desc:"교과서 단어는 대부분 알아요", sub:"보기 4개 · 철자 쓰기 조금"},
+  {id:"hard",  em:"🔥", label:"상급", desc:"토플·수능 수준에 도전해요", sub:"철자 쓰기 많이 · 힌트 없음 · 골드 1.6배"}
+];
+function saveAvatarAs(av){
+  saveHero(Object.assign(getHero(),{avatar:av}));
+  if(CUR&&CUR!=="__admin"){ const ac=getAccounts(); if(ac[CUR]){ ac[CUR].nick=av.name; saveAccounts(ac); }
+    const c=cloudSess(); if(ONLINE&&c&&c.login===CUR){ c.nick=av.name; setCloudSess(c); cloudDirty(); } }
+}
+function needsOnboard(id){ if(!id||id==="__admin") return false; if(store.get("vt_onboarded")) return false; const h=getHero0(); return !h.xp && !h.avatar; }
+const Onboard=(()=>{
+  let el=null, step=1, d=null, raf=0, cvx=null, tab="race", t=0, last=0;
+  const base={race:"human",gender:"boy",hair:"messy",hairCol:"#7a4a26",skin:"#f1c9a5",outfit:"tee",outCol:"#fbf7f0",cls:"warrior",cape:"#d4382f",glasses:false,hat:"none",bio:""};
+  function open(){
+    d={level:getDiff(), course:getCourse().id, av:Object.assign({},base,{name:nickOf(CUR)})};
+    if(!el){ el=document.createElement("div"); el.id="ob"; document.body.appendChild(el); }
+    document.body.classList.add("obOn"); Music.play("map"); step=1; render();
+  }
+  function close(){ stop(); document.body.classList.remove("obOn"); if(el) el.innerHTML=""; }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf=0; } }
+  function dots(){ return `<div class="ob-dots">${[1,2,3].map(i=>`<i class="${i===step?'on':i<step?'done':''}"></i>`).join("")}</div>`; }
+  function render(){
+    stop();
+    if(step===1){
+      el.innerHTML=`<div class="ob-in">${dots()}<div class="ob-k">STEP 1</div><h2>모험가의 실력을 골라 주세요</h2><p class="ob-p">나중에 설정에서 언제든 바꿀 수 있어요.</p>
+        <div class="ob-cards">${LEVELS.map(l=>`<button class="ob-card ${d.level===l.id?'on':''}" data-l="${l.id}"><span class="ob-e">${l.em}</span><b>${l.label}</b><span>${l.desc}</span><small>${l.sub}</small></button>`).join("")}</div>
+        <div class="ob-nav"><span></span><button class="ob-go" id="obNext">다음 ▶</button></div></div>`;
+      el.querySelectorAll("[data-l]").forEach(b=>b.addEventListener("click",()=>{ d.level=b.dataset.l; beep(true); render(); }));
+    } else if(step===2){
+      el.innerHTML=`<div class="ob-in">${dots()}<div class="ob-k">STEP 2</div><h2>어떤 시험을 목표로 할까요?</h2><p class="ob-p">고른 시험의 단어로 모험 지도가 만들어져요.</p>
+        <div class="ob-cards ob-grid">${COURSES.map(c=>`<button class="ob-card sm ${d.course===c.id?'on':''}" data-c="${c.id}" ${c.soon?'disabled':''}><span class="ob-e">${c.em}</span><b>${c.label}</b><small>${c.soon?'곧 열려요':c.stages.length+'개 스테이지'}</small></button>`).join("")}</div>
+        <div class="ob-nav"><button class="ob-back" id="obPrev">◀ 이전</button><button class="ob-go" id="obNext">다음 ▶</button></div></div>`;
+      el.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{ if(b.disabled) return; d.course=b.dataset.c; beep(true); render(); }));
+    } else {
+      const opts=AV_OPTS.find(o=>o[0]===tab);
+      el.innerHTML=`<div class="ob-in ob-cc">${dots()}<div class="ob-k">STEP 3 · 캐릭터 만들기</div>
+        <div class="ob-stage"><canvas id="obcv"></canvas>
+          <button class="ob-arw l" id="obL" aria-label="이전">◀</button><button class="ob-arw r" id="obR" aria-label="다음">▶</button>
+          <div class="ob-cur" id="obCur"></div></div>
+        <div class="ob-tabs">${AV_OPTS.map(([k,lab])=>`<button data-t="${k}" class="${k===tab?'on':''}">${lab}</button>`).join("")}</div>
+        <div class="ob-opts">${opts[2].map(o=>o[1]? `<button data-v='${JSON.stringify(o[0])}' class="${d.av[tab]===o[0]?'on':''}">${o[1]}</button>` : `<button data-v='${JSON.stringify(o[0])}' class="sw ${d.av[tab]===o[0]?'on':''}" style="background:${o[0]}" aria-label="${o[0]}"></button>`).join("")}</div>
+        <div class="ob-name"><input id="obName" maxlength="10" placeholder="캐릭터 이름" value="${esc(d.av.name)}"><button class="ob-back" id="obRand">🎲 랜덤</button></div>
+        <div class="ob-nav"><button class="ob-back" id="obPrev">◀ 이전</button><button class="ob-go" id="obNext">모험 시작 ▶</button></div></div>`;
+      el.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{ tab=b.dataset.t; beep(true); render(); }));
+      el.querySelectorAll(".ob-opts [data-v]").forEach(b=>b.addEventListener("click",()=>{ d.av[tab]=JSON.parse(b.dataset.v); beep(true); pulse(); refreshOpts(); }));
+      const cyc=dir=>{ const L=opts[2].map(o=>o[0]); let i=L.findIndex(v=>v===d.av[tab]); i=(i+dir+L.length)%L.length; d.av[tab]=L[i]; beep(true); pulse(); refreshOpts(); };
+      el.querySelector("#obL").addEventListener("click",()=>cyc(-1)); el.querySelector("#obR").addEventListener("click",()=>cyc(1));
+      el.querySelector("#obName").addEventListener("input",e=>{ d.av.name=e.target.value.trim(); });
+      el.querySelector("#obRand").addEventListener("click",()=>{ for(const [k,,o] of AV_OPTS){ d.av[k]=o[Math.floor(Math.random()*o.length)][0]; } beep(true); pulse(); render(); });
+      refreshOpts(); stage();
+    }
+    const nx=el.querySelector("#obNext"), pv=el.querySelector("#obPrev");
+    if(pv) pv.addEventListener("click",()=>{ step--; beep(true); render(); });
+    nx.addEventListener("click",()=>{ beep(true); if(step<3){ step++; render(); } else finish(); });
+  }
+  function refreshOpts(){
+    const opts=AV_OPTS.find(o=>o[0]===tab);
+    el.querySelectorAll(".ob-opts [data-v]").forEach(b=>b.classList.toggle("on",JSON.stringify(d.av[tab])===b.dataset.v));
+    const cur=opts[2].find(o=>o[0]===d.av[tab]); const c=el.querySelector("#obCur");
+    if(c) c.innerHTML=`<small>${opts[1]}</small><b>${cur&&cur[1]?cur[1]:'<i class="obsw" style="background:'+d.av[tab]+'"></i>'}</b>`;
+  }
+  let pulseT=-9; function pulse(){ pulseT=t; }
+  function stage(){
+    const cv=el.querySelector("#obcv"); try{ cvx=cv.getContext("2d"); }catch(e){ cvx=null; } if(!cvx) return;
+    const loop=ts=>{ raf=requestAnimationFrame(loop); const now=ts/1000; t+=Math.min(.05,now-(last||now)); last=now;
+      const r=cv.getBoundingClientRect(), dp=Math.min(2,window.devicePixelRatio||1); if(!r.width) return;
+      if(cv.width!==Math.round(r.width*dp)){ cv.width=Math.round(r.width*dp); cv.height=Math.round(r.height*dp); }
+      const c=cvx, W=r.width, H=r.height; c.setTransform(dp,0,0,dp,0,0); c.clearRect(0,0,W,H);
+      // 회전하는 빛살
+      c.save(); c.translate(W/2,H*.62); c.rotate(t*.15); c.fillStyle="rgba(255,255,255,.07)";
+      for(let i=0;i<12;i++){ c.rotate(Math.PI/6); c.beginPath(); c.moveTo(0,0); c.lineTo(-30,-H); c.lineTo(30,-H); c.fill(); } c.restore();
+      // 받침대
+      const py=H*.8, pr=Math.min(W*.32,130);
+      const pg=c.createRadialGradient(W/2,py,4,W/2,py,pr*1.3); pg.addColorStop(0,"rgba(255,224,102,.55)"); pg.addColorStop(1,"rgba(255,224,102,0)"); c.fillStyle=pg; c.fillRect(0,py-pr,W,pr*2);
+      c.fillStyle="#2a3270"; c.beginPath(); c.ellipse(W/2,py+10,pr,pr*.22,0,0,7); c.fill();
+      c.fillStyle="#4250b8"; c.beginPath(); c.ellipse(W/2,py,pr,pr*.22,0,0,7); c.fill();
+      c.strokeStyle=`rgba(255,224,102,${.5+.4*Math.sin(t*3)})`; c.lineWidth=2.5; c.beginPath(); c.ellipse(W/2,py,pr*.86,pr*.17,0,0,7); c.stroke();
+      // 반짝이
+      for(let i=0;i<18;i++){ const a=(i*137.5+t*20)%360*Math.PI/180, rr2=pr*(.6+.5*((i*31)%7)/7); const y=py-((t*30+i*40)%(H*.7)); c.fillStyle=`rgba(255,240,180,${.6-(py-y)/(H*.7)*.6})`; c.beginPath(); c.arc(W/2+Math.cos(a)*rr2,y,1.6,0,7); c.fill(); }
+      // 캐릭터
+      const sc=Math.min(H/150, W/110)*(1+Math.max(0,.12-(t-pulseT)*.4));
+      Gfx.avatar=Object.assign({},d.av); Gfx.drawHeroAt(c,W/2+6*sc,py-2,sc,"idle",t,false);
+    };
+    raf=requestAnimationFrame(loop);
+  }
+  function finish(){
+    d.av.name=(d.av.name||"").trim()||nickOf(CUR);
+    store.set("vt_diff",d.level); store.set("vt_course",d.course); saveAvatarAs(d.av); store.set("vt_onboarded","1");
+    close(); setMode("game"); renderMap(); floatText(`⚔️ ${d.av.name}, 모험을 시작해요!`);
+  }
+  return {open, close};
+})();
+
 function enterGame(id){ CUR=id; raw.set("vt_session",id);
   const a=getAccounts(); if(a[id]){ a[id].last=Date.now(); saveAccounts(a); }
-  state.mode="adv"; state.stage=null; state.qs=[]; setMode("game"); renderMap(); }
+  state.mode="adv"; state.stage=null; state.qs=[]; setMode("game"); renderMap();
+  if(needsOnboard(id)) Onboard.open(); }
 
 function adminPlay(){ CUR="__admin"; store.set("vt_allopen","1"); state.mode="adv"; state.stage=null; state.qs=[]; setMode("game"); renderMap(); }
 function renderAuth(tab,msg){
