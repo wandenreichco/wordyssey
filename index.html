@@ -1779,7 +1779,7 @@ const DIFF = {
   normal:{label:"⚔️ 보통",  hp:1,   hearts:0,  gold:1,  hints:1, nOpt:3, t:{opt:15,spell:25}, desc:"보기 4개 · 철자 쓰기 조금 · 힌트 1번 · 제한 시간 15초"},
   hard:  {label:"🔥 어려움", hp:1.3, hearts:-2, gold:1.6,hints:0, nOpt:3, t:{opt:12,spell:22}, desc:"철자 쓰기 많이 · 하트 -2 · 보스 HP 130% · 힌트 없음 · 골드 ×1.6 · 제한 시간 12초"}
 };
-function getDiff(){ const d=store.get("vt_diff"); return DIFF[d]?d:"normal"; }
+function getDiff(){ return "normal"; } /* 난이도 선택 없음: 스테이지 순서가 곧 난이도 */
 /* 던전 배경: 하늘, 땅, 먼 소품, 가까운 소품, 던전 이름 */
 const DUNGEON = {
   L01:["linear-gradient(#7dd3a8,#cdeccf)","#5b8c3a","🌳🌳🌳🌳","🌴🍌🌿🌴","원숭이 정글"],
@@ -3036,10 +3036,8 @@ const World=(()=>{
     } else {
       const adm=CUR==="__admin";
       p.innerHTML=`<h4>⚙️ 설정</h4>
-        <div class="w-sec"><small>난이도</small><div class="w-seg">${Object.keys(DIFF).map(k=>`<button data-d="${k}" class="${getDiff()===k?'on':''}">${DIFF[k].label}</button>`).join("")}</div><small class="w-desc">${DIFF[getDiff()].desc}</small></div>
-        <div class="w-sec w-row"><button id="wMus">${Music.on()?"🎵 음악 켜짐":"🔇 음악 꺼짐"}</button><button id="wSnd">${soundOn?"🔊 효과음 켜짐":"🔈 효과음 꺼짐"}</button></div>
+                <div class="w-sec w-row"><button id="wMus">${Music.on()?"🎵 음악 켜짐":"🔇 음악 꺼짐"}</button><button id="wSnd">${soundOn?"🔊 효과음 켜짐":"🔈 효과음 꺼짐"}</button></div>
         <div class="w-sec w-row">${adm?'<button id="wAdm">🛠️ 관리 화면</button>':''}<button id="wOut">🚪 로그아웃</button></div>`;
-      p.querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>{ store.set("vt_diff",b.dataset.d); beep(true); pop("x"); pop("set"); }));
       p.querySelector("#wMus").addEventListener("click",()=>{ Music.toggle(); pop("x"); pop("set"); });
       p.querySelector("#wSnd").addEventListener("click",()=>{ soundOn=!soundOn; store.set("vt_sound",soundOn?"on":"off"); pop("x"); pop("set"); });
       p.querySelector("#wOut").addEventListener("click",()=>{ hidePop(); logout(); });
@@ -3210,13 +3208,11 @@ function renderMap(){
   });
   app.innerHTML = `${heroCard()}${dailyStrip()}<div class="course"><div class="courseH">📚 시험 코스</div><div class="courseRow">${COURSES.map(c=>`<button data-course="${c.id}" class="${c.id===course.id?'on':''}" ${c.soon?'disabled':''}><span class="ce">${c.em}</span><b>${c.label}</b><small>${c.soon?'준비 중':c.stages.length+'스테이지'}</small></button>`).join("")}</div></div>
     <div class="mapHead"><h2>🗺️ ${esc(course.label)} 모험 지도</h2><span class="chip">⭐ ${total} / ${STAGES.length*3}</span></div>
-    <div class="diffBox"><b>난이도</b><div class="chips">${Object.keys(DIFF).map(k=>`<button data-diff="${k}" class="${getDiff()===k?'on':''}">${DIFF[k].label}</button>`).join("")}</div><small>${DIFF[getDiff()].desc}</small></div>
     <p class="hint" style="margin-bottom:8px">문장 속 단어를 맞혀 보스의 HP를 깎아요. 하트를 다 잃기 전에 쓰러뜨리면 클리어!</p>
     <div class="map">${html}</div>
     <button class="teacher" id="allopen" style="display:none">${allOpen()?'🔒 스테이지 잠금 다시 켜기':'🔓 선생님용: 모든 스테이지 열기'}</button>`;
   paintPortraits();
   app.querySelectorAll(".node").forEach(b=>b.addEventListener("click",()=>{ state.stage=STAGES[+b.dataset.stage]; start(); }));
-  app.querySelectorAll("[data-diff]").forEach(b=>b.addEventListener("click",()=>{ store.set("vt_diff",b.dataset.diff); beep(true); renderMap(); }));
   app.querySelectorAll("[data-course]").forEach(b=>b.addEventListener("click",()=>{ if(b.disabled) return; store.set("vt_course",b.dataset.course); beep(true); renderMap(); }));
   { const on=app.querySelector(".courseRow .on"); if(on && on.scrollIntoView) try{ on.scrollIntoView({block:"nearest",inline:"center"}); }catch(e){} }
   document.getElementById("shop").addEventListener("click",renderShop);
@@ -3305,7 +3301,6 @@ function renderQ(){
     <div class="hud">
       <span class="chip">⭐ <span id="pts">${state.pts}</span>점</span>
       <span class="chip fire" id="combo" style="${state.combo>=2?'':'display:none'}">🔥 <span id="cn">${state.combo}</span>연속</span>
-      <span class="chip">${DIFF[state.diff||getDiff()].label}</span>
       ${state.hints>0?`<button class="hintBtn" id="hintBtn">💡 힌트 <b>${state.hints}</b></button>`:""}
     </div>
     <div class="tbar" id="tbar"><i></i><b></b></div>
@@ -3805,11 +3800,11 @@ const Onboard=(()=>{
   function open(){
     d={level:getDiff(), course:getCourse().id, av:Object.assign({},base,{name:nickOf(CUR)})};
     if(!el){ el=document.createElement("div"); el.id="ob"; document.body.appendChild(el); }
-    document.body.classList.add("obOn"); Music.play("map"); step=1; render();
+    document.body.classList.add("obOn"); Music.play("map"); step=2; render();
   }
   function close(){ stop(); document.body.classList.remove("obOn"); if(el) el.innerHTML=""; }
   function stop(){ if(raf){ cancelAnimationFrame(raf); raf=0; } }
-  function dots(){ return `<div class="ob-dots">${[1,2,3].map(i=>`<i class="${i===step?'on':i<step?'done':''}"></i>`).join("")}</div>`; }
+  function dots(){ return `<div class="ob-dots">${[2,3].map(i=>`<i class="${i===step?'on':i<step?'done':''}"></i>`).join("")}</div>`; }
   function render(){
     stop();
     if(step===1){
@@ -3818,13 +3813,13 @@ const Onboard=(()=>{
         <div class="ob-nav"><span></span><button class="ob-go" id="obNext">다음 ▶</button></div></div>`;
       el.querySelectorAll("[data-l]").forEach(b=>b.addEventListener("click",()=>{ d.level=b.dataset.l; beep(true); render(); }));
     } else if(step===2){
-      el.innerHTML=`<div class="ob-in">${dots()}<div class="ob-k">STEP 2</div><h2>어떤 시험을 목표로 할까요?</h2><p class="ob-p">고른 시험의 단어로 모험 지도가 만들어져요.</p>
+      el.innerHTML=`<div class="ob-in">${dots()}<div class="ob-k">STEP 1</div><h2>어떤 시험을 목표로 할까요?</h2><p class="ob-p">고른 시험의 단어로 모험 지도가 만들어져요.</p>
         <div class="ob-cards ob-grid">${COURSES.map(c=>`<button class="ob-card sm ${d.course===c.id?'on':''}" data-c="${c.id}" ${c.soon?'disabled':''}><span class="ob-e">${c.em}</span><b>${c.label}</b><small>${c.soon?'곧 열려요':c.stages.length+'개 스테이지'}</small></button>`).join("")}</div>
-        <div class="ob-nav"><button class="ob-back" id="obPrev">◀ 이전</button><button class="ob-go" id="obNext">다음 ▶</button></div></div>`;
+        <div class="ob-nav"><span></span><button class="ob-go" id="obNext">다음 ▶</button></div></div>`;
       el.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{ if(b.disabled) return; d.course=b.dataset.c; beep(true); render(); }));
     } else {
       const opts=AV_OPTS.find(o=>o[0]===tab);
-      el.innerHTML=`<div class="ob-in ob-cc">${dots()}<div class="ob-k">STEP 3 · 캐릭터 만들기</div>
+      el.innerHTML=`<div class="ob-in ob-cc">${dots()}<div class="ob-k">STEP 2 · 캐릭터 만들기</div>
         <div class="ob-stage"><canvas id="obcv"></canvas>
           <button class="ob-arw l" id="obL" aria-label="이전">◀</button><button class="ob-arw r" id="obR" aria-label="다음">▶</button>
           <div class="ob-cur" id="obCur"></div></div>
@@ -3876,7 +3871,7 @@ const Onboard=(()=>{
   }
   function finish(){
     d.av.name=(d.av.name||"").trim()||nickOf(CUR);
-    store.set("vt_diff",d.level); store.set("vt_course",d.course); saveAvatarAs(d.av); store.set("vt_onboarded","1");
+    store.set("vt_course",d.course); saveAvatarAs(d.av); store.set("vt_onboarded","1");
     close(); setMode("game"); renderMap(); floatText(`⚔️ ${d.av.name}, 모험을 시작해요!`);
   }
   return {open, close};
