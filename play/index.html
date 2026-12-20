@@ -3132,7 +3132,7 @@ function renderMap(){
     if(k) html+=`<div class="link ${stageStars(STAGES[k-1].id)?'done':''}"></div>`;
     html+=`<button class="node ${st?'clear':''} ${k===curK?'cur':''}" data-stage="${k}" ${open?'':'disabled'}>
       <span class="em">${s.boss}${open?'':'<i class="lk">🔒</i>'}</span>
-      <span class="nm"><b>${esc(setLabel(s.id))}</b><small class="bn">${esc(s.name)}</small><small class="dn">📍 ${esc(dungeonName(s))} · ${open?n+'문제':'앞 스테이지를 깨면 열려요'}</small></span>
+      <span class="nm"><b>${esc(setLabel(s.id))}</b><small class="bn">${esc(s.name)}</small><small class="dn">📍 ${esc(dungeonName(s))} · ${n}문제</small></span>
       <span class="st">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">⭐</span>`).join("")}</span></button>`;
   });
   app.innerHTML = `${heroCard()}<div class="course"><div class="courseH">📚 시험 코스</div><div class="courseRow">${COURSES.map(c=>`<button data-course="${c.id}" class="${c.id===course.id?'on':''}" ${c.soon?'disabled':''}><span class="ce">${c.em}</span><b>${c.label}</b><small>${c.soon?'준비 중':c.stages.length+'스테이지'}</small></button>`).join("")}</div></div>
