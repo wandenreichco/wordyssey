@@ -650,6 +650,31 @@
   .w-nav button{position:relative} .w-nav .dot{position:absolute;top:4px;right:10px;margin:0}
   @media (max-width:420px){ .w-nav{gap:5px;padding:6px} .w-nav button{width:50px} .w-nav button small{font-size:.62rem} }
   @media (prefers-reduced-motion:reduce){ .att-fire,.att-card,#att{animation:none} }
+
+  /* v22 제한 시간 */
+  .tbar{position:relative;height:22px;border-radius:12px;background:#eef1f8;overflow:hidden;margin:0 0 12px;box-shadow:inset 0 1px 2px rgba(20,30,80,.08)}
+  .tbar>i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:12px;background:linear-gradient(90deg,#34d399,#3E5FFF);transition:width .1s linear}
+  .tbar>b{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.78rem;font-weight:800;color:#1d2340}
+  .tbar>b::before{content:"⏰ "}
+  .tbar.low>i{background:linear-gradient(90deg,#ff6b6b,#ff3b3b)} .tbar.low>b{color:#c81e1e;animation:tpulse .5s ease-in-out infinite alternate}
+  @keyframes tpulse{from{transform:translateY(-50%) scale(1)}to{transform:translateY(-50%) scale(1.15)}}
+  @media (prefers-reduced-motion:reduce){ .tbar.low>b{animation:none} }
+
+  /* v22 주간 리그 */
+  .lg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .lg-head b{display:block;font-size:1rem} .lg-head small{color:var(--sub);font-size:.75rem}
+  .lg-me{font-size:1.4rem;font-weight:800;color:#3E5FFF}
+  .lg-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .lg-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#f5f7fc;border:2px solid transparent}
+  .lg-row.me{border-color:#3E5FFF;background:#fff}
+  .lg-row.t0{background:linear-gradient(100deg,#fff6d6,#ffe58a)} .lg-row.t1{background:linear-gradient(100deg,#f7f8fb,#e3e8f2)} .lg-row.t2{background:linear-gradient(100deg,#fff4ea,#f3d6bd)}
+  .lg-rk{width:32px;text-align:center;font-weight:800;font-size:1.05rem}
+  .lg-row.top .lg-rk{font-size:1.5rem}
+  .lg-nm{flex:1;display:flex;flex-direction:column} .lg-nm b{font-size:.95rem} .lg-nm small{font-size:.7rem;color:var(--sub)}
+  .lg-nm b+small{display:inline;color:#3E5FFF;font-weight:800}
+  .lg-sc{font-weight:800;font-size:1.1rem}
+  .lg-note{background:#fff7e6;border:1px solid #ffe0a3;color:#7a5200;border-radius:12px;padding:8px 10px;font-size:.82rem;margin:0 0 6px}
+  .dstrip .lgbtn{background:rgba(255,255,255,.6);border-radius:10px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -1750,9 +1775,9 @@ function useCourse(){ STAGES = getCourse().stages; return getCourse(); }
 const skinOf = st => (st && st.skin) || (st && st.id);
 const STAGE_Q = 20, HEARTS = 5;
 const DIFF = {
-  easy:  {label:"🌱 쉬움",  hp:.6,  hearts:3,  gold:.7, hints:3, nOpt:2, desc:"보기 3개 · 하트 +3 · 보스 HP 60% · 힌트 3번 · 골드 ×0.7"},
-  normal:{label:"⚔️ 보통",  hp:1,   hearts:0,  gold:1,  hints:1, nOpt:3, desc:"보기 4개 · 철자 쓰기 조금 · 힌트 1번"},
-  hard:  {label:"🔥 어려움", hp:1.3, hearts:-2, gold:1.6,hints:0, nOpt:3, desc:"철자 쓰기 많이 · 하트 -2 · 보스 HP 130% · 힌트 없음 · 골드 ×1.6"}
+  easy:  {label:"🌱 쉬움",  hp:.6,  hearts:3,  gold:.7, hints:3, nOpt:2, t:{opt:25,spell:40}, desc:"보기 3개 · 하트 +3 · 보스 HP 60% · 힌트 3번 · 골드 ×0.7 · 제한 시간 25초"},
+  normal:{label:"⚔️ 보통",  hp:1,   hearts:0,  gold:1,  hints:1, nOpt:3, t:{opt:18,spell:30}, desc:"보기 4개 · 철자 쓰기 조금 · 힌트 1번 · 제한 시간 18초"},
+  hard:  {label:"🔥 어려움", hp:1.3, hearts:-2, gold:1.6,hints:0, nOpt:3, t:{opt:12,spell:22}, desc:"철자 쓰기 많이 · 하트 -2 · 보스 HP 130% · 힌트 없음 · 골드 ×1.6 · 제한 시간 12초"}
 };
 function getDiff(){ const d=store.get("vt_diff"); return DIFF[d]?d:"normal"; }
 /* 던전 배경: 하늘, 땅, 먼 소품, 가까운 소품, 던전 이름 */
@@ -2957,7 +2982,7 @@ const World=(()=>{
       <div class="w-card" id="wCard"></div>
       <nav class="w-nav">
         <button data-w="daily"><span>📅</span><small>퀘스트</small></button>
-        <button data-w="book"><span>📖</span><small>도감</small></button>
+        <button data-w="league"><span>🏆</span><small>리그</small></button>
         <button data-w="shop"><span>🛒</span><small>상점</small></button>
         <button data-w="avatar"><span>🎨</span><small>캐릭터</small></button>
         <button data-w="practice"><span>🎯</span><small>연습</small></button>
@@ -2983,7 +3008,8 @@ const World=(()=>{
     root.addEventListener("click",()=>hidePop());
     root.querySelectorAll(".w-nav button").forEach(b=>b.addEventListener("click",()=>{
       const a=b.dataset.w; beep(true);
-      if(a==="daily"||a==="book"){ renderDaily(); if(a==="book"){ const b=document.querySelector(".bgrid"); b&&b.parentNode.scrollIntoView&&b.parentNode.scrollIntoView({block:"start"}); } }
+      if(a==="league"){ renderLeague(); }
+      else if(a==="daily"||a==="book"){ renderDaily(); if(a==="book"){ const b=document.querySelector(".bgrid"); b&&b.parentNode.scrollIntoView&&b.parentNode.scrollIntoView({block:"start"}); } }
       else if(a==="shop"){ state.qs=[]; renderShop(); }
       else if(a==="avatar"){ state.qs=[]; renderAvatar(); }
       else if(a==="practice"){ state.mode="free"; state.stage=null; start(); }
@@ -3196,7 +3222,7 @@ function renderMap(){
   document.getElementById("shop").addEventListener("click",renderShop);
   document.getElementById("avBtn").addEventListener("click",renderAvatar);
   document.getElementById("allopen").addEventListener("click",()=>{ store.set("vt_allopen",allOpen()?"0":"1"); renderMap(); });
-  { const ds=document.getElementById("dstrip"); if(ds) ds.addEventListener("click",()=>{ beep(true); renderDaily(); }); }
+  { const ds=document.getElementById("dstrip"); if(ds) ds.addEventListener("click",e=>{ beep(true); if(e.target.closest("#lgbtn")) renderLeague(); else renderDaily(); }); }
   window.scrollTo && window.scrollTo({top:0,behavior:"smooth"});
   setTimeout(maybeCheckIn,350);
 }
@@ -3282,6 +3308,7 @@ function renderQ(){
       <span class="chip">${DIFF[state.diff||getDiff()].label}</span>
       ${state.hints>0?`<button class="hintBtn" id="hintBtn">💡 힌트 <b>${state.hints}</b></button>`:""}
     </div>
+    <div class="tbar" id="tbar"><i></i><b></b></div>
     <span class="tag">${TYPE_LABEL[q.type]}</span><span class="src">${esc(setLabel(w.set))}</span>
     ${body}
     <div class="feedback" id="fb"></div>
@@ -3308,6 +3335,7 @@ function renderQ(){
     app.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>choose(btn)));
   }
   document.getElementById("next").addEventListener("click",next);
+  startTimer(q);
   const hb=document.getElementById("hintBtn"); if(hb) hb.addEventListener("click",()=>useHint(hb));
 }
 function useHint(hb){
@@ -3390,7 +3418,33 @@ function battle(ok,gain,type){
 }
 const HIT_DELAY=1300;
 function flushHit(){ if(state.pendingHit) state.pendingHit.fn(); }
-function cancelHit(){ if(state.pendingHit){ clearTimeout(state.pendingHit.t); state.pendingHit=null; } }
+/* ===== 제한 시간: 문제마다 타이머, 시간 초과 = 오답 ===== */
+function stopTimer(){ if(state.tmr){ clearInterval(state.tmr); state.tmr=null; } }
+function startTimer(q){
+  stopTimer();
+  const T=DIFF[state.diff||getDiff()].t, sec=(q.type==="spell"||q.type==="cspell")?T.spell:T.opt;
+  const bar=document.getElementById("tbar"); if(!bar) return;
+  const end=Date.now()+sec*1000, fill=bar.querySelector("i"), num=bar.querySelector("b");
+  state.tLeft=sec;
+  const tick=()=>{
+    if(state.answered){ stopTimer(); return; }
+    const left=Math.max(0,end-Date.now()); state.tLeft=left/1000;
+    fill.style.width=(left/(sec*1000)*100)+"%"; num.textContent=Math.ceil(left/1000);
+    bar.classList.toggle("low",left<=5000);
+    if(left<=0){ stopTimer(); timeUp(); }
+  };
+  tick(); state.tmr=setInterval(tick,100);
+}
+function timeUp(){
+  if(state.answered) return;
+  const q=state.qs[state.i];
+  if(q.type==="spell"||q.type==="cspell"){ const ti=document.getElementById("ti"); if(ti){ ti.readOnly=true; ti.classList.add("bad"); } const b=document.querySelector("#tf .btn"); if(b) b.disabled=true; }
+  else { const ans=(q.type==="e2k"||q.type==="ctx")? q.w.kor : q.w.target; app.querySelectorAll(".opt").forEach(b=>{ b.disabled=true; if(b.dataset.v===ans) b.classList.add("ok"); }); }
+  state.timeouts=(state.timeouts||0)+1;
+  grade(false,"⏰ 시간 초과");
+  const fb=document.getElementById("fb"); if(fb) fb.innerHTML="⏰ <b>시간 초과!</b> "+fb.innerHTML;
+}
+function cancelHit(){ stopTimer(); if(state.pendingHit){ clearTimeout(state.pendingHit.t); state.pendingHit=null; } }
 
 function choose(btn){
   if(state.answered) return;
@@ -3403,6 +3457,7 @@ function choose(btn){
 }
 
 function grade(ok, mine){
+  stopTimer();
   state.answered=true;
   const q=state.qs[state.i], w=q.w;
   const fb=document.getElementById("fb");
@@ -3439,6 +3494,7 @@ function grade(ok, mine){
 
 function next(){
   if(!state.answered) return;
+  stopTimer();
   flushHit();
   state.i++;
   if(state.over || state.i>=state.qs.length) renderResult(); else renderQ();
@@ -3549,7 +3605,7 @@ function dailyStrip(){
   if(CUR==="__admin") return "";
   const h=ensureDaily(getHero0()), qi=questInfo(h), done=qi.filter(x=>x.done).length;
   const cardN=Object.keys(h.cards).filter(id=>ALL_STAGES.some(st=>st.id===id)).length;
-  return `<button class="dstrip" id="dstrip"><span>🔥 <b>${h.att.streak||0}</b>일 연속</span><span>🎯 오늘의 퀘스트 <b>${done}/3</b>${done<3?'<i class="dot"></i>':''}</span><span>📖 도감 <b>${cardN}/${ALL_STAGES.length}</b></span><span class="go">▶</span></button>`;
+  return `<button class="dstrip" id="dstrip"><span>🔥 <b>${h.att.streak||0}</b>일 연속</span><span>🎯 오늘의 퀘스트 <b>${done}/3</b>${done<3?'<i class="dot"></i>':''}</span><span>📖 도감 <b>${cardN}/${ALL_STAGES.length}</b></span><span class="lgbtn" id="lgbtn">🏆 리그 <b>${h.wk.correct}</b></span><span class="go">▶</span></button>`;
 }
 function renderDaily(){
   ui("sheet"); state.qs=[];
@@ -3575,6 +3631,35 @@ function renderDaily(){
   document.getElementById("shop").addEventListener("click",renderShop);
   document.getElementById("avBtn").addEventListener("click",renderAvatar);
   window.scrollTo && window.scrollTo({top:0});
+}
+
+
+/* ===== 주간 리그: 이번 주(월요일 시작) 맞힌 문제 수 순위 ===== */
+function weekEndsIn(){ const m=new Date(weekKey()+"T00:00:00"); m.setDate(m.getDate()+7); const ms=m-Date.now(), d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5); return d>0?`${d}일 ${h}시간`:`${h}시간`; }
+async function renderLeague(){
+  ui("sheet"); state.qs=[];
+  const me=ensureDaily(getHero0());
+  app.innerHTML=`${heroCard()}<div class="daily league">
+    <div class="mapHead"><h2>🏆 주간 리그</h2><button class="btn ghost" id="back">🗺️ 지도로</button></div>
+    <section class="dbox"><div class="lg-head"><div><b>이번 주 맞힌 문제</b><small>월요일 0시에 초기화 · ${weekEndsIn()} 남음</small></div><span class="lg-me">✅ ${me.wk.correct}</span></div>
+      <p class="hint">문제를 맞힐 때마다 리그 점수가 1점씩 올라요. 1~3등은 왕관을 받아요. 제한 시간 안에 풀어야 해요.</p>
+      <div id="lgList" class="lg-list"><p class="hint">순위를 불러오는 중…</p></div></section></div>`;
+  paintPortraits();
+  document.getElementById("back").addEventListener("click",()=>{ state.stage=null; renderMap(); });
+  document.getElementById("shop").addEventListener("click",renderShop);
+  document.getElementById("avBtn").addEventListener("click",renderAvatar);
+  const box=document.getElementById("lgList");
+  const c=ONLINE?cloudSess():null;
+  let rows=null, note="";
+  if(c){
+    try{ dirty=true; await cloudSave(); rows=await rpc("vq_league",{p_token:c.token,p_week:weekKey()}); }
+    catch(e){ note = /vq_league|function|schema cache|404/i.test(e.message||"") ? "리그 서버가 아직 준비되지 않았어요. 선생님이 서버 설정을 업데이트하면 열려요." : cerr(e); }
+  } else note = "온라인 계정으로 로그인해야 친구들과 순위를 겨룰 수 있어요.";
+  if(!document.body.contains(box)) return;
+  if(!rows) rows=[{nick:avatarOf().name||CUR, score:me.wk.correct, wins:me.wk.wins, me:true}].filter(r=>r.score>0);
+  const crown=["👑","🥈","🥉"];
+  box.innerHTML = (note?`<p class="lg-note">${esc(note)}</p>`:"") + (rows.length ? rows.map((r,k)=>`<div class="lg-row ${r.me?'me':''} ${k<3?'top t'+k:''}"><span class="lg-rk">${k<3?crown[k]:k+1}</span><span class="lg-nm"><b>${esc(r.nick||"")}</b>${r.me?' <small>나</small>':''}<small>${r.wins?`👑 보스 ${r.wins}마리`:''}</small></span><span class="lg-sc">${r.score}</span></div>`).join("")
+    : `<p class="hint">아직 이번 주 기록이 없어요. 첫 번째로 이름을 올려 보세요!</p>`);
 }
 
 function renderResult(){
