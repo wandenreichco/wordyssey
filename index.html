@@ -373,6 +373,18 @@
   .bio{background:#fff;color:#3b3f5c;border:1px solid var(--line);margin:10px 0 14px}
   /* 지도: 스테이지 타일 */
   .mapHead h2{font-weight:900;letter-spacing:-.02em}
+  .course{margin:4px 0 14px}
+  .courseH{font-size:.8rem;font-weight:800;color:var(--sub);margin:0 2px 6px}
+  .courseRow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .courseRow::-webkit-scrollbar{display:none}
+  .courseRow button{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:96px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:9px 12px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #e3e8f6;transition:transform .08s,box-shadow .08s}
+  .courseRow button .ce{font-size:1.25rem;line-height:1.1}
+  .courseRow button b{font-size:.9rem;font-weight:800;white-space:nowrap}
+  .courseRow button small{font-size:.7rem;color:var(--sub);font-weight:600}
+  .courseRow button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #e3e8f6}
+  .courseRow button.on{background:linear-gradient(160deg,#5b78ff,var(--brand) 60%,var(--brand-d));border-color:transparent;color:#fff;box-shadow:0 3px 0 #1f33b0,0 10px 18px -8px rgba(62,95,255,.7)}
+  .courseRow button.on small{color:#dfe6ff}
+  .courseRow button:disabled{opacity:.55;cursor:default;background:#f4f6fb;box-shadow:0 2px 0 #e6eaf3}
   .mapHead .chip{background:linear-gradient(180deg,#fff6cc,#ffe98a);border-color:#ffe27a;color:#7a5600}
   .diffBox{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 0 #e3e8f6}
   .diffBox button{font-weight:700}
@@ -1435,7 +1447,67 @@ const RAW = [
 ["T12", "personality trait", "personality trait", "성격 특징", "Patience is an important [[personality trait]] for a teacher. Students learn at different speeds, and a calm teacher helps all of them."],
 ["T12", "surpass limitations", "surpass limitations", "한계를 뛰어넘다", "Athletes train for years to [[surpass limitations]] that once seemed impossible. Running a mile in under four minutes was thought to be beyond human ability until 1954."],
 ["T12", "outlaw gambling", "outlaw gambling", "도박을 불법화하다", "Several states decided to [[outlaw gambling]] because it ruined many families. Casinos and betting were made illegal there."],
-["T12", "inferior learning environment", "inferior learning environment", "열악한 학습 환경", "Overcrowded classrooms with broken desks create an [[inferior learning environment]]. Students in such schools often fall behind those in better-funded ones."]
+["T12", "inferior learning environment", "inferior learning environment", "열악한 학습 환경", "Overcrowded classrooms with broken desks create an [[inferior learning environment]]. Students in such schools often fall behind those in better-funded ones."],
+["TF1", "adapt", "adapt to the environment", "적응하다", "Desert plants have had millions of years to change. Many of them [[adapt]] to drought by storing water in thick stems and opening their pores only at night."],
+["TF1", "organism", "a living organism", "생물, 유기체", "A single drop of pond water can hold thousands of tiny creatures. Each [[organism]] in it must find food, avoid danger, and reproduce in a very small space."],
+["TF1", "species", "an endangered species", "(생물의) 종", "Scientists describe roughly fifteen thousand new kinds of animals every year. Most of these newly identified [[species]] are insects living in tropical forests."],
+["TF1", "evolve", "evolve over time", "진화하다", "Whales are descended from land mammals that walked on four legs. Over about fifty million years, their front legs [[evolved]] into flippers suited for swimming."],
+["TF1", "habitat", "a natural habitat", "서식지", "Polar bears depend on sea ice to hunt seals. As warmer temperatures shrink the ice, their [[habitat]] grows smaller and harder to survive in."],
+["TF1", "predator", "a natural predator", "포식자", "Rabbits breed quickly when nothing hunts them. On islands where no fox or hawk lives, the lack of a [[predator]] can let their numbers explode."],
+["TF1", "reproduce", "reproduce rapidly", "번식하다", "Bacteria do not need a partner to create new cells. Under ideal conditions, some of them [[reproduce]] by splitting in two every twenty minutes."],
+["TF1", "mutation", "a genetic mutation", "돌연변이", "A tiny copying error in DNA can change how a body works. Most of the time such a [[mutation]] is harmless, but occasionally it gives an animal a useful new trait."],
+["TF1", "dormant", "remain dormant", "휴면 상태의, 활동하지 않는", "Some seeds can wait for decades before sprouting. They stay [[dormant]] in dry soil until a heavy rain finally gives them enough water to grow."],
+["TF1", "metabolism", "a high metabolism", "신진대사", "Hummingbirds beat their wings up to eighty times per second. To power this, their [[metabolism]] runs so fast that they must eat almost constantly during the day."],
+["TF1", "camouflage", "natural camouflage", "위장", "The stick insect looks almost exactly like a twig. This [[camouflage]] makes it nearly invisible to birds searching the branches for a meal."],
+["TF1", "extinct", "become extinct", "멸종된", "The dodo once lived only on the island of Mauritius. Within a century of human arrival, hunting and new predators left the bird completely [[extinct]]."],
+["TF1", "migrate", "migrate south", "이동하다, 이주하다", "Every autumn, monarch butterflies leave Canada and the northern United States. They [[migrate]] thousands of kilometers to spend the winter in the mountains of Mexico."],
+["TF1", "nutrient", "essential nutrients", "영양소", "Plants pull more than water from the ground. Their roots also absorb nitrogen and other [[nutrients]] that they need to build leaves and flowers."],
+["TF1", "decompose", "decompose quickly", "분해되다, 부패하다", "Fallen leaves do not stay on the forest floor forever. Fungi and bacteria help them [[decompose]], returning their minerals to the soil."],
+["TF1", "inherit", "inherit a trait", "물려받다, 유전되다", "Gregor Mendel studied pea plants to learn how features pass between generations. He found that offspring [[inherit]] traits such as flower color in predictable patterns."],
+["TF1", "offspring", "produce offspring", "자손, 새끼", "A sea turtle may lay more than a hundred eggs at once. However, only a few of her [[offspring]] survive long enough to become adults."],
+["TF1", "colony", "a colony of ants", "(동식물의) 군집, 집단", "Leafcutter ants divide their work with remarkable precision. A single [[colony]] can contain millions of workers, soldiers, and one enormous queen."],
+["TF1", "vulnerable", "vulnerable to disease", "취약한", "Animals that live in only one small area face special risks. A single fire or new disease can wipe them out, so they are especially [[vulnerable]] to extinction."],
+["TF1", "symbiosis", "a form of symbiosis", "공생", "The clownfish lives safely among the stinging arms of the sea anemone. In this [[symbiosis]], the fish gets protection while the anemone is kept clean."],
+["TF2", "erosion", "soil erosion", "침식", "The Grand Canyon took millions of years to form. Its deep walls are the result of [[erosion]] by the Colorado River, which slowly carried the rock away."],
+["TF2", "sediment", "layers of sediment", "퇴적물", "Rivers carry sand and mud downstream. When the water slows at the river's mouth, this [[sediment]] settles and gradually builds new land."],
+["TF2", "deposit", "mineral deposits", "매장층, 퇴적물", "Gold is not spread evenly through the Earth. Miners search for rich [[deposits]] where hot water once concentrated the metal in cracks in the rock."],
+["TF2", "crust", "the Earth's crust", "지각", "The outer layer of the planet is surprisingly thin. Compared with the whole Earth, the [[crust]] is like the skin of an apple."],
+["TF2", "glacier", "a melting glacier", "빙하", "During the last ice age, thick sheets of ice covered much of North America. As each [[glacier]] moved, it scraped valleys and pushed boulders hundreds of kilometers."],
+["TF2", "fossil", "a dinosaur fossil", "화석", "Most dead animals simply decay and disappear. Only under rare conditions does a body become a [[fossil]], with minerals slowly replacing its bones."],
+["TF2", "climate", "a dry climate", "기후", "Weather describes what happens on a single day. The [[climate]] of a place, by contrast, refers to the average conditions of a region over many decades."],
+["TF2", "precipitation", "annual precipitation", "강수(량)", "Deserts are defined by how little water falls from the sky. Many of them receive less than 250 millimeters of [[precipitation]] in an entire year."],
+["TF2", "arid", "an arid region", "건조한", "Farming is difficult in the [[arid]] interior of Australia. Rain is so rare there that many rivers stay dry for years at a time."],
+["TF2", "fertile", "fertile soil", "비옥한", "Ancient Egyptians depended on the Nile's yearly flood. The water left behind dark, [[fertile]] mud in which wheat and barley grew easily."],
+["TF2", "volcanic", "volcanic activity", "화산의", "Hawaii's islands were not pushed up from the sea floor by earthquakes. They were built by [[volcanic]] eruptions that piled up layer after layer of lava."],
+["TF2", "emit", "emit gases", "배출하다, 내뿜다", "Cars and factories release carbon dioxide into the air. The more fuel we burn, the more of this gas we [[emit]] into the atmosphere."],
+["TF2", "deplete", "deplete resources", "고갈시키다", "Some farms pump groundwater faster than rain can replace it. If this continues, they will [[deplete]] the underground supply within a few decades."],
+["TF2", "abundant", "abundant resources", "풍부한", "Iron is one of the most common elements on Earth. Because it is so [[abundant]], it has been the cheapest metal for building tools for thousands of years."],
+["TF2", "contaminate", "contaminate water", "오염시키다", "A single leaking storage tank can cause serious harm. Chemicals seeping from it may [[contaminate]] the wells that an entire town depends on."],
+["TF2", "irrigation", "an irrigation system", "관개, 물 대기", "Rain alone cannot support crops in much of California. Farmers there rely on [[irrigation]] canals that bring water from distant mountains."],
+["TF2", "sustain", "sustain life", "지속시키다, 유지하다", "A planet needs more than water to support living things. It must also have a stable temperature and an atmosphere able to [[sustain]] life over long periods."],
+["TF2", "phenomenon", "a natural phenomenon", "현상", "The northern lights appear when particles from the sun strike the upper atmosphere. This [[phenomenon]] fills the polar night sky with waves of green and purple light."],
+["TF2", "terrain", "rough terrain", "지형, 지역", "Early railroad builders avoided mountains whenever possible. Laying track across such steep and rocky [[terrain]] was slow, costly, and dangerous."],
+["TF2", "atmosphere", "the upper atmosphere", "대기", "Without a protective layer of gases, Earth would be frozen and lifeless. The [[atmosphere]] traps enough heat to keep most of the planet warm."],
+["TF3", "civilization", "an ancient civilization", "문명", "The Indus Valley cities had drains, wells, and carefully planned streets. This early [[civilization]] flourished more than four thousand years ago in what is now Pakistan."],
+["TF3", "settlement", "a permanent settlement", "정착지, 정착", "Hunter-gatherers moved with the seasons. Once people began to farm, they built a permanent [[settlement]] near their fields and stayed in one place."],
+["TF3", "agriculture", "the origins of agriculture", "농업", "Growing crops changed human life forever. With [[agriculture]], a family could produce more food than it needed, allowing towns and trades to develop."],
+["TF3", "artifact", "an ancient artifact", "(인공) 유물", "Archaeologists dug carefully around the burial site. Every [[artifact]] they found, from clay pots to copper beads, was labeled and photographed."],
+["TF3", "archaeologist", "a team of archaeologists", "고고학자", "Written records from the period were lost long ago. To understand how people lived, an [[archaeologist]] must study the tools and buildings they left behind."],
+["TF3", "empire", "the Roman Empire", "제국", "At its height, Rome ruled lands from Britain to Egypt. Governing such a vast [[empire]] required roads, soldiers, and thousands of officials."],
+["TF3", "decline", "a gradual decline", "쇠퇴, 감소", "The Maya cities were mostly abandoned by the tenth century. Historians still debate whether drought, warfare, or overpopulation caused their [[decline]]."],
+["TF3", "hierarchy", "a social hierarchy", "계층, 위계", "Ancient Egyptian society was arranged like a pyramid. In this [[hierarchy]], the pharaoh sat at the top and farmers and laborers formed the wide base."],
+["TF3", "ritual", "a religious ritual", "의식, 의례", "Many cultures mark the start of the harvest with ceremonies. Such a [[ritual]] might include special songs, dances, and offerings to the gods."],
+["TF3", "nomadic", "a nomadic people", "유목의", "The Mongols did not live in towns but moved with their herds. Their [[nomadic]] way of life made them skilled riders and fast-moving warriors."],
+["TF3", "inscription", "an ancient inscription", "비문, 새겨진 글", "The stone was covered in carved symbols. Once scholars translated the [[inscription]], they learned it recorded a king's victory in battle."],
+["TF3", "prosperity", "a period of prosperity", "번영", "Trade along the Silk Road brought wealth to many cities. During this time of [[prosperity]], merchants built grand homes and paid for new temples."],
+["TF3", "conquest", "the Spanish conquest", "정복", "In 1521, Spanish soldiers and their allies captured the Aztec capital. The [[conquest]] ended an empire that had dominated central Mexico for a century."],
+["TF3", "revolt", "lead a revolt", "반란, 봉기", "Heavy taxes left many peasants unable to feed their families. Eventually they took up arms in a [[revolt]] against the nobles who ruled them."],
+["TF3", "commodity", "a valuable commodity", "상품, 원자재", "Salt was once so precious that soldiers were sometimes paid with it. As a [[commodity]], it was traded across deserts in huge camel caravans."],
+["TF3", "urban", "urban areas", "도시의", "In 1800, only a small share of the world's people lived in cities. Today more than half of humanity lives in [[urban]] areas."],
+["TF3", "colonize", "colonize new lands", "식민지로 만들다, 개척하다", "Polynesian sailors crossed thousands of kilometers of open ocean. Using only the stars and waves to navigate, they managed to [[colonize]] islands from Hawaii to New Zealand."],
+["TF3", "tribute", "pay tribute", "공물, 조공", "Smaller kingdoms often avoided war by sending gifts to stronger neighbors. This [[tribute]] might include gold, cloth, grain, or rare animals."],
+["TF3", "era", "a new era", "시대", "The invention of the printing press transformed how ideas spread. Many historians say it began a new [[era]] in which books became cheap and widely available."],
+["TF3", "labor", "manual labor", "노동", "Building the pyramids took decades of effort. Historians now believe the [[labor]] was done mainly by paid workers rather than by slaves."]
 ];
 
 const SETS = [
@@ -1449,10 +1521,13 @@ const SETS = [
   {group:"교재", id:"L09", label:"L09"}, {group:"교재", id:"L10", label:"L10"},
   {group:"교재", id:"L11", label:"L11"}, {group:"교재", id:"L12", label:"L12"},
   {group:"교재", id:"LXX", label:"기타", sub:"82쪽"},
-  {group:"태블릿", id:"T12", label:"L12", sub:"공교육의 역사"}
+  {group:"태블릿", id:"T12", label:"L12", sub:"공교육의 역사"},
+  {group:"TOEFL", id:"TF1", label:"학술 1", sub:"생명과학"},
+  {group:"TOEFL", id:"TF2", label:"학술 2", sub:"지구과학"},
+  {group:"TOEFL", id:"TF3", label:"학술 3", sub:"역사·사회"}
 ];
 /* ===== 모험 모드: 스테이지와 보스 ===== */
-const STAGES = [
+const JAXON_STAGES = [
   {id:"L01",boss:"🦍",name:"정글의 원숭이왕"},{id:"L02",boss:"🐋",name:"남극의 고래왕"},
   {id:"L03",boss:"🦑",name:"열수구의 붉은 괴수"},{id:"L04",boss:"🟢",name:"독소 슬라임"},
   {id:"L05",boss:"🌋",name:"용암 골렘"},{id:"L06",boss:"🦖",name:"공룡 계곡의 비룡"},
@@ -1463,6 +1538,27 @@ const STAGES = [
   {id:"A1",boss:"🐉",name:"보스 러시 I 레드 드래곤"},{id:"A2",boss:"👹",name:"보스 러시 II 오니"},
   {id:"A3",boss:"🤖",name:"최종 보스 메카"}
 ];
+/* 시험 코스: 코스마다 스테이지 목록. skin = 배경·보스 그림을 빌려 올 스테이지 */
+const TOEFL_STAGES = [
+  {id:"TF1",boss:"🦍",name:"진화의 숲 고릴라왕",skin:"L01",dname:"진화의 밀림"},
+  {id:"TF2",boss:"🌋",name:"지각을 뚫은 용암 골렘",skin:"L05",dname:"지각 아래 화산"},
+  {id:"TF3",boss:"🗿",name:"고대 유적의 수호 골렘",skin:"L10",dname:"고대 문명 유적"}
+];
+const COURSES = [
+  {id:"jaxon", label:"Jaxon 교재", em:"📘", stages:JAXON_STAGES},
+  {id:"toefl", label:"TOEFL", em:"🎓", stages:TOEFL_STAGES},
+  {id:"sat",   label:"SAT", em:"🇺🇸", soon:true},
+  {id:"gmat",  label:"GMAT", em:"💼", soon:true},
+  {id:"teps",  label:"TEPS", em:"📝", soon:true},
+  {id:"toeic", label:"TOEIC", em:"🏢", soon:true},
+  {id:"pyeon", label:"편입영어", em:"🏫", soon:true},
+  {id:"suneung", label:"수능 국어", em:"📜", soon:true}
+];
+const ALL_STAGES = COURSES.flatMap(c=>c.stages||[]);
+let STAGES = JAXON_STAGES;
+function getCourse(){ const id=store.get("vt_course"); const c=COURSES.find(c=>c.id===id && !c.soon); return c||COURSES[0]; }
+function useCourse(){ STAGES = getCourse().stages; return getCourse(); }
+const skinOf = st => (st && st.skin) || (st && st.id);
 const STAGE_Q = 20, HEARTS = 5;
 const DIFF = {
   easy:  {label:"🌱 쉬움",  hp:.6,  hearts:3,  gold:.7, hints:3, nOpt:2, desc:"보기 3개 · 하트 +3 · 보스 HP 60% · 힌트 3번 · 골드 ×0.7"},
@@ -2312,7 +2408,7 @@ function renderShop(){
 const stageStars = id => +(store.get("vt_stage_"+id)||0);
 const allOpen = () => store.get("vt_allopen")==="1";
 const unlocked = k => k===0 || allOpen() || stageStars(STAGES[k-1].id)>0;
-const GROUP_NAME = {"누적 200":"누적 200","교재":"교재","태블릿":"태블릿"};
+const GROUP_NAME = {"누적 200":"누적 200","교재":"교재","태블릿":"태블릿","TOEFL":"TOEFL"};
 
 const WORDS = RAW.map(([set,target,phrase,kor,ctx],i)=>({id:set+":"+i, set, target, phrase, kor, ctx}));
 const setLabel = id => { const s=SETS.find(s=>s.id===id); return s ? `${s.group} ${s.label}` : id; };
@@ -2574,13 +2670,14 @@ function renderPicker(){
       ${btn("ALL","전체 누적 랜덤", n("ALL")+"개")}
       ${btn("WRONG","📕 내 오답노트", wb+"개", !wb)}
     </div></div>
-    ${groupRow("누적 200")}${groupRow("교재")}${groupRow("태블릿")}
+    ${groupRow("누적 200")}${groupRow("교재")}${groupRow("태블릿")}${groupRow("TOEFL")}
     <div class="row"><b>문제 수</b><div class="chips">
       ${COUNTS.map(c=>`<button data-count="${c.id}" class="${state.count===c.id?'on':''}">${c.label}</button>`).join("")}
     </div></div>`;
 }
 function renderMap(){
   cancelHit();
+  const course=useCourse();
   state.stage=null; state.qs=[]; renderPicker(); Music.play("map");
   const total = STAGES.reduce((a,s)=>a+stageStars(s.id),0);
   const curK = STAGES.findIndex((s,k)=>unlocked(k) && !stageStars(s.id));
@@ -2594,7 +2691,8 @@ function renderMap(){
       <span class="nm"><b>${esc(setLabel(s.id))}</b><small>${open?esc(s.name)+' · '+n+'문제':'앞 스테이지를 깨면 열려요'}</small></span>
       <span class="st">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">⭐</span>`).join("")}</span></button>`;
   });
-  app.innerHTML = `${heroCard()}<div class="mapHead"><h2>🗺️ 단어 모험 지도</h2><span class="chip">⭐ ${total} / ${STAGES.length*3}</span></div>
+  app.innerHTML = `${heroCard()}<div class="course"><div class="courseH">📚 시험 코스</div><div class="courseRow">${COURSES.map(c=>`<button data-course="${c.id}" class="${c.id===course.id?'on':''}" ${c.soon?'disabled':''}><span class="ce">${c.em}</span><b>${c.label}</b><small>${c.soon?'준비 중':c.stages.length+'스테이지'}</small></button>`).join("")}</div></div>
+    <div class="mapHead"><h2>🗺️ ${esc(course.label)} 모험 지도</h2><span class="chip">⭐ ${total} / ${STAGES.length*3}</span></div>
     <div class="diffBox"><b>난이도</b><div class="chips">${Object.keys(DIFF).map(k=>`<button data-diff="${k}" class="${getDiff()===k?'on':''}">${DIFF[k].label}</button>`).join("")}</div><small>${DIFF[getDiff()].desc}</small></div>
     <p class="hint" style="margin-bottom:8px">문장 속 단어를 맞혀 보스의 HP를 깎아요. 하트를 다 잃기 전에 쓰러뜨리면 클리어!</p>
     <div class="map">${html}</div>
@@ -2602,6 +2700,8 @@ function renderMap(){
   paintPortraits();
   app.querySelectorAll(".node").forEach(b=>b.addEventListener("click",()=>{ state.stage=STAGES[+b.dataset.stage]; start(); }));
   app.querySelectorAll("[data-diff]").forEach(b=>b.addEventListener("click",()=>{ store.set("vt_diff",b.dataset.diff); beep(true); renderMap(); }));
+  app.querySelectorAll("[data-course]").forEach(b=>b.addEventListener("click",()=>{ if(b.disabled) return; store.set("vt_course",b.dataset.course); beep(true); renderMap(); }));
+  { const on=app.querySelector(".courseRow .on"); if(on && on.scrollIntoView) try{ on.scrollIntoView({block:"nearest",inline:"center"}); }catch(e){} }
   document.getElementById("shop").addEventListener("click",renderShop);
   document.getElementById("avBtn").addEventListener("click",renderAvatar);
   document.getElementById("allopen").addEventListener("click",()=>{ store.set("vt_allopen",allOpen()?"0":"1"); renderMap(); });
@@ -2665,7 +2765,7 @@ function renderQ(){
       </form>`;
   }
 
-  const D = state.stage ? (DUNGEON[state.stage.id]||DUNGEON.L01) : null;
+  const D0 = state.stage ? (DUNGEON[skinOf(state.stage)]||DUNGEON.L01) : null, D = D0 && state.stage.dname ? Object.assign([...D0],{4:state.stage.dname}) : D0;
   const seg = t => (window.Intl && Intl.Segmenter) ? Array.from(new Intl.Segmenter("ko",{granularity:"grapheme"}).segment(t),x=>x.segment) : Array.from(t);
   const sp = t => seg(t).map(e=>`<span>${e}</span>`).join("");
   const arena = state.stage && !state.retry ? `
@@ -2694,7 +2794,7 @@ function renderQ(){
     <div class="feedback" id="fb"></div>
     <div class="next-row"><button class="btn" id="next" style="display:none">${state.i+1===total?"결과 보기":"다음 문제 →"}</button></div>`;
 
-  if(state.stage && !state.retry){ Gfx.previewMode=false; Gfx.avatar=avatarOf(); Gfx.weapon=state.hs.weaponEm; Gfx.mount(document.getElementById("scene"), state.stage.id, state.i===0);  if(state.i>0) Gfx.wave(); else Gfx.intro(state.stage.name, setLabel(state.stage.id)+" · BOSS"); }
+  if(state.stage && !state.retry){ Gfx.previewMode=false; Gfx.avatar=avatarOf(); Gfx.weapon=state.hs.weaponEm; Gfx.mount(document.getElementById("scene"), skinOf(state.stage), state.i===0);  if(state.i>0) Gfx.wave(); else Gfx.intro(state.stage.name, setLabel(state.stage.id)+" · BOSS"); }
   const pb=document.getElementById("usePot");
   if(pb){ const upd=()=>{ const n=getHero().hp||0; document.getElementById("potN").textContent=n; pb.disabled = !n || state.hearts>=state.maxH || state.over; };
     upd(); pb.addEventListener("click",()=>{ usePotion(); upd(); }); }
@@ -3069,7 +3169,7 @@ async function loadAdminList(){
 }
 function studentSummary(id){
   return asUser(id,()=>{ const h=getHero(), lv=heroLevel(h.xp);
-    const stars=STAGES.reduce((n,st)=>n+stageStars(st.id),0), cleared=STAGES.filter(st=>stageStars(st.id)>0).length;
+    const stars=ALL_STAGES.reduce((n,st)=>n+stageStars(st.id),0), cleared=ALL_STAGES.filter(st=>stageStars(st.id)>0).length;
     const wb=[...getWrongBook()]; return {lv,title:heroTitle(lv),gold:h.gold,stars,cleared,wb,open:allOpen(),nick:avatarOf().name,diff:getDiff()}; });
 }
 function renderAdmin(msg,ready){
@@ -3087,7 +3187,7 @@ function renderAdmin(msg,ready){
   const rows=ids.map(id=>{ const s=studentSummary(id); return `<tr>
     <td><b>${esc(s.nick)}</b><div class="wl">ID ${esc(id)} · 최근 ${day(acc[id].last)}</div></td>
     <td>Lv.${s.lv}<div class="wl">${esc(s.title)}</div></td>
-    <td>⭐ ${s.stars}<div class="wl">${s.cleared}/${STAGES.length} 클리어</div></td>
+    <td>⭐ ${s.stars}<div class="wl">${s.cleared}/${ALL_STAGES.length} 클리어</div></td>
     <td class="hideM">💰 ${s.gold}G<div class="wl">${DIFF[s.diff].label}</div></td>
     <td>📕 ${s.wb.length}<div class="wl" id="wl_${esc(id)}" style="display:none">${s.wb.slice(0,60).map(esc).join(", ")||"없음"}</div></td>
     <td><div class="acts"><button data-a="wb" data-id="${esc(id)}">오답 보기</button><button data-a="open" data-id="${esc(id)}">${s.open?"🔒 잠금 켜기":"🔓 전체 열기"}</button>
