@@ -603,6 +603,14 @@
   .ob-name input{flex:1;min-width:0;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:11px 14px;font:inherit;font-weight:800;font-size:1rem;outline:none}
   .ob-name input::placeholder{color:rgba(255,255,255,.5)} .ob-name input:focus{border-color:var(--gold)}
   @media (prefers-reduced-motion:reduce){ .ob-in{animation:none} }
+
+  /* v19: stage info on every node */
+  .node .em{position:relative}
+  .node .em .lk{position:absolute;right:-6px;bottom:-6px;font-size:.8rem;font-style:normal;background:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(20,30,80,.18)}
+  .node:disabled .em{filter:grayscale(1) brightness(.9)}
+  .node .nm small.bn{font-weight:700;color:#3a4266}
+  .node:disabled .nm small.bn{color:#6b7390}
+  .node .nm small.dn{font-size:.72rem;opacity:.85}
 </style>
 </head>
 <body>
@@ -2620,6 +2628,7 @@ const unlocked = k => k===0 || allOpen() || stageStars(STAGES[k-1].id)>0;
 const GROUP_NAME = {"누적 200":"누적 200","교재":"교재","태블릿":"태블릿","TOEFL":"TOEFL"};
 
 const WORDS = RAW.map(([set,target,phrase,kor,ctx],i)=>({id:set+":"+i, set, target, phrase, kor, ctx}));
+const dungeonName = s => { const D=DUNGEON[skinOf(s)]||DUNGEON.L01; return s.dname||D[4]; };
 const setLabel = id => { const s=SETS.find(s=>s.id===id); return s ? `${s.group} ${s.label}` : id; };
 
 /* ===== 유틸 ===== */
@@ -2990,7 +2999,7 @@ const World=(()=>{
     const r=root.getBoundingClientRect(), x=(px-r.left)/S, y=(py-r.top)/S;
     const hit=nodes.find(n=>Math.hypot(n.x-x, (n.y-camY)-y)<52);
     if(!hit) return;
-    if(!hit.open){ toast("🔒 앞 스테이지를 깨면 열려요"); beep(false); return; }
+    if(!hit.open){ toast("🔒 "+hit.s.name+" · 앞 스테이지를 깨면 열려요"); beep(false); return; }
     if(Math.abs(pos-hit.k)<.01){ enter(hit.k); return; }
     target=hit.k; panUntil=0; beep(true);
   }
@@ -3000,7 +3009,7 @@ const World=(()=>{
     if(k<0){ el.classList.remove("on"); cardFor=-1; return; }
     if(cardFor===k) return; cardFor=k;
     const s=STAGES[k], st=stageStars(s.id), n=Math.min(STAGE_Q, WORDS.filter(w=>w.set===s.id).length);
-    el.innerHTML=`<div class="wc-b">${s.boss}</div><div class="wc-i"><small>${esc(setLabel(s.id))} · ${n}문제</small><b>${esc(s.name)}</b><span class="wc-s">${[0,1,2].map(i=>`<i class="${i<st?'':'off'}">★</i>`).join("")}</span></div><button class="wc-go" id="wGo">${st?"다시 도전":"입장"} ▶</button>`;
+    el.innerHTML=`<div class="wc-b">${s.boss}</div><div class="wc-i"><small>${esc(setLabel(s.id))} · 📍 ${esc(dungeonName(s))} · ${n}문제</small><b>${esc(s.name)}</b><span class="wc-s">${[0,1,2].map(i=>`<i class="${i<st?'':'off'}">★</i>`).join("")}</span></div><button class="wc-go" id="wGo">${st?"다시 도전":"입장"} ▶</button>`;
     el.querySelector("#wGo").addEventListener("click",()=>enter(k));
     el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
   }
@@ -3065,7 +3074,8 @@ const World=(()=>{
     c.fillStyle="rgba(255,255,255,.25)"; c.beginPath(); c.ellipse(x-10,y-5,40,9,0,0,7); c.fill();
     c.textAlign="center"; c.textBaseline="alphabetic"; c.fillStyle="#000";
     if(n.open && n.props.length){ c.font='18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.fillText(n.props[0],x-40,y-2); c.fillText(n.props[(1)%n.props.length],x+42,y+1); }
-    c.globalAlpha=n.open?1:.45; c.font=`${n.open?42:34}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.fillText(n.open?n.s.boss:"🔒",x+(n.open?20:0),y-10+(n.open?Math.sin(t*3+n.k)*2:0)); c.globalAlpha=1;
+    c.globalAlpha=n.open?1:.55; if(!n.open) c.filter="grayscale(1) brightness(.75)"; c.font=`${n.open?42:38}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.fillText(n.s.boss,x+20,y-10+(n.open?Math.sin(t*3+n.k)*2:0)); c.filter="none"; c.globalAlpha=1;
+    if(!n.open){ c.font='18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.fillText("🔒",x+40,y-4); }
     // 이름표
     const lb=setLabel(n.s.id); c.font='800 11px "Pretendard Variable",Pretendard,sans-serif'; const tw=c.measureText(lb).width+18;
     c.fillStyle=n.st?"#fff7cc":isCur?"#3E5FFF":"rgba(255,255,255,.92)"; rr(c,x-tw/2,y+30,tw,19,9.5); c.fill();
@@ -3121,8 +3131,8 @@ function renderMap(){
     const n=Math.min(STAGE_Q, WORDS.filter(w=>w.set===s.id).length);
     if(k) html+=`<div class="link ${stageStars(STAGES[k-1].id)?'done':''}"></div>`;
     html+=`<button class="node ${st?'clear':''} ${k===curK?'cur':''}" data-stage="${k}" ${open?'':'disabled'}>
-      <span class="em">${open?s.boss:'🔒'}</span>
-      <span class="nm"><b>${esc(setLabel(s.id))}</b><small>${open?esc(s.name)+' · '+n+'문제':'앞 스테이지를 깨면 열려요'}</small></span>
+      <span class="em">${s.boss}${open?'':'<i class="lk">🔒</i>'}</span>
+      <span class="nm"><b>${esc(setLabel(s.id))}</b><small class="bn">${esc(s.name)}</small><small class="dn">📍 ${esc(dungeonName(s))} · ${open?n+'문제':'앞 스테이지를 깨면 열려요'}</small></span>
       <span class="st">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">⭐</span>`).join("")}</span></button>`;
   });
   app.innerHTML = `${heroCard()}<div class="course"><div class="courseH">📚 시험 코스</div><div class="courseRow">${COURSES.map(c=>`<button data-course="${c.id}" class="${c.id===course.id?'on':''}" ${c.soon?'disabled':''}><span class="ce">${c.em}</span><b>${c.label}</b><small>${c.soon?'준비 중':c.stages.length+'스테이지'}</small></button>`).join("")}</div></div>
