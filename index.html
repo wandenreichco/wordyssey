@@ -2144,6 +2144,11 @@ const Gfx = (()=>{
   /* ---------- 보스 (음영·질감 버전) ---------- */
   function shade(c1,c2,x,y,r){ const g=cx.createRadialGradient(x-r*.35,y-r*.45,r*.1,x,y,r*1.15); g.addColorStop(0,c2); g.addColorStop(.55,c1); g.addColorStop(1,dk(c1,.45)); return g; }
   function dk(hex,f){ const n=parseInt(hex.slice(1),16); const r=(n>>16)*f|0,g=((n>>8)&255)*f|0,b=(n&255)*f|0; return `rgb(${r},${g},${b})`; }
+  /* 보스 일러스트: img/boss/<key>.webp 가 있으면 도형 대신 그림을 그린다. key = 스테이지 id, 없으면 보스 종류. 목록은 build.py가 채운다 */
+  const BOSS_ART=["SB01"].filter(k=>k!=="__BOSS_"+"ART__"), ART={};
+  function bossArt(key){ if(!key || BOSS_ART.indexOf(key)<0 || typeof Image==="undefined") return null;
+    let e=ART[key]; if(!e){ e=ART[key]={im:null}; const im=new Image(); im.onload=()=>{ if(im.naturalWidth) e.im=im; }; im.onerror=()=>{}; im.src="/img/boss/"+key+".webp"; }
+    return e.im; }
   function slitEyes(x1,x2,y,len,col,rage,t){
     cx.save(); cx.shadowColor=rage?"#ff2020":col; cx.shadowBlur=14; cx.fillStyle=rage?"#ff3030":col;
     const blink=(t%4.3)<.1?.2:1;
@@ -2187,8 +2192,12 @@ const Gfx = (()=>{
     cx.translate(x+ix,y+iy); cx.rotate(rot); cx.scale(sc*.84,sc*.84);
     if(b.p2 && !b.dead){ sc*=1.08; const P=P2[T.boss]||P2.beast; cx.filter=P.filter; if(T.boss==="ghost" && Math.sin(t*7)>.6){ cx.globalAlpha=alpha*.55; } }
     if(b.flashT>t) cx.filter="brightness(2.6) saturate(.2)";
-    const kind=T.boss;
-    if(kind==="slime"){
+    const kind=T.boss, art=bossArt(Gfx.art)||bossArt(kind);
+    if(art){
+      const br=Math.sin(t*2.4)*.018, H=176, Wd=H*art.naturalWidth/art.naturalHeight;
+      cx.save(); cx.scale(1-br,1+br); if(b.state==="wind") cx.rotate(-.05*Math.sin(k*Math.PI));
+      cx.drawImage(art,-Wd/2,-H+8,Wd,H); cx.restore();
+    } else if(kind==="slime"){
       const w=1+Math.sin(t*3)*.05; cx.save(); cx.scale(w,2-w);
       cx.beginPath(); cx.moveTo(-70,0); cx.bezierCurveTo(-82,-60,-50,-118,0,-118); cx.bezierCurveTo(50,-118,82,-60,70,0); cx.closePath();
       cx.fillStyle=shade(c1,c2,0,-60,80); cx.globalAlpha*=.92; cx.fill(); outline(); cx.globalAlpha=alpha;
@@ -2522,7 +2531,7 @@ const Gfx = (()=>{
     try{ drawHero(tt); }catch(e){} finally{ c.restore(); cx=sc0; hero=sh; Gfx.previewMode=spm; Gfx.avatar=sav; }
   }
   return {
-    weapon:"🗡️", proj:null, arc:null, portrait, drawHeroAt,
+    weapon:"🗡️", proj:null, arc:null, art:null, bossArt, hasArt:k=>BOSS_ART.indexOf(k)>=0, portrait, drawHeroAt,
     mount, stop, ready:()=>!!cx,
     attack(skill,dmg,crit){ if(!cx) return; const bx=boss.base, by=boss.y-60;
       if(skill==="slash"){ hero.from=hero.base; hero.to=bx-90;
@@ -3310,7 +3319,7 @@ function renderQ(){
     <div class="feedback" id="fb"></div>
     <div class="next-row"><button class="btn" id="next" style="display:none">${state.i+1===total?"결과 보기":"다음 문제 →"}</button></div>`;
 
-  if(state.stage && !state.retry){ Gfx.previewMode=false; Gfx.avatar=avatarOf(); Gfx.weapon=state.hs.weaponEm; if(WORLD_UI) wrapQ(); Gfx.mount(document.getElementById("scene"), skinOf(state.stage), state.i===0);  if(state.i>0) Gfx.wave(); else Gfx.intro(state.stage.name, setLabel(state.stage.id)+" · BOSS"); }
+  if(state.stage && !state.retry){ Gfx.previewMode=false; Gfx.avatar=avatarOf(); Gfx.weapon=state.hs.weaponEm; Gfx.art=state.stage.id; Gfx.bossArt(Gfx.art); if(WORLD_UI) wrapQ(); Gfx.mount(document.getElementById("scene"), skinOf(state.stage), state.i===0);  if(state.i>0) Gfx.wave(); else Gfx.intro(state.stage.name, setLabel(state.stage.id)+" · BOSS"); }
   const pb=document.getElementById("usePot");
   if(pb){ const upd=()=>{ const n=getHero().hp||0; document.getElementById("potN").textContent=n; pb.disabled = !n || state.hearts>=state.maxH || state.over; };
     upd(); pb.addEventListener("click",()=>{ usePotion(); upd(); }); }
