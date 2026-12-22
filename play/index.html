@@ -547,9 +547,16 @@
   .scene .bsnd{position:absolute;left:10px;top:76px;z-index:6;display:flex;gap:6px}
   .scene .bsnd button{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(20,28,60,.55);color:#fff;font-size:1rem;line-height:1;cursor:pointer;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 2px 6px rgba(0,0,0,.25);padding:0}
   .scene .bsnd button.off{opacity:.55}
+  /* v32 다음 문제 버튼은 패널 맨 아래에 붙어서 항상 보인다 */
+  body.w2[data-ui=battle] .qpanel .next-row{position:sticky;bottom:0;z-index:6;margin-top:12px;padding-bottom:2px}
+  body.w2[data-ui=battle] .qpanel .next-row:has(>#next:not([style*="none"]))::before{content:"";position:absolute;left:-18px;right:-18px;top:-20px;bottom:-24px;background:linear-gradient(to top,#f4f7ff 62%,rgba(244,247,255,0));z-index:-1;pointer-events:none}
+  body.w2[data-ui=battle] .qpanel .next-row #next{width:100%;max-width:none;padding-top:14px;padding-bottom:14px;font-size:1.02rem}
+  @media (orientation:portrait) and (max-width:520px){ body.w2[data-ui=battle] .scene{flex-basis:40dvh;height:40dvh} }
   .quitB{position:absolute;right:14px;top:12px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:5px 10px;font:inherit;font-size:.78rem;font-weight:800;color:var(--sub);cursor:pointer;box-shadow:0 2px 0 #e3e8f6;z-index:2}
   @media (orientation:landscape) and (min-width:760px) and (min-height:521px){
-    body.w2[data-ui=battle] .scene{flex-basis:56dvh;height:56dvh}
+    body.w2[data-ui=battle] .scene{flex-basis:44dvh;height:44dvh}
+    body.w2[data-ui=battle] .qpanel .opts{gap:7px}
+    body.w2[data-ui=battle] .qpanel .opt{padding:9px 14px;border-radius:13px}
     .qpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-content:start;padding:18px 28px 22px}
     .qpanel>*{grid-column:1;max-width:none;margin-left:0;margin-right:0}
     .qpanel>.opts,.qpanel>.typein,.qpanel>form{grid-column:2;grid-row:2 / span 8;align-self:start}
@@ -3926,7 +3933,7 @@ function grade(ok, mine){
   const nb=document.getElementById("next"); nb.style.display="inline-block";
   if(state.over) nb.textContent="결과 보기";
   nb.focus({preventScroll:true});
-  if(WORLD_UI && nb.scrollIntoView) try{ nb.scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){}
+  if(document.body.dataset.ui==="battle" && window.matchMedia("(orientation:portrait)").matches){ const fbEl=document.getElementById("fb"); try{ (fbEl&&fbEl.textContent.trim()?fbEl:nb).scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){} }
 }
 
 /* ===== 자유 사냥터 (복습 사냥) ===== */
