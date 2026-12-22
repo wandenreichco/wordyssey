@@ -704,6 +704,25 @@
   .tm-hr{position:absolute;width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px #3E5FFF,0 6px 10px rgba(0,0,0,.4);background:linear-gradient(160deg,#7b93ff,#3E5FFF);pointer-events:none;animation:tmBob 1.4s ease-in-out infinite}
   @keyframes tmBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
   @media (prefers-reduced-motion:reduce){ .tm-n.cur .tm-m,.tm-hr{animation:none} }
+
+  /* =====================================================
+     v24 · 모험가 바탕: 하늘 + 구름 + 먼 산 + 초원 (화면에 고정)
+     ===================================================== */
+  :root{ --card:rgba(255,250,236,.93); --line:#eadfc2; }
+  body{background:linear-gradient(180deg,#6fb6ff 0%,#9bd2ff 34%,#d7efff 66%,#fff1cc 100%) fixed}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 420' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0,250 L110,165 L190,225 L320,110 L445,232 L560,150 L700,248 L830,128 L965,240 L1085,170 L1200,228 L1200,420 L0,420Z' fill='%23a9c1ee'/%3E%3Cpath d='M320,110 L355,150 L335,147 L318,166 L300,148 L284,152Z M830,128 L862,166 L845,163 L828,180 L812,162 L796,165Z M560,150 L585,182 L568,180 L556,194 L544,180 L532,182Z' fill='%23f6fbff'/%3E%3Cpath d='M0,300 Q140,225 290,288 T590,282 T900,276 T1200,292 L1200,420 L0,420Z' fill='%2393d18c'/%3E%3Cpath d='M0,350 Q210,292 430,342 T830,336 T1200,340 L1200,420 L0,420Z' fill='%236cbc6a'/%3E%3Cg fill='%234d9a52'%3E%3Ccircle cx='150' cy='318' r='15'/%3E%3Ccircle cx='186' cy='326' r='11'/%3E%3Ccircle cx='980' cy='320' r='16'/%3E%3Ccircle cx='1020' cy='328' r='11'/%3E%3Ccircle cx='620' cy='338' r='12'/%3E%3C/g%3E%3Cg fill='%237a5230'%3E%3Crect x='148' y='327' width='4' height='10'/%3E%3Crect x='184' y='333' width='3' height='8'/%3E%3Crect x='978' y='329' width='4' height='11'/%3E%3Crect x='1018' y='334' width='3' height='8'/%3E%3Crect x='618' y='345' width='3' height='8'/%3E%3C/g%3E%3C/svg%3E") center bottom/max(100%,900px) auto no-repeat,
+      radial-gradient(160px 46px at 18% 12%,rgba(255,255,255,.95),transparent 70%),
+      radial-gradient(220px 56px at 26% 14%,rgba(255,255,255,.85),transparent 70%),
+      radial-gradient(180px 50px at 78% 8%,rgba(255,255,255,.9),transparent 70%),
+      radial-gradient(240px 60px at 70% 20%,rgba(255,255,255,.8),transparent 70%),
+      radial-gradient(130px 130px at 92% 4%,rgba(255,236,150,.9),rgba(255,236,150,0) 70%)}
+  body.w2::before{display:none}
+  header h1{color:#14284f;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+  header p{color:#1b3566;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+  header h1 small,header h1 .sub{color:#2d4a85}
+  .card{border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(122,82,48,.18),0 18px 34px -16px rgba(50,70,30,.55)}
 </style>
 </head>
 <body>
