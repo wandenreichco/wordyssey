@@ -773,6 +773,22 @@
   @media (max-width:560px){ .scene .tbar.tb-in+.top{top:32px} }
   body.w2[data-ui=battle] .scene .tbar.tb-in+.top{top:calc(34px + env(safe-area-inset-top))}
   body.w2[data-ui=battle] .scene .tbar.tb-in{top:env(safe-area-inset-top);height:28px}
+  /* v29 자유 사냥터 */
+  .hunt-sel .hint{margin:6px 2px 10px;color:#2d3a63;font-size:.9rem;line-height:1.5}
+  .hunt-src{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+  .hg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (min-width:760px){ .hg-grid{grid-template-columns:repeat(3,1fr)} }
+  .hg{position:relative;overflow:hidden;border:0;border-radius:18px;padding:14px 12px 12px;text-align:left;font:inherit;cursor:pointer;color:#fff;display:flex;flex-direction:column;gap:3px;min-height:112px;
+    background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.5)),var(--sky);background-color:var(--gnd);box-shadow:0 8px 18px -10px rgba(20,30,90,.6),inset 0 0 0 2px rgba(255,255,255,.35);text-shadow:0 1px 3px rgba(0,0,0,.55)}
+  .hg:hover:not(:disabled){transform:translateY(-2px)} .hg:active:not(:disabled){transform:translateY(1px)}
+  .hg .hge{font-size:2rem;line-height:1.1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+  .hg b{font-size:.98rem;font-weight:900;letter-spacing:-.02em} .hg small{font-size:.74rem;opacity:.92}
+  .hg i{font-style:normal;font-size:.72rem;font-weight:800;background:rgba(0,0,0,.35);border-radius:99px;padding:2px 8px;align-self:flex-start;margin-top:auto;text-shadow:none}
+  .hg.lock{filter:grayscale(.85) brightness(.8);cursor:default}
+  .bossbar.hunt .hp i{background:linear-gradient(90deg,#8fa6ff,#3E5FFF)}
+  .bossbar.hunt .hs{display:flex;justify-content:space-between;gap:6px;font-size:.7rem;font-weight:800;margin-top:1px}
+  .bar .hEnd{padding:4px 12px;font-size:.8rem;min-height:0;margin:0;width:auto;flex:none}
+  .hunt-res .big{margin:4px 0}
 </style>
 </head>
 <body>
@@ -786,7 +802,7 @@
     <div class="hdrR"><span class="who" id="who" style="display:none"></span><button class="snd" id="mus" aria-label="배경음악 켜기/끄기" title="배경음악">🎵</button><button class="snd" id="snd" aria-label="효과음 켜기/끄기" title="효과음">🔊</button></div>
   </header>
 
-  <nav class="tabs" id="tabs"><button data-mode="adv" class="on">🗺️ 모험 모드</button><button data-mode="free">🎯 자유 연습</button></nav>
+  <nav class="tabs" id="tabs"><button data-mode="adv" class="on">🗺️ 보스전</button><button data-mode="free">🌿 자유 사냥터</button></nav>
   <section class="panel" id="picker"></section>
 
   <main class="card" id="app"></main>
@@ -1922,7 +1938,7 @@ const THEME = {
 const WEAPON_GLOW = {"🗡️":"#dfe7f2","⚔️":"#9ad1ff","🔱":"#5ff0d8","🪄":"#d08bff"};
 const Gfx = (()=>{
   let cv=null, cx=null, W=0, H=230, dpr=1, raf=0, stageId=null, T=null, t0=0, last=0;
-  let lastDt=.016, hero, boss, minions=[], parts=[], texts=[], bolts=[], shake=0, flash=0, seed=1, zoom=0, rings=[], slashes=[];
+  let lastDt=.016, huntOn=false, hero, boss, minions=[], parts=[], texts=[], bolts=[], shake=0, flash=0, seed=1, zoom=0, rings=[], slashes=[];
   const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
   const lerp=(a,b,k)=>a+(b-a)*k, ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
   function reset(id){
@@ -2568,7 +2584,7 @@ const Gfx = (()=>{
   /* ---------- 졸개 ---------- */
   function spawnMinion(fromRight){
     const alive=minions.filter(m=>!m.dead).length; if(alive>=3) return;
-    const slots=[.42,.52,.62].map(f=>W*f), used=minions.filter(m=>!m.dead).map(m=>m.slot);
+    const slots=(Gfx.hunt?[.4,.56,.72]:[.42,.52,.62]).map(f=>W*f), used=minions.filter(m=>!m.dead).map(m=>m.slot);
     const slot=slots.find(s=>!used.includes(s)); if(slot===undefined) return;
     minions.push({slot,x:fromRight?boss.base+40:slot,ph:rnd()*6,dead:false,deadT:0,flashT:0,hop:0});
   }
@@ -2581,7 +2597,8 @@ const Gfx = (()=>{
     let a=1; if(m.dead){ a=1-(t-m.deadT)/.5; }
     cx.save(); cx.globalAlpha=a;
     cx.fillStyle="rgba(0,0,0,.25)"; cx.beginPath(); cx.ellipse(m.x,boss.y+1,16,4,0,0,7); cx.fill();
-    cx.translate(m.x,y); if(m.flashT>t||m.dead) cx.filter="brightness(2.5) saturate(.2)";
+    let mx=m.x; if(Gfx.hunt && m.atk && t-m.atk<.5){ const k=Math.sin((t-m.atk)/.5*Math.PI); mx-= k*(m.slot-hero.base-34); }
+    cx.translate(mx,y); if(Gfx.hunt) cx.scale(1.5,1.5); if(m.flashT>t||m.dead) cx.filter="brightness(2.5) saturate(.2)";
     if(m.hop>t){ cx.translate(0,-10); }
     if(kind==="slime"){ const w=1+Math.sin(t*6+m.ph)*.08; cx.scale(w,2-w); cx.beginPath(); cx.moveTo(-18,0); cx.bezierCurveTo(-20,-22,-10,-30,0,-30); cx.bezierCurveTo(10,-30,20,-22,18,0); cx.closePath(); cx.fillStyle=shade(c1,c2,0,-14,20); cx.fill(); outline(); slitEyes(-8,2,-17,4,"#fff27a",false,t+m.ph); }
     else if(kind==="golem"){ cx.beginPath(); cx.moveTo(-16,0); cx.lineTo(-18,-20); cx.lineTo(-6,-32); cx.lineTo(10,-30); cx.lineTo(18,-14); cx.lineTo(14,0); cx.closePath(); cx.fillStyle=shade(c1,"#8c7a70",0,-16,22); cx.fill(); outline(); slitEyes(-8,4,-20,4,c2,false,t+m.ph); }
@@ -2660,7 +2677,7 @@ const Gfx = (()=>{
     cx.save();
     if(zoom>.001){ const z=1+zoom; cx.translate(W/2,H*.62); cx.scale(z,z); cx.translate(-W/2,-H*.62); zoom*=Math.pow(.0016,dt); }
     if(shake>0){ shake-=dt; cx.translate((rnd()-.5)*10,(rnd()-.5)*8); }
-    drawBG(t); if(!Gfx.previewMode){ drawP2Back(t); drawBoss(t); for(const m of minions) drawMinion(m,t); } minions=minions.filter(m=>!m.dead||t-m.deadT<.6); drawHero(t); drawAtmos(t); drawHitFX(t);
+    drawBG(t); if(!Gfx.previewMode){ if(!Gfx.hunt){ drawP2Back(t); drawBoss(t); } for(const m of minions) drawMinion(m,t); } minions=minions.filter(m=>!m.dead||t-m.deadT<.6); drawHero(t); drawAtmos(t); drawHitFX(t);
     // 번개
     bolts=bolts.filter(b=>t<b.end); for(const b of bolts){ cx.strokeStyle="#fff"; cx.shadowColor="#9ad1ff"; cx.shadowBlur=20; cx.lineWidth=4*(b.end-t)/.35+1; cx.beginPath(); b.pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])); cx.stroke(); cx.shadowBlur=0; }
     // 입자
@@ -2772,14 +2789,14 @@ const Gfx = (()=>{
   return {
     weapon:"🗡️", proj:null, arc:null, art:null, bossArt, hasArt:k=>BOSS_ART.indexOf(k)>=0, portrait, drawHeroAt,
     mount, stop, ready:()=>!!cx,
-    attack(skill,dmg,crit){ if(!cx) return; const bx=boss.base, by=boss.y-60;
+    attack(skill,dmg,crit){ if(!cx) return; if(Gfx.hunt){ const fm=frontMinion(); boss.base=fm?fm.slot:W*.56; boss.x=boss.base; } const bx=boss.base, by=boss.y-60;
       if(skill==="slash"){ hero.from=hero.base; hero.to=bx-90;
         set(hero,"run",.18,t=>{ set(hero,"swing",.16,t2=>{ hero.from=hero.x; set(hero,"back",.22); });
           setTimeout(()=>{ Gfx.arc={x:bx-30,y:by,end:now()+.3,col:WEAPON_GLOW[Gfx.weapon]||"#fff"}; },60); }); }
       if(skill==="fire"){ set(hero,"cast",.42); setTimeout(()=>{ Gfx.proj={x0:hero.base+30,y0:hero.y-45,x1:bx,y1:by,st:now(),dur:.3}; },120); }
       if(skill==="bolt"){ set(hero,"cast",.4); setTimeout(()=>{ const pts=[[bx+rnd()*20,0]]; let y=0; while(y<by){ y+=18+rnd()*14; pts.push([bx-20+rnd()*40,y]); } bolts.push({pts,end:now()+.35}); flash=.3; shake=.35; },150); }
     },
-    impact(dmg,crit,skill){ if(!cx) return; const bx=boss.base, by=boss.y-70;
+    impact(dmg,crit,skill){ if(!cx) return; if(Gfx.hunt){ const fm=frontMinion(); if(fm){ boss.base=fm.slot; boss.x=fm.slot; } } const bx=boss.base, by=boss.y-70;
       boss.flashT=now()+.12; set(boss,"hurt",.35); shake=Math.max(shake,crit?.35:.15); zoom=Math.max(zoom,crit?.055:.022);
       { const tt=now(), col=crit?"#ffe066":skill==="fire"?"#ff9a1a":skill==="bolt"?"#9ad1ff":"#ffffff"; rings.push({x:bx,y:by,st:tt,d:crit?.55:.38,R:crit?96:64,sq:.7,col});
         if(skill!=="bolt"){ slashes.push({x:bx,y:by,st:tt,L:crit?92:64,th:crit?26:16,a:-.62,col}); if(crit) slashes.push({x:bx,y:by,st:tt+.05,L:78,th:20,a:.5,col:"#ffffff"}); } }
@@ -2789,7 +2806,14 @@ const Gfx = (()=>{
       for(const m of victims){ m.dead=true; m.deadT=now(); killed++; burst(m.x,boss.y-20,14,[T.c[0],T.c[1],"#ffffff"],160,.5,2.5,250); num("+2G",m.x,boss.y-50,"miss"); }
       return killed; },
     wave(){ if(!cx) return; if(minions.filter(m=>!m.dead).length<3 && rnd()<.6) spawnMinion(true); },
+    huntFill(){ if(!cx||!Gfx.hunt) return; let n=0; while(minions.filter(m=>!m.dead).length<3 && n++<3){ spawnMinion(true); } },
+    reward(e,g){ if(!cx) return; num("+"+e+" EXP",boss.base,boss.y-70,"dmg"); setTimeout(()=>num("+"+g+"G",boss.base,boss.y-100,"miss"),160); },
     bossAttack(result){ if(!cx) return;
+      if(Gfx.hunt){ const m=frontMinion(); if(m){ m.atk=now(); m.hop=now()+.3; }
+        setTimeout(()=>{ burst(hero.base,hero.y-40,18,["#ff5a5a","#ffffff"],200,.5,3,0); shake=.25;
+          if(result==="dodge"){ set(hero,"dodge",.55); num("MISS",hero.base,hero.y-110,"miss"); }
+          else if(result==="block"){ num("BLOCK 🐶",hero.base,hero.y-110,"miss"); }
+          else { hero.flashT=now()+.25; set(hero,"hurt",.4); num("-1 ❤",hero.base,hero.y-110,"ow"); } },230); return; }
       set(boss,"wind",.18,()=>set(boss,"lunge",.16,()=>{ 
         burst(hero.base,hero.y-40,18,["#ff5a5a","#ffffff"],200,.5,3,0); shake=.25;
         if(result==="dodge"){ set(hero,"dodge",.55); num("MISS",hero.base,hero.y-110,"miss"); }
@@ -2801,7 +2825,7 @@ const Gfx = (()=>{
     phase2(stageName){ if(!cx) return ""; boss.p2=true; boss.rage=false; const P=P2[T.boss]||P2.beast; shake=.6; flash=.35;
       burst(boss.base,boss.y-70,60,[`rgb(${P.col})`,"#ffffff"],320,1,4,0); set(boss,"wind",.5);
       Gfx.banner={name:P.name+"!",sub:"PHASE 2 · "+stageName,st:now()+.2,end:now()+2.4}; return P.name; },
-    avatar:null, previewMode:false,
+    avatar:null, previewMode:false, hunt:false,
     intro(name,sub){ if(!cx) return; boss.fxDone=false; set(boss,"intro",2.6); Gfx.banner={name,sub:sub||"BOSS APPEARS",st:now()+.55,end:now()+3.1}; },
     die(){ if(!cx) return; boss.dead=true; boss.deadT=now(); for(let i=0;i<4;i++) setTimeout(()=>{ burst(boss.base-40+rnd()*80,boss.y-40-rnd()*80,30,[T.c[0],T.c[1],"#ffffff","#ffd23f"],260,.9,4,200); shake=.3; },i*180);
       setTimeout(()=>set(hero,"win",2),500); for(const m of minions) if(!m.dead){ m.dead=true; m.deadT=now(); } },
@@ -3174,6 +3198,9 @@ function start(retryWords){
   cancelHit();
   let words;
   if(retryWords){ words=shuffle(retryWords.slice()); state.retry=true; }
+  else if(state.stage && state.stage.hunt){
+    state.retry=false; words=huntWords();
+  }
   else if(state.stage){
     state.retry=false;
     words = shuffle(stageWords(state.stage)).slice(0,STAGE_Q);
@@ -3189,6 +3216,7 @@ function start(retryWords){
   const DV=DIFF[getDiff()]; state.diff=getDiff(); state.hints=DV.hints;
   state.maxH=Math.max(2, hs.hearts+DV.hearts)+state.lifeUsed; state.hearts=state.maxH; state.over=false; state.dogUsed=false; state.revived=false; state.minionKills=0;
   state.bossMax = Math.max(30, Math.round(words.length*10*0.9*DV.hp)); state.raged=false; state.bossDown=false; state.bossHp=state.bossMax;
+  if(state.stage && state.stage.hunt){ state.bossMax=state.bossHp=1e9; state.hunt={kills:0,exp:0,gold:0,startLv:heroLevel(getHero().xp),t0:Date.now()}; }
   renderPicker();
   if(!words.length){ renderEmpty(); return; }
   state.qs = buildQuestions(words);
@@ -3203,9 +3231,9 @@ const app = document.getElementById("app");
 const picker = document.getElementById("picker");
 
 function renderPicker(){
-  picker.style.display = state.mode==="free" ? "" : "none";
+  picker.style.display = "none";
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.mode===state.mode));
-  if(state.mode!=="free") return;
+  return;
   const wb = getWrongBook().size;
   const n = id => poolFor(id).length;
   const btn = (id,label,sub,dis) =>
@@ -3251,7 +3279,7 @@ const World=(()=>{
         <button data-w="league"><span>🏆</span><small>리그</small></button>
         <button data-w="shop"><span>🛒</span><small>상점</small></button>
         <button data-w="avatar"><span>🎨</span><small>캐릭터</small></button>
-        <button data-w="practice"><span>🎯</span><small>연습</small></button>
+        <button data-w="practice"><span>🌿</span><small>사냥터</small></button>
         <button data-w="wrong"><span>📕</span><small>오답노트</small></button>
       </nav>
       <div class="w-hint" id="wHint">탭하거나 ←→ 키로 이동 · Enter로 입장</div>
@@ -3278,7 +3306,7 @@ const World=(()=>{
       else if(a==="daily"||a==="book"){ renderDaily(); if(a==="book"){ const b=document.querySelector(".bgrid"); b&&b.parentNode.scrollIntoView&&b.parentNode.scrollIntoView({block:"start"}); } }
       else if(a==="shop"){ state.qs=[]; renderShop(); }
       else if(a==="avatar"){ state.qs=[]; renderAvatar(); }
-      else if(a==="practice"){ state.mode="free"; state.stage=null; start(); }
+      else if(a==="practice"){ state.mode="free"; state.stage=null; renderHunt(); }
       else if(a==="wrong"){ if(!getWrongBook().size) return toast("📕 아직 틀린 단어가 없어요"); state.mode="free"; state.stage=null; state.scope="WRONG"; start(); }
     }));
     window.addEventListener("resize",()=>{ if(document.body.dataset.ui==="map") resize(); });
@@ -3616,7 +3644,7 @@ function renderMap(){
 document.getElementById("tabs").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   state.mode=b.dataset.mode; state.stage=null;
-  if(state.mode==="adv") renderMap(); else start();
+  if(state.mode==="adv") renderMap(); else renderHunt();
 });
 
 picker.addEventListener("click",e=>{
@@ -3680,15 +3708,15 @@ function renderQ(){
       <div class="top">
         <div class="hearts" id="hearts">${heartsHtml()}</div>
         <button class="potBtn" id="usePot" title="회복 포션 사용 (단축키 H)">🍷 <b id="potN">${getHero().hp||0}</b></button>
-        <div class="bossbar"><div class="bn"><span>${esc(state.stage.name)}</span><small id="hpn">${Math.max(state.bossHp,0)} / ${state.bossMax}</small></div>
-          <div class="hp"><i id="hp" style="width:${Math.max(state.bossHp,0)/state.bossMax*100}%"></i></div></div>
+        ${state.stage.hunt ? huntBarHtml() : `<div class="bossbar"><div class="bn"><span>${esc(state.stage.name)}</span><small id="hpn">${Math.max(state.bossHp,0)} / ${state.bossMax}</small></div>
+          <div class="hp"><i id="hp" style="width:${Math.max(state.bossHp,0)/state.bossMax*100}%"></i></div></div>`}
       </div>
       <div class="actor hero-s" id="me" style="visibility:hidden"></div><div class="actor boss-s" id="boss" style="visibility:hidden"></div>
       <div class="dname">📍 ${esc(D[4])} · ${esc(setLabel(state.stage.id))}</div>
     </div>` : "";
   app.innerHTML = `${arena}
-    <div class="bar"><span>${state.retry?"틀린 문제 다시 풀기":esc(state.stage?setLabel(state.stage.id)+" 스테이지":scopeName(state.scope))}</span><span>${state.i+1} / ${total}</span></div>
-    <div class="progress"><i style="width:${state.i/total*100}%"></i></div>
+    ${state.stage && state.stage.hunt ? `<div class="bar"><span>🌿 사냥 중 · 정답 <b id="hCorrect">${state.correct}</b></span><button class="btn ghost hEnd" id="huntEnd">🚪 사냥 종료</button></div>` : `<div class="bar"><span>${state.retry?"틀린 문제 다시 풀기":esc(state.stage?setLabel(state.stage.id)+" 스테이지":scopeName(state.scope))}</span><span>${state.i+1} / ${total}</span></div>
+    <div class="progress"><i style="width:${state.i/total*100}%"></i></div>`}
     <div class="hud">
       <span class="chip">⭐ <span id="pts">${state.pts}</span>점</span>
       <span class="chip fire" id="combo" style="${state.combo>=2?'':'display:none'}">🔥 <span id="cn">${state.combo}</span>연속</span>
@@ -3698,9 +3726,10 @@ function renderQ(){
     <span class="tag">${TYPE_LABEL[q.type]}</span><span class="src">${esc(setLabel(w.set))}</span>
     ${body}
     <div class="feedback" id="fb"></div>
-    <div class="next-row"><button class="btn" id="next" style="display:none">${state.i+1===total?"결과 보기":"다음 문제 →"}</button></div>`;
+    <div class="next-row"><button class="btn" id="next" style="display:none">${state.i+1===total&&!(state.stage&&state.stage.hunt)?"결과 보기":"다음 문제 →"}</button></div>`;
 
-  if(state.stage && !state.retry){ Gfx.previewMode=false; Gfx.avatar=avatarOf(); Gfx.weapon=state.hs.weaponEm; Gfx.art=state.stage.id; Gfx.bossArt(Gfx.art); if(WORLD_UI) wrapQ(); Gfx.mount(document.getElementById("scene"), skinOf(state.stage), state.i===0);  if(state.i>0) Gfx.wave(); else Gfx.intro(state.stage.name, setLabel(state.stage.id)+" · BOSS"); }
+  if(state.stage && !state.retry){ Gfx.previewMode=false; Gfx.avatar=avatarOf(); Gfx.weapon=state.hs.weaponEm; Gfx.art=state.stage.id; Gfx.bossArt(Gfx.art); if(WORLD_UI) wrapQ(); Gfx.hunt=!!state.stage.hunt; Gfx.mount(document.getElementById("scene"), skinOf(state.stage), state.i===0);  if(state.stage.hunt){ Gfx.hunt=true; Gfx.huntFill(); } else { Gfx.hunt=false; if(state.i>0) Gfx.wave(); else Gfx.intro(state.stage.name, setLabel(state.stage.id)+" · BOSS"); } }
+  { const he=document.getElementById("huntEnd"); if(he) he.addEventListener("click",()=>{ finishHunt(); }); }
   const pb=document.getElementById("usePot");
   if(pb){ const upd=()=>{ const n=getHero().hp||0; document.getElementById("potN").textContent=n; pb.disabled = !n || state.hearts>=state.maxH || state.over; };
     upd(); pb.addEventListener("click",()=>{ usePotion(); upd(); }); }
@@ -3758,6 +3787,7 @@ function battle(ok,gain,type){
   const bx=boss.offsetLeft, by=boss.offsetTop, mx=me.offsetLeft, my=me.offsetTop;
   const dx=(bx-mx-50)+"px";
   me.style.setProperty("--dx",dx); boss.style.setProperty("--dx",dx);
+  if(ok && state.stage.hunt){ huntHit(gain,type); return; }
   if(ok){
     const sk = state.combo>=state.hs.critAt ? "bolt" : type==="cspell" ? "fire" : "slash";
     const S=SKILLS[sk], crit = sk==="bolt";
@@ -3878,11 +3908,104 @@ function grade(ok, mine){
   if(WORLD_UI && nb.scrollIntoView) try{ nb.scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){}
 }
 
+/* ===== 자유 사냥터 (복습 사냥) ===== */
+function huntBarHtml(){
+  const h=getHero(), lv=heroLevel(h.xp), a=lvNeed(lv), b=lvNeed(lv+1), pc=Math.max(0,Math.min(100,(h.xp-a)/(b-a)*100));
+  return `<div class="bossbar hunt"><div class="bn"><span>🌿 ${esc(dungeonName(state.stage))} 사냥터</span><small id="hpn">Lv.${lv}</small></div>
+    <div class="hp"><i id="hp" style="width:${pc}%"></i></div><div class="hs"><span id="hK">처치 ${state.hunt?state.hunt.kills:0}</span><span id="hE">EXP +${state.hunt?state.hunt.exp:0}</span><span id="hG">+${state.hunt?state.hunt.gold:0}G</span></div></div>`;
+}
+function huntWords(){
+  const wb=getWrongBook(), seen=new Set(), pool=[];
+  ALL_STAGES.forEach(st=>{ if(stageStars(st.id)>0){ try{ stageWords(st).forEach(w=>{ if(!seen.has(w.id)){ seen.add(w.id); pool.push(w); } }); }catch(e){} } });
+  WORDS.forEach(w=>{ if(wb.has(w.id) && !seen.has(w.id)){ seen.add(w.id); pool.push(w); } });
+  if(!pool.length){ try{ stageWords(STAGES[0]).forEach(w=>{ if(!seen.has(w.id)){ seen.add(w.id); pool.push(w); } }); }catch(e){} }
+  const bag=[]; pool.forEach(w=>{ const n=wb.has(w.id)?3:1; for(let i=0;i<n;i++) bag.push(w); });
+  const sh=shuffle(bag), out=[], recent=[];
+  for(const w of sh){ if(recent.includes(w.id)) continue; out.push(w); recent.push(w.id); if(recent.length>5) recent.shift(); if(out.length>=STAGE_Q) break; }
+  return out.length?out:pool.slice(0,STAGE_Q);
+}
+function huntInfo(k){ return {exp:1+k*.12, gold:1+k*.15}; }
+function renderHunt(){
+  ui("sheet"); state.qs=[]; state.mode="free"; state.stage=null; Music.play("map"); renderPicker();
+  const h=getHero(), wb=getWrongBook().size, learned=ALL_STAGES.filter(st=>stageStars(st.id)>0).length;
+  const cards=STAGES.map((st,k)=>{ const open=unlocked(k), m=huntInfo(k), D=DUNGEON[skinOf(st)]||DUNGEON.L01;
+    return `<button class="hg ${open?'':'lock'}" data-k="${k}" ${open?'':'disabled'} style="--sky:${D[0]};--gnd:${D[1]}">
+      <span class="hge">${open?st.boss:"🔒"}</span><b>${esc(dungeonName(st))}</b><small>${esc(setLabel(st.id))}</small>
+      <i>${open?`EXP ×${m.exp.toFixed(1)} · 골드 ×${m.gold.toFixed(1)}`:"앞 스테이지를 깨면 열려요"}</i></button>`; }).join("");
+  app.innerHTML=`${heroCard()}<div class="hunt-sel">
+    <div class="mapHead"><h2>🌿 자유 사냥터</h2><button class="btn ghost" id="back">🗺️ 지도로</button></div>
+    <p class="hint">몬스터를 한 마리씩 쓰러뜨리며 <b>레벨업과 골드</b>를 벌어요. 문제는 <b>이미 깬 스테이지의 단어와 틀린 단어</b>(3배 더 자주)에서 나와서, 사냥이 곧 복습이에요.</p>
+    <div class="hunt-src"><span class="chip">📖 배운 스테이지 ${learned}개</span><span class="chip">📕 오답노트 ${wb}개</span>${learned||wb?"":`<span class="chip">처음이라 1번 스테이지 단어로 시작해요</span>`}</div>
+    <div class="hg-grid">${cards}</div></div>`;
+  paintPortraits();
+  document.getElementById("back").addEventListener("click",()=>{ state.stage=null; renderMap(); });
+  document.getElementById("shop").addEventListener("click",renderShop);
+  document.getElementById("avBtn").addEventListener("click",renderAvatar);
+  app.querySelectorAll(".hg").forEach(b=>b.addEventListener("click",()=>{ const k=+b.dataset.k; startHunt(k); }));
+}
+function startHunt(k){
+  const st=STAGES[k]; if(!st||!unlocked(k)) return; beep(true);
+  store.set("vt_hunt_ground",st.id);
+  state.mode="free"; state.stage=Object.assign({},st,{hunt:true,huntK:k,name:"자유 사냥터 · "+dungeonName(st)}); state.retry=false;
+  start();
+}
+function huntHit(gain,type){
+  const st=state.stage, m=huntInfo(st.huntK||0), h=getHero(), lv0=heroLevel(h.xp);
+  const sk = state.combo>=state.hs.critAt ? "bolt" : type==="cspell" ? "fire" : "slash", S=SKILLS[sk], crit=sk==="bolt";
+  const e=Math.max(1,Math.round(gain*.7*m.exp)), g=Math.max(1,Math.round((3+Math.floor(state.combo/4))*m.gold));
+  const q=state.qs[state.i], wasWrong=getWrongBook().has(q.w.id);
+  fx("skill",S.name+(crit?` · ${state.combo}연속!`:""));
+  const delay = sk==="slash"?320 : sk==="fire"?430 : 200;
+  Gfx.attack(sk,Math.round(gain*state.hs.atk*S.mult),crit);
+  h.xp+=e; h.gold+=g;
+  const H=state.hunt; H.kills++; H.exp+=e; H.gold+=g;
+  let bonus=0; if(H.kills%10===0){ bonus=30; h.gold+=bonus; H.gold+=bonus; }
+  const qr=trackProgress(h,{correct:1,minions:1,review:wasWrong?1:0,spell:(type==="spell"||type==="cspell")?1:0,combo10:state.combo===10?1:0,pts:gain});
+  saveHero(h);
+  const lv1=heroLevel(h.xp);
+  setTimeout(()=>{
+    state.minionKills += Gfx.impact(Math.round(gain*state.hs.atk*S.mult),crit,sk)||0;
+    Gfx.reward(e,g); Gfx.huntFill();
+    const set=(id,t)=>{ const el=document.getElementById(id); if(el) el.textContent=t; };
+    set("hK","처치 "+H.kills); set("hE","EXP +"+H.exp); set("hG","+"+H.gold+"G"); set("hCorrect",state.correct);
+    const hp=document.getElementById("hp"); if(hp){ const a=lvNeed(lv1), b=lvNeed(lv1+1); hp.style.width=Math.max(0,Math.min(100,(h.xp-a)/(b-a)*100))+"%"; } set("hpn","Lv."+lv1);
+    if(bonus) fx("skill","🎁 10마리 처치 보너스! +30G");
+    if(qr.fresh.length) setTimeout(()=>fx("skill","🎯 퀘스트 완료! "+qr.fresh.map(x=>x.t).join(", ")),700);
+    if(lv1>lv0) levelUpOverlay(lv1,heroTitle(lv1));
+  },delay);
+}
+function finishHunt(){
+  cancelHit(); stopTimer(); const H=state.hunt||{kills:0,exp:0,gold:0};
+  ui("sheet"); Music.fanfare(H.kills>0);
+  const acc=state.i?Math.round(state.correct/(state.i+(state.answered?0:0))*100):0, h=getHero(), lv=heroLevel(h.xp);
+  const rows=state.wrong.map(x=>`<tr><td class="en">${esc(x.w.target)}</td><td>${esc(x.w.kor)}</td><td class="ph">${esc(x.w.phrase)}</td></tr>`).join("");
+  app.innerHTML=`${heroCard()}<div class="score hunt-res">
+    <div class="bigboss">${state.over?"💔":"🌿"}</div><div class="banner ${state.over?'lose':'win'}">${state.over?"쓰러졌어요… 사냥 끝!":"사냥 끝! 수고했어요"}</div>
+    <div class="big">${H.kills}<span> 마리 처치</span></div>
+    <p>${state.i}문제 중 ${state.correct}개 정답 · 최대 ${state.maxCombo}연속</p>
+    <div class="reward"><span class="chip">✨ EXP +<b class="cnt" data-to="${H.exp}">${H.exp}</b></span><span class="chip">💰 +<b class="cnt" data-to="${H.gold}">${H.gold}</b>G</span><span class="chip">Lv.${lv} ${esc(heroTitle(lv))}</span></div>
+  </div>
+  <div class="actions"><button class="btn" id="hAgain">🌿 한 판 더 사냥</button><button class="btn ghost" id="hSel">사냥터 고르기</button><button class="btn ghost" id="hMap">🗺️ 지도로</button></div>
+  <div class="wrong">${state.wrong.length?`<h3>틀린 단어 ${state.wrong.length}개 <small style="color:var(--sub);font-weight:400">· 📕 오답노트에 저장됐어요, 다음 사냥에서 더 자주 나와요</small></h3><table><thead><tr><th>단어</th><th>뜻</th><th class="ph">예문</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="perfect">틀린 단어가 없어요!</div>`}</div>`;
+  paintPortraits();
+  document.getElementById("shop").addEventListener("click",renderShop); document.getElementById("avBtn").addEventListener("click",renderAvatar);
+  const k=state.stage&&state.stage.huntK;
+  document.getElementById("hAgain").addEventListener("click",()=>startHunt(k||0));
+  document.getElementById("hSel").addEventListener("click",renderHunt);
+  document.getElementById("hMap").addEventListener("click",()=>{ state.stage=null; state.mode="adv"; renderMap(); });
+  state.qs=[]; state.stage=null;
+  try{ rewardFX({win:false,lvUp:lv>H.startLv,lv,title:heroTitle(lv),from:0,to:0}); }catch(e){}
+}
 function next(){
   if(!state.answered) return;
   stopTimer();
   flushHit();
   state.i++;
+  if(state.stage && state.stage.hunt){
+    if(state.over){ finishHunt(); return; }
+    if(state.i>=state.qs.length) state.qs=state.qs.concat(buildQuestions(huntWords()));
+    renderQ(); return;
+  }
   if(state.over || state.i>=state.qs.length) renderResult(); else renderQ();
 }
 
