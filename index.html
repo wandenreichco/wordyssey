@@ -789,13 +789,19 @@
   .bossbar.hunt .hs{display:flex;justify-content:space-between;gap:6px;font-size:.7rem;font-weight:800;margin-top:1px}
   .bar .hEnd{padding:4px 12px;font-size:.8rem;min-height:0;margin:0;width:auto;flex:none}
   .hunt-res .big{margin:4px 0}
-  /* v30 전투 중에는 위쪽(로고·탭)을 숨기고 전투 화면+시간 막대를 통째로 맨 위에 고정 */
-  body.inBattle:not(.w2) header, body.inBattle:not(.w2) .tabs{display:none}
-  body.inBattle:not(.w2) .wrap{padding-top:8px}
-  body.inBattle:not(.w2) .scene{top:6px;z-index:40}
-  body.inBattle:not(.w2) .card{padding-top:12px}
+  /* v30 전투 중: 위쪽 바(로고·계정·탭)와 전투 화면(시간 막대 포함)을 통째로 맨 위에 고정 */
   body.inBattle:not(.w2) .bar{align-items:center}
   body.inBattle:not(.w2) .bar .hEnd{margin-left:8px;vertical-align:middle}
+  body.inBattle:not(.w2) .scene{z-index:40}
+  @media (min-width:521px){
+    body.inBattle:not(.w2) header{position:sticky;top:0;z-index:60;margin:0 -16px 6px;padding:6px 16px;align-items:center;
+      background:linear-gradient(180deg,rgba(225,242,255,.97),rgba(205,230,255,.93));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:0 0 18px 18px;box-shadow:0 8px 18px -12px rgba(20,40,90,.55)}
+    body.inBattle:not(.w2) header p{display:none}
+    body.inBattle:not(.w2) header h1{margin:0}
+    body.inBattle:not(.w2) .wrap{padding-top:0}
+    body.inBattle:not(.w2) .tabs{top:var(--hdrH,58px);margin-bottom:8px}
+    body.inBattle:not(.w2) .scene{top:calc(var(--hdrH,58px) + 58px)}
+  }
 </style>
 </head>
 <body>
@@ -3264,7 +3270,7 @@ function renderPicker(){
 /* ===== v2 월드맵: 스크롤 없는 전체 화면 게임 UI (play/ 주소 또는 ?world) ===== */
 const WORLD_UI = !!window.WORLD_UI || /[?&]world\b/.test(location.search);
 if(WORLD_UI){ document.body.classList.add("w2"); const vm=document.querySelector('meta[name=viewport]'); if(vm) vm.content="width=device-width,initial-scale=1,viewport-fit=cover"; }
-function ui(m){ document.body.classList.toggle("inBattle", m==="battle"); if(WORLD_UI){ document.body.dataset.ui=m; if(m!=="map") World.pause(); } }
+function ui(m){ document.body.classList.toggle("inBattle", m==="battle"); if(m==="battle"&&!WORLD_UI) setTimeout(()=>{ const h=document.querySelector("header"); if(h) document.documentElement.style.setProperty("--hdrH",(Math.round(h.getBoundingClientRect().height)+6)+"px"); },60); if(WORLD_UI){ document.body.dataset.ui=m; if(m!=="map") World.pause(); } }
 const World=(()=>{
   let root=null, cv=null, cx=null, W=0, H=0, S=1, dpr=1, raf=0, last=0, t=0, ready=false;
   let terr=null, terrH=0, tOff=0;
