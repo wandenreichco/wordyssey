@@ -764,6 +764,15 @@
   .mapHead{margin-top:2px;gap:8px;flex-wrap:wrap}
   .mapHead h2{white-space:nowrap;font-size:1.2rem} .mapHead .chip{white-space:nowrap}
   @media (max-width:380px){ .mapHead h2{font-size:1.05rem} }
+  /* v28 시간 막대: 전투 화면 안쪽 맨 위 */
+  .scene .tbar.tb-in{position:absolute;left:0;right:0;top:0;height:26px;margin:0;border-radius:0;z-index:5;background:rgba(10,15,40,.55);box-shadow:none}
+  .scene .tbar.tb-in>i{border-radius:0 13px 13px 0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 0 10px rgba(52,211,153,.6)}
+  .scene .tbar.tb-in>b{right:auto;left:50%;transform:translate(-50%,-50%);font-size:1rem;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);letter-spacing:.02em}
+  .scene .tbar.tb-in.low>b{color:#fff} .scene .tbar.tb-in.low>i{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 0 12px rgba(255,59,59,.9)}
+  .scene .tbar.tb-in+.top{top:34px}
+  @media (max-width:560px){ .scene .tbar.tb-in+.top{top:32px} }
+  body.w2[data-ui=battle] .scene .tbar.tb-in+.top{top:calc(34px + env(safe-area-inset-top))}
+  body.w2[data-ui=battle] .scene .tbar.tb-in{top:env(safe-area-inset-top);height:28px}
 </style>
 </head>
 <body>
@@ -3667,7 +3676,7 @@ function renderQ(){
   const sp = t => seg(t).map(e=>`<span>${e}</span>`).join("");
   const arena = state.stage && !state.retry ? `
     <div class="scene" id="scene" style="--sky:${D[0]};--gnd:${D[1]}">
-
+      <div class="tbar tb-in" id="tbar"><i></i><b></b></div>
       <div class="top">
         <div class="hearts" id="hearts">${heartsHtml()}</div>
         <button class="potBtn" id="usePot" title="회복 포션 사용 (단축키 H)">🍷 <b id="potN">${getHero().hp||0}</b></button>
@@ -3685,7 +3694,7 @@ function renderQ(){
       <span class="chip fire" id="combo" style="${state.combo>=2?'':'display:none'}">🔥 <span id="cn">${state.combo}</span>연속</span>
       ${state.hints>0?`<button class="hintBtn" id="hintBtn">💡 힌트 <b>${state.hints}</b></button>`:""}
     </div>
-    <div class="tbar" id="tbar"><i></i><b></b></div>
+    ${state.stage && !state.retry ? "" : `<div class="tbar" id="tbar"><i></i><b></b></div>`}
     <span class="tag">${TYPE_LABEL[q.type]}</span><span class="src">${esc(setLabel(w.set))}</span>
     ${body}
     <div class="feedback" id="fb"></div>
