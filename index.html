@@ -1871,7 +1871,7 @@ const THEME = {
 const WEAPON_GLOW = {"🗡️":"#dfe7f2","⚔️":"#9ad1ff","🔱":"#5ff0d8","🪄":"#d08bff"};
 const Gfx = (()=>{
   let cv=null, cx=null, W=0, H=230, dpr=1, raf=0, stageId=null, T=null, t0=0, last=0;
-  let lastDt=.016, hero, boss, minions=[], parts=[], texts=[], bolts=[], shake=0, flash=0, seed=1;
+  let lastDt=.016, hero, boss, minions=[], parts=[], texts=[], bolts=[], shake=0, flash=0, seed=1, zoom=0, rings=[], slashes=[];
   const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
   const lerp=(a,b,k)=>a+(b-a)*k, ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
   function reset(id){
@@ -2555,6 +2555,35 @@ const Gfx = (()=>{
       cx.strokeStyle="#cfd6df"; cx.lineWidth=3; cx.beginPath(); cx.moveTo(-12,-18); cx.lineTo(-24,-30+Math.sin(t*4+m.ph)*3); cx.stroke(); }
     cx.restore();
   }
+  /* ---------- 분위기: 빛줄기·전경 실루엣·비네팅 ---------- */
+  function drawAtmos(t){
+    if(Gfx.previewMode) return;
+    const dark=/^#[0-3]/.test(T.sky[0]), sw=Math.sin(t*.35);
+    // 빛줄기
+    cx.save(); cx.globalCompositeOperation="lighter";
+    for(let i=0;i<4;i++){ const x0=W*(.12+i*.26)+sw*14*(i%2?1:-1), wd=26+i*9, a=(dark?.05:.075)*(.7+.3*Math.sin(t*.8+i*1.7));
+      const g=cx.createLinearGradient(x0,0,x0-70,H); g.addColorStop(0,`rgba(${dark?"150,190,255":"255,240,190"},${a})`); g.addColorStop(1,"rgba(255,255,255,0)");
+      cx.fillStyle=g; cx.beginPath(); cx.moveTo(x0,0); cx.lineTo(x0+wd,0); cx.lineTo(x0+wd-120,H); cx.lineTo(x0-120,H); cx.fill(); }
+    cx.restore();
+    // 전경: 아래쪽 풀·바위 실루엣(빠르게 흐르고 흔들림) + 위쪽 모서리 잎사귀
+    const fg=dk(T.gnd[1],.62), fg2=dk(T.mt2,.7), sc=SCR*1.7;
+    cx.fillStyle=fg;
+    for(let i=0;i<14;i++){ const bx=wrapX(i*(W/9)+((i*37)%23),1.7,t,40), h=14+((i*29)%20), sway=Math.sin(t*2.2+i)*3;
+      if(T.prop==="ice"||T.prop==="coral"||T.prop==="flask"){ cx.beginPath(); cx.moveTo(bx-12,H+2); cx.lineTo(bx-3+sway*.3,H-h*.8); cx.lineTo(bx+4,H-h*.4); cx.lineTo(bx+13,H+2); cx.fill(); }
+      else { cx.beginPath(); cx.moveTo(bx-5,H+2); cx.quadraticCurveTo(bx-3,H-h*.6,bx+sway,H-h); cx.quadraticCurveTo(bx+3,H-h*.5,bx+5,H+2); cx.fill();
+             cx.beginPath(); cx.moveTo(bx+2,H+2); cx.quadraticCurveTo(bx+6,H-h*.5,bx+9+sway*1.2,H-h*.8); cx.quadraticCurveTo(bx+9,H-h*.4,bx+11,H+2); cx.fill(); } }
+    cx.fillStyle=fg2; cx.globalAlpha=.9;
+    for(const sd of [-1,1]){ const ex=sd<0?0:W; cx.beginPath(); cx.moveTo(ex,0); cx.lineTo(ex+sd*(52+Math.sin(t*.9+sd)*3),0);
+      cx.quadraticCurveTo(ex+sd*38,22,ex+sd*(26+Math.sin(t*1.3)*2),46); cx.quadraticCurveTo(ex+sd*12,58,ex,70); cx.fill(); }
+    cx.globalAlpha=1;
+    // 비네팅
+    const vg=cx.createRadialGradient(W/2,H*.55,H*.45,W/2,H*.55,W*.68); vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.34)"); cx.fillStyle=vg; cx.fillRect(0,0,W,H);
+  }
+  function drawHitFX(t){
+    rings=rings.filter(r=>t<r.st+r.d); for(const r of rings){ const k=(t-r.st)/r.d; cx.save(); cx.globalAlpha=(1-k)*.9; cx.strokeStyle=r.col; cx.lineWidth=6*(1-k)+1; cx.shadowColor=r.col; cx.shadowBlur=14; cx.beginPath(); cx.ellipse(r.x,r.y,10+k*r.R,(10+k*r.R)*r.sq,0,0,7); cx.stroke(); cx.restore(); }
+    slashes=slashes.filter(s=>t<s.st+.22); for(const s of slashes){ const k=(t-s.st)/.22, L=s.L*(.4+.9*Math.min(1,k*3)); cx.save(); cx.translate(s.x,s.y); cx.rotate(s.a); cx.globalAlpha=Math.max(0,1-k*1.1); cx.fillStyle=s.col; cx.shadowColor=s.col; cx.shadowBlur=16;
+      cx.beginPath(); cx.moveTo(-L,0); cx.quadraticCurveTo(0,-s.th*(1-k*.6),L,0); cx.quadraticCurveTo(0,s.th*.45*(1-k*.6),-L,0); cx.fill(); cx.restore(); }
+  }
   /* ---------- 루프 ---------- */
   function loop(now){
     raf=0; if(!cv||!cv.isConnected){ return; }
@@ -2569,8 +2598,9 @@ const Gfx = (()=>{
     if(boss.state==="idle"||boss.state==="wind"||boss.state==="hurt") boss.x=boss.base;
     ambient(dt);
     cx.save();
+    if(zoom>.001){ const z=1+zoom; cx.translate(W/2,H*.62); cx.scale(z,z); cx.translate(-W/2,-H*.62); zoom*=Math.pow(.0016,dt); }
     if(shake>0){ shake-=dt; cx.translate((rnd()-.5)*10,(rnd()-.5)*8); }
-    drawBG(t); if(!Gfx.previewMode){ drawP2Back(t); drawBoss(t); for(const m of minions) drawMinion(m,t); } minions=minions.filter(m=>!m.dead||t-m.deadT<.6); drawHero(t);
+    drawBG(t); if(!Gfx.previewMode){ drawP2Back(t); drawBoss(t); for(const m of minions) drawMinion(m,t); } minions=minions.filter(m=>!m.dead||t-m.deadT<.6); drawHero(t); drawAtmos(t); drawHitFX(t);
     // 번개
     bolts=bolts.filter(b=>t<b.end); for(const b of bolts){ cx.strokeStyle="#fff"; cx.shadowColor="#9ad1ff"; cx.shadowBlur=20; cx.lineWidth=4*(b.end-t)/.35+1; cx.beginPath(); b.pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])); cx.stroke(); cx.shadowBlur=0; }
     // 입자
@@ -2690,7 +2720,9 @@ const Gfx = (()=>{
       if(skill==="bolt"){ set(hero,"cast",.4); setTimeout(()=>{ const pts=[[bx+rnd()*20,0]]; let y=0; while(y<by){ y+=18+rnd()*14; pts.push([bx-20+rnd()*40,y]); } bolts.push({pts,end:now()+.35}); flash=.3; shake=.35; },150); }
     },
     impact(dmg,crit,skill){ if(!cx) return; const bx=boss.base, by=boss.y-70;
-      boss.flashT=now()+.12; set(boss,"hurt",.35); shake=Math.max(shake,crit?.35:.15);
+      boss.flashT=now()+.12; set(boss,"hurt",.35); shake=Math.max(shake,crit?.35:.15); zoom=Math.max(zoom,crit?.055:.022);
+      { const tt=now(), col=crit?"#ffe066":skill==="fire"?"#ff9a1a":skill==="bolt"?"#9ad1ff":"#ffffff"; rings.push({x:bx,y:by,st:tt,d:crit?.55:.38,R:crit?96:64,sq:.7,col});
+        if(skill!=="bolt"){ slashes.push({x:bx,y:by,st:tt,L:crit?92:64,th:crit?26:16,a:-.62,col}); if(crit) slashes.push({x:bx,y:by,st:tt+.05,L:78,th:20,a:.5,col:"#ffffff"}); } }
       burst(bx,by,crit?40:22,skill==="fire"?["#ff9a1a","#ffd23f","#ff4d1a"]:skill==="bolt"?["#ffffff","#9ad1ff","#ffe066"]:["#ffffff","#ffe9a8"],crit?260:180,.6,3,300);
       num(String(dmg),bx-10,by-40,crit?"crit":"dmg"); if(crit) num("CRITICAL",bx-10,by-80,"crit");
       let killed=0; const victims = skill==="bolt" ? minions.filter(m=>!m.dead) : [frontMinion()].filter(Boolean);
