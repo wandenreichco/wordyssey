@@ -789,6 +789,13 @@
   .bossbar.hunt .hs{display:flex;justify-content:space-between;gap:6px;font-size:.7rem;font-weight:800;margin-top:1px}
   .bar .hEnd{padding:4px 12px;font-size:.8rem;min-height:0;margin:0;width:auto;flex:none}
   .hunt-res .big{margin:4px 0}
+  /* v30 전투 중에는 위쪽(로고·탭)을 숨기고 전투 화면+시간 막대를 통째로 맨 위에 고정 */
+  body.inBattle:not(.w2) header, body.inBattle:not(.w2) .tabs{display:none}
+  body.inBattle:not(.w2) .wrap{padding-top:8px}
+  body.inBattle:not(.w2) .scene{top:6px;z-index:40}
+  body.inBattle:not(.w2) .card{padding-top:12px}
+  body.inBattle:not(.w2) .bar{align-items:center}
+  body.inBattle:not(.w2) .bar .hEnd{margin-left:8px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -3230,6 +3237,7 @@ const app = document.getElementById("app");
 const picker = document.getElementById("picker");
 
 function renderPicker(){
+  document.body.classList.remove("inBattle");
   picker.style.display = "none";
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.mode===state.mode));
   return;
@@ -3256,7 +3264,7 @@ function renderPicker(){
 /* ===== v2 월드맵: 스크롤 없는 전체 화면 게임 UI (play/ 주소 또는 ?world) ===== */
 const WORLD_UI = !!window.WORLD_UI || /[?&]world\b/.test(location.search);
 if(WORLD_UI){ document.body.classList.add("w2"); const vm=document.querySelector('meta[name=viewport]'); if(vm) vm.content="width=device-width,initial-scale=1,viewport-fit=cover"; }
-function ui(m){ if(WORLD_UI){ document.body.dataset.ui=m; if(m!=="map") World.pause(); } }
+function ui(m){ document.body.classList.toggle("inBattle", m==="battle"); if(WORLD_UI){ document.body.dataset.ui=m; if(m!=="map") World.pause(); } }
 const World=(()=>{
   let root=null, cv=null, cx=null, W=0, H=0, S=1, dpr=1, raf=0, last=0, t=0, ready=false;
   let terr=null, terrH=0, tOff=0;
@@ -3714,7 +3722,7 @@ function renderQ(){
       <div class="dname">📍 ${esc(D[4])} · ${esc(setLabel(state.stage.id))}</div>
     </div>` : "";
   app.innerHTML = `${arena}
-    ${state.stage && state.stage.hunt ? `<div class="bar"><span>🌿 사냥 중 · 정답 <b id="hCorrect">${state.correct}</b></span><button class="btn ghost hEnd" id="huntEnd">🚪 사냥 종료</button></div>` : `<div class="bar"><span>${state.retry?"틀린 문제 다시 풀기":esc(state.stage?setLabel(state.stage.id)+" 스테이지":scopeName(state.scope))}</span><span>${state.i+1} / ${total}</span></div>
+    ${state.stage && state.stage.hunt ? `<div class="bar"><span>🌿 사냥 중 · 정답 <b id="hCorrect">${state.correct}</b></span><button class="btn ghost hEnd" id="huntEnd">🚪 사냥 종료</button></div>` : `<div class="bar"><span>${state.retry?"틀린 문제 다시 풀기":esc(state.stage?setLabel(state.stage.id)+" 스테이지":scopeName(state.scope))}</span><span>${state.i+1} / ${total}${state.stage&&!state.retry&&!WORLD_UI?' <button class="btn ghost hEnd" id="exitBtn">🏳️ 나가기</button>':""}</span></div>
     <div class="progress"><i style="width:${state.i/total*100}%"></i></div>`}
     <div class="hud">
       <span class="chip">⭐ <span id="pts">${state.pts}</span>점</span>
@@ -3728,6 +3736,7 @@ function renderQ(){
     <div class="next-row"><button class="btn" id="next" style="display:none">${state.i+1===total&&!(state.stage&&state.stage.hunt)?"결과 보기":"다음 문제 →"}</button></div>`;
 
   if(state.stage && !state.retry){ Gfx.previewMode=false; Gfx.avatar=avatarOf(); Gfx.weapon=state.hs.weaponEm; Gfx.art=state.stage.id; Gfx.bossArt(Gfx.art); if(WORLD_UI) wrapQ(); Gfx.hunt=!!state.stage.hunt; Gfx.mount(document.getElementById("scene"), skinOf(state.stage), state.i===0);  if(state.stage.hunt){ Gfx.hunt=true; Gfx.huntFill(); } else { Gfx.hunt=false; if(state.i>0) Gfx.wave(); else Gfx.intro(state.stage.name, setLabel(state.stage.id)+" · BOSS"); } }
+  { const xb=document.getElementById("exitBtn"); if(xb) xb.addEventListener("click",()=>{ cancelHit(); state.stage=null; renderMap(); }); }
   { const he=document.getElementById("huntEnd"); if(he) he.addEventListener("click",()=>{ finishHunt(); }); }
   const pb=document.getElementById("usePot");
   if(pb){ const upd=()=>{ const n=getHero().hp||0; document.getElementById("potN").textContent=n; pb.disabled = !n || state.hearts>=state.maxH || state.over; };
