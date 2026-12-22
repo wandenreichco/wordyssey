@@ -299,7 +299,7 @@
     .scene .bossbar .bn > :first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
     .scene .bossbar .bn > :last-child{white-space:nowrap;flex:none}
   }
-  html,body{overflow-x:hidden}
+  html{overflow-x:hidden} body{overflow-x:clip} /* body에 hidden을 주면 body가 스크롤 상자가 되어 position:sticky(탭·전투 장면)가 풀린다 */
 
   /* =====================================================
      v17 SKIN · 밝은 프리미엄 모바일게임 로비 (로고 파랑 #3E5FFF + 노랑 #FFD43B)
