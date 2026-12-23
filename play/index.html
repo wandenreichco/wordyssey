@@ -597,10 +597,15 @@
     body.w2[data-ui=battle] .qpanel .opts{gap:6px}
   }
   @media (min-width:900px) and (orientation:landscape) and (min-height:521px){
-    body.w2[data-ui=battle] .qpanel{left:auto;right:0;margin:0;width:460px;height:min(78dvh,760px);max-height:none;border-radius:22px 0 0 0;padding:16px 18px 20px}
-    body.w2[data-ui=battle] .scene .top{right:500px}
-    body.w2[data-ui=battle] .qpanel .opts{grid-template-columns:1fr}
-    body.w2[data-ui=battle] .qpanel .opt{padding:12px 14px}
+    body.w2[data-ui=battle] .qpanel{width:100%;max-width:none;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;column-gap:32px;align-content:start;
+      padding:16px max(28px,calc((100vw - 1240px)/2)) 18px!important;border-radius:22px 22px 0 0}
+    body.w2[data-ui=battle] .qpanel>*{grid-column:1}
+    body.w2[data-ui=battle] .qpanel>.quitB{grid-column:auto}
+    body.w2[data-ui=battle] .qpanel>.opts,body.w2[data-ui=battle] .qpanel>.typein,body.w2[data-ui=battle] .qpanel>form{grid-column:2;grid-row:1 / span 8;align-self:start;margin-top:34px}
+    body.w2[data-ui=battle] .qpanel>.next-row{grid-column:2;grid-row:9;position:static;margin-top:12px}
+    body.w2[data-ui=battle] .qpanel .next-row::before{display:none!important}
+    body.w2[data-ui=battle] .qpanel .opts{grid-template-columns:1fr;gap:7px}
+    body.w2[data-ui=battle] .qpanel .opt{padding:9px 14px}
     body.w2[data-ui=battle] .qpanel .progress{display:block}
   }
   @media (min-width:600px) and (max-width:899px) and (min-height:521px){
@@ -1986,7 +1991,7 @@ const THEME = {
 };
 const WEAPON_GLOW = {"🗡️":"#dfe7f2","⚔️":"#9ad1ff","🔱":"#5ff0d8","🪄":"#d08bff"};
 const Gfx = (()=>{
-  let cv=null, cx=null, W=0, Wu=0, H=230, ext=0, dpr=1, raf=0, stageId=null, T=null, t0=0, last=0;
+  let cv=null, cx=null, W=0, H=230, ext=0, dpr=1, raf=0, stageId=null, T=null, t0=0, last=0;
   let lastDt=.016, huntOn=false, hero, boss, minions=[], parts=[], texts=[], bolts=[], shake=0, flash=0, seed=1, zoom=0, rings=[], slashes=[];
   const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
   const lerp=(a,b,k)=>a+(b-a)*k, ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
@@ -2014,15 +2019,14 @@ const Gfx = (()=>{
   function resize(){
     if(!cv||!cx) return;
     const r=cv.parentNode.getBoundingClientRect(); const RW=Math.max(280,r.width), RH=r.height||260;
-    const LH=Gfx.previewMode?165:260; let f=1, side=false;
+    const LH=Gfx.previewMode?165:260; let f=1;
     if(!Gfx.previewMode && document.body.classList.contains("w2") && document.body.dataset.ui==="battle" && window.matchMedia("(min-height:521px),(orientation:portrait)").matches){
-      const vw=innerWidth, vh=innerHeight; side=window.matchMedia("(min-width:900px) and (orientation:landscape) and (min-height:521px)").matches;
-      f=side?.74:(vh>vw&&vw<=620)?Math.max(.34,Math.min(.42,1-540/vh)):Math.max(.44,Math.min(.62,1-460/vh)); document.body.style.setProperty("--sceneF",f); }
-    const S=RH*f/LH; W=RW/S; Wu=side?Math.max(260,(RW-500)/S):W; H=LH; ext=Math.max(0,RH/S-LH);
+      const vw=innerWidth, vh=innerHeight; f=(vh>vw&&vw<=620)?Math.max(.34,Math.min(.42,1-540/vh)):(vw>=900&&vw>vh)?Math.max(.45,Math.min(.68,1-430/vh)):Math.max(.44,Math.min(.62,1-460/vh)); document.body.style.setProperty("--sceneF",f); }
+    const S=RH*f/LH; W=RW/S; H=LH; ext=Math.max(0,RH/S-LH);
     dpr=Math.min(2,window.devicePixelRatio||1); cv.width=RW*dpr; cv.height=RH*dpr; cv.style.width=RW+"px"; cv.style.height=RH+"px";
     cx.setTransform(dpr*S,0,0,dpr*S,0,0);
-    hero.base=Gfx.previewMode?W*.5:Wu*.2; hero.y=H-50; if(!hero.x||hero.state==="idle") hero.x=hero.base;
-    boss.base=Wu*.76; boss.y=H-50; if(!boss.x||boss.state==="idle") boss.x=boss.base;
+    hero.base=Gfx.previewMode?W*.5:W*.2; hero.y=H-50; if(!hero.x||hero.state==="idle") hero.x=hero.base;
+    boss.base=W*.76; boss.y=H-50; if(!boss.x||boss.state==="idle") boss.x=boss.base;
   }
   window.addEventListener("resize",()=>{ if(cv&&cv.isConnected) resize(); });
   function stop(){ if(raf) cancelAnimationFrame(raf); raf=0; }
@@ -2638,7 +2642,7 @@ const Gfx = (()=>{
   /* ---------- 졸개 ---------- */
   function spawnMinion(fromRight){
     const alive=minions.filter(m=>!m.dead).length; if(alive>=3) return;
-    const slots=(Gfx.hunt?[.4,.56,.72]:[.42,.52,.62]).map(f=>Wu*f), used=minions.filter(m=>!m.dead).map(m=>m.slot);
+    const slots=(Gfx.hunt?[.4,.56,.72]:[.42,.52,.62]).map(f=>W*f), used=minions.filter(m=>!m.dead).map(m=>m.slot);
     const slot=slots.find(s=>!used.includes(s)); if(slot===undefined) return;
     minions.push({slot,x:fromRight?boss.base+40:slot,ph:rnd()*6,dead:false,deadT:0,flashT:0,hop:0});
   }
@@ -2843,7 +2847,7 @@ const Gfx = (()=>{
   return {
     weapon:"🗡️", proj:null, arc:null, art:null, bossArt, hasArt:k=>BOSS_ART.indexOf(k)>=0, portrait, drawHeroAt,
     mount, stop, ready:()=>!!cx,
-    attack(skill,dmg,crit){ if(!cx) return; if(Gfx.hunt){ const fm=frontMinion(); boss.base=fm?fm.slot:Wu*.56; boss.x=boss.base; } const bx=boss.base, by=boss.y-60;
+    attack(skill,dmg,crit){ if(!cx) return; if(Gfx.hunt){ const fm=frontMinion(); boss.base=fm?fm.slot:W*.56; boss.x=boss.base; } const bx=boss.base, by=boss.y-60;
       if(skill==="slash"){ hero.from=hero.base; hero.to=bx-90;
         set(hero,"run",.18,t=>{ set(hero,"swing",.16,t2=>{ hero.from=hero.x; set(hero,"back",.22); });
           setTimeout(()=>{ Gfx.arc={x:bx-30,y:by,end:now()+.3,col:WEAPON_GLOW[Gfx.weapon]||"#fff"}; },60); }); }
