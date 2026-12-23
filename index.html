@@ -596,12 +596,18 @@
     body.w2[data-ui=battle] .qpanel .opt{padding:8px 12px;font-size:.95rem}
     body.w2[data-ui=battle] .qpanel .opts{gap:6px}
   }
+  /* v37 스마트폰 베젤: 문제창만 검은 폰 테두리로 아래에서 올라온다 (PC) */
   @media (min-width:900px) and (orientation:landscape) and (min-height:521px){
-    body.w2[data-ui=battle] .qpanel{width:100%;max-width:none;margin:0;display:block;padding:18px max(24px,calc((100vw - 760px)/2)) calc(20px + env(safe-area-inset-bottom))!important;border-radius:28px 28px 0 0}
-    body.w2[data-ui=battle] .qpanel>.quitB{right:max(24px,calc((100vw - 760px)/2));top:16px}
+    body.w2[data-ui=battle] .qpanel{width:min(560px,100vw);max-width:none;margin:0 auto;display:block;
+      border:13px solid #0b0b0f;border-bottom:0;border-radius:50px 50px 0 0;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18'%3E%3Crect width='80' height='18' rx='9' fill='%230b0b0f'/%3E%3C/svg%3E") center 8px/80px 18px no-repeat,linear-gradient(180deg,#ffffff,#f4f7ff);
+      padding:34px 18px calc(20px + env(safe-area-inset-bottom))!important;
+      box-shadow:0 0 0 2px #4a4a55,0 -14px 44px rgba(0,0,0,.55),inset 0 0 0 2px #1d1d24}
+    body.w2[data-ui=battle] .qpanel>.quitB{right:14px;top:30px}
     body.w2[data-ui=battle] .qpanel .opts{grid-template-columns:1fr 1fr;gap:8px}
-    body.w2[data-ui=battle] .qpanel .opt{padding:10px 14px}
+    body.w2[data-ui=battle] .qpanel .opt{padding:10px 12px}
     body.w2[data-ui=battle] .qpanel .progress{display:block}
+    body.w2[data-ui=battle] .qpanel .next-row:has(>#next:not([style*="none"]))::before{background:linear-gradient(to top,#f4f7ff 62%,rgba(244,247,255,0))}
   }
   @media (min-width:600px) and (max-width:899px) and (min-height:521px){
     body.w2[data-ui=battle] .qpanel .opts{grid-template-columns:1fr 1fr}
@@ -2015,7 +2021,7 @@ const Gfx = (()=>{
     const r=cv.parentNode.getBoundingClientRect(); const RW=Math.max(280,r.width), RH=r.height||260;
     const LH=Gfx.previewMode?165:260; let f=1;
     if(!Gfx.previewMode && document.body.classList.contains("w2") && document.body.dataset.ui==="battle" && window.matchMedia("(min-height:521px),(orientation:portrait)").matches){
-      const vw=innerWidth, vh=innerHeight; f=(vh>vw&&vw<=620)?Math.max(.34,Math.min(.42,1-540/vh)):(vw>=900&&vw>vh)?Math.max(.46,Math.min(.62,1-450/vh)):Math.max(.44,Math.min(.62,1-460/vh)); document.body.style.setProperty("--sceneF",f); }
+      const vw=innerWidth, vh=innerHeight; f=(vh>vw&&vw<=620)?Math.max(.34,Math.min(.42,1-540/vh)):(vw>=900&&vw>vh)?Math.max(.4,Math.min(.6,1-545/vh)):Math.max(.44,Math.min(.62,1-460/vh)); document.body.style.setProperty("--sceneF",f); }
     const S=RH*f/LH; W=RW/S; H=LH; ext=Math.max(0,RH/S-LH);
     dpr=Math.min(2,window.devicePixelRatio||1); cv.width=RW*dpr; cv.height=RH*dpr; cv.style.width=RW+"px"; cv.style.height=RH+"px";
     cx.setTransform(dpr*S,0,0,dpr*S,0,0);
@@ -2117,7 +2123,11 @@ const Gfx = (()=>{
     for(const p of T.props){ prop(T.prop,wrapX(p.x*(W+120),1,t,60),H-46,p.s,t); }
     // 땅
     g=cx.createLinearGradient(0,H-48,0,H); g.addColorStop(0,T.gnd[0]); g.addColorStop(1,T.gnd[1]); cx.fillStyle=g; cx.fillRect(0,H-48,W,48);
-    if(ext>0){ cx.fillStyle=T.gnd[1]; cx.fillRect(0,H-1,W,ext+3); const eg=cx.createLinearGradient(0,H,0,H+ext); eg.addColorStop(0,"rgba(0,0,0,0)"); eg.addColorStop(1,"rgba(8,6,20,.62)"); cx.fillStyle=eg; cx.fillRect(0,H-1,W,ext+3); }
+    if(ext>0){ cx.fillStyle=T.gnd[1]; cx.fillRect(0,H-1,W,ext+3);
+      const tt=performance.now()/1000; for(let y=H+10,k=1;y<H+ext;k++){ const sc=1+k*.16, gap=22*sc, sp=SCR*(1.25+k*.22), w=30*sc, off=(tt*sp)%(gap*2.6);
+        cx.fillStyle="rgba(0,0,0,"+Math.min(.2,.08+k*.012)+")"; for(let x=-gap*3;x<W+gap*3;x+=gap*2.6){ cx.fillRect(x-off+((k*37)%19),y,w,2.4*sc); }
+        y+=gap*.9; }
+      const eg=cx.createLinearGradient(0,H,0,H+ext); eg.addColorStop(0,"rgba(0,0,0,0)"); eg.addColorStop(1,"rgba(8,6,20,.5)"); cx.fillStyle=eg; cx.fillRect(0,H-1,W,ext+3); }
     cx.fillStyle="rgba(255,255,255,.15)"; cx.fillRect(0,H-48,W,3);
     cx.fillStyle="rgba(0,0,0,.12)"; const go=(t*SCR*1.25)%46; for(let x=-46;x<W+46;x+=46){cx.fillRect(x-go,H-40,30,3);cx.fillRect(x+20-go,H-24,30,3);}
     cx.fillStyle="rgba(0,0,0,.08)"; const go2=(t*SCR*1.25)%97; for(let x=-97;x<W+97;x+=97){cx.beginPath();cx.ellipse(x-go2,H-12,6,2.5,0,0,7);cx.fill();}
