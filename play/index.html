@@ -573,6 +573,33 @@
   }
   @media (max-width:420px){ .w-nav button{width:58px} .w-pi{min-width:0} .w-pill{font-size:.75rem;padding:5px 9px} }
   @media (prefers-reduced-motion:reduce){ .wc-go{animation:none} body.w2[data-ui=sheet] .wrap{animation:none} }
+  /* v33 전투 장면이 화면 전체, 문제는 RPG 대화창 */
+  @media (min-height:521px),(orientation:portrait){
+    body.w2[data-ui=battle] #app{display:block}
+    body.w2[data-ui=battle] .scene{position:fixed;inset:0;flex:none;height:100dvh;width:100%;margin:0;border-radius:0;z-index:1}
+    body.w2[data-ui=battle] .scene .top{left:max(18px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right))}
+    body.w2[data-ui=battle] .scene .bsnd{left:max(18px,env(safe-area-inset-left))}
+    body.w2[data-ui=battle] .scene .dname{bottom:auto;top:122px;left:max(18px,env(safe-area-inset-left))}
+    body.w2[data-ui=battle] .qpanel{position:fixed;left:0;right:0;margin:0 auto;bottom:max(14px,env(safe-area-inset-bottom));display:block;width:min(720px,calc(100vw - 28px));max-height:calc(100dvh*(1 - var(--sceneF,.5)) - 14px);
+      border-radius:20px;border:3px solid #2b2140;background:linear-gradient(180deg,#fffdf6,#f7f1e2);padding:16px 18px 18px;z-index:12;
+      box-shadow:0 0 0 3px #f2c14e,0 0 0 6px #2b2140,0 20px 44px rgba(0,0,0,.55)}
+    body.w2[data-ui=battle] .qpanel>*{max-width:none;margin-left:0;margin-right:0}
+    body.w2[data-ui=battle] .qpanel .next-row:has(>#next:not([style*="none"]))::before{background:linear-gradient(to top,#f7f1e2 62%,rgba(247,241,226,0))}
+    body.w2[data-ui=battle] .qpanel .opts{display:grid;gap:8px}
+  }
+  @media ((max-height:700px) and (min-height:521px)),(max-width:620px) and (orientation:portrait){
+    body.w2[data-ui=battle] .qpanel{padding:10px 14px 12px}
+    body.w2[data-ui=battle] .qpanel .progress{display:none}
+    body.w2[data-ui=battle] .qpanel .bar{margin-bottom:6px}
+    body.w2[data-ui=battle] .qpanel .chips,body.w2[data-ui=battle] .qpanel .chip{margin-bottom:4px}
+    body.w2[data-ui=battle] .qpanel .ctx{font-size:1rem;line-height:1.55;padding:9px 12px;margin:2px 0 8px}
+    body.w2[data-ui=battle] .qpanel .opt{padding:8px 12px;font-size:.95rem}
+    body.w2[data-ui=battle] .qpanel .opts{gap:6px}
+  }
+  @media (min-width:600px) and (min-height:521px){
+    body.w2[data-ui=battle] .qpanel .opts{grid-template-columns:1fr 1fr}
+    body.w2[data-ui=battle] .qpanel .opt{padding:10px 14px}
+  }
   /* ===== 시작 화면 (가입 직후) ===== */
   #ob{display:none}
   body.obOn{overflow:hidden;height:100dvh}
@@ -1952,7 +1979,7 @@ const THEME = {
 };
 const WEAPON_GLOW = {"🗡️":"#dfe7f2","⚔️":"#9ad1ff","🔱":"#5ff0d8","🪄":"#d08bff"};
 const Gfx = (()=>{
-  let cv=null, cx=null, W=0, H=230, dpr=1, raf=0, stageId=null, T=null, t0=0, last=0;
+  let cv=null, cx=null, W=0, H=230, ext=0, dpr=1, raf=0, stageId=null, T=null, t0=0, last=0;
   let lastDt=.016, huntOn=false, hero, boss, minions=[], parts=[], texts=[], bolts=[], shake=0, flash=0, seed=1, zoom=0, rings=[], slashes=[];
   const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
   const lerp=(a,b,k)=>a+(b-a)*k, ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
@@ -1980,7 +2007,10 @@ const Gfx = (()=>{
   function resize(){
     if(!cv||!cx) return;
     const r=cv.parentNode.getBoundingClientRect(); const RW=Math.max(280,r.width), RH=r.height||260;
-    const LH=Gfx.previewMode?165:260, S=RH/LH; W=RW/S; H=LH;
+    const LH=Gfx.previewMode?165:260; let f=1;
+    if(!Gfx.previewMode && document.body.classList.contains("w2") && document.body.dataset.ui==="battle" && window.matchMedia("(min-height:521px),(orientation:portrait)").matches){
+      const vw=innerWidth, vh=innerHeight; f=(vh>vw&&vw<=620)?Math.max(.34,Math.min(.42,1-540/vh)):Math.max(.44,Math.min(.62,1-460/vh)); document.body.style.setProperty("--sceneF",f); }
+    const S=RH*f/LH; W=RW/S; H=LH; ext=Math.max(0,RH/S-LH);
     dpr=Math.min(2,window.devicePixelRatio||1); cv.width=RW*dpr; cv.height=RH*dpr; cv.style.width=RW+"px"; cv.style.height=RH+"px";
     cx.setTransform(dpr*S,0,0,dpr*S,0,0);
     hero.base=Gfx.previewMode?W*.5:W*.2; hero.y=H-50; if(!hero.x||hero.state==="idle") hero.x=hero.base;
@@ -2081,6 +2111,7 @@ const Gfx = (()=>{
     for(const p of T.props){ prop(T.prop,wrapX(p.x*(W+120),1,t,60),H-46,p.s,t); }
     // 땅
     g=cx.createLinearGradient(0,H-48,0,H); g.addColorStop(0,T.gnd[0]); g.addColorStop(1,T.gnd[1]); cx.fillStyle=g; cx.fillRect(0,H-48,W,48);
+    if(ext>0){ cx.fillStyle=T.gnd[1]; cx.fillRect(0,H-1,W,ext+3); const eg=cx.createLinearGradient(0,H,0,H+ext); eg.addColorStop(0,"rgba(0,0,0,0)"); eg.addColorStop(1,"rgba(8,6,20,.62)"); cx.fillStyle=eg; cx.fillRect(0,H-1,W,ext+3); }
     cx.fillStyle="rgba(255,255,255,.15)"; cx.fillRect(0,H-48,W,3);
     cx.fillStyle="rgba(0,0,0,.12)"; const go=(t*SCR*1.25)%46; for(let x=-46;x<W+46;x+=46){cx.fillRect(x-go,H-40,30,3);cx.fillRect(x+20-go,H-24,30,3);}
     cx.fillStyle="rgba(0,0,0,.08)"; const go2=(t*SCR*1.25)%97; for(let x=-97;x<W+97;x+=97){cx.beginPath();cx.ellipse(x-go2,H-12,6,2.5,0,0,7);cx.fill();}
