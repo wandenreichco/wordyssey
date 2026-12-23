@@ -580,8 +580,8 @@
     body.w2[data-ui=battle] .scene .top{left:max(18px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right))}
     body.w2[data-ui=battle] .scene .bsnd{left:max(18px,env(safe-area-inset-left))}
     body.w2[data-ui=battle] .scene .dname{bottom:auto;top:122px;left:max(18px,env(safe-area-inset-left))}
-    body.w2[data-ui=battle] .qpanel{position:fixed;left:0;right:0;margin:0 auto;bottom:max(14px,env(safe-area-inset-bottom));display:block;width:min(720px,calc(100vw - 28px));max-height:calc(100dvh*(1 - var(--sceneF,.5)) - 14px);
-      border-radius:20px;border:3px solid #2b2140;background:linear-gradient(180deg,#fffdf6,#f7f1e2);padding:16px 18px 18px;z-index:12;
+    body.w2[data-ui=battle] .qpanel{position:fixed;left:0;right:0;margin:0 auto;bottom:0;display:block;width:min(720px,100vw);max-height:calc(100dvh*(1 - var(--sceneF,.5)));padding-bottom:calc(18px + env(safe-area-inset-bottom))!important;
+      border-radius:22px 22px 0 0;border:3px solid #2b2140;background:linear-gradient(180deg,#fffdf6,#f7f1e2);padding:16px 18px 18px;z-index:12;
       box-shadow:0 0 0 3px #f2c14e,0 0 0 6px #2b2140,0 20px 44px rgba(0,0,0,.55)}
     body.w2[data-ui=battle] .qpanel>*{max-width:none;margin-left:0;margin-right:0}
     body.w2[data-ui=battle] .qpanel .next-row:has(>#next:not([style*="none"]))::before{background:linear-gradient(to top,#f7f1e2 62%,rgba(247,241,226,0))}
@@ -596,7 +596,14 @@
     body.w2[data-ui=battle] .qpanel .opt{padding:8px 12px;font-size:.95rem}
     body.w2[data-ui=battle] .qpanel .opts{gap:6px}
   }
-  @media (min-width:600px) and (min-height:521px){
+  @media (min-width:900px) and (orientation:landscape) and (min-height:521px){
+    body.w2[data-ui=battle] .qpanel{left:auto;right:0;margin:0;width:460px;height:min(78dvh,760px);max-height:none;border-radius:22px 0 0 0;padding:16px 18px 20px}
+    body.w2[data-ui=battle] .scene .top{right:500px}
+    body.w2[data-ui=battle] .qpanel .opts{grid-template-columns:1fr}
+    body.w2[data-ui=battle] .qpanel .opt{padding:12px 14px}
+    body.w2[data-ui=battle] .qpanel .progress{display:block}
+  }
+  @media (min-width:600px) and (max-width:899px) and (min-height:521px){
     body.w2[data-ui=battle] .qpanel .opts{grid-template-columns:1fr 1fr}
     body.w2[data-ui=battle] .qpanel .opt{padding:10px 14px}
   }
@@ -1978,7 +1985,7 @@ const THEME = {
 };
 const WEAPON_GLOW = {"🗡️":"#dfe7f2","⚔️":"#9ad1ff","🔱":"#5ff0d8","🪄":"#d08bff"};
 const Gfx = (()=>{
-  let cv=null, cx=null, W=0, H=230, ext=0, dpr=1, raf=0, stageId=null, T=null, t0=0, last=0;
+  let cv=null, cx=null, W=0, Wu=0, H=230, ext=0, dpr=1, raf=0, stageId=null, T=null, t0=0, last=0;
   let lastDt=.016, huntOn=false, hero, boss, minions=[], parts=[], texts=[], bolts=[], shake=0, flash=0, seed=1, zoom=0, rings=[], slashes=[];
   const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
   const lerp=(a,b,k)=>a+(b-a)*k, ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
@@ -2006,14 +2013,15 @@ const Gfx = (()=>{
   function resize(){
     if(!cv||!cx) return;
     const r=cv.parentNode.getBoundingClientRect(); const RW=Math.max(280,r.width), RH=r.height||260;
-    const LH=Gfx.previewMode?165:260; let f=1;
+    const LH=Gfx.previewMode?165:260; let f=1, side=false;
     if(!Gfx.previewMode && document.body.classList.contains("w2") && document.body.dataset.ui==="battle" && window.matchMedia("(min-height:521px),(orientation:portrait)").matches){
-      const vw=innerWidth, vh=innerHeight; f=(vh>vw&&vw<=620)?Math.max(.34,Math.min(.42,1-540/vh)):Math.max(.44,Math.min(.62,1-460/vh)); document.body.style.setProperty("--sceneF",f); }
-    const S=RH*f/LH; W=RW/S; H=LH; ext=Math.max(0,RH/S-LH);
+      const vw=innerWidth, vh=innerHeight; side=window.matchMedia("(min-width:900px) and (orientation:landscape) and (min-height:521px)").matches;
+      f=side?.74:(vh>vw&&vw<=620)?Math.max(.34,Math.min(.42,1-540/vh)):Math.max(.44,Math.min(.62,1-460/vh)); document.body.style.setProperty("--sceneF",f); }
+    const S=RH*f/LH; W=RW/S; Wu=side?Math.max(260,(RW-500)/S):W; H=LH; ext=Math.max(0,RH/S-LH);
     dpr=Math.min(2,window.devicePixelRatio||1); cv.width=RW*dpr; cv.height=RH*dpr; cv.style.width=RW+"px"; cv.style.height=RH+"px";
     cx.setTransform(dpr*S,0,0,dpr*S,0,0);
-    hero.base=Gfx.previewMode?W*.5:W*.2; hero.y=H-50; if(!hero.x||hero.state==="idle") hero.x=hero.base;
-    boss.base=W*.76; boss.y=H-50; if(!boss.x||boss.state==="idle") boss.x=boss.base;
+    hero.base=Gfx.previewMode?W*.5:Wu*.2; hero.y=H-50; if(!hero.x||hero.state==="idle") hero.x=hero.base;
+    boss.base=Wu*.76; boss.y=H-50; if(!boss.x||boss.state==="idle") boss.x=boss.base;
   }
   window.addEventListener("resize",()=>{ if(cv&&cv.isConnected) resize(); });
   function stop(){ if(raf) cancelAnimationFrame(raf); raf=0; }
@@ -2629,7 +2637,7 @@ const Gfx = (()=>{
   /* ---------- 졸개 ---------- */
   function spawnMinion(fromRight){
     const alive=minions.filter(m=>!m.dead).length; if(alive>=3) return;
-    const slots=(Gfx.hunt?[.4,.56,.72]:[.42,.52,.62]).map(f=>W*f), used=minions.filter(m=>!m.dead).map(m=>m.slot);
+    const slots=(Gfx.hunt?[.4,.56,.72]:[.42,.52,.62]).map(f=>Wu*f), used=minions.filter(m=>!m.dead).map(m=>m.slot);
     const slot=slots.find(s=>!used.includes(s)); if(slot===undefined) return;
     minions.push({slot,x:fromRight?boss.base+40:slot,ph:rnd()*6,dead:false,deadT:0,flashT:0,hop:0});
   }
@@ -2834,7 +2842,7 @@ const Gfx = (()=>{
   return {
     weapon:"🗡️", proj:null, arc:null, art:null, bossArt, hasArt:k=>BOSS_ART.indexOf(k)>=0, portrait, drawHeroAt,
     mount, stop, ready:()=>!!cx,
-    attack(skill,dmg,crit){ if(!cx) return; if(Gfx.hunt){ const fm=frontMinion(); boss.base=fm?fm.slot:W*.56; boss.x=boss.base; } const bx=boss.base, by=boss.y-60;
+    attack(skill,dmg,crit){ if(!cx) return; if(Gfx.hunt){ const fm=frontMinion(); boss.base=fm?fm.slot:Wu*.56; boss.x=boss.base; } const bx=boss.base, by=boss.y-60;
       if(skill==="slash"){ hero.from=hero.base; hero.to=bx-90;
         set(hero,"run",.18,t=>{ set(hero,"swing",.16,t2=>{ hero.from=hero.x; set(hero,"back",.22); });
           setTimeout(()=>{ Gfx.arc={x:bx-30,y:by,end:now()+.3,col:WEAPON_GLOW[Gfx.weapon]||"#fff"}; },60); }); }
