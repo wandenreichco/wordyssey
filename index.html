@@ -871,6 +871,24 @@ body.w2[data-ui=battle] .skbar{display:flex}
 @keyframes rtv{0%{box-shadow:inset 0 0 110px 26px rgba(255,40,40,.65)}100%{box-shadow:inset 0 0 110px 26px rgba(255,40,40,0)}}
 .skbar #sk_dodge.alert{border-color:#ffe066;animation:skal .18s ease-in-out infinite alternate}
 @keyframes skal{from{box-shadow:0 3px 0 #121830,0 0 8px rgba(255,224,102,.5);transform:translateY(0)}to{box-shadow:0 3px 0 #121830,0 0 24px rgba(255,224,102,1);transform:translateY(-3px) scale(1.06)}}
+
+/* v39 단순화: 스킬 바 = 연속 정답 표시 + 회피/필살기 두 버튼 */
+.skbar .spm{justify-content:space-between;gap:8px;padding:0 4px}
+.skbar .cmb{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.skbar .cmb b{font-size:16px;font-weight:900;color:#fff}
+.skbar .cmb b.hot{color:#ffd23f}
+.skbar .cmb span{font-size:12px;font-weight:800;color:#fff;opacity:.95}
+.skbar .cmb em{font-style:normal;font-size:12px;font-weight:900;color:#bfe3ff}
+.skbar .gauge{display:flex;align-items:center;gap:4px;flex:none}
+.skbar .gl{font-size:14px}
+.skbar #sk_dodge{flex:2.2;max-width:none}
+.skbar #sk_ult{flex:1;max-width:150px}
+.skbar .sk{height:60px}
+.skbar #sk_dodge em{font-size:24px}
+.rtTip{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:70;width:min(300px,calc(100% - 28px));background:rgba(12,18,40,.92);border:2px solid #ffe066;border-radius:16px;padding:12px 14px;color:#fff;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:12px;line-height:1.3;opacity:.96}
+.rtTip b{font-size:15px;color:#ffe066}
+.rtTip u{text-decoration:none;color:#ffe066;font-weight:900}
+.rtTip button{align-self:flex-end;border:0;border-radius:10px;padding:6px 14px;font-weight:900;background:#ffe066;color:#1c2340;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2984,6 +3002,7 @@ const Gfx = (()=>{
       th.cues=(kind==="volley"?th.shots:[th]).map(x=>({at:x.at||x.hit,f:false}));
       threats.push(th); set(boss,"wind",kind==="volley"?warn:Math.max(.2,warn-.16)); if(Gfx.onWarn) Gfx.onWarn(kind,warn); return true; },
     clearThreats(){ threats=[]; projs=[]; },
+    say(t,kind){ if(!cx||!hero) return; num(t,hero.base+34,hero.y-150,kind||"dmg"); },
     setDodgeWindow(w){ DW=w; },
     busy(){ return threats.some(th=>!th.done); },
     dodge(){ if(!cx||!hero) return 0; const t=now(); if(t<dodgeCd) return 0; let nh=1e9; for(const th of threats){ if(th.done) continue; if(th.kind==="volley"){ for(const sh of th.shots) if(sh.at>=t-.05) nh=Math.min(nh,sh.at); } else if(th.hit>=t-.05) nh=Math.min(nh,th.hit); }
@@ -3989,6 +4008,7 @@ function battle(ok,gain,type){
   const dx=(bx-mx-50)+"px";
   me.style.setProperty("--dx",dx); boss.style.setProperty("--dx",dx);
   spStep(ok);
+  if(ok) comboMile(); else if((state.prevCombo||0)>=3) Gfx.say("COMBO BREAK","ow");
   if(ok && state.stage.hunt){ huntHit(gain,type); return; }
   if(ok){
     const sk = state.combo>=state.hs.critAt ? "bolt" : type==="cspell" ? "fire" : "slash";
@@ -4027,14 +4047,11 @@ function battle(ok,gain,type){
 }
 
 /* ===== 실시간 전투: 기력·스킬·보스 공격 예고 (회피는 타이밍 버튼) ===== */
-const SPMAX=8;
+const SPMAX=6;
 const RTCFG={ penalty:"combo" }; /* 못 피했을 때 벌칙: "combo"(콤보 반토막+기력 -3, 하트는 그대로) | "heart"(하트 -1) | "both" */
 const SKILL_DEF=[
   {id:"dodge",em:"🏃",name:"회피",cost:0,key:"Space"},
-  {id:"guard",em:"🛡️",name:"방어막",cost:2,key:"Q"},
-  {id:"atk",em:"⚔️",name:"강화",cost:3,key:"W",boss:true},
-  {id:"heal",em:"💚",name:"힐링",cost:4,key:"E"},
-  {id:"ult",em:"🌟",name:"필살기",cost:6,key:"R",boss:true}
+  {id:"ult",em:"✨",name:"필살기",cost:6,key:"R",boss:true}
 ];
 const RT={tm:null,grace:0,last:"",st:{fired:0,dodged:0,hit:0}};
 function tone(seq,type,vol){ if(!soundOn) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); seq.forEach(([f,o,d])=>{ const os=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime+o; os.type=type; os.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+d); os.connect(g).connect(actx.destination); os.start(t); os.stop(t+d+.02); }); }catch(e){} }
@@ -4082,7 +4099,7 @@ function rtHit(kind){
     if(RTCFG.penalty!=="combo") state.hearts--;
     if(RTCFG.penalty!=="heart"){ state.sp=Math.max(0,(state.sp||0)-3); const was=state.combo; state.combo=Math.floor(state.combo/2); result="pain";
       const ce=document.getElementById("combo"); if(ce){ if(state.combo>=2){ ce.style.display=""; document.getElementById("cn").textContent=state.combo; } else ce.style.display="none"; }
-      if(was>=3) fx("skill","💥 콤보가 깨졌어요! "+was+" → "+state.combo); }
+      if(was>=3){ fx("skill","💥 콤보가 깨졌어요! "+was+" → "+state.combo); } }
     if(RTCFG.penalty==="both") result="hit";
   }
   if(state.hearts<=0 && (result==="hit")){
@@ -4102,38 +4119,48 @@ function rtDeath(){
 }
 function spStep(ok){
   if(state.sp==null) return;
-  if(ok) state.sp=Math.min(SPMAX,state.sp+1+((state.combo>0&&state.combo%3===0)?1:0)); else state.sp=Math.max(0,state.sp-2);
+  state.sp = ok ? Math.min(SPMAX,state.sp+1) : Math.max(0,state.sp-2);
+  skUpdate();
+}
+/* 연속 정답 보상: 3연속마다 🛡️, 6연속마다 💚, critAt연속부터 ⚡ 번개 모드(자동) */
+function nextMile(c){
+  const ca=(state.hs&&state.hs.critAt)||5;
+  for(let n=c+1;n<=c+6;n++){ if(n===ca) return [n,"⚡ 번개 모드"]; if(n%6===0) return [n,"💚 하트 +1"]; if(n%3===0) return [n,"🛡️ 방어막"]; }
+  return [c+3,"🛡️ 방어막"];
+}
+function comboMile(){
+  if(!state.stage||state.retry) return;
+  const c=state.combo; if(c<2) return; const tags=[];
+  if(c%3===0&&(state.guard||0)<2){ state.guard=(state.guard||0)+1; tags.push("🛡️ 방어막"); Gfx.cast("guard"); }
+  if(c%6===0&&state.hearts<state.maxH){ state.hearts++; tags.push("💚 하트 +1"); Gfx.heal(1); rtRefreshHearts(); }
+  if(c===((state.hs&&state.hs.critAt)||5)) tags.push("⚡ 번개 모드!");
+  Gfx.say(c+" COMBO","dmg");
+  if(tags.length) setTimeout(()=>fx("skill","🔥 "+c+"연속! "+tags.join(" · ")),450);
   skUpdate();
 }
 function skUpdate(){
-  Gfx.guardN=state.guard||0; Gfx.atkN=state.atkBuff||0;
+  Gfx.guardN=state.guard||0; Gfx.atkN=0;
   const bar=document.getElementById("skbar"); if(!bar) return;
-  const hunt=!!(state.stage&&state.stage.hunt), sp=state.sp||0;
+  const hunt=!!(state.stage&&state.stage.hunt), sp=state.sp||0, c=state.combo||0;
   bar.querySelectorAll(".pip").forEach((e,i)=>e.classList.toggle("on",i<sp));
-  bar.querySelector(".spn").textContent=sp+"/"+SPMAX;
+  const cb=bar.querySelector(".cmb");
+  if(cb){ const nm=nextMile(c), ca=(state.hs&&state.hs.critAt)||5, bolt=c>=ca;
+    cb.innerHTML=`<b class="${c>=2?'hot':''}">🔥 ${c}연속</b><span>${bolt?"⚡ 번개 모드 중!":`${nm[0]}연속이면 ${nm[1]}`}</span>${(state.guard||0)?`<em>🛡️×${state.guard}</em>`:""}`; }
   SKILL_DEF.forEach(d=>{
     const b=bar.querySelector("#sk_"+d.id); if(!b) return;
     b.style.display=(hunt&&(d.boss||d.id==="dodge"))?"none":"";
-    let dis=sp<d.cost||state.over||state.answered&&false;
-    if(d.id==="heal"&&state.hearts>=state.maxH) dis=true;
-    if(d.id==="guard"&&(state.guard||0)>=2) dis=true;
-    if(d.id==="atk"&&(state.atkBuff||0)>0) dis=true;
+    let dis=sp<d.cost||state.over;
     if(d.id==="ult"&&(state.bossHp<=1||state.bossDown)) dis=true;
     b.disabled=!!dis; b.classList.toggle("ready",!dis&&d.cost>0);
-    const badge=b.querySelector("i"); if(badge) badge.textContent=d.id==="guard"&&state.guard?("×"+state.guard):d.id==="atk"&&state.atkBuff?("×"+state.atkBuff):"";
   });
 }
 function skUse(id){
   if(!state.stage||state.retry||state.over) return;
-  const d=SKILL_DEF.find(x=>x.id===id); if(!d) return;
+  { const tp=document.getElementById("rtTip"); if(tp) tp.remove(); }
   if(id==="dodge"){ if(Gfx.dodge()){ const b=document.getElementById("sk_dodge"); if(b){ b.classList.remove("cd"); void b.offsetWidth; b.classList.add("cd"); } beep(true); } return; }
-  if((state.sp||0)<d.cost) return;
-  if(id==="guard"){ if((state.guard||0)>=2) return; state.guard=(state.guard||0)+1; Gfx.cast("guard"); fx("skill","🛡️ 방어막! 다음 공격을 막아요"); }
-  else if(id==="atk"){ if(state.atkBuff>0) return; state.atkBuff=3; Gfx.cast("atk"); fx("skill","⚔️ 공격 강화! 다음 3번 정답 ×1.5"); }
-  else if(id==="heal"){ if(state.hearts>=state.maxH) return; const n=Math.min(2,state.maxH-state.hearts); state.hearts+=n; Gfx.heal(n); fx("skill","💚 힐링! 하트 +"+n); rtRefreshHearts(); }
-  else if(id==="ult"){ if(state.bossHp<=1||state.bossDown||state.stage.hunt) return;
-    const dm=Math.min(Math.max(30,Math.round(state.bossMax*.2)),state.bossHp-1); Gfx.ultimate("천둥 일격!"); fx("skill","🌟 필살기! "+dm+" 피해"); hitBoss("bolt",dm,true); }
-  state.sp-=d.cost; beep(true); skUpdate();
+  if(id==="ult"){ if((state.sp||0)<SPMAX||state.bossHp<=1||state.bossDown||state.stage.hunt) return;
+    const dm=Math.min(Math.max(30,Math.round(state.bossMax*.22)),state.bossHp-1); Gfx.ultimate("천둥 일격!"); fx("skill","✨ 필살기! "+dm+" 피해"); hitBoss("bolt",dm,true);
+    state.sp=0; beep(true); skUpdate(); }
 }
 function rtPlace(){
   const bar=document.getElementById("skbar"), pn=document.querySelector(".qpanel"); if(!bar) return;
@@ -4155,19 +4182,26 @@ function rtMount(){
   let bar=document.getElementById("skbar");
   if(!bar){
     bar=document.createElement("div"); bar.id="skbar"; bar.className="skbar";
-    bar.innerHTML=`<div class="spm"><span>⚡ 기력</span><span class="pips">${Array.from({length:SPMAX},()=>'<u class="pip"></u>').join("")}</span><span class="spn">0/${SPMAX}</span></div>
-      <div class="skrow">${SKILL_DEF.map(d=>`<button type="button" class="sk" id="sk_${d.id}" aria-label="${d.name}"><em>${d.em}</em><b>${d.name}</b><small>${d.cost?("⚡"+d.cost):"무료"}</small><i></i></button>`).join("")}</div>`;
+    bar.innerHTML=`<div class="spm"><span class="cmb"></span><span class="gauge"><span class="gl">✨</span><span class="pips">${Array.from({length:SPMAX},()=>'<u class="pip"></u>').join("")}</span></span></div>
+      <div class="skrow">${SKILL_DEF.map(d=>`<button type="button" class="sk" id="sk_${d.id}" aria-label="${d.name}"><em>${d.em}</em><b>${d.name}</b><small>${d.cost?"게이지 가득":"노란 링일 때!"}</small></button>`).join("")}</div>`;
     document.body.appendChild(bar);
     bar.addEventListener("pointerdown",e=>{ const b=e.target.closest(".sk"); if(!b||b.disabled) return; e.preventDefault(); skUse(b.id.slice(3)); });
     if(window.ResizeObserver){ const pn=document.querySelector(".qpanel"); if(pn) new ResizeObserver(rtPlace).observe(pn); }
     window.addEventListener("resize",rtPlace);
     const sc=document.getElementById("scene"); if(sc) sc.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) return; if(Gfx.busy()) skUse("dodge"); });
   }
-  rtPlace(); setTimeout(rtPlace,120); skUpdate();
+  rtPlace(); setTimeout(rtPlace,120); skUpdate(); if(!hunt) setTimeout(rtTip,1200);
   RT.grace=Date.now()+(state.i===0?5200:2800);
   if(!hunt && !RT.tm) rtArm(true);
 }
-function rtRemoveBar(){ const b=document.getElementById("skbar"); if(b) b.remove(); const v=document.getElementById("rtvig"); if(v) v.remove(); rtReset(); }
+function rtTip(){
+  if(store.get("vt_rt_tip")==="1"||document.getElementById("rtTip")) return;
+  store.set("vt_rt_tip","1");
+  const d=document.createElement("div"); d.id="rtTip"; d.className="rtTip";
+  d.innerHTML='<b>싸우는 법</b><span>🏃 보스 발밑에 <u>노란 링</u>이 뜨면 회피 버튼!</span><span>🔥 연속으로 맞히면 🛡️방어막 · ⚡번개 · 💚회복이 <u>자동</u>으로 터져요</span><span>✨ 게이지가 가득 차면 필살기</span><button type="button">알겠어요</button>';
+  d.querySelector("button").onclick=()=>d.remove(); document.body.appendChild(d); setTimeout(()=>d.remove(),9000);
+}
+function rtRemoveBar(){ const t=document.getElementById("rtTip"); if(t) t.remove(); const b=document.getElementById("skbar"); if(b) b.remove(); const v=document.getElementById("rtvig"); if(v) v.remove(); rtReset(); }
 document.addEventListener("keydown",e=>{
   if(!state.stage||state.retry||!document.getElementById("skbar")||state.over) return;
   const typing=document.activeElement&&document.activeElement.id==="ti";
@@ -4175,7 +4209,7 @@ document.addEventListener("keydown",e=>{
   if(typing||e.ctrlKey||e.metaKey||e.altKey) return;
   const k=e.key.toLowerCase();
   if(k===" "||k==="d"){ e.preventDefault(); skUse("dodge"); }
-  else if(k==="q") skUse("guard"); else if(k==="w") skUse("atk"); else if(k==="e") skUse("heal"); else if(k==="r") skUse("ult");
+  else if(k==="r"||k==="f") skUse("ult");
 });
 const HIT_DELAY=1300;
 function flushHit(){ if(state.pendingHit) state.pendingHit.fn(); }
@@ -4236,6 +4270,7 @@ function grade(ok, mine){
     if(book.delete(w.id)) { saveWrongBook(book); fb.innerHTML+=` <small>· 오답노트에서 졸업 🎓</small>`; }
   } else {
     if(state.combo>=3) floatText("콤보 끊김 💥",true);
+    state.prevCombo=state.combo;
     state.combo = (state.stage && !state.retry && state.hs.owl) ? Math.floor(state.combo/2) : 0; beep(false); battle(false);
     if(!state.stage || state.retry){ app.classList.remove("shake"); void app.offsetWidth; app.classList.add("shake"); }
     state.wrong.push({w, mine});
