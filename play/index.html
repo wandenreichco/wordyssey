@@ -1141,6 +1141,19 @@ body.tk.tk-def .skbar .atks{display:none}
   .shopBtn.av2{background:linear-gradient(180deg,#5b2530,#3a0f17 55%,#26070c);color:#ffe2a6;box-shadow:0 4px 0 #140305,0 0 0 1px rgba(217,164,65,.6),inset 0 1px 0 rgba(255,220,170,.3)}
   .shopBtn.av2:active{box-shadow:0 1px 0 #140305}
   body.w2[data-ui=sheet] .wrap{background:linear-gradient(180deg,#5b1420,#250709);border-color:#d9a441}
+
+/* v56 첫 이야기 */
+body.prOn{overflow:hidden}
+#ending.pro{background:#07040d;z-index:95}
+#ending .pr-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ending .en-b.nar{background:rgba(16,8,22,.86);border-color:#c99a3f;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#ending .en-b.nar p{color:#fff3da;font-size:1.16rem}#ending .en-b.nar small{display:none}#ending .en-b.nar::before,#ending .en-b.nar::after{display:none}#ending .en-b.nar>i{color:#f3c65b}
+#ending .pr-tap{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:3;min-height:52px;padding:0 24px;border-radius:26px;border:2px solid #f3c65b;background:rgba(16,8,22,.88);color:#ffe9b8;font-weight:800;font-size:1.12rem;font-family:inherit;white-space:nowrap;cursor:pointer}
+#ending .pr-end{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;width:min(92vw,560px);animation:enFade .8s both;cursor:default}
+#ending .pr-end small{color:#ffe0a0;font-weight:800;font-size:1.1rem}#ending .pr-end b{color:#fff;font-size:clamp(2.5rem,11vw,4.4rem);font-weight:900;line-height:1.1;text-shadow:0 4px 0 #7a111d,0 0 34px rgba(255,190,110,.65)}
+#ending .pr-end .go{margin-top:12px;min-height:56px;padding:0 34px;border:0;border-radius:17px;background:linear-gradient(#e0385a,#a3142f);color:#fff;box-shadow:0 5px 0 #6d0a1d;font-weight:900;font-size:1.25rem;font-family:inherit;cursor:pointer}
+.proB{border:0;background:none;padding:10px 4px;color:#f3c65b;font-weight:700;font-size:.95rem;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-height:520px){#ending .pr-end{top:34%;gap:3px}#ending .pr-tap{top:12%}}
 </style>
 </head>
 <body>
@@ -2627,6 +2640,41 @@ SCENES.SB02=(()=>{
   return {back,front,shot,init,ev,rise:true};
 })();
 
+/* 길잡이 요정. (x,y)=몸 가운데. o={lie:쓰러짐 0~1, mood:"calm"|"joy"|"sad"|"sleep", look:-1~1, dim:빛 0~1} */
+function drawFairy(c,x,y,s,t,o){
+  o=o||{}; const lie=o.lie||0, mood=o.mood||"calm", dim=o.dim==null?1:o.dim, L=o.look==null?1:o.look, bl=mood==="sleep"||(t*1000|0)%3700<130;
+  c.save(); c.translate(x,y); c.scale(s,s);
+  c.save(); c.globalCompositeOperation="lighter"; const R=52+Math.sin(t*2.4)*4, g=c.createRadialGradient(0,0,2,0,0,R); g.addColorStop(0,`rgba(255,226,170,${.55*dim})`); g.addColorStop(.45,`rgba(255,170,190,${.2*dim})`); g.addColorStop(1,"rgba(255,170,190,0)"); c.fillStyle=g; c.beginPath(); c.arc(0,0,R,0,7); c.fill(); c.restore();
+  c.rotate(-lie*1.32+(1-lie)*Math.sin(t*1.7)*.05); c.lineJoin=c.lineCap="round";
+  /* 날개: 왼쪽 아래 하나가 찢어져 있다 */
+  const f=lie>.5?.25+Math.sin(t*1.5)*.04:.75+Math.sin(t*(mood==="joy"?26:17))*.25;
+  for(const d of [-1,1]) for(const u of [1,0]){ c.save(); c.translate(d*3,u?-1:4); c.rotate(d*(u?-.5:.42)); c.scale(d*(.45+.55*f),1); const w=u?25:17, h=u?13:9, wg=c.createLinearGradient(0,0,w,0); wg.addColorStop(0,"rgba(255,255,255,.95)"); wg.addColorStop(1,"rgba(255,176,200,.55)"); c.fillStyle=wg; c.strokeStyle="rgba(150,60,96,.75)"; c.lineWidth=1.1; c.beginPath(); c.moveTo(0,0); c.bezierCurveTo(w*.3,-h*1.3,w*1.1,-h,w,-h*.1);
+    if(d<0&&!u){ c.lineTo(w*.72,h*.02); c.lineTo(w*.8,h*.36); c.lineTo(w*.52,h*.24); } c.bezierCurveTo(w*.7,h*.8,w*.2,h*.6,0,0); c.fill(); c.stroke(); c.beginPath(); c.moveTo(2,0); c.quadraticCurveTo(w*.5,-h*.5,w*.82,-h*.35); c.lineWidth=.7; c.stroke(); c.restore(); }
+  c.strokeStyle="#4a2030"; c.lineWidth=1.5;
+  /* 다리 */
+  const k=Math.sin(t*2.2)*1.4; c.strokeStyle="#4a2030"; c.lineWidth=4.2; c.beginPath(); c.moveTo(-2,11); c.lineTo(-3+k*.4,18); c.moveTo(2.4,11); c.lineTo(3.4-k*.4,17.4); c.stroke(); c.strokeStyle="#ffe3d3"; c.lineWidth=2.4; c.beginPath(); c.moveTo(-2,11); c.lineTo(-3+k*.4,18); c.moveTo(2.4,11); c.lineTo(3.4-k*.4,17.4); c.stroke();
+  /* 꽃잎 치마 */
+  c.strokeStyle="#4a2030"; c.lineWidth=1.4; for(const [q,col] of [[-1,"#d8405f"],[1,"#d8405f"],[0,"#f0647f"]]){ c.fillStyle=col; c.beginPath(); c.moveTo(-3.5,1); c.quadraticCurveTo(q*8-5,8,q*6.2,14.5); c.quadraticCurveTo(q*8+5,8,3.5,1); c.closePath(); c.fill(); c.stroke(); }
+  c.fillStyle="#fff4e4"; c.beginPath(); c.ellipse(0,1,4.4,5,0,0,7); c.fill(); c.stroke(); c.fillStyle="#f3bf45"; c.beginPath(); c.arc(0,-1.6,1.5,0,7); c.fill();
+  /* 팔 */
+  const up=mood==="joy"?-7:mood==="sad"?-1:4; for(const d of [-1,1]){ const ax=d*8.5, ay=up+Math.sin(t*3+d)*1; c.strokeStyle="#4a2030"; c.lineWidth=4; c.beginPath(); c.moveTo(d*3.6,-1); c.lineTo(mood==="sad"?d*3:ax,ay); c.stroke(); c.strokeStyle="#ffe3d3"; c.lineWidth=2.2; c.beginPath(); c.moveTo(d*3.6,-1); c.lineTo(mood==="sad"?d*3:ax,ay); c.stroke(); }
+  /* 머리 */
+  c.strokeStyle="#4a2030"; c.lineWidth=1.5; c.fillStyle="#d9d3ee"; c.beginPath(); c.moveTo(-12,-12); c.quadraticCurveTo(-17,0,-11,4+Math.sin(t*2)*1); c.quadraticCurveTo(-7,0,-7,-6); c.lineTo(7,-6); c.quadraticCurveTo(7,0,11,4-Math.sin(t*2)*1); c.quadraticCurveTo(17,0,12,-12); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle="#ffe9da"; for(const d of [-1,1]){ c.beginPath(); c.moveTo(d*9,-14); c.lineTo(d*18,-17); c.lineTo(d*9.5,-9); c.closePath(); c.fill(); c.stroke(); }
+  c.beginPath(); c.ellipse(0,-13,11,10,0,0,7); c.fill(); c.stroke();
+  c.fillStyle="#efeafb"; c.beginPath(); c.moveTo(-11.6,-12); c.bezierCurveTo(-14,-28,14,-28,11.6,-12); c.quadraticCurveTo(9,-18,5,-19); c.quadraticCurveTo(3,-15,-1,-16); c.quadraticCurveTo(-3,-19,-5,-18.6); c.quadraticCurveTo(-9,-17,-11.6,-12); c.closePath(); c.fill(); c.stroke();
+  c.lineWidth=1.3; for(const d of [-1,1]){ c.beginPath(); c.moveTo(d*2,-23); c.quadraticCurveTo(d*5,-32,d*9,-30+Math.sin(t*3+d)*1.2); c.stroke(); c.fillStyle="#ffd76a"; c.beginPath(); c.arc(d*9,-30+Math.sin(t*3+d)*1.2,2,0,7); c.fill(); c.stroke(); }
+  c.fillStyle="#f0647f"; c.beginPath(); c.moveTo(7,-21); c.lineTo(13,-25); c.lineTo(12,-19); c.closePath(); c.moveTo(7,-21); c.lineTo(9,-14.6); c.lineTo(3,-17.6); c.closePath(); c.fill(); c.stroke();
+  /* 얼굴 */
+  if(bl||mood==="joy"){ c.strokeStyle="#5a2236"; c.lineWidth=1.5; for(const d of [-1,1]){ c.beginPath(); mood==="joy"&&!bl?c.arc(d*4.4+L*.8,-10.6,2.3,3.5,5.9):c.arc(d*4.4+L*.8,-12.6,2.3,.4,2.74); c.stroke(); } }
+  else for(const d of [-1,1]){ const ex=d*4.4+L*.8; c.fillStyle="#7a2f52"; c.beginPath(); c.ellipse(ex,-11.6,2.3,3.1,0,0,7); c.fill(); c.fillStyle="#fff"; c.beginPath(); c.arc(ex-.7,-12.8,.95,0,7); c.arc(ex+.7,-10.2,.5,0,7); c.fill(); }
+  c.fillStyle="rgba(255,120,130,.5)"; for(const d of [-1,1]){ c.beginPath(); c.ellipse(d*7.4,-8.2,1.9,1.1,0,0,7); c.fill(); }
+  c.strokeStyle="#8a3048"; c.lineWidth=1.1; c.beginPath(); if(mood==="joy"){ c.fillStyle="#b5384f"; c.arc(L*.8,-7.8,2,0,3.14); c.fill(); } else if(mood==="sad") c.arc(L*.8,-5.6,1.6,3.6,5.8); else c.arc(L*.8,-8,1.6,.5,2.6); c.stroke();
+  c.restore();
+}
+/* 이름은 주인공이 지어 준다. 아직 없으면 "요정" */
+const FAIRY_NAMES=[["Hope","희망","호프"],["Echo","메아리","에코"],["Dawn","새벽","던"]];
+
 /* ===== 3번 스테이지: 끝나지 않는 축제 ===== */
 SCENES.SB03=(()=>{
   const {mix,sheet,rr,ease,star,heart,put}=Kit, COL=["#ff5a7a","#ffd23f","#5ad1ff","#b98aff","#7dffa0","#ff9a3a"];
@@ -3799,6 +3847,10 @@ const Gfx = (()=>{
   }
   /* ---------- 루프 ---------- */
   /* 한 프레임에서 오류가 나도 전투 화면이 멈추지 않게 */
+  /* 길잡이 요정이 용사 뒤에서 함께 난다. 이기면 기뻐하고, 다치면 걱정한다 */
+  const pal={x:0,y:0};
+  function drawPal(t){ if(!hero||Gfx.previewMode) return; const k=hero.state==="win"?"joy":hero.state==="hurt"||hero.state==="down"?"sad":"calm", tx=Math.max(15,hero.base-W*(W<330?.13:.055)), ty=hero.y-(W<330?116:98)+Math.sin(t*2.1)*4; if(!pal.x||Math.abs(pal.x-tx)>80){ pal.x=tx; pal.y=ty; } pal.x+=(tx-pal.x)*.08; pal.y+=(ty-pal.y)*.1;
+    drawFairy(cx,pal.x,pal.y,.62,t,{mood:k,dim:.75,look:1}); if(rnd()<.06) parts.push({x:pal.x+(rnd()-.5)*10,y:pal.y+10,vx:(rnd()-.5)*8,vy:14,life:.9,max:.9,col:"#ffe0a8",size:1.2,g:0}); }
   function loop(now){ try{ frame(now); }catch(e){ console.warn("frame",e&&e.message); try{ resize(); }catch(_){} if(!raf&&cv&&cv.isConnected) raf=requestAnimationFrame(loop); } }
   function frame(now){
     raf=0; if(!cv||!cv.isConnected){ return; }
@@ -3818,7 +3870,7 @@ const Gfx = (()=>{
     cx.save();
     if(zoom>.001){ const z=1+zoom; cx.translate(W/2,H*.62); cx.scale(z,z); cx.translate(-W/2,-H*.62); zoom*=Math.pow(.0016,dt); }
     if(shake>0){ shake-=dt; cx.translate((rnd()-.5)*10,(rnd()-.5)*8); }
-    drawBG(t); if(Gfx.previewMode) drawDummy(t); if(!Gfx.previewMode){ if(!Gfx.hunt){ drawP2Back(t); if(Gfx.ending) drawFreed(t); else drawBossJ(t); } if(Gfx.p3){ drawP3(t); [...minions].sort((a,b)=>b.slot-a.slot).forEach(m=>drawMinion(m,t)); } else for(const m of minions) drawMinion(m,t); } minions=minions.filter(m=>!m.dead||t-m.deadT<(m.pupil?1.2:.6)); drawHero(t); drawGuardAura(t); drawCharge(t); drawThreats(t); drawAtmos(t); drawHitFX(t);
+    drawBG(t); if(Gfx.previewMode) drawDummy(t); if(!Gfx.previewMode){ if(!Gfx.hunt){ drawP2Back(t); if(Gfx.ending) drawFreed(t); else drawBossJ(t); } if(Gfx.p3){ drawP3(t); [...minions].sort((a,b)=>b.slot-a.slot).forEach(m=>drawMinion(m,t)); } else for(const m of minions) drawMinion(m,t); } minions=minions.filter(m=>!m.dead||t-m.deadT<(m.pupil?1.2:.6)); drawPal(t); drawHero(t); drawGuardAura(t); drawCharge(t); drawThreats(t); drawAtmos(t); drawHitFX(t);
     // 번개
     bolts=bolts.filter(b=>t<b.end); for(const b of bolts){ cx.strokeStyle="#fff"; cx.shadowColor="#9ad1ff"; cx.shadowBlur=20; cx.lineWidth=4*(b.end-t)/.35+1; cx.beginPath(); b.pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])); cx.stroke(); cx.shadowBlur=0; }
     // 입자
@@ -4649,15 +4701,15 @@ function openTalk(cls,name){
   const b=o.querySelector(".en-b"), nm=b.querySelector("small"), tx=b.querySelector("p"), ko=b.querySelector(".en-ko"), op=o.querySelector(".en-o");
   let who="boss", full="", n=0, tm=null, auto=null, busy=0, done=null, picks=null;
   const T={el:o,skipped:false,closed:false,card:false};
-  function place(){ const a=Gfx.anchor(); if(!a||b.hidden) return; const vw=innerWidth, vh=innerHeight, port=vh>vw, m=port?12:22, asks=!op.hidden, short=!port&&vh<521;
-    let w=Math.min(vw-2*m,port?460:540), ax=who==="me"?a.hx:a.bx, ay=who==="me"?a.hy:a.by, x, bot=vh-ay+22;
+  function place(){ const a=(T.anchor||Gfx.anchor)(); if(!a||(b.hidden&&op.hidden)) return; if(who==="nar"&&!op.hidden) b.hidden=true; if(who==="nar"&&op.hidden){ const w=Math.min(innerWidth-32,640); b.style.width=w+"px"; b.style.left=(innerWidth-w)/2+"px"; b.style.bottom=Math.max(20,innerHeight*(innerHeight>innerWidth?.09:.06))+"px"; return; } const vw=innerWidth, vh=innerHeight, port=vh>vw, m=port?12:22, asks=!op.hidden, short=!port&&vh<521;
+    let w=Math.min(vw-2*m,port?460:540,T.maxW||9999), ax=who==="me"?a.hx:a.bx, ay=who==="me"?a.hy:a.by, x, bot=vh-ay+22;
     if(asks){ const ow=Math.min(port?vw-2*m:short?vw*.44:400,vw-2*m); op.style.width=ow+"px"; const ox=port?m:Math.max(m,Math.min(vw*.5-ow,a.hx-ow*.36)), ot=Math.max(short?12:64,a.hy-16-op.offsetHeight); op.style.left=ox+"px"; op.style.top=ot+"px"; op.style.setProperty("--tx",Math.max(24,Math.min(ow-40,a.hx-ox-8))+"px");
       if(port) bot=Math.max(bot,vh-ot+18); else { w=Math.min(w,vw-m-(ox+ow+18)); } x=port?m:Math.max(ox+ow+18,Math.min(vw-m-w,ax-w*.64)); }
     else x=Math.max(m,Math.min(vw-m-w,ax-w*(who==="me"?.3:.64)));
     b.style.width=w+"px"; b.style.left=x+"px"; b.style.bottom=Math.min(vh-b.offsetHeight-(short?10:64),bot)+"px"; b.style.setProperty("--tx",Math.max(26,Math.min(w-40,ax-x-8))+"px"); }
   const settle=v=>{ const d=done; done=null; clearTimeout(auto); if(d) d(v); };
   const finish=()=>{ n=full.length; clearInterval(tm); if(who==="me"&&T.html) tx.innerHTML=T.html; else tx.textContent=full; ko.style.opacity=1; b.classList.add("full"); };
-  T.say=(w,t,opt={})=>new Promise(r=>{ if(T.skipped||T.closed) return r(); done=r; who=w; op.hidden=true; picks=null; T.html=opt.html||""; full=t; n=0; b.hidden=false; b.classList.toggle("me",w==="me"); b.classList.remove("full"); nm.textContent=w==="me"?(avatarOf().name||"나"):name; ko.textContent=opt.sub||""; ko.style.opacity=0;
+  T.say=(w,t,opt={})=>new Promise(r=>{ if(T.skipped||T.closed) return r(); done=r; who=w; op.hidden=true; picks=null; T.html=opt.html||""; full=t; n=0; b.hidden=false; b.classList.toggle("me",w==="me"); b.classList.toggle("nar",w==="nar"); b.classList.remove("full"); nm.textContent=w==="me"?(avatarOf().name||"나"):name; ko.textContent=opt.sub||""; ko.style.opacity=0;
     tx.textContent=full; b.style.minHeight=""; place(); b.style.minHeight=b.offsetHeight+"px"; tx.textContent=""; place(); b.style.setProperty("animation","none","important"); void b.offsetWidth; b.style.removeProperty("animation");
     busy=performance.now()+(opt.hold||180); clearInterval(tm); const t0=performance.now(), sp=w==="me"?22:32; tm=setInterval(()=>{ n=Math.floor((performance.now()-t0)/sp); tx.textContent=full.slice(0,n); if(n>=full.length){ finish(); if(opt.auto) auto=setTimeout(()=>settle(),opt.auto); } },sp); });
   T.ask=L=>new Promise(r=>{ if(T.skipped||T.closed) return r(null); done=r; picks=L; busy=performance.now()+220; op.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" class="${l.cls||""}"><b>${i+1}</b><span>${TALK_LANG==="en"?enHtml(l.en):esc(l.ko)}<small>${TALK_LANG==="en"?esc(l.ko):enHtml(l.en)}</small></span></button>`).join(""); op.hidden=false; b.classList.remove("full"); place(); }).then(async i=>{ op.hidden=true; if(i==null) return null; const l=L[i], en=TALK_LANG==="en"; await T.say("me",en?enTxt(l.en):l.ko,{html:en?enHtml(l.en):"",sub:en?l.ko:"",auto:750}); return i; });
@@ -4665,7 +4717,7 @@ function openTalk(cls,name){
   T.hub=async(qs,key)=>{ const left=qs.slice(); for(;;){ const L=[...left,...key]; const i=await T.ask(L); if(i==null) return null; const l=L[i]; if(i>=left.length) return l; left.splice(i,1); await T.say("boss",l.a); } };
   T.skip=()=>{ if(T.skipped||T.card) return; T.skipped=true; clearInterval(tm); op.hidden=true; settle(null); };
   T.close=()=>{ if(T.closed) return; T.closed=true; clearInterval(tm); clearTimeout(auto); window.removeEventListener("resize",place); document.removeEventListener("keydown",key,true); o.remove(); settle(null); };
-  T.wait=ms=>new Promise(r=>setTimeout(r,T.skipped?0:ms));
+  T.wait=ms=>new Promise(r=>setTimeout(r,T.skipped?0:ms)); T.name=n=>{ name=n; };
   const pick=i=>{ if(performance.now()<busy||!picks||!picks[i]) return; picks=null; beep(true); settle(i); };
   const go=()=>{ if(T.card||picks||!done||performance.now()<busy) return; if(n<full.length){ finish(); busy=performance.now()+120; if(who==="me") auto=setTimeout(()=>settle(),500); } else settle(); };
   const key=e=>{ if(!o.isConnected){ T.close(); return; } if(e.ctrlKey||e.metaKey||e.altKey||e.key==="Tab") return; e.stopPropagation(); if(e.repeat){ e.preventDefault(); return; } if(T.onKey&&T.onKey(e)) return;
@@ -4761,10 +4813,114 @@ async function storyRun(){
 }
 function storyMenu(){
   const old=document.getElementById("storyMenu"); if(old){ old.remove(); return; }
-  const o=document.createElement("div"); o.id="storyMenu"; o.innerHTML=`<div class="sm-c"><h3>🎬 스토리 보기</h3><p>문제 없이 이야기만 이어서 봐요. 기록과 보상에는 영향이 없어요.</p><div class="sm-l">${STAGES.map((s,i)=>`<button type="button" data-i="${i}"><b>${i+1}</b><span>${esc(s.name)}<small>${esc(s.field||s.label||"")} · ${esc(dungeonName(s))}</small></span><em>▶</em></button>`).join("")}</div><button type="button" class="sm-x">닫기</button></div>`;
-  o.addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(b){ const st=STAGES[+b.dataset.i]; if(CUR!=="__admin") adminPlay(); startStory(st); } else if(e.target===o||e.target.closest(".sm-x")) o.remove(); });
+  const o=document.createElement("div"); o.id="storyMenu"; o.innerHTML=`<div class="sm-c"><h3>🎬 스토리 보기</h3><p>문제 없이 이야기만 이어서 봐요. 기록과 보상에는 영향이 없어요.</p><div class="sm-l"><button type="button" data-i="pro"><b>✨</b><span>첫 이야기<small>안개 속에 쓰러진 요정과의 만남</small></span><em>▶</em></button>${STAGES.map((s,i)=>`<button type="button" data-i="${i}"><b>${i+1}</b><span>${esc(s.name)}<small>${esc(s.field||s.label||"")} · ${esc(dungeonName(s))}</small></span><em>▶</em></button>`).join("")}</div><button type="button" class="sm-x">닫기</button></div>`;
+  o.addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(b&&b.dataset.i==="pro"){ o.remove(); Prologue.play(()=>{ if(CUR==="__admin"&&document.getElementById("tmap")) renderMap(); },{replay:true}); } else if(b){ const st=STAGES[+b.dataset.i]; if(CUR!=="__admin") adminPlay(); startStory(st); } else if(e.target===o||e.target.closest(".sm-x")) o.remove(); });
   document.body.appendChild(o);
 }
+/* ===== 첫 이야기: 안개 속에 쓰러진 요정을 구하고, 왜 떠나는지 알게 된다 =====
+   처음 한 번 저절로 나오고, 지도와 관리자 메뉴에서 다시 볼 수 있다. 최종보스의 비밀은 여기서 드러내지 않는다 */
+const fairyName=()=>store.get("vt_fairy")||"요정";
+const Prologue=(()=>{
+  let on=false;
+  const PEOPLE=["elf","dragon","angel","demon"], GLY=["ᚠᛟ","⟁⟒","ϟЖ","𐤀𐤔"];
+  /* 네 종족의 그림자. 발이 (0,0) */
+  function folk(c,k,t,sad){
+    c.save(); c.lineJoin="round"; const b=Math.sin(t*1.6+k.length)*1; c.translate(0,0);
+    if(k==="angel"||k==="demon"){ for(const d of [-1,1]){ c.beginPath(); c.moveTo(d*4,-44); if(k==="angel"){ c.bezierCurveTo(d*22,-74+b*2,d*40,-58,d*34,-30); c.quadraticCurveTo(d*24,-22,d*16,-26); c.quadraticCurveTo(d*10,-26,d*4,-30); } else { c.lineTo(d*30,-66+b*2); c.lineTo(d*34,-42); c.lineTo(d*24,-46); c.lineTo(d*18,-32); c.lineTo(d*4,-34); } c.closePath(); c.fill(); } }
+    if(k==="dragon"){ c.beginPath(); c.moveTo(6,-14); c.quadraticCurveTo(34,-4,38,-24+b*2); c.lineTo(42,-32+b*2); c.lineTo(32,-28); c.quadraticCurveTo(26,-14,6,-24); c.fill(); }
+    c.beginPath(); c.moveTo(-13,0); c.quadraticCurveTo(-10,-40,-7,-46); c.lineTo(7,-46); c.quadraticCurveTo(10,-40,13,0); c.closePath(); c.fill();
+    c.translate(0,-55+(sad?3:0)+b*.5); c.rotate(sad?.18:0); c.beginPath(); c.arc(0,0,10.5,0,7); c.fill();
+    if(k==="elf"){ for(const d of [-1,1]){ c.beginPath(); c.moveTo(d*8,-4); c.lineTo(d*22,-9); c.lineTo(d*9,3); c.fill(); } c.beginPath(); c.moveTo(-10,-4); c.quadraticCurveTo(-15,16,-9,24); c.lineTo(-3,8); c.fill(); }
+    if(k==="dragon"){ for(const d of [-1,1]){ c.beginPath(); c.moveTo(d*4,-8); c.quadraticCurveTo(d*14,-14,d*15,-25); c.quadraticCurveTo(d*7,-20,d*0,-9); c.fill(); } c.beginPath(); c.moveTo(-8,-3); c.lineTo(-17,4); c.lineTo(-5,8); c.fill(); }
+    if(k==="demon") for(const d of [-1,1]){ c.beginPath(); c.moveTo(d*4,-8); c.quadraticCurveTo(d*17,-9,d*12,-22); c.quadraticCurveTo(d*9,-15,d*1,-10); c.fill(); }
+    if(k==="angel"){ c.lineWidth=2.4; c.strokeStyle=sad?"#6f6680":"#ffe08a"; c.beginPath(); c.ellipse(0,-17,9,3,0,0,7); c.stroke(); }
+    c.restore();
+  }
+  const cloud=(c,x,y,r,a,col)=>{ const g=c.createRadialGradient(x,y,r*.1,x,y,r); g.addColorStop(0,`rgba(${col},${a})`); g.addColorStop(1,`rgba(${col},0)`); c.fillStyle=g; c.fillRect(x-r,y-r,r*2,r*2); };
+  function play(done,opt){
+    if(on) return; on=true; opt=opt||{}; const av0=Gfx.avatar, wp0=Gfx.weapon;
+    document.body.classList.add("prOn"); Gfx.avatar=avatarOf(); Gfx.weapon=heroStats().weaponEm; Music.play("ending");
+    const T=openTalk("pro","?"), o=T.el, cv=document.createElement("canvas"); cv.className="pr-cv"; o.insertBefore(cv,o.firstChild); let c=null; try{ c=cv.getContext("2d"); }catch(e){}
+    const S={sc:"tale",st:0,beat:0,hx:-40,hxT:-40,fog:[1,1,1],lie:1,mood:"sleep",dim:.35,map:0,mapT:0,first:0,sparks:[],named:0}, t0=performance.now(); let raf=0, L=null, last=0, t=0;
+    const go=(sc)=>{ S.prev=S.sc; S.sc=sc; S.st=t; };
+    const layout=()=>{ const W=o.clientWidth||innerWidth, H=o.clientHeight||innerHeight, port=H>W, s=port?Math.min(1.7,Math.max(1,W/250)):Math.max(.85,Math.min(2.3,H/390)), gy=H*.8; return {W,H,port,s,gy,hx:port?W*.2:W*.3,fx:port?W*.72:W*.62}; };
+    const fairyPos=()=>{ const q=S.lie; return {x:L.fx,y:L.gy-(1-q)*92*L.s-q*13*L.s+(1-q)*Math.sin(t*2)*5*L.s,s:1.45*L.s}; };
+    T.anchor=()=>{ L=layout(); const f=fairyPos(); const ask=!o.querySelector(".en-o").hidden; T.maxW=S.mapT&&!L.port?L.W*.42:0; return {hx:L.hx,hy:ask&&L.port?f.y-46*L.s:L.gy-104*L.s,bx:f.x,by:f.y-38*L.s*(1-S.lie*.35)}; };
+    const spark=(x,y,n,col,v)=>{ for(let i=0;i<n;i++){ const a=Math.random()*6.28, q=v*(.3+Math.random()); S.sparks.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q-20,l:1,d:.7+Math.random()*.8,r:1.5+Math.random()*2.5,col}); } };
+    /* 1) 옛이야기: 네 종족이 한 말로 이야기하던 때 */
+    function tale(k){ const {W,H,port}=L, g=c.createLinearGradient(0,0,0,H), b=S.beat, q=Math.min(1,(t-S.bt)/1.6), dark=b===0?0:b===1?q:1; g.addColorStop(0,Kit.mix("#241046","#150a22",dark)); g.addColorStop(.6,Kit.mix("#8a3a6a","#5a2038",dark)); g.addColorStop(1,Kit.mix("#ffb877","#a83a3c",dark)); c.fillStyle=g; c.fillRect(0,0,W,H);
+      for(let i=0;i<60;i++){ const x=(i*137.5)%W, y=(i*83.1)%(H*.5); c.globalAlpha=(.35+.5*Math.sin(t*1.5+i))*(1-dark*.75); c.fillStyle="#fff3d8"; c.fillRect(x,y,i%7?1.6:2.6,i%7?1.6:2.6); } c.globalAlpha=1;
+      const cy=port?H*.55:H*.6, sun=Math.min(W,H)*.42; cloud(c,W/2,cy,sun*1.5,.75*(1-dark*.45),dark>.5?"226,84,84":"255,214,140");
+      c.fillStyle=Kit.mix("#5a2350","#120a18",dark); c.beginPath(); c.moveTo(0,H); c.lineTo(0,cy+H*.06); c.quadraticCurveTo(W*.5,cy-H*.05,W,cy+H*.06); c.lineTo(W,H); c.fill();
+      const s=port?W/330:Math.min(1.75,H/420), gap=port?W*.235:Math.min(190,W*.16)*Math.min(1.2,s), away=b>=2?q:b>2?1:0;
+      PEOPLE.forEach((p,i)=>{ const u=i-1.5, x=W/2+u*gap+Math.sign(u)*away*(port?6:26), y=cy+Math.abs(u)*H*.012+4; c.save(); c.translate(x,y); c.scale((u<0?1:-1)*(away>.5?-1:1)*s*1.12,s*1.12); c.fillStyle=Kit.mix("#2a0f34","#08050d",dark); folk(c,p,t,b>=1); c.restore();
+        /* 말풍선: 같은 말 → 부서진 말 */
+        const by=y-98*s+Math.sin(t*2+i)*3, br=b>=1?Math.min(1,Math.max(0,(t-S.bt-(b===1?.6+i*.18:-9))/.5)):0; c.save(); c.translate(x,by); c.globalAlpha=b>=2?.8:1; c.fillStyle=br>.5?"#3a2a44":"#fff8e4"; Kit.rr(c,-21*s,-14*s,42*s,28*s,11*s); c.fill(); c.beginPath(); c.moveTo(-5*s,12*s); c.lineTo(0,21*s); c.lineTo(6*s,12*s); c.fill(); c.textAlign="center"; c.textBaseline="middle"; c.font=`900 ${15*s}px ${Kit.FONT}`; c.fillStyle=br>.5?"#c8a6d8":"#a3142f"; c.fillText(br>.5?GLY[i]:"Hello",0,1); if(br>0&&br<1){ c.strokeStyle="#1a0c22"; c.lineWidth=3; c.beginPath(); c.moveTo(-8*s,-14*s); c.lineTo(2*s,-3*s); c.lineTo(-4*s,4*s); c.lineTo(7*s,14*s); c.stroke(); } c.restore(); });
+      if(b===0){ c.strokeStyle="rgba(255,240,190,.6)"; c.lineWidth=2; for(let r=0;r<3;r++){ const z=((t*.35+r/3)%1); c.globalAlpha=(1-z)*.6; c.beginPath(); c.ellipse(W/2,cy+8,z*W*.42,z*H*.06,0,0,7); c.stroke(); } c.globalAlpha=1; }
+      if(dark>0) for(let i=0;i<16;i++){ const z=(i*.618)%1, x=((z*W*1.4+t*(16+i%5*7))%(W*1.5))-W*.25, y=H*(1.1-dark*(.1+(i%6)*.05))+Math.sin(t*.7+i)*12; cloud(c,x,y,H*(.2+.05*(i%4)),.62*dark,"9,5,14"); } }
+    /* 2) 안개 숲 */
+    function wood(){ const {W,H,port,s,gy}=L, cl=1-(S.fog[0]+S.fog[1]+S.fog[2])/3, lit=.15+.55*cl+.3*(1-S.lie), g=c.createLinearGradient(0,0,0,gy); g.addColorStop(0,Kit.mix("#0b0916","#1b1740",lit)); g.addColorStop(1,Kit.mix("#241c38","#6a4a86",lit)); c.fillStyle=g; c.fillRect(0,0,W,H);
+      cloud(c,W*.8,H*.17,H*.3,.5,"220,214,255");
+      for(let l=0;l<3;l++){ const n=port?6:12, col=Kit.mix(["#2c2348","#1c1632","#110d20"][l],["#54407a","#33285a","#1c1636"][l],lit), par=(l+1)*4*Math.sin(t*.12); c.fillStyle=col; for(let i=-1;i<=n;i++){ const x=(i+.5*(l%2)+((i*37+l*13)%10)/22)*W/n+par, w=(9+l*7+((i*7+l)%5)*2)*s*.8, top=-10; c.beginPath(); c.moveTo(x-w,gy+8); c.quadraticCurveTo(x-w*.45,gy*.6,x-w*.5,top); c.lineTo(x+w*.5,top); c.quadraticCurveTo(x+w*.45,gy*.6,x+w*1.1,gy+8); c.fill(); c.lineWidth=w*.4; c.strokeStyle=col; c.lineCap="round"; const by=gy*(.22+((i*5+l*3+20)%7)*.045), d=i%2?1:-1; c.beginPath(); c.moveTo(x,by+w); c.quadraticCurveTo(x+d*w*1.6,by,x+d*w*3.2,by-w*1.5); c.stroke(); }
+        cloud(c,((t*(9+l*5)+l*300)%(W*1.6))-W*.3,gy*(.62+l*.13),W*.42,.17,"190,180,225"); cloud(c,W-((t*(7+l*4)+l*210)%(W*1.6))+W*.3,gy*(.76+l*.08),W*.4,.15,"190,180,225"); }
+      const gg=c.createLinearGradient(0,gy-6,0,H); gg.addColorStop(0,Kit.mix("#241d38","#3c3560",lit)); gg.addColorStop(1,"#0b0814"); c.fillStyle=gg; c.fillRect(0,gy-4,W,H); c.fillStyle=Kit.mix("#33294c","#5a4f8a",lit); for(let i=0;i<W/9;i++){ const x=i*9+((i*7)%5), h=5+(i*13)%9; c.beginPath(); c.moveTo(x-2.4,gy-3); c.quadraticCurveTo(x,gy-3-h*.6,x+Math.sin(t*1.4+i)*2.4,gy-3-h); c.quadraticCurveTo(x+1.6,gy-3-h*.5,x+2.8,gy-3); c.fill(); }
+      if(S.first>0){ cloud(c,W*.93,gy*.9,H*.4*S.first,.6*S.first,"255,190,110"); }
+      const f=fairyPos(); cloud(c,f.x,L.gy,90*s,.28*S.dim,"255,205,150"); const hs=1.12*s, run=Math.abs(S.hxT-S.hx)>1.5; Gfx.drawHeroAt(c,S.hx,gy+3,hs,run?"run":"idle",t,false);
+      drawFairy(c,f.x,f.y,f.s,t,{lie:S.lie,mood:S.mood,dim:S.dim,look:-1});
+      S.fog.forEach((a,i)=>{ if(a<=0) return; const x=f.x+[-34,30,2][i]*s, y=L.gy-[16,22,44][i]*s; for(let k=0;k<4;k++){ const q=t*.9+k*1.57+i; cloud(c,x+Math.cos(q)*11*s,y+Math.sin(q)*7*s,(34+4*Math.sin(t*2+k))*s*(.7+.3*a),.72*a,"6,3,12"); } if(S.tap){ const z=(t*1.1+i*.33)%1; c.globalAlpha=(1-z)*a; c.strokeStyle="#ffd76a"; c.lineWidth=3; c.beginPath(); c.arc(x,y,(12+z*20)*s,0,7); c.stroke(); c.globalAlpha=1; } });
+      for(let i=0;i<7;i++) cloud(c,((i*W*.21+t*(12+i*3))%(W*1.4))-W*.2,H*(.88+.03*(i%3)),W*.3,.22*(1-lit*.6),"150,140,190");
+      if(S.map>.01) vision(); }
+    /* 3) 요정이 펼쳐 보이는 로고리아 */
+    function vision(){ const {W,H,port,s}=L, k=S.map, w=Math.min(port?W*.88:H<521?W*.34:W*.42,640)*(.8+.2*k), h=w*.56, x=port?W/2:W*(H<521?.2:.28), y=port?H*.24:H*(H<521?.3:.23); c.fillStyle=`rgba(8,4,18,${.5*k})`; c.fillRect(0,0,W,H); const f=fairyPos(); Gfx.drawHeroAt(c,S.hx,L.gy+3,1.12*s,"idle",t,false); drawFairy(c,f.x,f.y,f.s,t,{mood:S.mood,dim:1,look:-1});
+      c.save(); c.globalAlpha=k; c.translate(x,y+Math.sin(t*1.3)*4); cloud(c,0,0,w*.7,.35,"255,196,120"); const M=54, R=i=>{ const a=i/M*6.2832; return [Math.cos(a)*w*.5*(.9+.07*Math.sin(a*3+1)+.045*Math.sin(a*7)+.03*Math.sin(a*13+2)),Math.sin(a)*h*.46*(.88+.08*Math.sin(a*2+.6)+.06*Math.sin(a*5+1)+.035*Math.sin(a*11))]; };
+      const land=()=>{ c.beginPath(); for(let i=0;i<M;i++){ const q=R(i); i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]); } c.closePath(); }; c.lineJoin="round";
+      c.fillStyle="#5a3346"; c.beginPath(); for(let i=0;i<=M/2;i++){ const q=R(i); i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]); } for(let i=0;i<=14;i++){ const u=i/14, q=R(M/2); c.lineTo(q[0]*(1-2*u)*.96,q[1]+Math.sin(u*3.14)*h*(.5+(i%2)*.13)+h*.05); } c.closePath(); c.fill();
+      land(); const lg=c.createLinearGradient(0,-h/2,0,h/2); lg.addColorStop(0,"#e9cf8e"); lg.addColorStop(1,"#c18a4c"); c.fillStyle=lg; c.fill(); c.lineWidth=Math.max(2,w*.007); c.strokeStyle="#fff1c4"; c.stroke();
+      c.save(); land(); c.clip(); for(const [a,b,q,l] of [[-.3,-.2,.15,"#7fa05a"],[.02,.24,.19,"#8aa862"],[.34,.12,.14,"#a8794a"],[.16,-.24,.16,"#b7a0c8"]]) cloud(c,a*w,b*h*1.2,q*w,.75,[1,3,5].map(z=>parseInt(l.substr(z,2),16)).join(",")); for(let i=0;i<9;i++){ const a=((i*.37)%1-.5)*w*.78, b=((i*.61)%1-.55)*h*.62, z=w*(.024+.008*(i%3)); if(i%2){ c.fillStyle="#8a6a86"; c.beginPath(); c.moveTo(a-z*1.3,b+z); c.lineTo(a,b-z*1.2); c.lineTo(a+z*1.3,b+z); c.fill(); c.fillStyle="#fff4e4"; c.beginPath(); c.moveTo(a-z*.45,b-z*.42); c.lineTo(a,b-z*1.2); c.lineTo(a+z*.45,b-z*.42); c.fill(); } else { c.fillStyle="#4f7a48"; for(const d of [-1,0,1]){ c.beginPath(); c.arc(a+d*z*.8,b+Math.abs(d)*z*.3,z*.62,0,7); c.fill(); } } } c.restore();
+      const N=STAGES.length>11?11:STAGES.length, dk=Math.min(1,Math.max(0,(t-S.mt-1.1)/2.2)), pt=i=>{ const u=N>1?i/(N-1):0; return [(-.35+u*.72)*w,Math.sin(u*9.4+.4)*h*.17]; }; c.setLineDash([5,6]); c.strokeStyle="rgba(110,50,30,.6)"; c.lineWidth=2; c.beginPath(); for(let i=0;i<N;i++){ const q=pt(i); i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]); } c.stroke(); c.setLineDash([]);
+      for(let i=0;i<N;i++){ const [a,b]=pt(i), off=dk*N>N-1-i, r=w*.019; if(!off) cloud(c,a,b,r*4,.8,"255,240,170"); c.fillStyle=off?"#241030":"#fff3b0"; c.strokeStyle=off?"#0d0614":"#c98a00"; c.lineWidth=2; c.beginPath(); c.arc(a,b,r,0,7); c.fill(); c.stroke(); if(off) cloud(c,a,b,r*(6.5+Math.sin(t*1.7+i)),.78,"14,6,22"); if(i===0&&S.first>0){ const z=(t*.9)%1; c.strokeStyle=`rgba(255,70,90,${(1-z)*S.first})`; c.lineWidth=3; c.beginPath(); c.arc(a,b,r*(1+z*4),0,7); c.stroke(); c.fillStyle="#ff4a62"; c.beginPath(); c.arc(a,b,r*S.first,0,7); c.fill(); } }
+      c.restore(); }
+    const draw=now=>{ if(!o.isConnected){ return; } raf=requestAnimationFrame(draw); t=(now-t0)/1000; const dt=Math.min(.05,t-last); last=t; if(!c) return; L=layout(); const d=Math.min(2,window.devicePixelRatio||1); if(cv.width!==Math.round(L.W*d)||cv.height!==Math.round(L.H*d)){ cv.width=Math.round(L.W*d); cv.height=Math.round(L.H*d); }
+      if(S.go){ S.hxT=L.hx; } const dx=S.hxT-S.hx; S.hx+=Math.sign(dx)*Math.min(Math.abs(dx),dt*(L.port?95:210)*Math.max(.5,L.s*.7)); S.lie+=((S.up?0:1)-S.lie)*Math.min(1,dt*2.2); S.map+=(S.mapT-S.map)*Math.min(1,dt*3); if(S.f1) S.first=Math.min(1,S.first+dt*.8); S.fog=S.fog.map((a,i)=>S["c"+i]?Math.max(0,a-dt*1.5):a); if(S.up&&S.dim<1) S.dim=Math.min(1,S.dim+dt*.5);
+      c.setTransform(d,0,0,d,0,0); const k=Math.min(1,(t-S.st)/.8); try{ S.sc==="tale"?tale():wood(); }catch(e){ console.warn("prologue",e.message); c.setTransform(d,0,0,d,0,0); }
+      S.sparks=S.sparks.filter(p=>(p.l-=dt/p.d)>0); c.globalCompositeOperation="lighter"; for(const p of S.sparks){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=30*dt; c.globalAlpha=p.l; c.fillStyle=p.col; c.beginPath(); c.arc(p.x,p.y,p.r,0,7); c.fill(); } c.globalCompositeOperation="source-over"; c.globalAlpha=1; if(k<1){ c.fillStyle=`rgba(6,3,12,${1-k})`; c.fillRect(0,0,L.W,L.H); } };
+    L=layout(); S.bt=0; S.mt=0; raf=requestAnimationFrame(draw);
+    const nar=(x,opt2)=>T.say("nar",x,opt2), say=(x,op2)=>T.say("boss",x,op2);
+    /* 안개 걷어 내기: 세 번 누른다 */
+    const clearFog=()=>new Promise(r=>{ if(T.skipped||T.closed) return r(); o.querySelector(".en-b").hidden=true; S.tap=true; const hint=document.createElement("button"); hint.type="button"; hint.className="pr-tap"; hint.textContent="안개를 눌러서 걷어 내요!"; o.appendChild(hint); let n=0; const hit=e=>{ if(e){ if(e.target.closest(".en-skip")) return; e.stopPropagation(); } if(n>2) return; let i=[0,1,2].find(q=>!S["c"+q]); if(e&&e.clientX&&e.target!==hint){ const f=fairyPos(); let bd=1e9; [0,1,2].forEach(q=>{ if(S["c"+q]) return; const dd=Math.hypot(e.clientX-(f.x+[-34,30,2][q]*L.s),e.clientY-(L.gy-[16,22,44][q]*L.s)); if(dd<bd){ bd=dd; i=q; } }); if(bd>110*L.s) return; }
+        S["c"+i]=1; n++; S.dim=.35+n*.15; spark(L.fx+[-34,30,2][i]*L.s,L.gy-[16,22,44][i]*L.s,22,"#ffd9a0",120); tone([[[523,659,784][n-1],0,.35],[[784,988,1175][n-1],.09,.4]],"sine",.12); vib(25); hint.textContent=n<3?`좋아요! ${3-n}번 더!`:""; if(n===3) end(); };
+      const end=()=>{ S.tap=false; T.onKey=null; o.removeEventListener("click",hit,true); hint.remove(); clearInterval(iv); r(); }, iv=setInterval(()=>{ if(T.skipped||T.closed) end(); },120);
+      T.onKey=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); hit(); return true; } return false; }; o.addEventListener("click",hit,true); });
+    const finish=()=>{ if(!on) return; on=false; cancelAnimationFrame(raf); if(CUR!=="__admin") store.set("vt_prologue","1"); T.close(); document.body.classList.remove("prOn"); Gfx.avatar=av0; Gfx.weapon=wp0; if(done) done(); };
+    (async()=>{
+      o.querySelector(".en-b").classList.add("nar");
+      await T.wait(700); await nar("먼 옛날, 로고리아의 모든 종족은 하나의 말로 이야기했어요. 그래서 다투어도 금방 화해할 수 있었죠.");
+      S.beat=1; S.bt=t; if(!T.skipped) tone([[110,0,.9],[104,.4,1]],"sawtooth",.07); await nar("그런데 어느 날, 검은 안개가 그 말을 삼켜 버렸어요.",{hold:900});
+      S.beat=2; S.bt=t; await nar("서로의 말을 알아듣지 못하게 된 종족들은 서로를 의심하기 시작했고, 이제 전쟁이 코앞까지 다가왔어요.");
+      go("wood"); S.go=true; T.el.querySelector(".en-b").hidden=true; await T.wait(L.port?1500:2100);
+      await nar("그날 밤, 낯선 숲에서 눈을 뜬 당신은 안개 속에서 작은 빛 하나를 보았어요.");
+      const a=await T.ask([{en:"Are you okay?",ko:"괜찮아?"},{en:"Hold on! I will help you.",ko:"조금만 버텨! 내가 도와줄게."}]);
+      await clearFog(); S.mood="calm"; S.up=true; if(!T.skipped){ const f=fairyPos(); spark(f.x,f.y,40,"#ffc0cf",150); tone([[659,0,.3],[784,.12,.3],[988,.24,.3],[1319,.36,.7]],"sine",.12); } await T.wait(1100);
+      await say("으음… 어? 방금 한 말, 나 알아들었어!",{hold:300}); S.mood="sad";
+      await say("안개가 퍼진 뒤로는 누구의 말도 들리지 않았는데… 네 말만은 또렷하게 들려."); S.mood="calm";
+      const key=await T.hub([{en:"Who are you?",ko:"너는 누구야?",a:"나는 요정이야. 그런데… 이름도, 어디서 왔는지도 기억나지 않아. 눈을 떠 보니 안개 속이었어."},{en:"Where am I?",ko:"여기는 어디야?",a:"여기는 로고리아야. 엘프와 용인, 천사와 악마가 다 함께 살던 땅이지. 지금은 서로 말이 통하지 않아."},{en:"Why can you understand me?",ko:"왜 내 말은 알아들어?",a:"너는 잃어버린 공용어를 타고났나 봐. 옛날에는 그런 사람을 「통역자」라고 불렀대. 이제는… 너 한 명뿐이야."}],[{cls:"key",en:"How can I go home?",ko:"집에는 어떻게 돌아가?"}]);
+      S.mapT=1; S.mt=t; S.mood="joy"; if(!T.skipped) tone([[392,0,.4],[494,.12,.4],[587,.24,.4],[784,.36,.8]],"sine",.1);
+      await say("이걸 봐! 로고리아에는 땅마다 말을 지키는 수호자가 있었어.",{hold:700}); S.mood="sad";
+      await say("그런데 안개가 수호자들까지 삼켜 버렸어. 지금은 만나는 사람마다 무서운 질문을 던지고 있대."); S.mood="calm";
+      await say("수호자의 질문에 맞게 대답하면 안개가 걷히고, 잃어버린 말이 하나씩 돌아올 거야.");
+      await say("말이 모두 돌아오면 「마지막 문장」이 완성되고, 네가 집으로 가는 문도 열린대."); S.mapT=0; S.mood="calm";
+      await say("그리고… 부탁이 하나 있어. 나한테 이름을 지어 줄래?");
+      const i=await T.ask(FAIRY_NAMES.map(n=>({en:n[0],ko:n[1]})));
+      if(i!=null){ const n=FAIRY_NAMES[i]; if(CUR!=="__admin"||!opt.replay) store.set("vt_fairy",n[2]); T.name(n[2]); S.mood="joy"; const f=fairyPos(); spark(f.x,f.y,50,"#ffe08a",170); tone([[784,0,.25],[988,.1,.25],[1175,.2,.25],[1568,.3,.7]],"sine",.12); await say(`${n[2]}… 「${n[1]}」${hasBatchim(n[1])?"이라는":"라는"} 뜻이구나. 마음에 들어! 절대 잊지 않을게.`,{hold:500}); }
+      S.f1=true; const s0=STAGES[0]; S.mood="calm"; await say(`첫 번째 안개는 저쪽, ${dungeonName(s0)}에서 피어오르고 있어.`);
+      const g=await T.ask([{en:"Let's go together!",ko:"같이 가자!"},{en:"I will bring the words back.",ko:"내가 말을 되찾을게."}]); S.mood="joy"; if(g!=null) await say("응! 내가 길을 안내할게. 가자, 마지막 통역자!",{auto:1000});
+      if(T.closed) return finish();
+      T.skipped=false; T.card=true; o.querySelector(".en-b").hidden=true; o.querySelector(".en-skip").hidden=true; S.mood="joy"; S.up=true; if(S.sc==="tale"){ go("wood"); S.go=true; S.hx=L.hx; } S.c0=S.c1=S.c2=1; S.mapT=0; const d=document.createElement("div"); d.className="pr-end"; d.innerHTML=`<small>마지막 통역자의 여정</small><b>WORDYSSEY</b><button type="button" class="go">${opt.replay?"돌아가기":"모험 시작 ▶"}</button>`; o.appendChild(d); const rdy=performance.now()+400; d.querySelector(".go").addEventListener("click",finish); T.onKey=e=>{ if(e.key==="Enter"||e.key===" "||e.key==="Escape"){ e.preventDefault(); if(performance.now()>rdy) finish(); } return true; };
+    })();
+  }
+  return {play,active:()=>on,need:id=>!!id&&id!=="__admin"&&!store.get("vt_prologue")};
+})();
+
 /* ===== 3단계: 보스가 쓰러지면 제자(새끼)들이 나와 이번 판에서 틀린 단어로 공격한다 =====
    최대 세 문제. 틀린 단어가 없으면 3단계 없이 바로 승리 */
 const P3MAX=3, P3HEAL=2; /* 3단계 시작 때 회복하는 하트 */
@@ -5378,7 +5534,7 @@ function renderMap(){
   });
   app.innerHTML = `${heroCard()}${dailyStrip()}
     <div class="mapHead"><h2>🗺️ 모험 지도</h2><label class="crsSel">${course.em} <select id="crsSel" aria-label="코스 바꾸기">${COURSES.filter(c=>!c.soon).map(c=>`<option value="${c.id}" ${c.id===course.id?"selected":""}>${c.label}</option>`).join("")}</select></label><span class="chip">⭐ ${total} / ${STAGES.length*3}</span></div>
-    <p class="hint" style="margin-bottom:8px">문장 속 단어를 맞혀 보스의 HP를 깎아요. 하트를 다 잃기 전에 쓰러뜨리면 클리어!</p>
+    <p class="hint" style="margin-bottom:8px">문장 속 단어를 맞혀 보스의 HP를 깎아요. 하트를 다 잃기 전에 쓰러뜨리면 클리어! <button type="button" class="proB" id="proB">🎬 첫 이야기 다시 보기</button></p>
     <div class="tmap" id="tmap"><canvas class="tm-bg"></canvas>${html}<canvas class="tm-hr" id="tmHr"></canvas></div>
     <button class="teacher" id="allopen" style="display:none">${allOpen()?'🔒 스테이지 잠금 다시 켜기':'🔓 선생님용: 모든 스테이지 열기'}</button>`;
   paintPortraits();
@@ -5393,6 +5549,7 @@ function renderMap(){
   { const cs=app.querySelector("#crsSel"); if(cs) cs.addEventListener("change",()=>{ store.set("vt_course",cs.value); beep(true); renderMap(); }); }
   document.getElementById("shop").addEventListener("click",renderShop);
   document.getElementById("avBtn").addEventListener("click",renderAvatar);
+  document.getElementById("proB").addEventListener("click",()=>Prologue.play(renderMap,{replay:true}));
   document.getElementById("allopen").addEventListener("click",()=>{ store.set("vt_allopen",allOpen()?"0":"1"); renderMap(); });
   { const ds=document.getElementById("dstrip"); if(ds) ds.addEventListener("click",e=>{ beep(true); if(e.target.closest("#lgbtn")) renderLeague(); else renderDaily(); }); }
   window.scrollTo && window.scrollTo({top:0,behavior:"smooth"});
@@ -5797,6 +5954,7 @@ function rtMount(){
 }
 function rtTip(){
   if(store.get("vt_rt_tip")==="1"||document.getElementById("rtTip")) return;
+  if(document.getElementById("ending")||document.body.classList.contains("tk-wait")){ setTimeout(()=>{ if(state.stage&&!state.over&&!state.story) rtTip(); },600); return; } /* 이야기가 끝난 뒤에 */
   store.set("vt_rt_tip","1");
   const d=document.createElement("div"); d.id="rtTip"; d.className="rtTip";
   d.innerHTML='<b>싸우는 법</b><span>💬 보스가 물으면 내 머리 위 <u>4개 중 하나</u>를 골라요. 맞히면 내가 공격!</span><span>🏃 틀리면 보스가 공격해요. <u>노란 링</u>이 뜰 때 회피를 누르면 하트를 지켜요</span><span>🔥 연속으로 맞히면 🛡️방어막 · ⚡번개 · 💚회복이 <u>자동</u>으로 터져요</span><span>⚔️ 공격은 저절로 번갈아 나가요. 아래에서 <u>누르면</u> 다음 공격을 고를 수 있어요</span><span>✨ 게이지가 가득 차면 필살기</span><button type="button">알겠어요</button>';
@@ -6098,7 +6256,7 @@ function checkIn(){
 }
 function maybeCheckIn(){
   if(typeof needsOnboard==="function" && needsOnboard(CUR)) return;
-  if(document.body.classList.contains("obOn")) return;
+  if(document.body.classList.contains("obOn")||Prologue.active()||Prologue.need(CUR)) return;
   const c=checkIn(); if(!c) return;
   const ov=document.createElement("div"); ov.id="att";
   ov.innerHTML=`<div class="att-card">
@@ -6400,7 +6558,7 @@ const Onboard=(()=>{
   function finish(){
     d.av.name=(d.av.name||"").trim()||nickOf(CUR);
     store.set("vt_course",d.course); saveAvatarAs(d.av); store.set("vt_onboarded","1");
-    close(); setMode("game"); renderMap(); floatText(`⚔️ ${d.av.name}, 모험을 시작해요!`);
+    close(); setMode("game"); Prologue.play(()=>{ renderMap(); floatText(`⚔️ ${d.av.name}, 모험을 시작해요!`); });
   }
   return {open, close};
 })();
@@ -6408,7 +6566,7 @@ const Onboard=(()=>{
 function enterGame(id){ CUR=id; raw.set("vt_session",id);
   const a=getAccounts(); if(a[id]){ a[id].last=Date.now(); saveAccounts(a); }
   state.mode="adv"; state.stage=null; state.qs=[]; setMode("game"); renderMap();
-  if(needsOnboard(id)) Onboard.open(); }
+  if(needsOnboard(id)) Onboard.open(); else if(Prologue.need(id)) Prologue.play(renderMap); }
 
 function adminPlay(){ CUR="__admin"; store.set("vt_allopen","1"); state.mode="adv"; state.stage=null; state.qs=[]; setMode("game"); renderMap(); }
 function renderAuth(tab,msg){
