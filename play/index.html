@@ -889,6 +889,10 @@ body.w2[data-ui=battle] .skbar{display:flex}
 .rtTip b{font-size:15px;color:#ffe066}
 .rtTip u{text-decoration:none;color:#ffe066;font-weight:900}
 .rtTip button{align-self:flex-end;border:0;border-radius:10px;padding:6px 14px;font-weight:900;background:#ffe066;color:#1c2340;cursor:pointer}
+/* v41 자동 넘김: 버튼이 차오르면 저절로 다음 문제 */
+#next.auto{position:relative;overflow:hidden}
+#next.auto::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.85);transform-origin:left;animation:autoN var(--auto,1300ms) linear both}
+@keyframes autoN{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
 </head>
 <body>
@@ -3161,7 +3165,10 @@ const unlocked = k => k===0 || allOpen() || stageStars(STAGES[k-1].id)>0;
 const GROUP_NAME = {"누적 200":"누적 200","교재":"교재","태블릿":"태블릿","TOEFL":"TOEFL"};
 
 const WORDS = RAW.map(([set,target,phrase,kor,ctx,sub],i)=>({id:set+":"+i, set, target, phrase, kor, ctx, sub:sub||""}));
-const stageWords = st => WORDS.filter(st.sub ? (w=>w.sub===st.sub) : (w=>w.set===st.id));
+/* 단어 하나하나를 외우게: 여러 단어가 묶인 구문(bring about, due date …)은 문제에서 뺀다. 되살리려면 ONLY_SINGLE=false */
+const ONLY_SINGLE=true;
+const isSingle = w => !ONLY_SINGLE || !/\s/.test(w.target.trim());
+const stageWords = st => WORDS.filter(w=>isSingle(w) && (st.sub ? w.sub===st.sub : w.set===st.id));
 const dungeonName = s => { const D=DUNGEON[skinOf(s)]||DUNGEON.L01; return s.dname||D[4]; };
 const setLabel = id => { const st=ALL_STAGES.find(x=>x.id===id&&x.field); if(st) return `${ALL_STAGES.filter(x=>x.field).indexOf(st)+1}. ${st.field}`; const s=SETS.find(s=>s.id===id); return s ? `${s.group} ${s.label}` : id; };
 
@@ -3226,11 +3233,11 @@ function getBest(){ try{return JSON.parse(store.get(bestKey()))||null;}catch(e){
 /* ===== 범위와 문제 수 ===== */
 const COUNTS = [{id:"20",label:"20문제"},{id:"40",label:"40문제"},{id:"all",label:"전부"}];
 function poolFor(scope){
-  if(scope==="ALL")  return dedupe(shuffle(WORDS.slice()));
-  if(scope==="WRONG"){ const b=getWrongBook(); return shuffle(WORDS.filter(w=>b.has(w.id))); }
-  if(scope==="A")    return shuffle(WORDS.filter(w=>w.set[0]==="A"));
-  if(scope==="BOOK") return dedupe(shuffle(WORDS.filter(w=>w.set[0]==="L")));
-  return shuffle(WORDS.filter(w=>w.set===scope));
+  if(scope==="ALL")  return dedupe(shuffle(WORDS.filter(isSingle)));
+  if(scope==="WRONG"){ const b=getWrongBook(); return shuffle(WORDS.filter(w=>isSingle(w)&&b.has(w.id))); }
+  if(scope==="A")    return shuffle(WORDS.filter(w=>isSingle(w)&&w.set[0]==="A"));
+  if(scope==="BOOK") return dedupe(shuffle(WORDS.filter(w=>isSingle(w)&&w.set[0]==="L")));
+  return shuffle(WORDS.filter(w=>isSingle(w)&&w.set===scope));
 }
 function scopeName(scope){
   if(scope==="ALL") return "전체 누적";
@@ -3244,7 +3251,7 @@ function scopeName(scope){
 function distractors(w, key, n=3){
   const used = new Set([norm(w[key])]);
   const multi = wc(w[key])>1 || (key==="target" && wc(w.target)>2);
-  const cands = shuffle(WORDS.slice()).sort((a,b)=>((wc(a[key])>1)===multi?0:1)-((wc(b[key])>1)===multi?0:1));
+  const cands = shuffle(WORDS.filter(isSingle)).sort((a,b)=>((wc(a[key])>1)===multi?0:1)-((wc(b[key])>1)===multi?0:1));
   const out=[];
   for(const c of cands){
     if(norm(c.target)===norm(w.target) || norm(c.kor)===norm(w.kor)) continue;
@@ -3365,17 +3372,18 @@ function confetti(){
 /* ===== 상태 ===== */
 let state = {mode:"adv", stage:null, scope:"ALL", count:"20", qs:[], i:0, answered:false, wrong:[], correct:0, pts:0, combo:0, maxCombo:0, retry:false, bossHp:0, bossMax:0, hearts:HEARTS, over:false};
 
+const NO_TYPING=true; /* true = 직접 쓰는 주관식 없이 전부 4지선다 (false로 바꾸면 주관식이 다시 섞여요) */
 function buildQuestions(words){
   return words.map(w=>{
     let types;
     const dv=getDiff();
     if(w.ctx){
       /* 맥락 문장이 있으면: 문장 속에서 뜻 고르기 위주 + 같은 문장 빈칸 철자 (난이도별 비율) */
-      const sp = wc(ctxWord(w))<=2;
+      const sp = !NO_TYPING && wc(ctxWord(w))<=2;
       types = dv==="easy" ? ["ctx"] : dv==="hard" ? (sp?["ctx","cspell","cspell"]:["ctx"]) : (sp?["ctx","ctx","cspell"]:["ctx"]);
     } else if(dv==="easy"){ types=["e2k"]; } else {
       types = ["e2k","k2e"];
-      if(wc(w.target)<=2 && w.target.length<=20) types.push("spell");
+      if(!NO_TYPING && wc(w.target)<=2 && w.target.length<=20) types.push("spell");
     }
     const type = types[Math.floor(Math.random()*types.length)];
     let opts=null;
@@ -4286,6 +4294,7 @@ function grade(ok, mine){
   const nb=document.getElementById("next"); nb.style.display="inline-block";
   if(state.over) nb.textContent="결과 보기";
   nb.focus({preventScroll:true});
+  autoNext(ok);
   if(document.body.dataset.ui==="battle" && window.matchMedia("(orientation:portrait)").matches){ const fbEl=document.getElementById("fb"); try{ (fbEl&&fbEl.textContent.trim()?fbEl:nb).scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){} }
 }
 
@@ -4298,7 +4307,7 @@ function huntBarHtml(){
 function huntWords(){
   const wb=getWrongBook(), seen=new Set(), pool=[];
   ALL_STAGES.forEach(st=>{ if(stageStars(st.id)>0){ try{ stageWords(st).forEach(w=>{ if(!seen.has(w.id)){ seen.add(w.id); pool.push(w); } }); }catch(e){} } });
-  WORDS.forEach(w=>{ if(wb.has(w.id) && !seen.has(w.id)){ seen.add(w.id); pool.push(w); } });
+  WORDS.forEach(w=>{ if(isSingle(w) && wb.has(w.id) && !seen.has(w.id)){ seen.add(w.id); pool.push(w); } });
   if(!pool.length){ try{ stageWords(STAGES[0]).forEach(w=>{ if(!seen.has(w.id)){ seen.add(w.id); pool.push(w); } }); }catch(e){} }
   const bag=[]; pool.forEach(w=>{ const n=wb.has(w.id)?3:1; for(let i=0;i<n;i++) bag.push(w); });
   const sh=shuffle(bag), out=[], recent=[];
@@ -4377,8 +4386,17 @@ function finishHunt(){
   state.qs=[]; state.stage=null;
   try{ rewardFX({win:false,lvUp:lv>H.startLv,lv,title:heroTitle(lv),from:0,to:0}); }catch(e){}
 }
+/* 답을 고르면 저절로 다음 문제로. 틀렸을 때는 정답을 읽고 보스 공격까지 본 뒤 넘어간다. 버튼·Enter를 누르면 바로 넘어간다 */
+const AUTO_NEXT={ok:1300, bad:3400};
+function autoNext(ok){
+  clearTimeout(state.autoT);
+  const qs=state.qs, i=state.i;
+  state.autoT=setTimeout(()=>{ if(state.answered && state.qs===qs && state.i===i && document.getElementById("next")) next(); }, ok?AUTO_NEXT.ok:AUTO_NEXT.bad);
+  const nb=document.getElementById("next"); if(nb){ nb.classList.add("auto"); nb.style.setProperty("--auto",(ok?AUTO_NEXT.ok:AUTO_NEXT.bad)+"ms"); }
+}
 function next(){
   if(!state.answered) return;
+  clearTimeout(state.autoT);
   stopTimer();
   flushHit();
   state.i++;
