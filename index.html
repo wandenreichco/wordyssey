@@ -995,6 +995,46 @@ body.tk-end .tk-b:not(.en-b),body.tk-end .tk-o,body.tk-end .skbar,body.tk-end .h
   .tk-q b.er i{font-style:normal;display:inline-block;animation:tkEr .4s ease-in both;animation-delay:calc(var(--er-w,2.2s) + var(--k)*var(--er-p,.42s))}
   body.tk-wait .tk-q b.er i{animation-play-state:paused}
   @keyframes tkEr{to{opacity:.04;filter:blur(5px);transform:translateX(5px)}}
+  /* v48 보스와 대화 */
+  #ending .en-b{visibility:visible!important;animation:tkPop .26s cubic-bezier(.2,1.4,.5,1) both!important}
+  #ending .en-o{position:absolute;z-index:3;display:flex;flex-direction:column;gap:8px}
+  #ending .en-o[hidden]{display:none}
+  #ending .en-o button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:7px 14px 7px 10px;box-sizing:border-box;border:2px solid #3b57c9;border-radius:16px;background:#fff;color:#1d1a33;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(20,24,70,.35);animation:tkPop .28s cubic-bezier(.2,1.4,.5,1) both}
+  #ending .en-o button:nth-child(2){animation-delay:.05s}#ending .en-o button:nth-child(3){animation-delay:.1s}#ending .en-o button:nth-child(4){animation-delay:.15s}
+  #ending .en-o button b{flex:none;width:26px;height:26px;border-radius:50%;background:#e6ebff;color:#2b46b8;display:grid;place-items:center;font-size:.86rem}
+  #ending .en-o button span{font-size:1.06rem;font-weight:800;line-height:1.25}
+  #ending .en-o button small{display:block;font-size:.84rem;font-weight:600;color:#6a6684;margin-top:2px}
+  #ending .en-o u,#ending .en-b u{text-decoration-color:#e8a200;text-decoration-thickness:3px;text-underline-offset:3px}
+  #ending .en-o button.key{border-color:#c98a00;background:#fff6da}
+  #ending .en-o button.key b{background:#ffdf85;color:#6d4700}
+  #ending .en-o button:hover{filter:brightness(.97)}
+  #ending .en-o button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(20,24,70,.35)}
+  #ending .en-ko{display:block;font-style:normal;font-size:.9rem;font-weight:600;color:#6a6684;transition:opacity .15s}
+  #ending .en-ko:empty{display:none}
+  #ending.mid{background:rgba(14,10,34,.38)}
+  #ending.mid .en-skip{top:calc(76px + env(safe-area-inset-top))}
+  @media (max-height:520px) and (orientation:landscape){.tkp .hintBtn,body.tk-hunt .tkp .hintBtn{top:auto;right:auto;left:max(18px,env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom))}#ending .en-skip{top:auto;right:auto;left:18px;bottom:12px}}
+  #ending .en-skip{z-index:4}
+  body.tk-chat .tk-b:not(.en-b),body.tk-chat .tk-o,body.tk-chat .hintBtn{visibility:hidden!important}
+  body.tk-chat .tk-q b.er i{animation-play-state:paused}
+  .tk-h{margin-top:6px;padding:6px 10px;border-radius:10px;background:#fff1c9;color:#5b3d00;font-weight:700;font-size:.95rem;line-height:1.4;word-break:keep-all}
+  .tk-h span{display:block}
+  .opt.cut{opacity:.32;text-decoration:line-through}
+  @keyframes tkPop{from{opacity:0;transform:scale(.86) translateY(8px)}}
+  @media (max-height:520px){#ending .en-o{gap:5px}#ending .en-o button{min-height:44px;padding:3px 12px 3px 8px;border-radius:13px}#ending .en-o button span{font-size:.95rem}#ending .en-o button small{font-size:.76rem;margin-top:0}}
+  /* 관리자 스토리 보기 */
+  .ad-b{display:flex;gap:8px;flex-wrap:wrap}
+  body.tk-story .tk-b:not(.en-b),body.tk-story .tk-o,body.tk-story .hintBtn,body.tk-story .skbar,body.tk-story .tbar{visibility:hidden}
+  #storyMenu{position:fixed;inset:0;z-index:90;background:rgba(14,10,34,.6);display:grid;place-items:center;padding:16px}
+  #storyMenu .sm-c{width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;background:#fffdf6;color:#241a38;border-radius:20px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+  #storyMenu h3{margin:0 0 4px;font-size:1.25rem}#storyMenu p{margin:0 0 12px;font-size:.92rem;color:#6a5f80;word-break:keep-all}
+  #storyMenu .sm-l{display:flex;flex-direction:column;gap:6px}
+  #storyMenu .sm-l button{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px 6px 10px;border:2px solid #e2d8c2;border-radius:14px;background:#fff;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+  #storyMenu .sm-l button:hover{border-color:#b0183a}
+  #storyMenu .sm-l b{flex:none;width:28px;height:28px;border-radius:50%;background:#b0183a;color:#fff;display:grid;place-items:center;font-size:.9rem}
+  #storyMenu .sm-l span{flex:1;font-weight:800;font-size:1rem;line-height:1.3}#storyMenu .sm-l small{display:block;font-weight:600;font-size:.82rem;color:#7a6f90}
+  #storyMenu .sm-l em{font-style:normal;color:#b0183a}
+  #storyMenu .sm-x{width:100%;min-height:46px;margin-top:10px;border:0;background:transparent;font-family:inherit;font-weight:800;font-size:1rem;color:#5a4f70;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2095,9 +2135,9 @@ function useCourse(){ STAGES = getCourse().stages; return getCourse(); }
 const skinOf = st => (st && st.skin) || (st && st.id);
 const STAGE_Q = 20, HEARTS = 5;
 const DIFF = {
-  easy:  {label:"🌱 쉬움",  hp:.6,  hearts:3,  gold:.7, hints:3, nOpt:2, t:{opt:25,spell:40}, desc:"보기 3개 · 하트 +3 · 보스 HP 60% · 힌트 3번 · 골드 ×0.7 · 제한 시간 25초"},
-  normal:{label:"⚔️ 보통",  hp:1,   hearts:0,  gold:1,  hints:1, nOpt:3, t:{opt:15,spell:25}, desc:"보기 4개 · 철자 쓰기 조금 · 힌트 1번 · 제한 시간 15초"},
-  hard:  {label:"🔥 어려움", hp:1.3, hearts:-2, gold:1.6,hints:0, nOpt:3, t:{opt:12,spell:22}, desc:"철자 쓰기 많이 · 하트 -2 · 보스 HP 130% · 힌트 없음 · 골드 ×1.6 · 제한 시간 12초"}
+  easy:  {label:"🌱 쉬움",  hp:.6,  hearts:3,  gold:.7, hints:4, nOpt:2, t:{opt:25,spell:40}, desc:"보기 3개 · 하트 +3 · 보스 HP 60% · 힌트 4번 · 골드 ×0.7 · 제한 시간 25초"},
+  normal:{label:"⚔️ 보통",  hp:1,   hearts:0,  gold:1,  hints:3, nOpt:3, t:{opt:15,spell:25}, desc:"보기 4개 · 철자 쓰기 조금 · 힌트 3번 · 제한 시간 15초"},
+  hard:  {label:"🔥 어려움", hp:1.3, hearts:-2, gold:1.6,hints:1, nOpt:3, t:{opt:12,spell:22}, desc:"철자 쓰기 많이 · 하트 -2 · 보스 HP 130% · 힌트 1번 · 골드 ×1.6 · 제한 시간 12초"}
 };
 function getDiff(){ return "normal"; } /* 난이도 선택 없음: 스테이지 순서가 곧 난이도 */
 /* 던전 배경: 하늘, 땅, 먼 소품, 가까운 소품, 던전 이름 */
@@ -2165,6 +2205,8 @@ const Kit=(()=>{
     s.evT=t;
     if(name==="ask"){ s.word={text:String(d||""),st:t}; s.mark=null; }
     else if(name==="erase"){ if(s.word) s.word.er={st:t+d.wait,dur:Math.max(1,s.word.text.length)*d.per}; }
+    else if(name==="hold"){ if(s.word&&s.word.er) s.word.er.h=t; }
+    else if(name==="resume"){ const e=s.word&&s.word.er; if(e&&e.h){ e.st+=t-e.h; e.h=0; } }
     else if(name==="ok"){ s.okN++; s.litT=Math.min(1,s.litT+.17); s.mark={ok:true,st:t}; if(s.word) s.word.er=null; }
     else if(name==="bad"){ s.litT=Math.max(.05,s.litT-.17); s.flick=t+1.1; s.mark={ok:false,st:t}; if(s.word) s.word.er=null; }
     else if(name==="threat"){ const hit=t+(d||1.25); for(let i=0;i<7;i++) s.thrown.push({t0:hit-.62+i*.045,d:.6,i,h:18+(i*17)%46,r:(i*2.1)%6}); }
@@ -2274,7 +2316,7 @@ SCENES.SB01=(()=>{
     const sp=s.spot, box=sp?{x:Math.max(b.x0+8,Math.min(b.x1-8,sp.x)),y:Math.max(b.y0+18,Math.min(b.y1-26,sp.y)),w:Math.min(sp.w,b.x1-b.x0-16)}:{x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2,w:(b.x1-b.x0)*.7};
     const word=s.winT?{text:"참 잘했어요!",st:s.winT+.7}:s.word; c.textAlign="center"; c.textBaseline="middle";
     if(word&&word.text&&t>word.st){ let fs=port?25:44; if(!s.winT&&sp&&sp.b) fs=Math.max(18,Math.min(fs,(sp.b-b.y0-8)/1.75)); c.font=`700 ${fs}px ${HAND}`; const w0=c.measureText(word.text).width, x=s.winT?b.x0+(b.x1-b.x0)*(port?.25:low?.2:.34):box.x; let bw=s.winT?(b.x1-b.x0)*(port?.40:low?.34:.52):box.w*.92; if(w0>bw){ fs*=bw/w0; c.font=`700 ${fs}px ${HAND}`; }
-      const tw=Math.min(w0,bw), y=s.winT?b.y0+(b.y1-b.y0)*(port?.55:low?.84:.25):Math.max(b.y0+fs*.98,sp&&sp.b?Math.min(box.y,sp.b-fs*.85):box.y), k=Math.min(1,(t-word.st)/Math.min(1,.09*word.text.length+.15)); c.save(); c.beginPath(); const er=word.er?Math.max(0,Math.min(1,(t-word.er.st)/word.er.dur)):0; c.rect(x-tw/2-6+(tw+12)*er,y-fs,(tw+12)*Math.max(0,k-er),fs*2); c.clip(); c.fillStyle=s.winT?"#ffe39a":CHALK; c.fillText(word.text,x,y); c.globalAlpha=.28; c.fillText(word.text,x+1.2,y+.9); c.restore();
+      const tw=Math.min(w0,bw), y=s.winT?b.y0+(b.y1-b.y0)*(port?.55:low?.84:.25):Math.max(b.y0+fs*.98,sp&&sp.b?Math.min(box.y,sp.b-fs*.85):box.y), k=Math.min(1,(t-word.st)/Math.min(1,.09*word.text.length+.15)); c.save(); c.beginPath(); const er=word.er?Math.max(0,Math.min(1,((word.er.h||t)-word.er.st)/word.er.dur)):0; c.rect(x-tw/2-6+(tw+12)*er,y-fs,(tw+12)*Math.max(0,k-er),fs*2); c.clip(); c.fillStyle=s.winT?"#ffe39a":CHALK; c.fillText(word.text,x,y); c.globalAlpha=.28; c.fillText(word.text,x+1.2,y+.9); c.restore();
       if(er>0){ /* 지우개가 왼쪽부터 쓱쓱 지운다. 지나간 자리엔 뿌연 자국 */
         const ex=x-tw/2-6+(tw+12)*er, ey=y+(er<1?Math.sin(t*26)*fs*.3:0); c.save(); c.globalAlpha=.13; c.fillStyle="#fff"; Kit.rr(c,x-tw/2-8,y-fs*.62,(tw+14)*er,fs*1.24,fs*.3); c.fill();
         if(er<1){ c.globalAlpha=1; c.translate(ex,ey); c.rotate(-.16); const ew=Math.max(12,fs*.62), eh=Math.max(17,fs*1.02); c.fillStyle="#2b1a12"; Kit.rr(c,-ew/2-1.4,-eh/2-1.4,ew+2.8,eh+2.8,4); c.fill(); c.fillStyle="#d9d4c7"; Kit.rr(c,-ew/2,-eh/2,ew,eh,3); c.fill(); c.fillStyle="#8a4b2a"; Kit.rr(c,-ew*.5,-eh/2,ew*.66,eh,3); c.fill(); c.fillStyle="#b46a3e"; c.fillRect(-ew*.42,-eh/2+2,ew*.14,eh-4); } c.restore(); }
@@ -3795,20 +3837,113 @@ const STORY={
   SB11:{self:"나의 본래 임무는 지식을 모두에게 나누어 주는 것이었다."}
 };
 const hasBatchim=w=>{ const c=w.charCodeAt(w.length-1)-0xAC00; return c>=0&&c<11172&&c%28>0; };
-function endingLines(){
-  const st=state.stage, i=STAGES.findIndex(x=>x.id===st.id), nx=STAGES[i+1], self=(STORY[st.id]||{}).self||"나는 원래 이곳의 말을 지키던 수호자였다.";
-  const first={who:"boss",t:"나를 쓰러뜨리다니… 대단하군."}, thanks={who:"boss",t:"고맙다. "+self};
-  return [first,{who:"boss",t:"몸을 조이던 검은 안개가… 사라지고 있어!",fx:"purify"},thanks,
-    nx?{who:"boss",t:`나를 타락시킨 건 「${nx.name}」${hasBatchim(nx.name)?"이야":"야"}. 저 자를 막아 다오!`,fx:"culprit"}:{who:"boss",t:"나를 이렇게 만든 게 누구였는지… 얼굴이 떠오르지 않는구나."},
-    {who:"me",t:nx?"제가 지금 쫓아갈게요!":"걱정 마세요. 제가 꼭 밝혀낼게요!"}];
+/* ===== 보스와 대화: 유저가 영어 대사를 골라 묻고, 보스가 한국어로 대답한다 (정답·오답 없음) =====
+   [[단어]] = 그 스테이지에서 배우는 단어. TALK_LANG 을 "ko"로 바꾸면 유저 대사가 한국어로 크게 나온다 */
+const TALK_LANG="en";
+const TALKS={
+  SB01:{
+    hello:"수업에 늦었구나. 거기 앉아라!",
+    qs:[{en:"Who are you?",ko:"당신은 누구예요?",a:"나는 이 교실의 마지막 선생. 이제 여기서는 아무도 말을 배우지 못한다."},
+        {en:"Where are all the students?",ko:"학생들은 다 어디 갔어요?",a:"검은 안개가 내린 밤, 목소리를 잃고 모두 사라졌다. 칠판의 글자처럼."},
+        {en:"How can I pass your [[assessment]]?",ko:"어떻게 하면 당신의 평가를 통과해요?",a:"힘이 빠지면 나는 뜻을 말하고 영어를 묻는다. 그리고 마지막에는 칠판을 지워 버리지. 어이쿠, 말해 버렸군!"}],
+    fight:{en:"Check my [[attendance]]. I'm here!",ko:"출석 체크하세요. 저 왔어요! (싸우기)",a:"좋다. 시험을 시작한다!"},
+    rage:{t:"이럴 리가 없다… 누가 너에게 그 말을 가르쳤느냐!",qs:[
+        {en:"I [[organize]] my words every night.",ko:"매일 밤 단어를 정리했어요.",a:"흥, 성실한 녀석이군. 그럼 더 까다롭게 물어 주마!"},
+        {en:"It was your [[assignment]], teacher!",ko:"선생님이 내주신 과제잖아요!",a:"선생님이라고…? 으윽, 머리가…! 그 이름으로 나를 부르지 마라!"}]},
+    free:[{en:"Are you okay, teacher?",ko:"선생님, 괜찮으세요?",a:"머리가 맑아졌단다. 이 교실에서 아침 해를 보는 게 얼마 만인지."}],
+    small:[{en:"Why are you so angry?",ko:"왜 그렇게 화가 났어요?",a:"아무도 내 수업을 기억하지 못하니까! …너는 기억하겠느냐?"},
+        {en:"Do you like teaching?",ko:"가르치는 걸 좋아해요?",a:"…좋아했었지. 분필 소리를 들으면 아직도 가슴이 뛴다."},
+        {en:"What happens if I win?",ko:"제가 이기면 어떻게 돼요?",a:"글쎄. 이 교실에 다시 아침이 올지도 모르지."}],
+    call:"질문이 있으면 손을 들어라. 뭐냐?",
+    hint:["특별히 하나만 알려 주마.","선생으로서 못 본 척할 수가 없군.","잘 들어라. 두 번은 말하지 않는다."]
+  }
+};
+function talkOf(st){
+  const self=(STORY[st.id]||{}).self||"나는 원래 이곳의 말을 지키던 수호자였다.", T=TALKS[st.id]||{}, nm=st.name;
+  return Object.assign({
+    hello:"여기까지 온 인간은 네가 처음이다.",
+    qs:[{en:"Who are you?",ko:"당신은 누구예요?",a:`나는 「${nm}」! 「${dungeonName(st)}」의 주인이다.`},
+        {en:"What happened here?",ko:"여기 무슨 일이 있었어요?",a:"검은 안개가 내려온 뒤로, 이곳의 말이 하나씩 사라졌다."},
+        {en:"What is your weak point?",ko:"약점이 뭐예요?",a:"힘이 빠지면 나는 뜻을 말하고 영어를 묻는다. 그건 네가 더 어려울 텐데? 크크크."}],
+    fight:{en:"I'm ready. Let's fight!",ko:"준비됐어요. 싸워요!",a:"좋다. 덤벼라!"},
+    rage:{t:"제법이구나… 하지만 이제부터가 진짜다!",qs:[
+        {en:"I'm not scared of you!",ko:"하나도 안 무서워요!",a:"그 말, 끝까지 할 수 있는지 보자!"},
+        {en:"You don't have to do this.",ko:"이러지 않아도 되잖아요.",a:"…멈출 수가 없다. 안개가 나를 움직인다!"}]},
+    free:[{en:"Are you okay now?",ko:"이제 괜찮아요?",a:"머릿속에서 속삭이던 목소리가 사라졌다. 이제 조용하구나."}],
+    small:[{en:"Why are you so angry?",ko:"왜 그렇게 화가 났어요?",a:"검은 안개가 머릿속에서 쉬지 않고 속삭인다…!"},
+        {en:"What happens if I win?",ko:"제가 이기면 어떻게 돼요?",a:"이곳의 안개가 걷히겠지. 정말 이길 수 있다면 말이다."}],
+    call:"뭐냐, 싸우다 말고 할 말이 있느냐?",
+    hint:["좋다, 하나만 알려 주마.","재미있군. 이 정도는 말해 주지.","끈질기구나. 잘 들어라."], self
+  },T);
 }
+const enHtml=t=>esc(t).replace(/\[\[(.+?)\]\]/g,"<u>$1</u>"), enTxt=t=>t.replace(/\[\[|\]\]/g,"");
+/* 대화창 하나. say(누가, 말) / ask(대사들) 를 차례로 await 한다. 건너뛰면 남은 말은 바로 지나간다 */
+function openTalk(cls,name){
+  const o=document.createElement("div"); o.id="ending"; o.className=cls||"";
+  o.innerHTML='<button type="button" class="en-skip">건너뛰기</button><div class="tk-b en-b" hidden><small></small><p></p><em class="en-ko"></em><i>▼</i></div><div class="en-o" hidden></div>'; document.body.appendChild(o);
+  const b=o.querySelector(".en-b"), nm=b.querySelector("small"), tx=b.querySelector("p"), ko=b.querySelector(".en-ko"), op=o.querySelector(".en-o");
+  let who="boss", full="", n=0, tm=null, auto=null, busy=0, done=null, picks=null;
+  const T={el:o,skipped:false,closed:false,card:false};
+  function place(){ const a=Gfx.anchor(); if(!a||b.hidden) return; const vw=innerWidth, vh=innerHeight, port=vh>vw, m=port?12:22, asks=!op.hidden, short=!port&&vh<521;
+    let w=Math.min(vw-2*m,port?460:540), ax=who==="me"?a.hx:a.bx, ay=who==="me"?a.hy:a.by, x, bot=vh-ay+22;
+    if(asks){ const ow=Math.min(port?vw-2*m:short?vw*.44:400,vw-2*m); op.style.width=ow+"px"; const ox=port?m:Math.max(m,Math.min(vw*.5-ow,a.hx-ow*.36)), ot=Math.max(short?12:64,a.hy-16-op.offsetHeight); op.style.left=ox+"px"; op.style.top=ot+"px"; op.style.setProperty("--tx",Math.max(24,Math.min(ow-40,a.hx-ox-8))+"px");
+      if(port) bot=Math.max(bot,vh-ot+18); else { w=Math.min(w,vw-m-(ox+ow+18)); } x=port?m:Math.max(ox+ow+18,Math.min(vw-m-w,ax-w*.64)); }
+    else x=Math.max(m,Math.min(vw-m-w,ax-w*(who==="me"?.3:.64)));
+    b.style.width=w+"px"; b.style.left=x+"px"; b.style.bottom=Math.min(vh-b.offsetHeight-(short?10:64),bot)+"px"; b.style.setProperty("--tx",Math.max(26,Math.min(w-40,ax-x-8))+"px"); }
+  const settle=v=>{ const d=done; done=null; clearTimeout(auto); if(d) d(v); };
+  const finish=()=>{ n=full.length; clearInterval(tm); if(who==="me"&&T.html) tx.innerHTML=T.html; else tx.textContent=full; ko.style.opacity=1; b.classList.add("full"); };
+  T.say=(w,t,opt={})=>new Promise(r=>{ if(T.skipped||T.closed) return r(); done=r; who=w; op.hidden=true; picks=null; T.html=opt.html||""; full=t; n=0; b.hidden=false; b.classList.toggle("me",w==="me"); b.classList.remove("full"); nm.textContent=w==="me"?(avatarOf().name||"나"):name; ko.textContent=opt.sub||""; ko.style.opacity=0;
+    tx.textContent=full; b.style.minHeight=""; place(); b.style.minHeight=b.offsetHeight+"px"; tx.textContent=""; place(); b.style.setProperty("animation","none","important"); void b.offsetWidth; b.style.removeProperty("animation");
+    busy=performance.now()+(opt.hold||180); clearInterval(tm); const t0=performance.now(), sp=w==="me"?22:32; tm=setInterval(()=>{ n=Math.floor((performance.now()-t0)/sp); tx.textContent=full.slice(0,n); if(n>=full.length){ finish(); if(opt.auto) auto=setTimeout(()=>settle(),opt.auto); } },sp); });
+  T.ask=L=>new Promise(r=>{ if(T.skipped||T.closed) return r(null); done=r; picks=L; busy=performance.now()+220; op.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" class="${l.cls||""}"><b>${i+1}</b><span>${TALK_LANG==="en"?enHtml(l.en):esc(l.ko)}<small>${TALK_LANG==="en"?esc(l.ko):enHtml(l.en)}</small></span></button>`).join(""); op.hidden=false; b.classList.remove("full"); place(); }).then(async i=>{ op.hidden=true; if(i==null) return null; const l=L[i], en=TALK_LANG==="en"; await T.say("me",en?enTxt(l.en):l.ko,{html:en?enHtml(l.en):"",sub:en?l.ko:"",auto:750}); return i; });
+  /* 물어볼 것들을 하나씩 묻는다. key 를 고르면 끝 */
+  T.hub=async(qs,key)=>{ const left=qs.slice(); for(;;){ const L=[...left,...key]; const i=await T.ask(L); if(i==null) return null; const l=L[i]; if(i>=left.length) return l; left.splice(i,1); await T.say("boss",l.a); } };
+  T.skip=()=>{ if(T.skipped||T.card) return; T.skipped=true; clearInterval(tm); op.hidden=true; settle(null); };
+  T.close=()=>{ if(T.closed) return; T.closed=true; clearInterval(tm); clearTimeout(auto); window.removeEventListener("resize",place); document.removeEventListener("keydown",key,true); o.remove(); settle(null); };
+  T.wait=ms=>new Promise(r=>setTimeout(r,T.skipped?0:ms));
+  const pick=i=>{ if(performance.now()<busy||!picks||!picks[i]) return; picks=null; beep(true); settle(i); };
+  const go=()=>{ if(T.card||picks||!done||performance.now()<busy) return; if(n<full.length){ finish(); busy=performance.now()+120; if(who==="me") auto=setTimeout(()=>settle(),500); } else settle(); };
+  const key=e=>{ if(!o.isConnected){ T.close(); return; } if(e.ctrlKey||e.metaKey||e.altKey||e.key==="Tab") return; e.stopPropagation(); if(e.repeat){ e.preventDefault(); return; } if(T.onKey&&T.onKey(e)) return;
+    if(/^[1-9]$/.test(e.key)) pick(+e.key-1); else if(e.key==="Enter"||e.key===" "){ const f=document.activeElement; if(f&&op.contains(f)) return; e.preventDefault(); go(); } else if(e.key==="Escape") T.skip(); };
+  o.addEventListener("click",e=>{ const x=e.target.closest(".en-o button"); if(x) pick(+x.dataset.i); else if(e.target.closest(".en-skip")) T.skip(); else go(); });
+  document.addEventListener("keydown",key,true); window.addEventListener("resize",place); T.place=place;
+  return T;
+}
+/* 싸우기 전: 궁금한 걸 묻고, 준비되면 싸운다 */
+async function introTalk(){ const t=talkOf(state.stage), T=openTalk("",state.stage.name); document.body.classList.add("tk-end"); await T.say("boss",t.hello); const l=await T.hub(t.qs,[Object.assign({cls:"key"},t.fight)]); if(l) await T.say("boss",l.a,{auto:900}); T.close(); document.body.classList.remove("tk-end"); }
+/* 화났을 때: 한 번 주고받는다 */
+async function rageTalk(){ const t=talkOf(state.stage), T=openTalk("",state.stage.name); document.body.classList.add("tk-end"); await T.say("boss",t.rage.t); const i=await T.ask(t.rage.qs); if(i!=null) await T.say("boss",t.rage.qs[i].a,{auto:1100}); T.close(); document.body.classList.remove("tk-end"); }
+/* 문제 중 말 걸기: 시간이 멈추고, 보스가 힌트를 준다. 힌트는 언제나 사실이고, 답을 그대로 말하지 않는다 */
+const CHO=["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+const choOf=t=>[...t].map(c=>{ const k=c.charCodeAt(0)-0xAC00; return k>=0&&k<11172?CHO[Math.floor(k/588)]:c; }).join("");
+function hintText(q){ const w=q.w; if(q.type==="k2e") return `「${w.target[0]}」로 시작하고, 글자는 모두 ${w.target.length}개다.`; return HINTS[norm(w.target)]||`우리말 뜻의 초성은 「${choOf(w.kor)}」이다.`; }
+function pauseTimer(){ const l=state.tLeft; stopTimer(); Gfx.charge=null; Gfx.sceneEv("hold"); return l; }
+async function askBoss(hb){
+  const q=state.qs[state.i], i0=state.i; if(state.answered||state.chat||!(state.tLeft>0)||document.getElementById("ending")) return; state.chat=true;
+  const boss=!q.p3&&!state.stage.hunt, t=talkOf(state.stage), left=pauseTimer(); document.body.classList.add("tk-chat");
+  const T=openTalk("mid",boss?state.stage.name:q.p3?p3Name():"몬스터"); T.el.querySelector(".en-skip").textContent="닫기";
+  const free=[]; if(boss){ const st=askStage(), sp=BOSS_ASK[state.stage.id]; free.push({en:"What will you do next?",ko:"다음엔 어떻게 할 거예요?",a:st===0?"내 체력이 첫 번째 금을 지나면, 뜻을 말하고 영어를 물을 거다.":st===1?(sp&&sp.next||"마지막에는 두 가지를 섞어서 물을 거다."):"이제 숨길 것도 없다. 이게 내 마지막 질문들이다!"}); const sm=t.small[(state.smallN||0)%t.small.length]; free.push(sm); }
+  await T.say("boss",boss?t.call:q.p3?"뭐, 뭐야! 우리한테 말을 거는 거야?":"끼익? 말을 거네?");
+  const L=[]; if(state.hints>0){ L.push({k:"hint",cls:"key",en:"Can you give me a hint?",ko:`힌트 하나만 주세요. (${state.hints}번 남음)`}); if(app.querySelectorAll(".opt:not([disabled])").length>2) L.push({k:"cut",cls:"key",en:"Which one is wrong?",ko:`틀린 건 어느 거예요? (${state.hints}번 남음)`}); }
+  const i=await T.ask([...L,...free]), l=i==null?null:[...L,...free][i];
+  if(l&&state.i===i0&&state.stage){
+    if(l.k){ state.hints--; let h=""; if(l.k==="hint") h=hintText(q); else { const ans=q.type==="k2e"?q.w.target:q.w.kor, x=shuffle([...app.querySelectorAll(".opt:not([disabled])")].filter(e=>e.dataset.v!==ans))[0]; if(x){ x.disabled=true; x.classList.add("cut"); h=`「${x.dataset.v}」${hasBatchim(x.dataset.v)?"은":"는"} 아니다.`; } }
+      const pre=boss?t.hint[state.hints%t.hint.length]:"히익, 알려 줄 테니 때리지 마!"; await T.say("boss",`${pre} ${h}`);
+      const bb=document.getElementById("tkB"); if(bb&&state.i===i0){ let e=bb.querySelector(".tk-h"); if(!e){ e=document.createElement("div"); e.className="tk-h"; bb.appendChild(e); } e.insertAdjacentHTML("beforeend",`<span>💬 ${esc(h)}</span>`); } }
+    else { if(l===free[1]) state.smallN=(state.smallN||0)+1; await T.say("boss",l.a); }
+  }
+  T.close(); document.body.classList.remove("tk-chat"); state.chat=false;
+  if(state.i!==i0||!state.stage||state.answered||state.over||!document.getElementById("tkB")) return;
+  { const e=document.getElementById("hintBtn"); if(e) hintLabel(e); } talkPlace(); Gfx.sceneEv("resume"); startTimer(q,left);
+}
+function hintLabel(e){ e.innerHTML=`💬 말 걸기${state.hints>0?` <b>💡${state.hints}</b>`:""}`; }
 const nextOf=st=>STAGES[STAGES.findIndex(x=>x.id===st.id)+1];
 /* 범인 지목과 인계: 다음 보스를 그림자로 보여 주고, 거기서 바로 다음 스테이지로 넘어간다 */
 function culpritCanvas(nx,px,dark){ const c=document.createElement("canvas"); c.width=c.height=px*Math.min(2,window.devicePixelRatio||1); c.style.width=c.style.height=px+"px"; Gfx.bossSprite(c,skinOf(nx),dark); return c; }
 function stageNo(st){ return `${STAGES.findIndex(x=>x.id===st.id)+1}. ${st.field||st.label||""}`.trim(); }
 function travelTo(nx,R){
   const o=document.createElement("div"); o.id="travel";
-  o.innerHTML=`<div class="tv-top"><b>${esc(dungeonName(state.stage))} 정화 완료!</b><div class="tv-st">${[0,1,2].map(i=>`<span class="${i<R.got?"":"off"}">⭐</span>`).join("")}</div><div class="tv-r"><span>✨ EXP +${R.xp}</span><span>💰 +${R.gold}G</span>${R.lv?`<span class="lv">LEVEL UP! Lv.${R.lv}</span>`:""}</div></div><canvas></canvas><div class="tv-bot"><small>범인을 쫓아서</small><b>${esc(dungeonName(nx))}</b><span>${esc(stageNo(nx))} · ${esc(nx.name)}</span></div>`;
+  o.innerHTML=`<div class="tv-top"><b>${esc(dungeonName(state.stage))} 정화 완료!</b><div class="tv-st">${[0,1,2].map(i=>`<span class="${i<R.got?"":"off"}">⭐</span>`).join("")}</div><div class="tv-r">${R.story?"<span>🎬 스토리 보기</span>":`<span>✨ EXP +${R.xp}</span><span>💰 +${R.gold}G</span>`}${R.lv?`<span class="lv">LEVEL UP! Lv.${R.lv}</span>`:""}</div></div><canvas></canvas><div class="tv-bot"><small>범인을 쫓아서</small><b>${esc(dungeonName(nx))}</b><span>${esc(stageNo(nx))} · ${esc(nx.name)}</span></div>`;
   document.body.appendChild(o); const cv=o.querySelector("canvas"), boss=culpritCanvas(nx,150,true), t0=performance.now(); let raf=0, gone=false, c=null; try{ c=cv.getContext("2d"); }catch(e){}
   const fin=()=>{ if(gone) return; gone=true; cancelAnimationFrame(raf); clearTimeout(tm); state.stage=nx; o.classList.add("out"); start(); setTimeout(()=>o.remove(),420); };
   const tm=setTimeout(fin,3400); o.addEventListener("click",()=>{ if(performance.now()-t0>500) fin(); });
@@ -3819,27 +3954,50 @@ function travelTo(nx,R){
     Gfx.drawHeroAt(c,hx,Y(hx),1,k<1?"run":"idle",t,false); };
   raf=requestAnimationFrame(draw);
 }
-function playEnding(done){
-  const nx=nextOf(state.stage), finish=chase=>{ done(); if(chase&&nx&&state.lastR) travelTo(nx,state.lastR); };
-  const L=endingLines(); let k=-1, full="", n=0, tm=null, busyUntil=0; state.ending=true;
+async function playEnding(done){
+  const st=state.stage, nx=nextOf(st), t=talkOf(st); state.ending=true;
   document.body.classList.add("tk-end"); document.body.classList.remove("tk-wait","tk-def","tk-p3"); Music.play("ending"); Gfx.comeBack();
-  const o=document.createElement("div"); o.id="ending"; o.innerHTML='<button type="button" class="en-skip">건너뛰기</button><div class="tk-b en-b" hidden><small></small><p></p><i>▼</i></div>'; document.body.appendChild(o);
-  const b=o.querySelector(".en-b"), nm=b.querySelector("small"), tx=b.querySelector("p");
-  const fin=chase=>{ if(!o.isConnected) return; clearInterval(tm); window.removeEventListener("resize",place); document.removeEventListener("keydown",key,true); o.remove(); document.body.classList.remove("tk-end"); state.ending=false; Gfx.ending=false; finish(chase===true); };
-  let cul=null, card=false;
+  const T=openTalk("",st.name), o=T.el; let cul=null, out=false, ready=0;
+  const fin=chase=>{ if(out||!o.isConnected) return; out=true; T.close(); document.body.classList.remove("tk-end"); state.ending=false; Gfx.ending=false; done(); if(chase===true&&nx&&state.lastR) travelTo(nx,state.lastR); };
   const showCul=()=>{ if(cul||!nx) return; cul=document.createElement("div"); cul.className="en-cul"; cul.appendChild(culpritCanvas(nx,300,true)); o.insertBefore(cul,o.firstChild); };
-  const handoff=()=>{ if(!nx){ fin(); return; } if(card) return; card=true; clearInterval(tm); b.hidden=true; showCul(); cul.classList.add("dim"); o.querySelector(".en-skip").hidden=true;
-    const d=document.createElement("div"); d.className="en-card"; d.innerHTML=`<small>수호자를 타락시킨 범인</small><b>${esc(nx.name)}</b><span>${esc(stageNo(nx))} · ${esc(dungeonName(nx))}</span><button type="button" class="go">지금 쫓아가기 ▶</button><button type="button" class="res">결과 먼저 보기</button>`;
-    d.insertBefore(culpritCanvas(nx,150,false),d.firstChild); o.appendChild(d); busyUntil=performance.now()+350;
+  const handoff=()=>{ if(!nx){ fin(); return; } T.card=true; ready=performance.now()+350; o.querySelector(".en-b").hidden=true; showCul(); cul.classList.add("dim"); o.querySelector(".en-skip").hidden=true;
+    const d=document.createElement("div"); d.className="en-card"; d.innerHTML=`<small>수호자를 타락시킨 범인</small><b>${esc(nx.name)}</b><span>${esc(stageNo(nx))} · ${esc(dungeonName(nx))}</span><button type="button" class="go">지금 쫓아가기 ▶</button><button type="button" class="res">${state.story?"지도로 돌아가기":"결과 먼저 보기"}</button>`;
+    d.insertBefore(culpritCanvas(nx,150,false),d.firstChild); o.appendChild(d);
+    T.onKey=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); if(performance.now()>ready) fin(!(document.activeElement&&document.activeElement.className==="res")); } else if(e.key==="Escape") fin(false); return true; };
     d.querySelector(".go").addEventListener("click",()=>fin(true)); d.querySelector(".res").addEventListener("click",()=>fin(false)); };
-  function place(){ const a=Gfx.anchor(), l=L[k]; if(!a||!l) return; const vw=innerWidth, vh=innerHeight, m=vh>vw?12:22, w=Math.min(vw-2*m,vh>vw?460:540), ax=l.who==="me"?a.hx:a.bx, ay=l.who==="me"?a.hy:a.by; b.style.width=w+"px"; const x=Math.max(m,Math.min(vw-m-w,ax-w*(l.who==="me"?.3:.64))); b.style.left=x+"px"; b.style.bottom=Math.min(vh-b.offsetHeight-64,vh-ay+22)+"px"; b.style.setProperty("--tx",Math.max(26,Math.min(w-40,ax-x-8))+"px"); }
-  const say=()=>{ k++; if(k>=L.length){ handoff(); return; } const l=L[k]; if(l.fx==="culprit"){ showCul(); Gfx.quake(.4); tone([[98,0,.5],[92,.3,.6],[69,.7,.9]],"sawtooth",.1); vib([50,60,120]); } if(l.fx==="purify"){ Gfx.purify(); tone([[523,0,.3],[659,.14,.3],[784,.28,.35],[1047,.44,.7]],"sine",.12); }
-    full=l.t; n=0; b.hidden=false; b.classList.toggle("me",l.who==="me"); b.classList.remove("full"); nm.textContent=l.who==="me"?(avatarOf().name||"나"):state.stage.name; tx.textContent=full; b.style.minHeight=""; place(); b.style.minHeight=b.offsetHeight+"px"; tx.textContent=""; place();
-    b.style.animation="none"; void b.offsetWidth; b.style.animation=""; busyUntil=performance.now()+(l.fx?650:180); clearInterval(tm); tm=setInterval(()=>{ n++; tx.textContent=full.slice(0,n); if(n>=full.length){ clearInterval(tm); b.classList.add("full"); } },34); };
-  const go=()=>{ if(card||performance.now()<busyUntil||k<0) return; if(n<full.length){ n=full.length; clearInterval(tm); tx.textContent=full; b.classList.add("full"); busyUntil=performance.now()+120; } else say(); };
-  const key=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); e.stopPropagation(); if(e.repeat) return; if(card){ if(performance.now()>busyUntil) fin(document.activeElement&&document.activeElement.className==="res"?false:true); } else go(); } else if(e.key==="Escape"){ e.stopPropagation(); if(card) fin(false); else handoff(); } };
-  o.addEventListener("click",e=>{ if(e.target.closest(".en-skip")) handoff(); else go(); }); document.addEventListener("keydown",key,true); window.addEventListener("resize",place);
-  setTimeout(()=>{ if(o.isConnected) say(); },1000);
+  await T.wait(1000);
+  await T.say("boss","나를 쓰러뜨리다니… 대단하군.");
+  if(T.closed) return;
+  Gfx.purify(); if(!T.skipped) tone([[523,0,.3],[659,.14,.3],[784,.28,.35],[1047,.44,.7]],"sine",.12);
+  await T.say("boss","몸을 조이던 검은 안개가… 사라지고 있어!",{hold:650});
+  /* 범인은 직접 물어야 알려 준다 */
+  const who=await T.hub([{en:"Who were you before?",ko:"원래는 누구였어요?",a:"고맙다. "+t.self},...t.free],[{cls:"key",en:"Who did this to you?",ko:"누가 이렇게 만들었어요?"}]);
+  if(T.closed) return;
+  if(who){
+    if(nx){ showCul(); Gfx.quake(.4); tone([[98,0,.5],[92,.3,.6],[69,.7,.9]],"sawtooth",.1); vib([50,60,120]); await T.say("boss",`나를 타락시킨 건 「${nx.name}」${hasBatchim(nx.name)?"이야":"야"}. 저 자를 막아 다오!`,{hold:650}); }
+    else await T.say("boss","나를 이렇게 만든 게 누구였는지… 얼굴이 떠오르지 않는구나.");
+    await T.ask([{en:"I will stop them!",ko:"제가 막을게요!"},{en:"Leave it to me.",ko:"저한테 맡기세요."}]);
+    await T.say("boss","부탁한다, 마지막 통역자여.",{auto:900});
+  }
+  if(!T.closed) handoff();
+}
+/* ===== 관리자용 스토리 보기: 문제를 풀지 않고 이야기 장면만 이어서 본다. 보상도 기록도 없다 ===== */
+function startStory(st){ const m=document.getElementById("storyMenu"); if(m) m.remove(); if(CUR!=="__admin") return; cancelHit(); state.mode="adv"; state.stage=st; state.story=true; start(); }
+async function storyRun(){
+  const st=state.stage, qs=state.qs, on=()=>state.story&&state.stage===st&&state.qs===qs, nap=ms=>new Promise(r=>setTimeout(r,ms));
+  document.body.classList.add("tk-wait","tk-story"); await nap(2300); if(!on()) return;
+  await introTalk(); if(!on()) return;
+  state.raged=true; Music.stage(st.id,"boss"); fx("skill",`🔥 2페이즈 돌입! ${Gfx.phase2(st.name)||"분노 모드"}`); await nap(1900); if(!on()) return;
+  await rageTalk(); if(!on()) return;
+  await nap(300); Gfx.rage(false); Gfx.clearThreats(); Gfx.combat=false; state.bossDown=true; Gfx.die(); fx("skill","💥 보스 격파!"); await nap(2700); if(!on()) return;
+  state.lastR={xp:0,gold:0,got:3,lv:0,story:true};
+  playEnding(()=>{ const chase=state.stage; setTimeout(()=>{ if(!document.getElementById("travel")&&state.story&&state.stage===chase) renderMap(); },0); });
+}
+function storyMenu(){
+  const old=document.getElementById("storyMenu"); if(old){ old.remove(); return; }
+  const o=document.createElement("div"); o.id="storyMenu"; o.innerHTML=`<div class="sm-c"><h3>🎬 스토리 보기</h3><p>문제 없이 이야기만 이어서 봐요. 기록과 보상에는 영향이 없어요.</p><div class="sm-l">${STAGES.map((s,i)=>`<button type="button" data-i="${i}"><b>${i+1}</b><span>${esc(s.name)}<small>${esc(s.field||s.label||"")} · ${esc(dungeonName(s))}</small></span><em>▶</em></button>`).join("")}</div><button type="button" class="sm-x">닫기</button></div>`;
+  o.addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(b){ const st=STAGES[+b.dataset.i]; if(CUR!=="__admin") adminPlay(); startStory(st); } else if(e.target===o||e.target.closest(".sm-x")) o.remove(); });
+  document.body.appendChild(o);
 }
 /* ===== 3단계: 보스가 쓰러지면 제자(새끼)들이 나와 이번 판에서 틀린 단어로 공격한다 =====
    최대 세 문제. 틀린 단어가 없으면 3단계 없이 바로 승리 */
@@ -3900,7 +4058,7 @@ function start(retryWords){
   if(state.stage && !state.retry){ const hh=getHero(); state.lifeUsed=hh.life||0; if(state.lifeUsed){ hh.life=0; saveHero(hh); } }
   const DV=DIFF[getDiff()]; state.diff=getDiff(); state.hints=DV.hints;
   state.maxH=Math.max(2, hs.hearts+DV.hearts)+state.lifeUsed; state.hearts=state.maxH; state.over=false; state.dogUsed=false; state.revived=false; state.minionKills=0;
-  state.bossMax = Math.max(30, Math.round(words.length*10*0.9*DV.hp*(state.stage&&!state.retry?1.4:1))); /* 실시간 전투: 스킬·회피가 의미 있도록 보스가 더 오래 버텨요 */ state.raged=false; state.askSt=0; state.askN=0; state.bossDown=false; state.bossHp=state.bossMax;
+  state.bossMax = Math.max(30, Math.round(words.length*10*0.9*DV.hp*(state.stage&&!state.retry?1.4:1))); /* 실시간 전투: 스킬·회피가 의미 있도록 보스가 더 오래 버텨요 */ state.raged=false; state.askSt=0; state.askN=0; state.rageTk=false; state.smallN=0; state.chat=false; state.bossDown=false; state.bossHp=state.bossMax;
   if(state.stage && state.stage.hunt){ state.bossMax=state.bossHp=1e9; state.hunt={kills:0,exp:0,gold:0,startLv:heroLevel(getHero().xp),t0:Date.now()}; }
   renderPicker();
   if(!words.length){ renderEmpty(); return; }
@@ -4021,10 +4179,11 @@ const World=(()=>{
       const adm=CUR==="__admin";
       p.innerHTML=`<h4>⚙️ 설정</h4>
                 <div class="w-sec w-row"><button id="wMus">${Music.on()?"🎵 음악 켜짐":"🔇 음악 꺼짐"}</button><button id="wSnd">${soundOn?"🔊 효과음 켜짐":"🔈 효과음 꺼짐"}</button></div>
-        <div class="w-sec w-row">${adm?'<button id="wAdm">🛠️ 관리 화면</button>':''}<button id="wOut">🚪 로그아웃</button></div>`;
+        <div class="w-sec w-row">${adm?'<button id="wStory">🎬 스토리 보기</button><button id="wAdm">🛠️ 관리 화면</button>':''}<button id="wOut">🚪 로그아웃</button></div>`;
       p.querySelector("#wMus").addEventListener("click",()=>{ Music.toggle(); pop("x"); pop("set"); });
       p.querySelector("#wSnd").addEventListener("click",()=>{ soundOn=!soundOn; store.set("vt_sound",soundOn?"on":"off"); pop("x"); pop("set"); });
       p.querySelector("#wOut").addEventListener("click",()=>{ hidePop(); logout(); });
+      const wt=p.querySelector("#wStory"); if(wt) wt.addEventListener("click",()=>{ hidePop(); storyMenu(); });
       const wa=p.querySelector("#wAdm"); if(wa) wa.addEventListener("click",()=>{ hidePop(); renderAdmin(); });
     }
     p.classList.add("on");
@@ -4273,13 +4432,17 @@ function talkTail(){
 window.addEventListener("resize",()=>{ if(Gfx.talk) setTimeout(talkPlace,30); });
 setInterval(()=>{ if(Gfx.talk) talkTail(); },120);
 function talkStart(q){
+  if(state.story){ try{ talkPlace(); }catch(e){} storyRun(); return; }
   const i=state.i, qs=state.qs, p3=state.p3&&state.p3At===i, wait=!Gfx.ready()?0:p3?3100:i===0&&!state.stage.hunt?2300:0;
   if(p3){ const tip=document.getElementById("rtTip"); if(tip) tip.remove(); Music.stage(state.stage.id,"p3"); Gfx.p3Start(state.p3Hps,(p3Kin()?"새끼들":"제자들")+"의 복수!",state.wrong.length?"PHASE 3 · 네가 틀린 단어로 공격하겠다!":"PHASE 3 · 못다 한 질문으로 공격하겠다!"); tone([[110,0,.35],[82,.22,.5],[165,.75,.12],[165,1.13,.12],[196,1.5,.2]],"sawtooth",.12); vib([60,60,60,60,140]); setTimeout(()=>{ if(state.i===i&&state.p3&&Gfx.talk){ Gfx.heal(P3HEAL); rtRefreshHearts(); fx("skill","💚 숨 고르기! 하트 +"+P3HEAL); } },2300); }
   Gfx.charge=null; state.tkLand=null; document.body.classList.remove("tk-def"); document.body.classList.toggle("tk-wait",wait>0);
   try{ talkPlace(); setTimeout(talkPlace,60); }catch(e){}
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(state.i===i&&Gfx.talk) talkPlace(); });
   const go=()=>{ if(state.qs!==qs||state.i!==i||state.answered||!document.getElementById("tkB")) return; document.body.classList.remove("tk-wait"); Gfx.sceneEv("ask",q.type==="k2e"?q.w.kor:q.type==="ctx"?ctxWord(q.w):q.w.target); if(q.erase) Gfx.sceneEv("erase",{wait:ERASE.wait,per:ERASE.per}); if(q.turn){ const sp=BOSS_ASK[state.stage.id]; fx("skill",q.turn===2&&sp?sp.start:q.turn===1?"🔄 보스가 거꾸로 묻기 시작했다!":"🔀 보스가 두 방식을 섞어 묻는다!"); Gfx.quake&&Gfx.quake(5); } startTimer(q); };
-  if(wait) setTimeout(go,wait); else go();
+  const here=()=>state.qs===qs&&state.i===i&&!state.answered&&!!document.getElementById("tkB")&&!!state.stage;
+  const chat=Gfx.ready()&&!q.p3&&!state.stage.hunt&&!state.bossDown?(i===0?introTalk:state.raged&&!state.rageTk?rageTalk:null):null;
+  if(chat){ if(i) state.rageTk=true; document.body.classList.add("tk-wait"); setTimeout(async()=>{ if(!here()) return; await chat(); if(here()) go(); },wait||350); }
+  else if(wait) setTimeout(go,wait); else go();
 }
 /* 고른 단어가 빛이 되어 보스에게 날아간다 */
 function talkPick(btn,ok){
@@ -4420,6 +4583,7 @@ function paintTerrain(cv,nodes,W,H,seed0,rmax,rev){
 }
 function mapLayout(count,W){ const SP=172, top=96, amp=Math.min(92,W*.24); const pts=[]; for(let k=0;k<count;k++) pts.push({x:W/2+Math.sin(k*1.25+.4)*amp, y:top+k*SP}); return {pts,H:top+(count-1)*SP+150}; }
 function renderMap(){
+  state.story=false; document.body.classList.remove("tk-story");
   if(WORLD_UI){ Gfx.avatar=avatarOf(); Gfx.weapon=heroStats().weaponEm; return renderWorld(); }
   cancelHit(); ui("map");
   const course=useCourse();
@@ -4476,8 +4640,10 @@ function renderEmpty(){
 /* ===== 보스가 묻는 방식: 체력이 줄수록 바뀐다 (모두 4개 중에 고르기) =====
    1/3 넘게 깎기 전 = 단어 보고 뜻, 그다음 = 뜻 듣고 단어, 마지막 1/3 = 보스마다 다른 필살 질문.
    필살 질문이 없는 보스는 두 방식을 섞는다. 다시 묻는 문제, 제자들, 사냥터는 항상 단어 보고 뜻 */
+/* 단어마다 상황 힌트 (hints/*.tsv → build.py). 없으면 우리말 뜻의 초성을 알려 준다 */
+const HINTS={"tiny": "개미나 모래알을 떠올려 봐라. 눈을 가늘게 떠야 보인다.", "organize": "책상 서랍이 엉망일 때 해야 하는 일이지.", "grunt": "무거운 역기를 들어 올릴 때 저절로 새어 나온다.", "plague": "모기가 밤새 너에게 하는 짓이다.", "eligible": "나이와 조건이 맞아야 대회에 나갈 수 있지. 그런 사람을 말한다.", "reputation": "맛집은 이게 좋아서 줄이 길다. 사람들 입에서 만들어진다.", "instill": "좋은 선생이 학생 마음에 자신감을 이렇게 해 준다.", "priority": "불이 났을 때 가방보다 사람을 먼저 챙기는 이유다.", "assessment": "시험을 보고 나면 선생이 이걸 한다. 점수가 나오지.", "occasion": "생일, 결혼식처럼 특별한 때를 떠올려 봐라.", "frequently": "양치질은 하루에 세 번. 이런 일을 말할 때 쓴다.", "annual": "생일 파티나 운동회처럼 열두 달마다 돌아온다.", "leftover": "어제 다 못 먹은 피자를 이렇게 부른다.", "ban": "수업 중에 휴대폰을 못 쓰게 하는 것이다.", "gymnasium": "농구공 튀는 소리가 들리는 곳이다.", "supplies": "연필, 종이, 풀. 준비해 두고 쓰는 것들이지.", "resume": "비가 그치면 멈췄던 경기를 이렇게 한다.", "spoil": "우유를 여름날 밖에 두면 이렇게 된다. 냄새가 나지.", "auditorium": "입학식이나 연극을 하는 커다란 방이다. 무대도 있다.", "assignment": "선생이 내주고, 너희는 집에서 한숨을 쉬지.", "attendance": "아침마다 이름을 부르면 \"네!\" 하고 대답하는 그것이다.", "promptly": "꾸물대지 않고 바로 움직이는 모습이다.", "permission": "교실 밖으로 나가기 전에 선생에게 받아야 한다.", "assist": "친구가 무거운 짐을 들 때 옆에서 같이 드는 것이다.", "arrange": "회의 시간과 장소를 미리 잡아 두는 것이다.", "appropriately": "장례식에 검은 옷을 입고 가는 것처럼, 상황에 맞게 하는 모습이다.", "postpone": "비가 와서 소풍을 다음 주로 미뤘다. 그 일이다.", "assign": "반장이 청소 구역을 한 사람씩 나누어 맡긴다. 그 일이다.", "supervise": "시험 시간에 교실을 돌아다니며 지켜보는 일이다.", "guidelines": "실험실 벽에 붙은 \"이렇게 하세요\" 목록이다.", "handle": "깨지기 쉬운 유리잔은 조심해서 이렇게 해야 한다.", "lid": "냄비 위를 덮고 있는 그것이다.", "occasional": "늘은 아니고, 어쩌다 한 번씩 오는 소나기 같은 것이다.", "upcoming": "달력에 동그라미 쳐 둔 다음 주 시험을 떠올려 봐라.", "accessible": "계단 대신 경사로가 있으면 휠체어도 이렇게 된다.", "instructional": "만드는 법을 차근차근 알려 주는 영상을 꾸밀 때 쓴다.", "semester": "개학에서 방학까지, 이만큼의 기간이다.", "administrator": "학교나 웹사이트를 뒤에서 운영하는 사람이다.", "academic": "운동이나 예술 말고, 공부 쪽을 말할 때 쓴다.", "browse": "살 것도 없이 서점을 천천히 돌아다니는 것이다.", "disciplinary": "규칙을 어겨서 교장실에 불려 갔다. 그럴 때 붙는 말이다.", "inappropriate": "도서관에서 노래를 부르는 행동이 바로 이렇다.", "acquisition": "아기가 말을 하나씩 자기 것으로 만들어 가는 과정이다.", "enroll": "새 학원에 이름을 올리는 일이다.", "prestigious": "누구나 이름을 들으면 \"와!\" 하는 대학을 꾸미는 말이다.", "brainstorming": "정답 걱정 없이 떠오르는 생각을 마구 쏟아 내는 시간이다.", "guidance": "길을 모를 때 선배나 선생이 해 주는 것이다.", "notify": "약속이 바뀌면 상대에게 문자로 이것을 한다.", "install": "새 앱을 휴대폰에 넣을 때 누르는 버튼이다.", "rack": "자전거를 세우거나 모자를 걸어 두는 그것이다.", "stuck": "진흙에 바퀴가 빠진 자동차의 모습이다.", "alphabetical": "사전 속 영어 단어들은 이 순서로 줄을 선다.", "slab": "길에 깔린 넓적하고 두꺼운 돌 한 장을 떠올려 봐라. 좋은 소문 이야기가 아니다.", "slot": "동전을 밀어 넣는 좁은 틈, 또는 시간표의 빈칸이다.", "faculty": "교무실에 모인 사람들 전체를 한 번에 부르는 말이다.", "punctuation": "마침표, 쉼표, 물음표. 이것들을 다루는 규칙이다.", "scholarship": "공부를 잘하면 학교에서 주기도 한다. 부모님이 기뻐하시지.", "memorization": "구구단을 입으로 중얼중얼, 머리에 넣는 일이다.", "recess": "종이 울리면 모두 운동장으로 뛰어나가는 때다.", "detention": "떠들다가 걸리면 친구들이 집에 갈 때 너는 못 간다.", "wander": "갈 곳을 정하지 않고 이리저리 걷는 것이다. 나 같은 유령처럼.", "informative": "보고 나면 똑똑해진 기분이 드는 다큐멘터리를 꾸미는 말이다.", "poke": "손가락으로 친구 옆구리를 장난스럽게 건드리는 것이다.", "access": "비밀번호가 있어야 들어갈 수 있지. 그 들어갈 수 있는 힘이다.", "assembly": "아침에 전교생이 모여 교장 선생님 말씀을 듣는 것이다.", "attachment": "이메일에 클립 그림과 함께 딸려 오는 것이다.", "concerning": "\"이 문제에 대하여\"처럼 무엇을 다루는지 말할 때 쓴다.", "tuition": "학교나 학원에 다니려고 내는 돈이다."};
 const BOSS_ASK={
-  SB01:{type:"erase", tag:"🧽 지우개 질문", start:"🧽 필살 질문! 칠판의 단어를 지워 버린다!"}
+  SB01:{type:"erase", tag:"🧽 지우개 질문", start:"🧽 필살 질문! 칠판의 단어를 지워 버린다!", next:"마지막에는 칠판을 지울 거다. 지워지기 전에 눈에 담아 둬라."}
 };
 const ASK_ERASE=[w=>`${w}… 다 지워지기 전에 뜻을 말해라!`,w=>`${w}! 내 지우개가 더 빠를 거다!`,w=>`잘 봐 둬라, ${w}! 곧 사라진다!`];
 const ERASE={wait:2.2,per:.42}; /* 다 보이는 시간(초), 한 글자가 지워지는 시간 */
@@ -4553,7 +4719,7 @@ function renderQ(){
     <div class="hud">
       <span class="chip">⭐ <span id="pts">${state.pts}</span>점</span>
       <span class="chip fire" id="combo" style="${state.combo>=2?'':'display:none'}">🔥 <span id="cn">${state.combo}</span>연속</span>
-      ${state.hints>0?`<button class="hintBtn" id="hintBtn">💡 힌트 <b>${state.hints}</b></button>`:""}
+      ${state.hints>0||(talkOn()&&!state.stage.hunt&&!q.p3)?`<button class="hintBtn" id="hintBtn">💡 힌트 <b>${state.hints}</b></button>`:""}
     </div>
     ${state.stage && !state.retry ? "" : `<div class="tbar" id="tbar"><i></i><b></b></div>`}
     <span class="tag">${TYPE_LABEL[q.type]}</span><span class="src">${esc(setLabel(w.set))}</span>
@@ -4585,7 +4751,7 @@ function renderQ(){
   }
   document.getElementById("next").addEventListener("click",next);
   if(document.body.classList.contains("tk")&&state.stage&&!state.retry) talkStart(q); else startTimer(q);
-  const hb=document.getElementById("hintBtn"); if(hb) hb.addEventListener("click",()=>useHint(hb));
+  const hb=document.getElementById("hintBtn"); if(hb){ if(talkOn()) hintLabel(hb); hb.addEventListener("click",()=>talkOn()?askBoss(hb):useHint(hb)); }
 }
 function useHint(hb){
   if(state.answered || !(state.hints>0)) return;
@@ -4626,6 +4792,7 @@ function hitBoss(sk,d,crit){
   const p2Now = !killNow && !state.raged && state.bossHp>0 && state.bossHp/state.bossMax<=.5; if(p2Now) state.raged=true;
   const stName=state.stage.name;
   setTimeout(()=>{
+    if(!state.stage) return; /* 때리자마자 지도로 나간 경우 */
     state.minionKills += Gfx.impact(d,crit,sk)||0;
     if(hpEl.isConnected){ hpEl.style.width = hp/state.bossMax*100+"%"; hpN.textContent = `${hp} / ${state.bossMax}`; }
     if(killNow){ Gfx.rage(false); Gfx.clearThreats(); Gfx.combat=false; Gfx.die(); fx("skill","💥 보스 격파!"); }
@@ -4850,13 +5017,13 @@ const HIT_DELAY=1300;
 function flushHit(){ if(state.pendingHit) state.pendingHit.fn(); }
 /* ===== 제한 시간: 문제마다 타이머, 시간 초과 = 오답 ===== */
 function stopTimer(){ if(state.tmr){ clearInterval(state.tmr); state.tmr=null; } }
-function startTimer(q){
+function startTimer(q,left0){
   stopTimer();
   const T=DIFF[state.diff||getDiff()].t, sec=(q.type==="spell"||q.type==="cspell")?T.spell:T.opt;
   const bar=document.getElementById("tbar"); if(!bar) return;
-  if(Gfx.talk){ const n=performance.now()/1000; Gfx.charge={t0:n,t1:n+sec}; }
-  const end=Date.now()+sec*1000, fill=bar.querySelector("i"), num=bar.querySelector("b");
-  state.tLeft=sec;
+  if(Gfx.talk){ const n=performance.now()/1000; const l=left0||sec; Gfx.charge={t0:n-(sec-l),t1:n+l}; }
+  const end=Date.now()+(left0||sec)*1000, fill=bar.querySelector("i"), num=bar.querySelector("b");
+  state.tLeft=left0||sec;
   const tick=()=>{
     if(state.answered){ stopTimer(); return; }
     const left=Math.max(0,end-Date.now()); state.tLeft=left/1000;
@@ -5330,18 +5497,19 @@ function setMode(m){ /* "auth" | "admin" | "game" */
   if(m==="auth"){ who.style.display="none"; return; }
   who.style.display="";
   const adm = m==="admin" || CUR==="__admin";
-  who.innerHTML=`${adm?"🛠️":"👤"} ${m==="game"&&!adm?`<button id="whoName" title="닉네임 바꾸기">${esc(avatarOf().name)} ✏️</button>`:`<b>${esc(adm?"관리자":CUR)}</b>`}${m==="game"&&adm?'<button id="toAdmin">관리 화면</button>':''}${ONLINE&&m==="game"&&!adm?'<span class="sync" id="sync">☁️ 온라인</span>':''}<button id="logout">로그아웃</button>`;
+  who.innerHTML=`${adm?"🛠️":"👤"} ${m==="game"&&!adm?`<button id="whoName" title="닉네임 바꾸기">${esc(avatarOf().name)} ✏️</button>`:`<b>${esc(adm?"관리자":CUR)}</b>`}${m==="game"&&adm?'<button id="toStory">🎬 스토리</button><button id="toAdmin">관리 화면</button>':''}${ONLINE&&m==="game"&&!adm?'<span class="sync" id="sync">☁️ 온라인</span>':''}<button id="logout">로그아웃</button>`;
   document.getElementById("logout").addEventListener("click",logout);
   const ta=document.getElementById("toAdmin"); if(ta) ta.addEventListener("click",()=>renderAdmin());
+  const ts=document.getElementById("toStory"); if(ts) ts.addEventListener("click",storyMenu);
   const wn=document.getElementById("whoName"); if(wn) wn.addEventListener("click",()=>{ state.qs=[]; renderAvatar(); });
 }
 function logout(){ if(ONLINE){ const c=cloudSess(); cloudSave(true); if(c) rpc("vq_logout",{p_token:c.token},true).catch(()=>{}); setCloudSess(null); }
   raw.del("vt_session"); CUR=null; state.qs=[]; state.stage=null; state.mode="adv"; renderAuth("login"); }
 /* ===== 가입 직후 시작 화면: ① 수준 ② 시험 ③ 캐릭터 만들기 ===== */
 const LEVELS=[
-  {id:"easy",  em:"🌱", label:"입문", desc:"영어 단어가 아직 낯설어요", sub:"보기 3개 · 힌트 3번 · 하트 넉넉"},
+  {id:"easy",  em:"🌱", label:"입문", desc:"영어 단어가 아직 낯설어요", sub:"보기 3개 · 힌트 4번 · 하트 넉넉"},
   {id:"normal",em:"⚔️", label:"중급", desc:"교과서 단어는 대부분 알아요", sub:"보기 4개 · 철자 쓰기 조금"},
-  {id:"hard",  em:"🔥", label:"상급", desc:"토플·수능 수준에 도전해요", sub:"철자 쓰기 많이 · 힌트 없음 · 골드 1.6배"}
+  {id:"hard",  em:"🔥", label:"상급", desc:"토플·수능 수준에 도전해요", sub:"철자 쓰기 많이 · 힌트 1번 · 골드 1.6배"}
 ];
 function saveAvatarAs(av){
   saveHero(Object.assign(getHero(),{avatar:av}));
@@ -5540,7 +5708,7 @@ function renderAdmin(msg,ready){
     <td>📕 ${s.wb.length}<div class="wl" id="wl_${esc(id)}" style="display:none">${s.wb.slice(0,60).map(esc).join(", ")||"없음"}</div></td>
     <td><div class="acts"><button data-a="wb" data-id="${esc(id)}">오답 보기</button><button data-a="open" data-id="${esc(id)}">${s.open?"🔒 잠금 켜기":"🔓 전체 열기"}</button>
       <button data-a="pw" data-id="${esc(id)}">비번 초기화</button><button data-a="del" data-id="${esc(id)}" class="danger">삭제</button></div></td></tr>`; }).join("");
-  app.innerHTML=`<div class="admin"><div class="mapHead"><h2>🛠️ 관리자 · 학생 관리</h2><button class="btn" id="aplay">🗺️ 게임 화면으로</button></div>
+  app.innerHTML=`<div class="admin"><div class="mapHead"><h2>🛠️ 관리자 · 학생 관리</h2><div class="ad-b"><button class="btn" id="astory">🎬 스토리 보기</button><button class="btn" id="aplay">🗺️ 게임 화면으로</button></div></div>
     ${msg?`<p class="ok" id="amsg">${esc(msg)}</p>`:'<p class="ok" id="amsg"></p>'}
     <p class="note">${ONLINE?`☁️ 서버에 가입한 학생 ${ids.length}명이에요. 어느 기기에서 가입해도 모두 여기 보여요. <button class="btn ghost" id="reload" style="padding:4px 10px;font-size:.8rem">🔄 새로고침</button>`:`이 기기(브라우저)에 가입한 학생 ${ids.length}명이에요. 다른 기기에서 가입한 학생은 여기 보이지 않아요.`}</p>
     ${ids.length?`<table><thead><tr><th>닉네임</th><th>레벨</th><th>별</th><th class="hideM">골드</th><th>오답</th><th>관리</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="note">아직 가입한 학생이 없어요.</p>'}
@@ -5549,6 +5717,7 @@ function renderAdmin(msg,ready){
       <div class="note">관리자 아이디는 <b>admin</b> 이에요.</div></div></div>`;
   const say=t=>document.getElementById("amsg").textContent=t;
   document.getElementById("aplay").addEventListener("click",adminPlay);
+  document.getElementById("astory").addEventListener("click",()=>{ useCourse(); storyMenu(); });
   const rl=document.getElementById("reload"); if(rl) rl.addEventListener("click",()=>renderAdmin());
   const tok=()=>(cloudSess()||{}).token;
   app.querySelectorAll("[data-a]").forEach(b=>b.addEventListener("click",async()=>{
