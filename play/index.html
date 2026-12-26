@@ -909,6 +909,8 @@ body.tk .scene .dname{display:none}
 .tk-q em{font-style:normal;font-weight:900;color:#0b7a4b;background:linear-gradient(transparent 60%,#bdf5d6 60%)}
 .tk-b.bad .tk-q em{color:#a3152c;background:linear-gradient(transparent 60%,#ffd4d8 60%)}
 .tk-n{position:absolute;right:13px;top:12px;font-style:normal;font-size:.78rem;font-weight:800;color:#8b82a3}
+.tk-n.re{color:#b45309;background:#ffedc2;border-radius:99px;padding:1px 8px;right:10px}
+.tk-b:has(.re) .tk-q{margin-right:62px}
 .tk-b .ctx{margin:7px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:1rem!important;line-height:1.5!important;color:#4a4163}
 .tk-b .ctx u{color:#241c38}
 .tk-o{position:absolute;pointer-events:none}
@@ -2829,8 +2831,8 @@ const Gfx = (()=>{
     const vg=cx.createRadialGradient(W/2,H*.55,H*.45,W/2,H*.55,W*.68); vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.34)"); if(up<1){ cx.fillStyle=vg; cx.fillRect(0,0,W,H); }
   }
   function drawHitFX(t){
-    rings=rings.filter(r=>t<r.st+r.d); for(const r of rings){ const k=(t-r.st)/r.d; cx.save(); cx.globalAlpha=(1-k)*.9; cx.strokeStyle=r.col; cx.lineWidth=6*(1-k)+1; cx.shadowColor=r.col; cx.shadowBlur=14; cx.beginPath(); cx.ellipse(r.x,r.y,10+k*r.R,(10+k*r.R)*r.sq,0,0,7); cx.stroke(); cx.restore(); }
-    slashes=slashes.filter(s=>t<s.st+.22); for(const s of slashes){ const k=(t-s.st)/.22, L=s.L*(.4+.9*Math.min(1,k*3)); cx.save(); cx.translate(s.x,s.y); cx.rotate(s.a); cx.globalAlpha=Math.max(0,1-k*1.1); cx.fillStyle=s.col; cx.shadowColor=s.col; cx.shadowBlur=16;
+    rings=rings.filter(r=>t<r.st+r.d); for(const r of rings){ const k=Math.max(0,(t-r.st)/r.d); cx.save(); cx.globalAlpha=(1-k)*.9; cx.strokeStyle=r.col; cx.lineWidth=6*(1-k)+1; cx.shadowColor=r.col; cx.shadowBlur=14; cx.beginPath(); cx.ellipse(r.x,r.y,10+k*r.R,(10+k*r.R)*r.sq,0,0,7); cx.stroke(); cx.restore(); }
+    slashes=slashes.filter(s=>t<s.st+.22); for(const s of slashes){ const k=Math.max(0,(t-s.st)/.22), L=s.L*(.4+.9*Math.min(1,k*3)); cx.save(); cx.translate(s.x,s.y); cx.rotate(s.a); cx.globalAlpha=Math.max(0,1-k*1.1); cx.fillStyle=s.col; cx.shadowColor=s.col; cx.shadowBlur=16;
       cx.beginPath(); cx.moveTo(-L,0); cx.quadraticCurveTo(0,-s.th*(1-k*.6),L,0); cx.quadraticCurveTo(0,s.th*.45*(1-k*.6),-L,0); cx.fill(); cx.restore(); }
   }
 
@@ -2917,7 +2919,9 @@ const Gfx = (()=>{
       parts.push({x,y,vx:40+rnd()*30,vy:(rnd()-.5)*20,life:.3,max:.3,col:"#ff7a7a",size:3+rnd()*2,g:0,trail:1}); }
   }
   /* ---------- 루프 ---------- */
-  function loop(now){
+  /* 한 프레임에서 오류가 나도 전투 화면이 멈추지 않게 */
+  function loop(now){ try{ frame(now); }catch(e){ console.warn("frame",e&&e.message); try{ resize(); }catch(_){} if(!raf&&cv&&cv.isConnected) raf=requestAnimationFrame(loop); } }
+  function frame(now){
     raf=0; if(!cv||!cv.isConnected){ return; }
     const dt=Math.min(.05,(now-last)/1000); last=now; lastDt=dt; const t=now/1000;
     // 상태 진행
@@ -3466,6 +3470,15 @@ function buildQuestions(words){
   });
 }
 
+/* 틀린 단어는 같은 판에서 세 문제 뒤에 다시 묻는다 (단어마다 최대 2번). 별·정답률·골드·퀘스트는 처음 물었을 때만 센다 */
+const REASK={gap:3, max:2, pts:5};
+function firstN(){ return Math.max(0,state.i-(state.reN||0)); }
+function reLine(){ return state.reN?` · 🔁 다시 물은 ${state.reN}번 중 ${state.reOk}번 기억`:""; }
+function reask(q){
+  if(!state.stage||state.retry||state.over||(q.re||0)>=REASK.max) return;
+  const n=buildQuestions([q.w])[0]; n.re=(q.re||0)+1;
+  state.qs.splice(Math.min(state.i+1+REASK.gap,state.qs.length),0,n);
+}
 function start(retryWords){
   cancelHit();
   let words;
@@ -3482,7 +3495,7 @@ function start(retryWords){
     const pool=poolFor(state.scope);
     words = state.count==="all" ? pool : pool.slice(0, +state.count);
   }
-  state.i=0; state.wrong=[]; state.correct=0; state.spellOk=0; state.answered=false; state.pts=0; state.combo=0; state.maxCombo=0;
+  state.i=0; state.wrong=[]; state.correct=0; state.reN=0; state.reOk=0; state.spellOk=0; state.answered=false; state.pts=0; state.combo=0; state.maxCombo=0;
   const hs=heroStats(); state.hs=hs; state.lifeUsed=0;
   if(state.stage && !state.retry){ const hh=getHero(); state.lifeUsed=hh.life||0; if(state.lifeUsed){ hh.life=0; saveHero(hh); } }
   const DV=DIFF[getDiff()]; state.diff=getDiff(); state.hints=DV.hints;
@@ -3804,10 +3817,11 @@ function wrapQ(){
 const TALK=true; /* false로 바꾸면 예전 문제창(폰 모양)으로 돌아가요 */
 function talkOn(){ const q=state.qs[state.i]; return TALK && !!state.stage && !state.retry && !!q && !!q.opts && q.type!=="spell" && q.type!=="cspell"; }
 const ASK=[w=>`<b>${w}</b>… 무슨 뜻이지?`,w=>`<b>${w}</b>의 뜻을 말해 봐라!`,w=>`이걸 알겠느냐? <b>${w}</b>!`,w=>`<b>${w}</b>. 모르면 못 지나간다!`];
+const ASK_RE=[w=>`아까 그 단어다! <b>${w}</b>!`,w=>`이번엔 기억하느냐? <b>${w}</b>!`];
 const ASK_K=[w=>`<b>${w}</b>… 영어로 뭐지?`,w=>`<b>${w}</b>! 영어로 말해 봐라!`];
 function talkBuild(p){
-  const q=state.qs[state.i], w=q.w, eng=q.type!=="k2e", L=eng?ASK:ASK_K, line=L[(state.i+w.target.length)%L.length](esc(eng?(q.type==="ctx"?ctxWord(w):w.target):w.kor));
-  const total=state.stage.hunt?"":`<i class="tk-n">${state.i+1}/${state.qs.length}</i>`;
+  const q=state.qs[state.i], w=q.w, eng=q.type!=="k2e", L=eng?(q.re?ASK_RE:ASK):ASK_K, line=L[(state.i+w.target.length)%L.length](esc(eng?(q.type==="ctx"?ctxWord(w):w.target):w.kor));
+  const total=state.stage.hunt?"":q.re?'<i class="tk-n re">🔁 다시</i>':`<i class="tk-n">${firstN()+1}/${state.qs.filter(x=>!x.re).length}</i>`;
   const b=document.createElement("div"); b.className="tk-b"; b.id="tkB";
   b.innerHTML=`${total}<p class="tk-q">${line}</p>`;
   const cx=p.querySelector(".ctx"); if(cx) b.appendChild(cx);
@@ -3870,7 +3884,7 @@ function talkReply(ok,w,q){
   const b=document.getElementById("tkB"); if(!b) return; b.classList.add(ok?"ok":"bad");
   const t=esc(q.type==="ctx"?ctxWord(w):w.target), p=b.querySelector(".tk-q");
   const late=state.tLeft!=null&&state.tLeft<=0;
-  p.innerHTML=ok?["크윽…! 알고 있었군!","으윽, 정답이다!","이럴 수가…!"][state.i%3]+` <em>${t} = ${esc(w.kor)}</em>`:`${late?"늦었다!":"틀렸다!"} <b>${t}</b>의 뜻은 <em>${esc(w.kor)}</em>!`;
+  p.innerHTML=ok?(q.re?"이번엔 기억했군…!":["크윽…! 알고 있었군!","으윽, 정답이다!","이럴 수가…!"][state.i%3])+` <em>${t} = ${esc(w.kor)}</em>`:`${late?"늦었다!":"틀렸다!"} <b>${t}</b>의 뜻은 <em>${esc(w.kor)}</em>!`;
   if(ok) Gfx.charge=null;
 }
 /* 틀렸을 때: 정답을 읽을 틈을 준 뒤 보스가 모아 둔 힘으로 공격. 노란 링일 때 회피하면 하트를 지킨다 */
@@ -4449,22 +4463,24 @@ function grade(ok, mine){
   const fb=document.getElementById("fb");
   const book=getWrongBook();
   if(ok){
-    state.correct++; state.combo++; state.maxCombo=Math.max(state.maxCombo,state.combo);
+    if(q.re){ state.reN++; state.reOk++; } else state.correct++;
+    state.combo++; state.maxCombo=Math.max(state.maxCombo,state.combo);
     if(q.type==="cspell"||q.type==="spell") state.spellOk=(state.spellOk||0)+1;
     const gain = 10 + Math.min(state.combo-1,5)*2;
-    state.pts += gain;
+    state.pts += q.re?REASK.pts:gain;
     beep(true); if(!state.stage||state.retry) floatText(`+${gain}`+(state.combo>=2?` 🔥x${state.combo}`:""));
     battle(true,gain,q.type);
     const cheers=["정답!","좋아요!","나이스!","완벽!","천재인가요?"];
     fb.className="feedback ok";
     fb.innerHTML=`${cheers[Math.min(state.combo-1,cheers.length-1)]} <b>${esc(w.target)}</b> = ${esc(w.kor)}`;
-    if(book.delete(w.id)) { saveWrongBook(book); fb.innerHTML+=` <small>· 오답노트에서 졸업 🎓</small>`; }
+    if(!q.re && book.delete(w.id)) { saveWrongBook(book); fb.innerHTML+=` <small>· 오답노트에서 졸업 🎓</small>`; }
   } else {
     if(state.combo>=3) floatText("콤보 끊김 💥",true);
     state.prevCombo=state.combo;
     state.combo = (state.stage && !state.retry && state.hs.owl) ? Math.floor(state.combo/2) : 0; beep(false); battle(false);
     if(!state.stage || state.retry){ app.classList.remove("shake"); void app.offsetWidth; app.classList.add("shake"); }
-    state.wrong.push({w, mine});
+    if(q.re) state.reN++; else state.wrong.push({w, mine});
+    reask(q);
     book.add(w.id); saveWrongBook(book);
     fb.className="feedback bad";
     fb.innerHTML=`오답 · 정답: <b>${esc(q.type==="cspell"?ctxWord(w):w.target)}</b> = ${esc(w.kor)}<br><small>${esc(w.phrase)} · 오답노트에 저장됨</small>`;
@@ -4550,12 +4566,12 @@ function huntHit(gain,type){
 function finishHunt(){
   cancelHit(); stopTimer(); const H=state.hunt||{kills:0,exp:0,gold:0};
   ui("sheet"); Music.fanfare(H.kills>0);
-  const acc=state.i?Math.round(state.correct/(state.i+(state.answered?0:0))*100):0, h=getHero(), lv=heroLevel(h.xp);
+  const acc=firstN()?Math.round(state.correct/firstN()*100):0, h=getHero(), lv=heroLevel(h.xp);
   const rows=state.wrong.map(x=>`<tr><td class="en">${esc(x.w.target)}</td><td>${esc(x.w.kor)}</td><td class="ph">${esc(x.w.phrase)}</td></tr>`).join("");
   app.innerHTML=`${heroCard()}<div class="score hunt-res">
     <div class="bigboss">${state.over?"💔":"🌿"}</div><div class="banner ${state.over?'lose':'win'}">${state.over?"쓰러졌어요… 사냥 끝!":"사냥 끝! 수고했어요"}</div>
     <div class="big">${H.kills}<span> 마리 처치</span></div>
-    <p>${state.i}문제 중 ${state.correct}개 정답 · 최대 ${state.maxCombo}연속</p>
+    <p>${firstN()}문제 중 ${state.correct}개 정답${reLine()} · 최대 ${state.maxCombo}연속</p>
     <div class="reward"><span class="chip">✨ EXP +<b class="cnt" data-to="${H.exp}">${H.exp}</b></span><span class="chip">💰 +<b class="cnt" data-to="${H.gold}">${H.gold}</b>G</span><span class="chip">Lv.${lv} ${esc(heroTitle(lv))}</span></div>
   </div>
   <div class="actions"><button class="btn" id="hAgain">🌿 한 판 더 사냥</button><button class="btn ghost" id="hSel">사냥터 고르기</button><button class="btn ghost" id="hMap">🗺️ 지도로</button></div>
@@ -4757,7 +4773,7 @@ function renderResult(){
   ui("sheet");
   renderPicker();
   const total=state.qs.length;
-  const score=Math.round(state.correct/state.i*100);
+  const score=Math.round(state.correct/Math.max(1,firstN())*100);
   const msg = score===100?"완벽해요! 🎉":score>=80?"아주 잘했어요 👍":score>=60?"조금만 더! 💪":"틀린 단어를 다시 복습해요 📖";
   const starN = score>=90?3:score>=70?2:score>=50?1:0;
   const stars = [0,1,2].map(k=>`<span class="${k<starN?'':'off'}">⭐</span>`).join("");
@@ -4767,7 +4783,7 @@ function renderResult(){
   let gold = state.correct*5, xp = state.pts;
   if(state.stage && !state.retry && !state.over && state.bossHp<=0) gold += 50;
   if(state.stage && !state.retry) gold += (state.minionKills||0)*2;
-  const answered = state.i;
+  const answered = Math.max(1,firstN());
   if(state.stage && !state.retry){
     const win = !state.over && state.bossHp<=0;
     const pct = Math.round(state.correct/answered*100);
@@ -4798,7 +4814,7 @@ function renderResult(){
   Music.fanfare(state.stage&&!state.retry ? (!state.over&&state.bossHp<=0) : score>=60);
   const xp0=h0.xp; h0.gold+=gold; h0.xp+=xp;
   const winR = !!(state.stage && !state.retry && !state.over && state.bossHp<=0);
-  const pctR = state.i ? Math.round(state.correct/state.i*100) : 0, gotR = winR ? (pctR>=90?3:pctR>=80?2:1) : 0;
+  const pctR = firstN() ? Math.round(state.correct/firstN()*100) : 0, gotR = winR ? (pctR>=90?3:pctR>=80?2:1) : 0;
   const qr = trackProgress(h0, {correct:state.correct, wins:winR?1:0, star3:gotR===3?1:0, combo10:state.maxCombo>=10?1:0,
     spell:state.spellOk||0, minions:(state.stage&&!state.retry)?(state.minionKills||0):0, review:(state.retry||state.scope==="WRONG")?state.correct:0, pts:state.pts});
   let cardHtml="";
@@ -4820,7 +4836,7 @@ function renderResult(){
     <div class="score">
       ${stageHtml || `<div class="stars">${stars}</div>`}
       <div class="big">${score}<span> 점</span></div>
-      <p>${state.i}문제 중 ${state.correct}개 정답 · ${msg}</p>
+      <p>${firstN()}문제 중 ${state.correct}개 정답 · ${msg}${reLine()}</p>
       <div class="stats">
         <span class="chip">⭐ 획득 점수 ${state.pts}</span>
         <span class="chip fire">🔥 최대 ${state.maxCombo}연속</span>
