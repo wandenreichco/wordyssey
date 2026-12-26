@@ -893,6 +893,58 @@ body.w2[data-ui=battle] .skbar{display:flex}
 #next.auto{position:relative;overflow:hidden}
 #next.auto::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.85);transform-origin:left;animation:autoN var(--auto,1300ms) linear both}
 @keyframes autoN{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* v42 대화 전투: 보스 말풍선 + 용사 머리 위 생각 풍선 */
+body.tk[data-ui=battle] #app{display:block!important}
+body.tk[data-ui=battle] .scene{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;margin:0;border-radius:0;z-index:1}
+body.tk .scene .dname{display:none}
+.tkp{position:fixed;inset:0;z-index:12;pointer-events:none}
+.tkp .quitB{pointer-events:auto;position:absolute;left:max(98px,calc(env(safe-area-inset-left) + 98px));right:auto;top:calc(77px + env(safe-area-inset-top));height:32px;border-radius:99px;background:rgba(20,28,60,.6);color:#fff;border:2px solid rgba(255,255,255,.6);box-shadow:none;padding:0 12px}
+.tk-rest{display:none}
+.tk-b{position:absolute;pointer-events:auto;box-sizing:border-box;background:#fffdf5;border:3px solid #2b2140;border-radius:22px;padding:13px 18px 13px;box-shadow:0 5px 0 rgba(43,33,64,.35),0 16px 30px -12px rgba(0,0,0,.5);transform-origin:var(--tx,70%) 100%;animation:tkPop .34s cubic-bezier(.2,1.4,.4,1) both;color:#241c38}
+.tk-b::before,.tk-b::after{content:"";position:absolute;left:var(--tx,70%);width:0;height:0;border-style:solid}
+.tk-b::before{bottom:-21px;border-width:21px 5px 0 20px;border-color:#2b2140 transparent transparent transparent}
+.tk-b::after{bottom:-14px;margin-left:4px;border-width:15px 3px 0 14px;border-color:#fffdf5 transparent transparent transparent}
+.tk-q{margin:0 34px 0 0;font-weight:800;font-size:1.12rem;line-height:1.35;word-break:keep-all}
+.tk-q b{font-size:1.42em;font-weight:900;color:#c81e3a;letter-spacing:-.01em}
+.tk-q em{font-style:normal;font-weight:900;color:#0b7a4b;background:linear-gradient(transparent 60%,#bdf5d6 60%)}
+.tk-b.bad .tk-q em{color:#a3152c;background:linear-gradient(transparent 60%,#ffd4d8 60%)}
+.tk-n{position:absolute;right:13px;top:12px;font-style:normal;font-size:.78rem;font-weight:800;color:#8b82a3}
+.tk-b .ctx{margin:7px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:1rem!important;line-height:1.5!important;color:#4a4163}
+.tk-b .ctx u{color:#241c38}
+.tk-o{position:absolute;pointer-events:none}
+.tk-o .opts{display:grid!important;grid-template-columns:1fr;gap:8px;margin:0}
+body.tk-2 .tk-o .opts{grid-template-columns:1fr 1fr;gap:9px}
+.tk-o .opt{pointer-events:auto;min-height:46px;padding:7px 13px!important;gap:9px;border:2.5px solid #3e5fff;border-radius:23px;background:rgba(255,255,255,.96);box-shadow:0 4px 0 rgba(30,45,140,.55),0 10px 18px -8px rgba(0,0,0,.45);font-size:1rem!important;font-weight:800;line-height:1.22;color:#1b2559;word-break:keep-all;animation:tkUp .32s cubic-bezier(.2,1.35,.4,1) both,tkFloat 3.2s ease-in-out .5s infinite}
+.tk-o .opt:nth-child(2){animation-delay:.07s,.9s}.tk-o .opt:nth-child(3){animation-delay:.14s,1.3s}.tk-o .opt:nth-child(4){animation-delay:.21s,.3s}
+.tk-o .opt b{flex:none;width:25px;min-width:25px;height:25px;line-height:25px;padding:0;margin:0;border-radius:50%;display:block;text-align:center;font-size:.86rem;background:#e4e9ff;color:#2a3fd0}
+.tk-o .opt.ok b{background:#12b76a;color:#fff}.tk-o .opt.bad b{background:#e5484d;color:#fff}
+.tk-o .opt:hover:not(:disabled){background:#fff8d6;border-color:#f5b301}
+.tk-o>i{position:absolute;left:var(--tx,30%);border-radius:50%;background:#fff;border:2.5px solid #3e5fff;opacity:.95}
+.tk-o>i.d1{width:13px;height:13px;bottom:-17px;margin-left:-4px}.tk-o>i.d2{width:7px;height:7px;bottom:-28px;margin-left:3px}
+.tk-o.done .opt{animation:none;transition:opacity .25s,transform .25s}
+.tk-o.done .opt:not(.ok):not(.bad){opacity:.25;transform:scale(.94)}
+.tk-o.done>i{opacity:0}
+.tkp .hintBtn{pointer-events:auto;position:absolute;right:max(18px,env(safe-area-inset-right));top:calc(76px + env(safe-area-inset-top));margin:0}
+.tk-fly{position:fixed;z-index:70;pointer-events:none;translate:-50% -50%;padding:6px 14px;border-radius:99px;background:#ffe066;color:#4a2b00;font-weight:900;box-shadow:0 0 24px 8px rgba(255,224,102,.8);white-space:nowrap;animation:tkFly .42s cubic-bezier(.5,0,.9,.6) both}
+@keyframes tkFly{to{transform:translate(var(--fx),var(--fy)) scale(.35);opacity:.2}}
+@keyframes tkPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes tkUp{from{transform:translateY(34px) scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes tkFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+body.tk-hunt .scene .bsnd{top:102px}body.tk-hunt .tkp .quitB{top:103px}body.tk-hunt .tkp .hintBtn{top:102px}
+@media (min-width:700px) and (min-height:760px){ .tk-b{padding:17px 24px 18px}.tk-q{font-size:1.3rem}.tk-b .ctx{font-size:1.14rem!important}.tk-o .opt{font-size:1.12rem!important;min-height:54px;border-radius:27px} }
+body.tk-wait .tk-b,body.tk-wait .tk-o{visibility:hidden}
+body.tk-wait .tk-b,body.tk-wait .tk-o .opt{animation:none}
+body.tk-s .tk-b{padding:9px 14px}body.tk-s .tk-b .ctx{font-size:.92rem!important;line-height:1.42!important;margin-top:4px!important}body.tk-s .tk-q{font-size:1rem}
+body.tk-s .tk-o .opts{gap:6px}body.tk-s .tk-o .opt{min-height:40px;padding:4px 11px!important;font-size:.94rem!important}
+body.tk .skbar{bottom:calc(8px + env(safe-area-inset-bottom))}
+body.tk .skbar #sk_dodge{display:none}
+body.tk.tk-def .skbar #sk_dodge{display:flex}
+body.tk .skbar #sk_ult{max-width:220px;flex-direction:row;gap:7px;height:46px}
+body.tk.tk-def .skbar #sk_ult{display:none}
+body.tk .fx.skill{top:auto;bottom:calc(118px + env(safe-area-inset-bottom))}
+@media (orientation:landscape){ body.tk .skbar{width:min(560px,56vw)} }
+@media (orientation:landscape) and (max-height:520px){ body.tk .skbar{width:min(400px,46vw);left:auto;right:12px;transform:none} body.tk .skbar .sk{height:38px!important} body.tk .skbar{gap:2px} }
+@media (prefers-reduced-motion:reduce){.tk-b,.tk-o .opt{animation:none}}
 </style>
 </head>
 <body>
@@ -1002,43 +1054,43 @@ const RAW = [
 ["A2", "urban planning", "urban planning", "도시 계획", "Good [[urban planning]] can make a city pleasant to live in. Designers decide where to put parks, roads, and schools so that residents can move around easily.", "SE"],
 ["A2", "temporary job", "temporary job", "임시직", "During summer vacation, he found a [[temporary job]] at a beach café. The work lasted only two months, but it paid for his new bicycle.", "SE"],
 ["A2", "immigrant settlement", "immigrant settlement", "이주민 정착촌", "In the 1900s, a large [[immigrant settlement]] grew on the edge of the city. Newcomers from Europe built small homes there while they searched for work.", "SE"],
-["A2", "highlight", "highlight the key features", "주요 특징을 부각시키다", "The advertisement was designed to [[highlight the key features]] of the new phone. It focused on the camera and long battery life rather than the price.", "L"],
-["A2", "plague", "plague students with exams", "학생들을 시험으로 괴롭히다", "Critics argue that schools [[plague students with exams]] every week. Constant testing leaves little time for creativity or rest.", "D"],
-["A2", "sanitation", "poor sanitation", "열악한 위생 설비", "[[Poor sanitation]] in the camp caused many refugees to become sick. There were not enough toilets, and dirty water flowed between the tents.", "SE"],
-["A2", "dispose", "dispose of garbage", "쓰레기를 처리하다", "Cities must find safe ways to [[dispose of garbage]]. Burying it fills up land, while burning it pollutes the air.", "N"],
+["A2", "highlight", "highlight the key features", "강조하다", "The advertisement was designed to [[highlight]] the key features of the new phone. It focused on the camera and long battery life rather than the price.", "L"],
+["A2", "plague", "plague students with exams", "괴롭히다", "Critics argue that schools [[plague]] students with exams every week. Constant testing leaves little time for creativity or rest.", "D"],
+["A2", "sanitation", "poor sanitation", "위생 설비", "Poor [[sanitation]] in the camp caused many refugees to become sick. There were not enough toilets, and dirty water flowed between the tents.", "SE"],
+["A2", "dispose", "dispose of garbage", "처리하다, 버리다", "Cities must find safe ways to [[dispose]] of garbage. Burying it fills up land, while burning it pollutes the air.", "N"],
 ["A2", "population density", "population density", "인구 밀도", "Seoul has a very high [[population density]]. Millions of people live packed together in a relatively small area.", "SE"],
-["A2", "epidemic", "flu epidemic", "유행성 독감", "A [[flu epidemic]] spread through the school, and half the students stayed home. Doctors urged everyone to get vaccinated.", "M"],
+["A2", "epidemic", "flu epidemic", "유행병", "A flu [[epidemic]] spread through the school, and half the students stayed home. Doctors urged everyone to get vaccinated.", "M"],
 ["A2", "defense budget", "defense budget", "국방 예산", "The government increased the [[defense budget]] after tensions rose with its neighbor. More money will be spent on soldiers and weapons.", "P"],
-["A2", "rife", "rife with crime", "범죄가 만연한", "In the 1980s, the neighborhood was [[rife with crime]]. Robberies happened almost every night, and residents were afraid to go outside.", "C"],
-["A2", "poverty", "suffer from poverty", "빈곤에 허덕이다", "Many families in the region [[suffer from poverty]]. Parents work long hours but still cannot afford enough food for their children.", "SE"],
-["A2", "eligible", "eligible for the award", "수상 자격이 있는", "Only students who have published original research are [[eligible for the award]]. Others may enter, but their work will not be judged.", "D"],
-["A2", "reputation", "school of good reputation", "평판이 좋은 학교", "Parents moved across the city to send their children to a [[school of good reputation]]. Everyone said its teachers were excellent.", "D"],
-["A2", "host", "host the Olympics", "올림픽을 주최하다", "Several cities competed for the right to [[host the Olympics]]. The winner would welcome athletes from over two hundred countries.", "A"],
-["A2", "collapse", "building collapse", "건물 붕괴", "The [[building collapse]] killed dozens of people inside the shopping mall. Investigators later found that the builders had used cheap materials.", "C"],
-["A2", "prefabricated", "prefabricated house", "조립식 주택", "After the earthquake, the government provided each family with a [[prefabricated house]]. Its walls were built in a factory and put together on site in a single day.", "SE"],
-["A2", "relief", "relief organization", "구호 단체", "A [[relief organization]] sent doctors and food to the flooded villages. Its volunteers worked day and night to help survivors.", "SE"],
+["A2", "rife", "rife with crime", "만연한", "In the 1980s, the neighborhood was [[rife]] with crime. Robberies happened almost every night, and residents were afraid to go outside.", "C"],
+["A2", "poverty", "suffer from poverty", "빈곤", "Many families in the region suffer from [[poverty]]. Parents work long hours but still cannot afford enough food for their children.", "SE"],
+["A2", "eligible", "eligible for the award", "자격이 있는", "Only students who have published original research are [[eligible]] for the award. Others may enter, but their work will not be judged.", "D"],
+["A2", "reputation", "school of good reputation", "평판", "Parents moved across the city to send their children to a school of good [[reputation]]. Everyone said its teachers were excellent.", "D"],
+["A2", "host", "host the Olympics", "주최하다", "Several cities competed for the right to [[host]] the Olympics. The winner would welcome athletes from over two hundred countries.", "A"],
+["A2", "collapse", "building collapse", "붕괴", "The building [[collapse]] killed dozens of people inside the shopping mall. Investigators later found that the builders had used cheap materials.", "C"],
+["A2", "prefabricated", "prefabricated house", "조립식의", "After the earthquake, the government provided each family with a [[prefabricated]] house. Its walls were built in a factory and put together on site in a single day.", "SE"],
+["A2", "relief", "relief organization", "구호", "A [[relief]] organization sent doctors and food to the flooded villages. Its volunteers worked day and night to help survivors.", "SE"],
 ["A2", "scientific progress", "scientific progress", "과학의 진보", "Thanks to [[scientific progress]], diseases that once killed millions can now be prevented. Vaccines and antibiotics have saved countless lives.", "T"],
 ["A2", "land grant", "land grant", "토지 무상 제공", "The government offered a [[land grant]] to families willing to move west. Settlers received free farmland if they lived on it for five years.", "H"],
 ["A2", "shanty town", "shanty town", "판자촌", "Thousands of poor workers lived in a [[shanty town]] near the factory. Their homes were made of scrap wood and metal sheets.", "SE"],
-["A2", "unauthorized", "unauthorized building", "무허가 건물", "The city ordered the owner to tear down the [[unauthorized building]]. He had constructed it without getting a permit.", "P"],
-["A2", "alarming", "alarming crime increase", "우려스러운 범죄 증가", "Police reported an [[alarming crime increase]] in the downtown area. Thefts had nearly doubled in a single year.", "C"],
-["A2", "municipal", "municipal library", "시립 도서관", "Anyone who lives in the city can borrow books from the [[municipal library]] for free. The local government pays for its operation.", "P"],
+["A2", "unauthorized", "unauthorized building", "허가받지 않은", "The city ordered the owner to tear down the [[unauthorized]] building. He had constructed it without getting a permit.", "P"],
+["A2", "alarming", "alarming crime increase", "우려스러운", "Police reported an [[alarming]] crime increase in the downtown area. Thefts had nearly doubled in a single year.", "C"],
+["A2", "municipal", "municipal library", "시립의", "Anyone who lives in the city can borrow books from the [[municipal]] library for free. The local government pays for its operation.", "P"],
 ["A2", "lack of sleep", "lack of sleep", "수면 부족", "A [[lack of sleep]] makes it hard to concentrate in class. Students who sleep fewer than six hours often forget what they learned.", "M"],
-["A2", "pimple", "pimple removal", "여드름 제거", "The cream promises quick [[pimple removal]] for teenagers. However, doctors warn that squeezing the spots can leave scars.", "M"],
-["A2", "unsanitary", "unsanitary food", "비위생적인 음식", "Several customers became ill after eating [[unsanitary food]] at the street stall. Inspectors found that the vendor never washed his hands.", "M"],
-["A2", "outbreak", "cholera outbreak", "콜레라 발생", "A [[cholera outbreak]] killed hundreds of people in the crowded city. The disease spread quickly through contaminated drinking water.", "M"],
+["A2", "pimple", "pimple removal", "여드름", "The cream promises quick [[pimple]] removal for teenagers. However, doctors warn that squeezing the spots can leave scars.", "M"],
+["A2", "unsanitary", "unsanitary food", "비위생적인", "Several customers became ill after eating [[unsanitary]] food at the street stall. Inspectors found that the vendor never washed his hands.", "M"],
+["A2", "outbreak", "cholera outbreak", "(질병의) 발생", "A cholera [[outbreak]] killed hundreds of people in the crowded city. The disease spread quickly through contaminated drinking water.", "M"],
 ["A2", "healthcare facility", "healthcare facility", "의료 시설", "The nearest [[healthcare facility]] was three hours away by car. Villagers with serious injuries often could not reach a doctor in time.", "M"],
-["A2", "inadequacy", "inadequacy of training", "훈련 부족", "The accident was blamed on the [[inadequacy of training]] given to new workers. Many had never been taught how to operate the machines safely.", "C"],
-["A2", "crippling", "crippling poverty", "극심한 빈곤", "Millions of people in the region live in [[crippling poverty]]. They cannot afford medicine, school fees, or even three meals a day.", "C"],
+["A2", "inadequacy", "inadequacy of training", "부족", "The accident was blamed on the [[inadequacy]] of training given to new workers. Many had never been taught how to operate the machines safely.", "C"],
+["A2", "crippling", "crippling poverty", "극심한", "Millions of people in the region live in [[crippling]] poverty. They cannot afford medicine, school fees, or even three meals a day.", "C"],
 ["A2", "illiteracy rate", "illiteracy rate", "문맹률", "The country's [[illiteracy rate]] fell sharply after free schools opened. Today, almost every adult can read and write.", "SE"],
-["A2", "adequate", "adequate water supply", "충분한 물 공급", "Without an [[adequate water supply]], farmers cannot grow enough crops. Building new wells has become the village's top priority.", "C"],
-["A2", "unwarranted", "unwarranted criticism", "부당한 비난", "The actor said the newspaper's attack was [[unwarranted criticism]]. He insisted that the story was based on false information.", "L"],
-["A2", "substandard", "substandard school conditions", "열악한 학교 환경", "Students in rural areas often study in [[substandard school conditions]]. Their classrooms lack heating, books, and even desks.", "SE"],
-["A2", "aesthetic", "aesthetic appreciation", "미적 감상", "The art class focuses on [[aesthetic appreciation]] rather than drawing skills. Students learn to notice beauty in paintings and buildings.", "A"],
-["A2", "component", "computer component", "컴퓨터 부품", "He replaced a broken [[computer component]] himself instead of buying a new laptop. The new memory chip cost only twenty dollars.", "T"],
-["A2", "rent", "rent a house", "집을 세내다", "After moving to the city, they decided to [[rent a house]] instead of buying one. They pay the owner a fixed amount every month.", "SE"],
-["A2", "initiative", "seize the initiative", "주도권을 장악하다", "In the second half, our team [[seized the initiative]] and scored three goals. The other team never regained control of the game.", "SE"],
-["A2", "instill", "instill confidence in students", "학생들에게 자신감을 심어주다", "Good teachers try to [[instill confidence in students]]. They praise effort so that children believe they can succeed.", "D"],
+["A2", "adequate", "adequate water supply", "충분한", "Without an [[adequate]] water supply, farmers cannot grow enough crops. Building new wells has become the village's top priority.", "C"],
+["A2", "unwarranted", "unwarranted criticism", "부당한", "The actor said the newspaper's attack was [[unwarranted]] criticism. He insisted that the story was based on false information.", "L"],
+["A2", "substandard", "substandard school conditions", "수준 이하의, 열악한", "Students in rural areas often study in [[substandard]] school conditions. Their classrooms lack heating, books, and even desks.", "SE"],
+["A2", "aesthetic", "aesthetic appreciation", "미적인", "The art class focuses on [[aesthetic]] appreciation rather than drawing skills. Students learn to notice beauty in paintings and buildings.", "A"],
+["A2", "component", "computer component", "부품", "He replaced a broken computer [[component]] himself instead of buying a new laptop. The new memory chip cost only twenty dollars.", "T"],
+["A2", "rent", "rent a house", "세내다", "After moving to the city, they decided to [[rent]] a house instead of buying one. They pay the owner a fixed amount every month.", "SE"],
+["A2", "initiative", "seize the initiative", "주도권", "In the second half, our team seized the [[initiative]] and scored three goals. The other team never regained control of the game.", "SE"],
+["A2", "instill", "instill confidence in students", "심어주다", "Good teachers try to [[instill]] confidence in students. They praise effort so that children believe they can succeed.", "D"],
 ["A2", "identify", "identify the criminal", "식별하다", "A witness helped the police [[identify]] the criminal from a set of photographs. She recognized his face immediately.", "L"],
 ["A2", "interact", "interact with the audience", "소통하다", "The comedian likes to [[interact]] with the audience during his show. He asks people questions and makes jokes about their answers.", "SE"],
 ["A2", "comparison", "price comparison", "비교", "Before buying a laptop, she made a price [[comparison]] across five websites. She found the same model was fifty dollars cheaper at one store.", ""],
@@ -1079,46 +1131,46 @@ const RAW = [
 ["A2", "healthcare", "healthcare facility", "의료", "Access to [[healthcare]] is limited in remote mountain villages. Residents must travel for hours to see a doctor.", "M"],
 ["A2", "unauthorized", "unauthorized building", "무허가의", "Security guards stopped the [[unauthorized]] visitor at the gate. He did not have a pass to enter the building.", ""],
 ["A2", "adequate", "adequate water supply", "충분한", "The family had [[adequate]] food to last through the winter. They had stored enough rice and vegetables for several months.", ""],
-["A3", "puberty", "physical changes in puberty", "사춘기의 신체적 변화", "Health class teaches students about the [[physical changes in puberty]]. Growing taller and developing a deeper voice are normal during these years.", "M"],
-["A3", "associated", "associated organizations", "관련 단체", "The charity works closely with several [[associated organizations]]. Together, these connected groups provide food and shelter to the homeless.", "SE"],
-["A3", "external", "external pressure", "외부 압력", "The government changed its policy because of [[external pressure]] from other countries. Foreign leaders had threatened to stop trade.", "C"],
-["A3", "obvious", "obvious fact", "명백한 사실", "It is an [[obvious fact]] that the Earth goes around the sun. Yet for centuries, most people believed the opposite.", "L"],
-["A3", "impulse", "impulse buying", "충동구매", "Seeing the sale sign, she made an [[impulse buying]] decision and bought three jackets. Later, she regretted spending money she had planned to save.", "F"],
-["A3", "complicated", "complicated math problem", "복잡한 수학 문제", "The [[complicated math problem]] took him nearly an hour to solve. It required five different steps and several formulas.", "L"],
-["A3", "anxiety", "anxiety about exams", "시험에 대한 불안", "Many students feel [[anxiety about exams]] in the weeks before finals. Some cannot sleep or eat because they worry about their grades.", "F"],
-["A3", "attribute", "divine attribute", "신의 속성", "Ancient philosophers argued that perfect knowledge was a [[divine attribute]]. Only the gods, not humans, could know everything.", "L"],
-["A3", "acceptance", "acceptance from peers", "또래 집단의 인정", "Teenagers often seek [[acceptance from peers]] more than praise from adults. Being included by friends matters deeply at that age.", "F"],
+["A3", "puberty", "physical changes in puberty", "사춘기", "Health class teaches students about the physical changes in [[puberty]]. Growing taller and developing a deeper voice are normal during these years.", "M"],
+["A3", "associated", "associated organizations", "관련된", "The charity works closely with several [[associated]] organizations. Together, these connected groups provide food and shelter to the homeless.", "SE"],
+["A3", "external", "external pressure", "외부의", "The government changed its policy because of [[external]] pressure from other countries. Foreign leaders had threatened to stop trade.", "C"],
+["A3", "obvious", "obvious fact", "명백한", "It is an [[obvious]] fact that the Earth goes around the sun. Yet for centuries, most people believed the opposite.", "L"],
+["A3", "impulse", "impulse buying", "충동", "Seeing the sale sign, she made an [[impulse]] buying decision and bought three jackets. Later, she regretted spending money she had planned to save.", "F"],
+["A3", "complicated", "complicated math problem", "복잡한", "The [[complicated]] math problem took him nearly an hour to solve. It required five different steps and several formulas.", "L"],
+["A3", "anxiety", "anxiety about exams", "불안", "Many students feel [[anxiety]] about exams in the weeks before finals. Some cannot sleep or eat because they worry about their grades.", "F"],
+["A3", "attribute", "divine attribute", "속성", "Ancient philosophers argued that perfect knowledge was a divine [[attribute]]. Only the gods, not humans, could know everything.", "L"],
+["A3", "acceptance", "acceptance from peers", "인정, 받아들임", "Teenagers often seek [[acceptance]] from peers more than praise from adults. Being included by friends matters deeply at that age.", "F"],
 ["A3", "bring about", "bring about disaster", "재앙을 초래하다", "Scientists warn that ignoring climate change could [[bring about disaster]]. Rising seas may flood coastal cities within a century.", ""],
 ["A3", "fit in", "fit in with new classmates", "새 반 친구들과 잘 어울려 지내다", "On her first day at the new school, she worried about how to [[fit in with new classmates]]. By lunch, she had already made two friends.", "F"],
-["A3", "entail", "entail risks", "위험을 수반하다", "Climbing Mount Everest will always [[entail risks]]. Even experienced climbers can be caught in avalanches or storms.", "L"],
-["A3", "uneven", "uneven wealth distribution", "불균등한 부의 분배", "[[Uneven wealth distribution]] is a serious problem in many countries. A small group owns most of the money, while millions struggle.", "SE"],
-["A3", "trigger", "trigger an allergic reaction", "알레르기 반응을 일으키다", "Even a tiny amount of peanuts can [[trigger an allergic reaction]] in some children. Their throats swell, and they may have trouble breathing.", "M"],
-["A3", "flat", "flat rejection", "단호한 거절", "When he asked for a raise, his boss gave him a [[flat rejection]]. She said no without even considering his request.", "F"],
-["A3", "regulate", "regulate emotions", "감정을 조절하다", "Young children are still learning to [[regulate emotions]] such as anger. They may cry or scream when things do not go their way.", "F"],
-["A3", "executive", "executive ability", "실행력", "She had brilliant ideas but lacked [[executive ability]]. Her plans rarely turned into real action.", "F"],
-["A3", "weigh", "weigh pros and cons", "장단점을 따져보다", "Before choosing a college, it is wise to [[weigh pros and cons]] carefully. Consider the cost, the location, and the programs offered.", "L"],
-["A3", "amount", "huge amount of money", "거액", "The lottery winner received a [[huge amount of money]]. He paid off his debts and gave much of the rest to charity.", "SE"],
-["A3", "commit", "commit murder", "살인을 저지르다", "The man was accused of helping his partner [[commit murder]]. The police found the weapon hidden in his garage.", "P"],
-["A3", "psychological", "psychological pressure", "심리적 압박감", "Professional athletes face intense [[psychological pressure]] before big games. Millions of fans expect them to win.", "F"],
-["A3", "priority", "top priority", "최우선 사항", "For the new mayor, public safety is the [[top priority]]. She plans to hire more police officers before anything else.", "D"],
-["A3", "combination", "color combination", "색상 조합", "The designer chose a bold [[color combination]] of orange and navy for the logo. The two colors stand out well together.", "A"],
-["A3", "defect", "structural defect", "구조적 결함", "Engineers discovered a [[structural defect]] in the bridge. One of its main supports had cracked and needed immediate repair.", "T"],
-["A3", "perform", "perform a mission", "임무를 수행하다", "The astronauts trained for years to [[perform a mission]] on the space station. Their task was to repair a damaged solar panel.", "SE"],
-["A3", "conflict", "racial conflict", "인종 갈등", "[[Racial conflict]] broke out in the city after the controversial trial. Protests and fights continued for several days.", "SE"],
-["A3", "stereotypical", "stereotypical image of Americans", "미국인의 전형적 이미지", "The movie showed a [[stereotypical image of Americans]] as loud and always eating hamburgers. Real Americans, of course, are far more diverse.", "SE"],
-["A3", "exaggerate", "exaggerate the danger", "위험을 과장하다", "Some news reports [[exaggerate the danger]] of shark attacks. In reality, you are more likely to be struck by lightning.", "L"],
-["A3", "satisfaction", "customer satisfaction", "고객 만족", "The company's main goal is [[customer satisfaction]]. It quickly replaces any product that buyers are unhappy with.", "SE"],
-["A3", "rewarding", "rewarding volunteer work", "보람 있는 봉사 활동", "Teaching children at the shelter was [[rewarding volunteer work]] for her. Seeing their smiles made every hour worthwhile.", "F"],
-["A3", "devastating", "devastating flood", "파괴적인 홍수", "A [[devastating flood]] destroyed thousands of homes along the river. Many families lost everything they owned.", "N"],
-["A3", "mature", "mature figure", "성숙한 몸매", "Fashion magazines often show models with a [[mature figure]]. Critics say this puts pressure on young girls to look older than they are.", "M"],
-["A3", "susceptible", "susceptible to fashion trends", "패션 유행에 민감한", "Teenagers are especially [[susceptible to fashion trends]]. When one celebrity wears a new style, millions copy it within weeks.", "F"],
-["A3", "interaction", "East-West interaction", "동서양의 교류", "The Silk Road encouraged [[East-West interaction]] for centuries. Traders exchanged not only goods but also ideas and religions.", "SE"],
-["A3", "motivation", "motivation for crime", "범죄 동기", "Detectives searched for the suspect's [[motivation for crime]]. They wanted to know why he would steal from his own family.", "P"],
-["A3", "sophisticated", "sophisticated technology", "정교한 기술", "Self-driving cars rely on [[sophisticated technology]] to sense the road. Cameras and computers make thousands of decisions every second.", "T"],
-["A3", "assessment", "assessment score", "평가 점수", "Her [[assessment score]] improved by twenty points after she changed her study habits. Her teacher was impressed by the progress.", "D"],
-["A3", "consequence", "tragic consequence", "비극적인 결과", "The drunk driver's choice had a [[tragic consequence]]. Two innocent people lost their lives in the crash.", "L"],
-["A3", "statistics", "official statistics", "공식 통계", "According to [[official statistics]], unemployment fell last year. However, many people say finding a good job is still difficult.", ""],
-["A3", "advantage", "home game advantage", "홈경기의 이점", "The team enjoyed a [[home game advantage]] in the final. Thousands of local fans cheered loudly for them.", "A"],
+["A3", "entail", "entail risks", "수반하다", "Climbing Mount Everest will always [[entail]] risks. Even experienced climbers can be caught in avalanches or storms.", "L"],
+["A3", "uneven", "uneven wealth distribution", "불균등한", "[[Uneven]] wealth distribution is a serious problem in many countries. A small group owns most of the money, while millions struggle.", "SE"],
+["A3", "trigger", "trigger an allergic reaction", "일으키다", "Even a tiny amount of peanuts can [[trigger]] an allergic reaction in some children. Their throats swell, and they may have trouble breathing.", "M"],
+["A3", "flat", "flat rejection", "단호한", "When he asked for a raise, his boss gave him a [[flat]] rejection. She said no without even considering his request.", "F"],
+["A3", "regulate", "regulate emotions", "조절하다", "Young children are still learning to [[regulate]] emotions such as anger. They may cry or scream when things do not go their way.", "F"],
+["A3", "executive", "executive ability", "실행의", "She had brilliant ideas but lacked [[executive]] ability. Her plans rarely turned into real action.", "F"],
+["A3", "weigh", "weigh pros and cons", "따져보다", "Before choosing a college, it is wise to [[weigh]] pros and cons carefully. Consider the cost, the location, and the programs offered.", "L"],
+["A3", "amount", "huge amount of money", "양, 액수", "The lottery winner received a huge [[amount]] of money. He paid off his debts and gave much of the rest to charity.", "SE"],
+["A3", "commit", "commit murder", "저지르다", "The man was accused of helping his partner [[commit]] murder. The police found the weapon hidden in his garage.", "P"],
+["A3", "psychological", "psychological pressure", "심리적인", "Professional athletes face intense [[psychological]] pressure before big games. Millions of fans expect them to win.", "F"],
+["A3", "priority", "top priority", "우선 사항", "For the new mayor, public safety is the top [[priority]]. She plans to hire more police officers before anything else.", "D"],
+["A3", "combination", "color combination", "조합", "The designer chose a bold color [[combination]] of orange and navy for the logo. The two colors stand out well together.", "A"],
+["A3", "defect", "structural defect", "결함", "Engineers discovered a structural [[defect]] in the bridge. One of its main supports had cracked and needed immediate repair.", "T"],
+["A3", "perform", "perform a mission", "수행하다", "The astronauts trained for years to [[perform]] a mission on the space station. Their task was to repair a damaged solar panel.", "SE"],
+["A3", "conflict", "racial conflict", "갈등", "Racial [[conflict]] broke out in the city after the controversial trial. Protests and fights continued for several days.", "SE"],
+["A3", "stereotypical", "stereotypical image of Americans", "전형적인", "The movie showed a [[stereotypical]] image of Americans as loud and always eating hamburgers. Real Americans, of course, are far more diverse.", "SE"],
+["A3", "exaggerate", "exaggerate the danger", "과장하다", "Some news reports [[exaggerate]] the danger of shark attacks. In reality, you are more likely to be struck by lightning.", "L"],
+["A3", "satisfaction", "customer satisfaction", "만족", "The company's main goal is customer [[satisfaction]]. It quickly replaces any product that buyers are unhappy with.", "SE"],
+["A3", "rewarding", "rewarding volunteer work", "보람 있는", "Teaching children at the shelter was [[rewarding]] volunteer work for her. Seeing their smiles made every hour worthwhile.", "F"],
+["A3", "devastating", "devastating flood", "파괴적인", "A [[devastating]] flood destroyed thousands of homes along the river. Many families lost everything they owned.", "N"],
+["A3", "mature", "mature figure", "성숙한", "Fashion magazines often show models with a [[mature]] figure. Critics say this puts pressure on young girls to look older than they are.", "M"],
+["A3", "susceptible", "susceptible to fashion trends", "영향을 받기 쉬운, 민감한", "Teenagers are especially [[susceptible]] to fashion trends. When one celebrity wears a new style, millions copy it within weeks.", "F"],
+["A3", "interaction", "East-West interaction", "교류", "The Silk Road encouraged East-West [[interaction]] for centuries. Traders exchanged not only goods but also ideas and religions.", "SE"],
+["A3", "motivation", "motivation for crime", "동기", "Detectives searched for the suspect's [[motivation]] for crime. They wanted to know why he would steal from his own family.", "P"],
+["A3", "sophisticated", "sophisticated technology", "정교한", "Self-driving cars rely on [[sophisticated]] technology to sense the road. Cameras and computers make thousands of decisions every second.", "T"],
+["A3", "assessment", "assessment score", "평가", "Her [[assessment]] score improved by twenty points after she changed her study habits. Her teacher was impressed by the progress.", "D"],
+["A3", "consequence", "tragic consequence", "결과", "The drunk driver's choice had a tragic [[consequence]]. Two innocent people lost their lives in the crash.", "L"],
+["A3", "statistics", "official statistics", "통계", "According to official [[statistics]], unemployment fell last year. However, many people say finding a good job is still difficult.", ""],
+["A3", "advantage", "home game advantage", "이점", "The team enjoyed a home game [[advantage]] in the final. Thousands of local fans cheered loudly for them.", "A"],
 ["L01", "mimic", "mimic adults' behaviors", "모방하다", "Young children often [[mimic]] adults' behaviors without realizing it. If parents speak politely, their kids usually copy that habit.", "N"],
 ["L01", "stereotype", "cultural stereotype", "고정관념", "Believing that all Americans eat only fast food is a cultural [[stereotype]]. Such fixed ideas ignore how different people really are.", "SE"],
 ["L01", "omnivore", "omnivore like a pig", "잡식 동물", "An [[omnivore]] like a pig eats both plants and meat. It will happily eat vegetables, insects, or even small animals.", "N"],
@@ -1188,7 +1240,7 @@ const RAW = [
 ["L02", "corporation", "multinational corporation", "기업", "The multinational [[corporation]] has factories in more than thirty countries. Its products are sold on every continent.", "SE"],
 ["L02", "exploration", "South Pole exploration", "탐사", "Early South Pole [[exploration]] was extremely dangerous. Several explorers died from the cold before reaching their goal.", "T"],
 ["L02", "joint", "joint decision", "공동의", "Moving to a new city was a [[joint]] decision made by the whole family. Everyone shared their opinion before they agreed.", "SE"],
-["L02", "orbit", "the Earth's orbit", "궤도", "The space station travels around [[the Earth's orbit]] about sixteen times a day. Astronauts on board see a sunrise every ninety minutes.", "T"],
+["L02", "orbit", "the Earth's orbit", "궤도", "The space station travels around the Earth's [[orbit]] about sixteen times a day. Astronauts on board see a sunrise every ninety minutes.", "T"],
 ["L02", "contract", "contract to work", "계약하다", "The famous actor [[contracted]] to work on three more films. The agreement promised him a huge salary for each movie.", "SE"],
 ["L02", "ambitious", "ambitious politician", "야심만만한", "The [[ambitious]] politician dreamed of becoming president one day. She worked tirelessly to gain power and influence.", "F"],
 ["L02", "pioneer", "pioneer a new market", "개척하다", "The small company was the first to [[pioneer]] a new market for electric scooters. Other firms soon followed its lead.", "H"],
@@ -1376,7 +1428,7 @@ const RAW = [
 ["L05", "costume", "Halloween costume", "복장", "He wore a pirate [[costume]] to the Halloween party. His outfit included a black hat, an eye patch, and a plastic sword.", "A"],
 ["L05", "annual", "annual salary", "연간의", "Her [[annual]] salary increased after she was promoted. She now earns twenty percent more each year.", ""],
 ["L05", "oral", "oral examination", "구두의", "Instead of a written test, students had to take an [[oral]] examination. They answered the teacher's questions by speaking aloud.", "L"],
-["L05", "testimony", "the firsthand testimony", "증거", "The historian collected [[the firsthand testimony]] of war survivors. Their spoken accounts provided evidence that was missing from official records.", "P"],
+["L05", "testimony", "the firsthand testimony", "증언", "The historian collected the firsthand [[testimony]] of war survivors. Their spoken accounts provided evidence that was missing from official records.", "P"],
 ["L05", "accomplishment", "academic accomplishment", "업적", "Winning the national science prize was her greatest academic [[accomplishment]]. She had worked on her project for three years.", ""],
 ["L05", "excerpt", "book excerpt", "발췌 부분", "The teacher read a short [[excerpt]] from the novel to the class. The passage was only one page, but it made everyone want to read the whole book.", "A"],
 ["L05", "destruction", "destruction of the ozone layer", "파괴", "The [[destruction]] of the ozone layer allows more harmful sunlight to reach the earth. Scientists linked the damage to chemicals once used in refrigerators.", "C"],
@@ -1734,7 +1786,7 @@ const RAW = [
 ["L11", "guesswork", "pure guesswork", "짐작", "Without accurate maps, sailors relied on pure [[guesswork]] to find their way. Many ships ended up hundreds of miles from where their captains believed they were.", "L"],
 ["L11", "attempt", "escape attempt", "시도", "The prisoner's escape [[attempt]] failed when guards spotted him climbing the wall. He was caught before he reached the top.", ""],
 ["L11", "manned", "manned spaceship", "유인의", "The first [[manned]] spaceship carried a single astronaut around the Earth. Before that flight, only dogs and monkeys had been sent into orbit.", "T"],
-["L11", "orbit", "the Earth's orbit", "궤도", "The space station travels around [[the Earth's orbit]] about sixteen times a day. Astronauts on board see a sunrise every ninety minutes.", ""],
+["L11", "orbit", "the Earth's orbit", "궤도", "The space station travels around the Earth's [[orbit]] about sixteen times a day. Astronauts on board see a sunrise every ninety minutes.", ""],
 ["L11", "voltage", "high voltage", "전압", "The sign on the fence warned of high [[voltage]]. Touching the wires could send a deadly amount of electricity through a person's body.", "T"],
 ["L11", "anomaly", "anomaly in the weather", "이상 현상", "Snow in the middle of summer was a strange [[anomaly]] in the weather. Meteorologists struggled to explain why the temperature had dropped so suddenly.", "T"],
 ["L11", "investigation", "academic investigation", "조사", "The professor's academic [[investigation]] lasted five years. She examined thousands of old letters to learn how ordinary people lived during the war.", ""],
@@ -2041,7 +2093,7 @@ const THEME = {
 };
 const WEAPON_GLOW = {"🗡️":"#dfe7f2","⚔️":"#9ad1ff","🔱":"#5ff0d8","🪄":"#d08bff"};
 const Gfx = (()=>{
-  let cv=null, cx=null, W=0, H=230, ext=0, dpr=1, raf=0, stageId=null, T=null, t0=0, last=0;
+  let cv=null, cx=null, W=0, H=230, ext=0, up=0, SS=1, dpr=1, raf=0, stageId=null, T=null, t0=0, last=0;
   let lastDt=.016, huntOn=false, hero, boss, minions=[], parts=[], texts=[], bolts=[], shake=0, flash=0, seed=1, zoom=0, rings=[], slashes=[];
   let DW=.8, threats=[], projs=[], dodgeUntil=0, dodgeCd=0, wob={tx:0,next:0,spd:55}, shieldUntil=0, healFx=0;
   const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
@@ -2073,11 +2125,17 @@ const Gfx = (()=>{
     const LH=Gfx.previewMode?165:260; let f=1;
     if(!Gfx.previewMode && document.body.classList.contains("w2") && document.body.dataset.ui==="battle" && window.matchMedia("(min-height:521px),(orientation:portrait)").matches){
       const vw=innerWidth, vh=innerHeight; f=(vh>vw&&vw<=620)?Math.max(.34,Math.min(.42,1-540/vh)):(vw>=900&&vw>vh)?Math.max(.4,Math.min(.6,1-545/vh)):Math.max(.44,Math.min(.62,1-460/vh)); document.body.style.setProperty("--sceneF",f); }
-    const S=RH*f/LH; W=RW/S; H=LH; ext=Math.max(0,RH/S-LH);
+    let S=RH*f/LH; up=0;
+    /* 대화 전투: 땅을 화면 아래쪽에 두고, 그 위를 말풍선·선택지 자리로 쓴다 */
+    if(Gfx.talk && !Gfx.previewMode && document.body.classList.contains("w2") && document.body.dataset.ui==="battle"){
+      const port=RH>RW, foot=port?142:RH<521?84:128, gy=RH-foot;
+      S=port?Math.max(.8,Math.min(1.7,Math.min(gy*.30/150,RW/250))):Math.max(.8,Math.min(2.3,gy*.42/150));
+      up=Math.max(0,gy/S-(LH-50)); f=1; }
+    SS=S; W=RW/S; H=LH; ext=Math.max(0,RH/S-LH-up);
     dpr=Math.min(2,window.devicePixelRatio||1); cv.width=RW*dpr; cv.height=RH*dpr; cv.style.width=RW+"px"; cv.style.height=RH+"px";
-    cx.setTransform(dpr*S,0,0,dpr*S,0,0);
-    hero.base=Gfx.previewMode?W*.5:W*.2; hero.y=H-50; if(!hero.x||hero.state==="idle") hero.x=hero.base;
-    boss.home=W*.76; if(!Gfx.combat||boss.state==="intro"||!boss.base) boss.base=boss.home; else boss.base=Math.min(boss.home,boss.base); boss.y=H-50; if(!boss.x||boss.state==="idle") boss.x=boss.base;
+    cx.setTransform(dpr*S,0,0,dpr*S,0,dpr*S*up);
+    hero.base=Gfx.previewMode?W*.5:W*(Gfx.talk?.22:.2); hero.y=H-50; if(!hero.x||hero.state==="idle") hero.x=hero.base;
+    boss.home=W*(Gfx.talk?.77:.76); if(!Gfx.combat||boss.state==="intro"||!boss.base) boss.base=boss.home; else boss.base=Math.min(boss.home,boss.base); boss.y=H-50; if(!boss.x||boss.state==="idle") boss.x=boss.base;
   }
   window.addEventListener("resize",()=>{ if(cv&&cv.isConnected) resize(); });
   function stop(){ if(raf) cancelAnimationFrame(raf); raf=0; }
@@ -2150,22 +2208,22 @@ const Gfx = (()=>{
     if(has("steam")){ for(let i=0;i<5;i++){ const k=((t*.3+i*.2)%1), x=W*(.1+i*.2); cx.fillStyle=`rgba(255,255,255,${.25*(1-k)})`; cx.beginPath(); cx.arc(x+Math.sin(t+i)*6,H-50-k*70,6+k*14,0,7); cx.fill(); } }
     if(has("sandstorm")){ cx.fillStyle=`rgba(230,190,120,${.12+.08*Math.sin(t*.7)})`; cx.fillRect(0,0,W,H); }
   }
-  function overlayFX(){ if(has("storm")&&T.storm.flash>0){ cx.fillStyle=`rgba(230,240,255,${T.storm.flash})`; cx.fillRect(0,0,W,H); } }
+  function overlayFX(){ if(has("storm")&&T.storm.flash>0){ cx.fillStyle=`rgba(230,240,255,${T.storm.flash})`; cx.fillRect(0,-up,W,H+up+ext); } }
   /* ---------- 배경 ---------- */
   const SCR=34; const wrapX=(x0,sp,t,pad)=>{ const L=W+2*pad; return (((x0-t*SCR*sp)%L)+L)%L-pad; };
   function drawBG(t){
     if(Gfx.previewMode) t=t*.4;
-    let g=cx.createLinearGradient(0,0,0,H); g.addColorStop(0,T.sky[0]); g.addColorStop(1,T.sky[1]); cx.fillStyle=g; cx.fillRect(0,0,W,H);
+    let g=cx.createLinearGradient(0,-up,0,H); g.addColorStop(0,T.sky[0]); g.addColorStop(1,T.sky[1]); cx.fillStyle=g; cx.fillRect(0,-up-20,W,H+up+20);
     const dark=/^#[0-3]/.test(T.sky[0]);
-    if(dark){ cx.fillStyle="rgba(255,255,255,.7)"; for(let i=0;i<30;i++){const sx=(i*97%W),sy=(i*53%(H*.5)); cx.globalAlpha=.3+.3*Math.sin(t*2+i); cx.fillRect(sx,sy,1.5,1.5);} cx.globalAlpha=1;
+    if(dark){ cx.fillStyle="rgba(255,255,255,.7)"; for(let i=0;i<30;i++){const sx=(i*97%W),sy=(i*53%(H*.5+up))-up; cx.globalAlpha=.3+.3*Math.sin(t*2+i); cx.fillRect(sx,sy,1.5,1.5);} cx.globalAlpha=1;
       cx.fillStyle="rgba(255,250,220,.85)"; cx.beginPath(); cx.arc(W*.82,40,16,0,7); cx.fill(); }
-    else { cx.fillStyle="rgba(255,255,255,.75)"; for(let i=0;i<3;i++){const cxp=((i*W*.4+t*8)%(W+160))-80, cy=28+i*18; cloud(cxp,cy,1+i*.2);} }
+    else { cx.fillStyle="rgba(255,255,255,.75)"; for(let i=0;i<3;i++){const cxp=((i*W*.4+t*8)%(W+160))-80, cy=28+i*18-up*(.2+i*.32); cloud(cxp,cy,1+i*.2);} }
     skyFX(t,lastDt);
     // 먼 산
     const off=(t*4)%W;
     for(const [col,hk,sp] of [[T.mt,.55,.5],[T.mt2,.4,1]]){
       cx.fillStyle=col; cx.beginPath(); cx.moveTo(0,H);
-      for(let x=0;x<=W+20;x+=20){const xx=x+t*SCR*(sp<1?.12:.25); cx.lineTo(x,H-50-(Math.sin(xx*.012)*.5+.5)*H*hk*.6-Math.sin(xx*.031)*12);} cx.lineTo(W,H); cx.fill();
+      for(let x=0;x<=W+20;x+=20){const xx=x+t*SCR*(sp<1?.12:.25); cx.lineTo(x,H-50-((Math.sin(xx*.012)*.5+.5)*H*hk*.6+Math.sin(xx*.031)*12)*(1+up/520)-up*.10*(hk>.5?1.6:.6));} cx.lineTo(W,H); cx.fill();
     }
     sea(t);
     // 소품 (뒤 2겹: 작고 흐리게, 앞: 크게)
@@ -2417,6 +2475,7 @@ const Gfx = (()=>{
     let x=b.x, y=b.y, sc=1+Math.sin(t*2.2)*.02, rot=0, alpha=1, ix=0, iy=0;
     if(b.state==="wind"){ x+=10*Math.sin(k*Math.PI); sc*=1+.06*k; }
     if(b.state==="hurt"){ x+=16*Math.sin(k*Math.PI); rot=.06*Math.sin(k*Math.PI*3); }
+    const ck=b.state==="idle"&&!b.dead?chargeK(t):0; if(ck>0){ x+=6*ck+(ck>.6?(rnd()-.5)*3*ck:0); sc*=1+.05*ck; rot-=.05*ck; }
     if(b.dead){ const d=Math.min(1,(t-b.deadT)/1.2); alpha=1-d; y+=30*d; rot=.35*d; }
     let sub=0;
     if(b.state==="intro"){
@@ -2444,7 +2503,7 @@ const Gfx = (()=>{
     const sh=cx.createRadialGradient(b.x,b.y+2,5,b.x,b.y+2,75); sh.addColorStop(0,"rgba(0,0,0,.45)"); sh.addColorStop(1,"rgba(0,0,0,0)"); cx.fillStyle=sh; cx.beginPath(); cx.ellipse(b.x,b.y+2,75,13,0,0,7); cx.fill();
     if(b.rage && !b.dead){ const g=cx.createRadialGradient(x,y-70,10,x,y-70,110); g.addColorStop(0,`rgba(255,40,20,${.22+.1*Math.sin(t*8)})`); g.addColorStop(1,"rgba(255,0,0,0)"); cx.fillStyle=g; cx.fillRect(x-120,y-190,240,200);
       if(rnd()<.6) parts.push({x:x-55+rnd()*110,y:y-rnd()*30,vx:0,vy:-70-rnd()*50,life:.8,max:.8,col:rnd()<.5?"#ff4433":"#ffaa33",size:1.5+rnd()*2,g:0}); }
-    EX=b.dead?"dead":(b.state==="hurt"||b.flashT>t)?"hurt":(b.state==="wind"||b.state==="lunge")?"angry":(b.rage||b.p2)?"rage":"idle";
+    EX=b.dead?"dead":(b.state==="hurt"||b.flashT>t)?"hurt":(b.state==="wind"||b.state==="lunge"||ck>.25)?"angry":(b.rage||b.p2)?"rage":"idle";
     { let sx=sc, sy=sc; const br=Math.sin(t*2.2+1)*.018; sx*=1-br; sy*=1+br;
       if(b.state==="hurt"){ const q=.1*Math.sin(k*Math.PI); sx*=1+q; sy*=1-q; }
       if(b.state==="wind"){ sx*=1-.05*k; sy*=1+.06*k; rot-=.04*k; }
@@ -2752,8 +2811,8 @@ const Gfx = (()=>{
     // 빛줄기
     cx.save(); cx.globalCompositeOperation="lighter";
     for(let i=0;i<4;i++){ const x0=W*(.12+i*.26)+sw*14*(i%2?1:-1), wd=26+i*9, a=(dark?.05:.075)*(.7+.3*Math.sin(t*.8+i*1.7));
-      const g=cx.createLinearGradient(x0,0,x0-70,H); g.addColorStop(0,`rgba(${dark?"150,190,255":"255,240,190"},${a})`); g.addColorStop(1,"rgba(255,255,255,0)");
-      cx.fillStyle=g; cx.beginPath(); cx.moveTo(x0,0); cx.lineTo(x0+wd,0); cx.lineTo(x0+wd-120,H); cx.lineTo(x0-120,H); cx.fill(); }
+      const g=cx.createLinearGradient(x0,-up,x0-70,H); g.addColorStop(0,`rgba(${dark?"150,190,255":"255,240,190"},${a})`); g.addColorStop(1,"rgba(255,255,255,0)");
+      cx.fillStyle=g; cx.beginPath(); cx.moveTo(x0,-up); cx.lineTo(x0+wd,-up); cx.lineTo(x0+wd-120,H); cx.lineTo(x0-120,H); cx.fill(); }
     cx.restore();
     // 전경: 아래쪽 풀·바위 실루엣(빠르게 흐르고 흔들림) + 위쪽 모서리 잎사귀
     const fg=dk(T.gnd[1],.62), fg2=dk(T.mt2,.7), sc=SCR*1.7;
@@ -2763,11 +2822,11 @@ const Gfx = (()=>{
       else { cx.beginPath(); cx.moveTo(bx-5,H+2); cx.quadraticCurveTo(bx-3,H-h*.6,bx+sway,H-h); cx.quadraticCurveTo(bx+3,H-h*.5,bx+5,H+2); cx.fill();
              cx.beginPath(); cx.moveTo(bx+2,H+2); cx.quadraticCurveTo(bx+6,H-h*.5,bx+9+sway*1.2,H-h*.8); cx.quadraticCurveTo(bx+9,H-h*.4,bx+11,H+2); cx.fill(); } }
     cx.fillStyle=fg2; cx.globalAlpha=.9;
-    for(const sd of [-1,1]){ const ex=sd<0?0:W; cx.beginPath(); cx.moveTo(ex,0); cx.lineTo(ex+sd*(52+Math.sin(t*.9+sd)*3),0);
+    if(up<1) for(const sd of [-1,1]){ const ex=sd<0?0:W; cx.beginPath(); cx.moveTo(ex,0); cx.lineTo(ex+sd*(52+Math.sin(t*.9+sd)*3),0);
       cx.quadraticCurveTo(ex+sd*38,22,ex+sd*(26+Math.sin(t*1.3)*2),46); cx.quadraticCurveTo(ex+sd*12,58,ex,70); cx.fill(); }
     cx.globalAlpha=1;
     // 비네팅
-    const vg=cx.createRadialGradient(W/2,H*.55,H*.45,W/2,H*.55,W*.68); vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.34)"); cx.fillStyle=vg; cx.fillRect(0,0,W,H);
+    const vg=cx.createRadialGradient(W/2,H*.55,H*.45,W/2,H*.55,W*.68); vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.34)"); if(up<1){ cx.fillStyle=vg; cx.fillRect(0,0,W,H); }
   }
   function drawHitFX(t){
     rings=rings.filter(r=>t<r.st+r.d); for(const r of rings){ const k=(t-r.st)/r.d; cx.save(); cx.globalAlpha=(1-k)*.9; cx.strokeStyle=r.col; cx.lineWidth=6*(1-k)+1; cx.shadowColor=r.col; cx.shadowBlur=14; cx.beginPath(); cx.ellipse(r.x,r.y,10+k*r.R,(10+k*r.R)*r.sq,0,0,7); cx.stroke(); cx.restore(); }
@@ -2778,7 +2837,7 @@ const Gfx = (()=>{
   /* ---------- 실시간 전투: 보스 이동, 공격 예고, 회피 ---------- */
   function wanderBoss(dt,t){
     if(!Gfx.combat||Gfx.hunt||Gfx.previewMode||!boss||boss.dead||!boss.home||boss.state!=="idle") return;
-    if(t>wob.next){ wob.next=t+1.4+rnd()*2.4; wob.tx=boss.home-(rnd()<.35?0:rnd()*W*.2); wob.spd=rnd()<.3?170:55; }
+    if(t>wob.next){ wob.next=t+1.4+rnd()*2.4; wob.tx=boss.home-(rnd()<.35?0:rnd()*W*(Gfx.talk?.07:.2)); wob.spd=rnd()<.3?170:55; }
     const d=wob.tx-boss.base; boss.base+=Math.sign(d)*Math.min(Math.abs(d),wob.spd*dt);
   }
   function reactHero(res){
@@ -2821,6 +2880,17 @@ const Gfx = (()=>{
       if(rnd()<.35) parts.push({x:hx-20+rnd()*40,y:hero.y,vx:(rnd()-.5)*20,vy:-60-rnd()*40,life:.6,max:.6,col:rnd()<.5?"#ff7a3a":"#ffd23f",size:2+rnd()*2,g:-20}); }
     if(t<healFx){ const k=1-(healFx-t)/.9; cx.save(); cx.globalAlpha=1-k; cx.strokeStyle="#7dff9a"; cx.shadowColor="#2ecc71"; cx.shadowBlur=16; cx.lineWidth=4; cx.beginPath(); cx.ellipse(hx,hero.y+4,24+k*40,8+k*10,0,0,7); cx.stroke(); cx.restore(); }
   }
+  /* 질문하는 동안 보스가 힘을 모으는 동작: 몸을 떨며 기운 구슬을 키운다 */
+  function askerPos(){ const m=Gfx.hunt?frontMinion():null; return m?{x:m.x,y:boss.y,h:70,ox:-22,oy:-34,k:.55}:{x:boss.x,y:boss.y,h:158,ox:-66,oy:-88,k:1}; }
+  function chargeK(t){ const c=Gfx.charge; return c&&(Gfx.hunt||!boss.dead)&&boss.state!=="intro"?Math.max(0,Math.min(1,(t-c.t0)/(c.t1-c.t0))):0; }
+  function drawCharge(t){
+    const k=chargeK(t); if(k<=0) return; const a=askerPos(), x=a.x+a.ox, y=a.y+a.oy, hot=k>.66, r=(6+20*k+Math.sin(t*(hot?22:9))*1.6)*a.k, col=hot?"255,70,50":"255,170,60";
+    if(rnd()<.35+k*.5){ const an=rnd()*6.28, d=(38+rnd()*34)*a.k; parts.push({x:x+Math.cos(an)*d,y:y+Math.sin(an)*d,vx:-Math.cos(an)*d*2,vy:-Math.sin(an)*d*2,life:.45,max:.45,col:hot?"#ff6a4a":"#ffc35a",size:1.5+rnd()*2,g:0}); }
+    cx.save(); cx.globalCompositeOperation="lighter";
+    let g=cx.createRadialGradient(x,y,1,x,y,r*2.4); g.addColorStop(0,`rgba(${col},.75)`); g.addColorStop(1,`rgba(${col},0)`); cx.fillStyle=g; cx.beginPath(); cx.arc(x,y,r*2.4,0,7); cx.fill(); cx.restore();
+    g=cx.createRadialGradient(x-r*.3,y-r*.3,1,x,y,r); g.addColorStop(0,"#fff8e0"); g.addColorStop(.5,`rgb(${col})`); g.addColorStop(1,hot?"#8a0f1c":"#a8541a"); cx.fillStyle=g; cx.beginPath(); cx.arc(x,y,r,0,7); cx.fill();
+    cx.strokeStyle=`rgba(${col},.9)`; cx.lineWidth=2; for(let i=0;i<2;i++){ cx.beginPath(); cx.ellipse(x,y,r*(1.35+i*.3),r*.45,t*(2+i)+i*1.3,0,4.6); cx.stroke(); }
+  }
   function drawThreats(t){
     for(const th of threats){
       if(th.done) continue;
@@ -2837,7 +2907,7 @@ const Gfx = (()=>{
       cx.shadowBlur=0; cx.globalAlpha=1; cx.fillStyle=yel?"#ffe066":"#ff4d4d"; cx.beginPath(); cx.arc(hx,hero.y-128-(pulse*4),12,0,7); cx.fill(); cx.fillStyle="#fff"; cx.font='900 17px "Pretendard Variable",Pretendard,sans-serif'; cx.textAlign="center"; cx.fillText("!",hx,hero.y-122-(pulse*4)); cx.textAlign="left";
       cx.restore();
     }
-    if(Gfx.combat&&!Gfx.hunt&&!boss.dead&&Gfx.rtT1>Gfx.rtT0&&!threats.some(x=>!x.done)){
+    if(Gfx.combat&&!Gfx.talk&&!Gfx.hunt&&!boss.dead&&Gfx.rtT1>Gfx.rtT0&&!threats.some(x=>!x.done)){
       const k=Math.max(0,Math.min(1,(t-Gfx.rtT0)/(Gfx.rtT1-Gfx.rtT0))), full=k>=.999, bx=boss.x, by=boss.y+24, w=70, pu=full?.6+.4*Math.sin(t*10):1;
       cx.save(); cx.globalAlpha=.9*pu; cx.fillStyle="rgba(10,14,30,.7)"; cx.beginPath(); cx.roundRect?cx.roundRect(bx-w/2,by,w,8,4):cx.rect(bx-w/2,by,w,8); cx.fill();
       const g=cx.createLinearGradient(bx-w/2,0,bx+w/2,0); g.addColorStop(0,"#ffcf40"); g.addColorStop(1,"#ff3a3a"); cx.fillStyle=g; cx.fillRect(bx-w/2+1,by+1,(w-2)*k,6);
@@ -2863,7 +2933,7 @@ const Gfx = (()=>{
     cx.save();
     if(zoom>.001){ const z=1+zoom; cx.translate(W/2,H*.62); cx.scale(z,z); cx.translate(-W/2,-H*.62); zoom*=Math.pow(.0016,dt); }
     if(shake>0){ shake-=dt; cx.translate((rnd()-.5)*10,(rnd()-.5)*8); }
-    drawBG(t); if(!Gfx.previewMode){ if(!Gfx.hunt){ drawP2Back(t); drawBoss(t); } for(const m of minions) drawMinion(m,t); } minions=minions.filter(m=>!m.dead||t-m.deadT<.6); drawHero(t); drawGuardAura(t); drawThreats(t); drawAtmos(t); drawHitFX(t);
+    drawBG(t); if(!Gfx.previewMode){ if(!Gfx.hunt){ drawP2Back(t); drawBoss(t); } for(const m of minions) drawMinion(m,t); } minions=minions.filter(m=>!m.dead||t-m.deadT<.6); drawHero(t); drawGuardAura(t); drawCharge(t); drawThreats(t); drawAtmos(t); drawHitFX(t);
     // 번개
     bolts=bolts.filter(b=>t<b.end); for(const b of bolts){ cx.strokeStyle="#fff"; cx.shadowColor="#9ad1ff"; cx.shadowBlur=20; cx.lineWidth=4*(b.end-t)/.35+1; cx.beginPath(); b.pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])); cx.stroke(); cx.shadowBlur=0; }
     // 입자
@@ -2892,7 +2962,7 @@ const Gfx = (()=>{
     cx.globalAlpha=1; cx.textAlign="left";
     overlayFX(); if(!Gfx.previewMode) drawP2Front(t);
     if(Gfx.banner && t<Gfx.banner.end) drawBanner(Gfx.banner,t);
-    if(flash>0){ flash-=dt; cx.fillStyle=`rgba(255,255,255,${Math.max(0,flash)*2})`; cx.fillRect(0,0,W,H); }
+    if(flash>0){ flash-=dt; cx.fillStyle=`rgba(255,255,255,${Math.max(0,flash)*2})`; cx.fillRect(0,-up,W,H+up+ext); }
     cx.restore();
     raf=requestAnimationFrame(loop);
   }
@@ -2923,8 +2993,8 @@ const Gfx = (()=>{
   }
   function drawP2Front(t){
     if(!boss.p2||boss.dead) return; const P=P2[T.boss]||P2.beast, pulse=.5+.5*Math.sin(t*(P.fx==="laser"?10:3));
-    const v=cx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.75); v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,`rgba(${P.col},${.18+.12*pulse})`); cx.fillStyle=v; cx.fillRect(0,0,W,H);
-    if(P.fx==="snow"){ cx.fillStyle="rgba(230,245,255,.12)"; cx.fillRect(0,0,W,H); }
+    const v=cx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.75); v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,`rgba(${P.col},${.18+.12*pulse})`); cx.fillStyle=v; cx.fillRect(0,-up,W,H+up+ext);
+    if(P.fx==="snow"){ cx.fillStyle="rgba(230,245,255,.12)"; cx.fillRect(0,-up,W,H+up+ext); }
   }
   function drawBanner(bn,t){
     const k=(t-bn.st)/(bn.end-bn.st); if(k<0) return;
@@ -2980,7 +3050,7 @@ const Gfx = (()=>{
         set(hero,"run",.18,t=>{ set(hero,"swing",.16,t2=>{ hero.from=hero.x; set(hero,"back",.22); });
           setTimeout(()=>{ Gfx.arc={x:bx-30,y:by,end:now()+.3,col:WEAPON_GLOW[Gfx.weapon]||"#fff"}; },60); }); }
       if(skill==="fire"){ set(hero,"cast",.42); setTimeout(()=>{ Gfx.proj={x0:hero.base+30,y0:hero.y-45,x1:bx,y1:by,st:now(),dur:.3}; },120); }
-      if(skill==="bolt"){ set(hero,"cast",.4); setTimeout(()=>{ const pts=[[bx+rnd()*20,0]]; let y=0; while(y<by){ y+=18+rnd()*14; pts.push([bx-20+rnd()*40,y]); } bolts.push({pts,end:now()+.35}); flash=.3; shake=.35; },150); }
+      if(skill==="bolt"){ set(hero,"cast",.4); setTimeout(()=>{ const pts=[[bx+rnd()*20,-up]]; let y=-up; while(y<by){ y+=18+rnd()*14; pts.push([bx-20+rnd()*40,y]); } bolts.push({pts,end:now()+.35}); flash=.3; shake=.35; },150); }
     },
     impact(dmg,crit,skill){ if(!cx) return; if(Gfx.hunt){ const fm=frontMinion(); if(fm){ boss.base=fm.slot; boss.x=fm.slot; } } const bx=boss.base, by=boss.y-70;
       boss.flashT=now()+.12; set(boss,"hurt",.35); shake=Math.max(shake,crit?.35:.15); zoom=Math.max(zoom,crit?.055:.022);
@@ -3002,8 +3072,10 @@ const Gfx = (()=>{
         set(boss,"ret",.3); }));
       const m=frontMinion(); if(m) m.hop=now()+.25; },
     combat:false, guardN:0, atkN:0, onThreat:null, onWarn:null, onCue:null, rtT0:0, rtT1:0,
-    threat(kind,warn){ if(!cx||!boss||boss.dead||Gfx.hunt) return false; const t=now(); const th={kind,st:t,warn,hit:t+warn,done:false};
-      if(kind==="volley"){ th.shots=[{at:t+warn},{at:t+warn+1.0}]; th.hit=th.shots[1].at; }
+    talk:false, charge:null, relayout:resize,
+    anchor(){ if(!cx||!hero||!boss) return null; const a=askerPos(); return {hx:hero.base*SS,hy:(hero.y-116+up)*SS,bx:a.x*SS,by:(a.y-a.h+up)*SS,gy:(hero.y+up)*SS,W:W*SS,s:SS}; },
+    threat(kind,warn,n){ if(!cx||!boss||boss.dead||Gfx.hunt) return false; const t=now(); const th={kind,st:t,warn,hit:t+warn,done:false};
+      if(kind==="volley"){ th.shots=n===1?[{at:t+warn}]:[{at:t+warn},{at:t+warn+1.0}]; th.hit=th.shots[th.shots.length-1].at; }
       th.cues=(kind==="volley"?th.shots:[th]).map(x=>({at:x.at||x.hit,f:false}));
       threats.push(th); set(boss,"wind",kind==="volley"?warn:Math.max(.2,warn-.16)); if(Gfx.onWarn) Gfx.onWarn(kind,warn); return true; },
     clearThreats(){ threats=[]; projs=[]; },
@@ -3710,10 +3782,12 @@ function renderWorld(){
 /* 전투 화면: 장면 아래(가로 화면은 옆)에 문제 패널 */
 function wrapQ(){
   const sc=app.querySelector(".scene"); if(!sc) return;
-  const p=document.createElement("div"); p.className="qpanel";
+  const tk=talkOn();
+  document.body.classList.toggle("tk",tk); document.body.classList.toggle("tk-hunt",tk&&!!state.stage.hunt); Gfx.talk=tk;
+  const p=document.createElement("div"); p.className=tk?"tkp":"qpanel";
   [...app.children].filter(el=>el!==sc).forEach(el=>p.appendChild(el));
   const q=document.createElement("button"); q.className="quitB"; q.textContent="🏳️ 나가기"; q.addEventListener("click",()=>{ cancelHit(); if(state.stage&&state.stage.hunt){ finishHunt(); return; } state.stage=null; renderMap(); });
-  p.prepend(q); app.appendChild(p);
+  p.prepend(q); app.appendChild(p); if(tk) talkBuild(p);
   const bs=document.createElement("div"); bs.className="bsnd";
   bs.innerHTML='<button type="button" id="bMus" aria-label="배경음악 켜기/끄기">🎵</button><button type="button" id="bSnd" aria-label="효과음 켜기/끄기">🔊</button>';
   sc.appendChild(bs);
@@ -3724,6 +3798,108 @@ function wrapQ(){
   bS.addEventListener("click",e=>{ e.stopPropagation(); soundOn=!soundOn; store.set("vt_sound",soundOn?"on":"off"); paintB(); if(typeof paintSnd==="function") paintSnd(); });
 }
 
+
+
+/* ===== 대화 전투: 보스가 말풍선으로 묻고, 내 머리 위에 떠오른 4개 중에 골라 답한다 ===== */
+const TALK=true; /* false로 바꾸면 예전 문제창(폰 모양)으로 돌아가요 */
+function talkOn(){ const q=state.qs[state.i]; return TALK && !!state.stage && !state.retry && !!q && !!q.opts && q.type!=="spell" && q.type!=="cspell"; }
+const ASK=[w=>`<b>${w}</b>… 무슨 뜻이지?`,w=>`<b>${w}</b>의 뜻을 말해 봐라!`,w=>`이걸 알겠느냐? <b>${w}</b>!`,w=>`<b>${w}</b>. 모르면 못 지나간다!`];
+const ASK_K=[w=>`<b>${w}</b>… 영어로 뭐지?`,w=>`<b>${w}</b>! 영어로 말해 봐라!`];
+function talkBuild(p){
+  const q=state.qs[state.i], w=q.w, eng=q.type!=="k2e", L=eng?ASK:ASK_K, line=L[(state.i+w.target.length)%L.length](esc(eng?(q.type==="ctx"?ctxWord(w):w.target):w.kor));
+  const total=state.stage.hunt?"":`<i class="tk-n">${state.i+1}/${state.qs.length}</i>`;
+  const b=document.createElement("div"); b.className="tk-b"; b.id="tkB";
+  b.innerHTML=`${total}<p class="tk-q">${line}</p>`;
+  const cx=p.querySelector(".ctx"); if(cx) b.appendChild(cx);
+  const o=document.createElement("div"); o.className="tk-o"; o.id="tkO"; const ops=p.querySelector(".opts"); if(ops) o.appendChild(ops);
+  o.insertAdjacentHTML("beforeend",'<i class="d1"></i><i class="d2"></i>');
+  const hb=p.querySelector("#hintBtn"); if(hb) p.appendChild(hb);
+  const rest=document.createElement("div"); rest.className="tk-rest"; [...p.children].filter(e=>!e.classList.contains("quitB")&&!e.classList.contains("hintBtn")).forEach(e=>rest.appendChild(e));
+  const he=rest.querySelector("#huntEnd"); if(he) he.remove(), rest.insertAdjacentHTML("beforeend",'<button id="huntEnd" type="button" hidden></button>');
+  p.append(b,o,rest);
+  b.addEventListener("click",()=>{ if(state.answered) next(); });
+}
+/* 말풍선·선택지를 보스 머리와 용사 머리에 맞춰 놓는다 */
+function talkPlace(){
+  const b=document.getElementById("tkB"), o=document.getElementById("tkO"), a=Gfx.anchor(); if(!b||!o||!a) return;
+  const vw=innerWidth, vh=innerHeight, port=vh>vw, short=!port&&vh<521, m=port?10:18;
+  const top=(document.querySelector(".bsnd")||{getBoundingClientRect:()=>({bottom:108})}).getBoundingClientRect().bottom+8;
+  document.body.classList.remove("tk-2","tk-s");
+  const place=()=>{
+    const bw=port?vw-2*m:Math.min(short?vw*.56:620,vw*.6); b.style.width=bw+"px";
+    const bl=Math.max(m,Math.min(vw-m-bw,a.bx-bw*(port?.7:.62))); b.style.left=bl+"px";
+    const ow=document.body.classList.contains("tk-2")?Math.min(port?vw-2*m:short?vw*.36:540,vw-2*m):Math.min(port?vw*.6:320,vw-2*m); o.style.width=ow+"px";
+    o.style.left=(short?m:Math.max(m,Math.min(vw-m-ow,a.hx-ow*(port?.3:.4))))+"px";
+    const oh=o.offsetHeight, bh=b.offsetHeight, ot=a.hy-24-oh; o.style.top=Math.max(top,ot)+"px";
+    const bt=port?Math.max(top,Math.min(ot-bh-20,a.by-bh-24)):Math.max(short?top-44:top,a.by-bh-22);
+    b.style.top="auto"; b.style.bottom=vh-bt-bh+"px";
+    const side=!port&&bl>parseFloat(o.style.left)+ow; return {free:side?1:ot-(bt+bh)-6, fit:ot-top};
+  };
+  if(!port) document.body.classList.add("tk-2");
+  let r=place();
+  if(r.free<0&&port){ document.body.classList.add("tk-s"); r=place(); }
+  if(r.free<0&&port){ document.body.classList.add("tk-2"); r=place(); }
+  if(short||(!port&&r.free<0)){ document.body.classList.add("tk-s"); r=place(); }
+  talkTail();
+}
+function talkTail(){
+  const b=document.getElementById("tkB"), o=document.getElementById("tkO"), a=Gfx.anchor(); if(!b||!a) return;
+  b.style.setProperty("--tx",Math.max(26,Math.min(b.offsetWidth-40,a.bx-b.offsetLeft-8))+"px");
+  if(o) o.style.setProperty("--tx",Math.max(20,Math.min(o.offsetWidth-40,a.hx-o.offsetLeft))+"px");
+}
+window.addEventListener("resize",()=>{ if(Gfx.talk) setTimeout(talkPlace,30); });
+setInterval(()=>{ if(Gfx.talk) talkTail(); },120);
+function talkStart(q){
+  const i=state.i, qs=state.qs, wait=i===0&&!state.stage.hunt&&Gfx.ready()?2300:0;
+  Gfx.charge=null; state.tkLand=null; document.body.classList.remove("tk-def"); document.body.classList.toggle("tk-wait",wait>0);
+  try{ talkPlace(); setTimeout(talkPlace,60); }catch(e){}
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(state.i===i&&Gfx.talk) talkPlace(); });
+  const go=()=>{ if(state.qs!==qs||state.i!==i||state.answered||!document.getElementById("tkB")) return; document.body.classList.remove("tk-wait"); startTimer(q); };
+  if(wait) setTimeout(go,wait); else go();
+}
+/* 고른 단어가 빛이 되어 보스에게 날아간다 */
+function talkPick(btn,ok){
+  Gfx.charge=ok?null:Gfx.charge;
+  const o=document.getElementById("tkO"), a=Gfx.anchor(); if(!o||!a) return; o.classList.add("done"); btn.classList.add("mine");
+  if(!ok) return;
+  const r=btn.getBoundingClientRect(), g=document.createElement("div"); g.className="tk-fly"; g.textContent=btn.dataset.v;
+  g.style.left=r.left+r.width/2+"px"; g.style.top=r.top+r.height/2+"px"; g.style.setProperty("--fx",(a.bx-r.left-r.width/2)+"px"); g.style.setProperty("--fy",(a.by+60*a.s-r.top-r.height/2)+"px");
+  document.body.appendChild(g); setTimeout(()=>g.remove(),520);
+}
+function talkReply(ok,w,q){
+  const b=document.getElementById("tkB"); if(!b) return; b.classList.add(ok?"ok":"bad");
+  const t=esc(q.type==="ctx"?ctxWord(w):w.target), p=b.querySelector(".tk-q");
+  const late=state.tLeft!=null&&state.tLeft<=0;
+  p.innerHTML=ok?["크윽…! 알고 있었군!","으윽, 정답이다!","이럴 수가…!"][state.i%3]+` <em>${t} = ${esc(w.kor)}</em>`:`${late?"늦었다!":"틀렸다!"} <b>${t}</b>의 뜻은 <em>${esc(w.kor)}</em>!`;
+  if(ok) Gfx.charge=null;
+}
+/* 틀렸을 때: 정답을 읽을 틈을 준 뒤 보스가 모아 둔 힘으로 공격. 노란 링일 때 회피하면 하트를 지킨다 */
+function talkWrong(){
+  const n=performance.now()/1000; Gfx.charge={t0:n-10,t1:n+.4};
+  let done=false;
+  const land=dodged=>{
+    if(done) return "none"; done=true; if(state.pendingHit){ clearTimeout(state.pendingHit.t); state.pendingHit=null; } state.tkLand=null; Gfx.charge=null; document.body.classList.remove("tk-def");
+    let res="hit";
+    if(dodged){ res="dodge"; RT.st.dodged++; fx("skill","💨 회피 성공! 하트를 지켰어요"); tone([[880,0,.08],[1320,.07,.12]],"triangle",.16); }
+    else if((state.guard||0)>0){ state.guard--; res="guard"; fx("skill","🛡️ 방어막이 막았다!"); }
+    else if(Math.random()<state.hs.dodge){ res="dodge"; fx("skill","💨 운 좋게 피했다!"); }
+    else if(state.hs.dog&&!state.dogUsed){ state.dogUsed=true; res="block"; fx("skill","🐶 바둑이가 막았다!"); }
+    else { state.hearts--; RT.st.hit++; vib([80]); app.classList.remove("shake"); void app.offsetWidth; app.classList.add("shake");
+      if(state.hearts<=0){ const h=getHero();
+        if(h.pot>0&&!state.revived){ h.pot--; saveHero(h); state.revived=true; state.hearts=2; setTimeout(()=>fx("skill","🧪 부활 물약! 하트 2개로 부활"),500); }
+        else { state.over=true; setTimeout(()=>fx("skill","💔 하트를 모두 잃었어요"),300); } } }
+    rtRefreshHearts(); skUpdate(); autoNext(state.over?1500:900);
+    return res;
+  };
+  const launch=()=>{
+    if(done) return; state.pendingHit=state.pendingHit&&{t:0,fn:()=>{ Gfx.clearThreats(); land(false); }};
+    state.tkLand=land; const kinds=["volley","charge","slam"];
+    if(!state.stage.hunt&&Gfx.threat(kinds[Math.floor(Math.random()*3)],1.25,1)){ Gfx.charge=null; RT.st.fired++; document.body.classList.add("tk-def"); fx("skill","⚠️ 보스 공격! 노란 링에 회피!"); return; }
+    const r=land(false); Gfx.bossAttack(r);
+  };
+  if(!Gfx.ready()){ land(false); return; }
+  state.pendingHit={t:setTimeout(launch,HIT_DELAY+200), fn:()=>{ Gfx.clearThreats(); land(false); }};
+}
 
 /* ===== 지형 지도 (캔버스로 지형을 직접 그린다) ===== */
 const BIOME_OF={L01:"jungle",L02:"ice",L03:"sea",L04:"lab",L05:"volcano",L06:"desert",L07:"farm",L08:"city",L09:"island",L10:"castle",L11:"swamp",L12:"town",LXX:"night",T12:"school",A1:"volcano",A2:"shrine",A3:"tech"};
@@ -3941,7 +4117,7 @@ function renderQ(){
     <div class="feedback" id="fb"></div>
     <div class="next-row"><button class="btn" id="next" style="display:none">${state.i+1===total&&!(state.stage&&state.stage.hunt)?"결과 보기":"다음 문제 →"}</button></div>`;
 
-  if(state.stage && !state.retry){ Gfx.previewMode=false; Gfx.avatar=avatarOf(); Gfx.weapon=state.hs.weaponEm; Gfx.art=state.stage.id; Gfx.bossArt(Gfx.art); wrapQ(); Gfx.hunt=!!state.stage.hunt; Gfx.mount(document.getElementById("scene"), skinOf(state.stage), state.i===0);  if(state.stage.hunt){ Gfx.hunt=true; Gfx.huntFill(); } else { Gfx.hunt=false; if(state.i>0) Gfx.wave(); else Gfx.intro(state.stage.name, setLabel(state.stage.id)+" · BOSS"); } }
+  if(state.stage && !state.retry){ Gfx.previewMode=false; Gfx.avatar=avatarOf(); Gfx.weapon=state.hs.weaponEm; Gfx.art=state.stage.id; Gfx.bossArt(Gfx.art); wrapQ(); Gfx.hunt=!!state.stage.hunt||(talkOn()&&!!state.bossDown); Gfx.mount(document.getElementById("scene"), skinOf(state.stage), state.i===0);  if(state.stage.hunt||(talkOn()&&state.bossDown)){ Gfx.hunt=true; Gfx.huntFill(); } else { Gfx.hunt=false; if(state.i>0) Gfx.wave(); else Gfx.intro(state.stage.name, setLabel(state.stage.id)+" · BOSS"); } }
   if(state.stage && !state.retry) rtMount();
   { const he=document.getElementById("huntEnd"); if(he) he.addEventListener("click",()=>{ finishHunt(); }); }
   const pb=document.getElementById("usePot");
@@ -3964,7 +4140,7 @@ function renderQ(){
     app.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>choose(btn)));
   }
   document.getElementById("next").addEventListener("click",next);
-  startTimer(q);
+  if(document.body.classList.contains("tk")&&state.stage&&!state.retry) talkStart(q); else startTimer(q);
   const hb=document.getElementById("hintBtn"); if(hb) hb.addEventListener("click",()=>useHint(hb));
 }
 function useHint(hb){
@@ -4027,6 +4203,7 @@ function battle(ok,gain,type){
     if(buffed){ state.atkBuff--; skUpdate(); }
     fx("skill",S.name+(crit?` · ${state.combo}연속!`:"")+(buffed?" · 강화!":""));
     hitBoss(sk,d,crit);
+  } else if(Gfx.talk){ talkWrong();
   } else {
     const dodged = Math.random() < state.hs.dodge;
     let result="hit";
@@ -4075,6 +4252,7 @@ function rtActive(){ return !!(state.stage && !state.retry && !state.stage.hunt 
 function rtCfg(){ const d=state.diff||getDiff(), phone=innerWidth<700;
   return {warn:({easy:1.9,normal:1.5,hard:1.2}[d]||1.5)+(phone?.25:0)-(state.raged?.1:0), gap:{easy:[10,13],normal:[7.5,9.5],hard:[6,8]}[d]||[7.5,9.5], phone}; }
 function rtArm(first){
+  if(Gfx.talk) return; /* 대화 전투에서는 보스가 틀렸을 때만 공격 */
   clearTimeout(RT.tm); RT.tm=null; if(!rtActive()) return;
   const c=rtCfg(), ms=first?3500+Math.random()*1800:((c.gap[0]+Math.random()*(c.gap[1]-c.gap[0]))*1000+(c.phone?800:0));
   Gfx.rtT0=performance.now()/1000; Gfx.rtT1=Gfx.rtT0+ms/1000;
@@ -4173,6 +4351,7 @@ function skUse(id){
 }
 function rtPlace(){
   const bar=document.getElementById("skbar"), pn=document.querySelector(".qpanel"); if(!bar) return;
+  if(Gfx.talk){ bar.style.bottom=""; return; }
   const top=pn?pn.getBoundingClientRect().top:innerHeight*.55; bar.style.bottom=Math.max(6,innerHeight-top+6)+"px";
 }
 function rtMount(){
@@ -4180,6 +4359,7 @@ function rtMount(){
   if(state.i===0||state.sp==null){ state.sp=0; state.guard=0; state.atkBuff=0; rtReset(); }
   Gfx.setDodgeWindow(({easy:.95,normal:.8,hard:.65}[state.diff||getDiff()])||.8);
   Gfx.combat=!hunt; Gfx.onWarn=()=>{ tone([[330,0,.1],[247,.12,.14]],"square",.07); vib([30,40,30]); }; Gfx.onCue=rtCue; Gfx.onThreat=(kind,dodged,last)=>{
+    if(Gfx.talk) return state.tkLand?state.tkLand(dodged):"none";
     if(!rtActive()) return "none";
     let res="none";
     if(dodged){ RT.st.dodged++; state.sp=Math.min(SPMAX,(state.sp||0)+1); fx("skill","💨 회피 성공! 기력 +1"); skUpdate(); tone([[880,0,.08],[1320,.07,.12]],"triangle",.16); }
@@ -4199,7 +4379,7 @@ function rtMount(){
     window.addEventListener("resize",rtPlace);
     const sc=document.getElementById("scene"); if(sc) sc.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) return; if(Gfx.busy()) skUse("dodge"); });
   }
-  rtPlace(); setTimeout(rtPlace,120); skUpdate(); if(!hunt) setTimeout(rtTip,1200);
+  rtPlace(); setTimeout(rtPlace,120); skUpdate(); if(!hunt) setTimeout(rtTip,Gfx.talk?2600:1200);
   RT.grace=Date.now()+(state.i===0?5200:2800);
   if(!hunt && !RT.tm) rtArm(true);
 }
@@ -4207,10 +4387,10 @@ function rtTip(){
   if(store.get("vt_rt_tip")==="1"||document.getElementById("rtTip")) return;
   store.set("vt_rt_tip","1");
   const d=document.createElement("div"); d.id="rtTip"; d.className="rtTip";
-  d.innerHTML='<b>싸우는 법</b><span>🏃 보스 발밑에 <u>노란 링</u>이 뜨면 회피 버튼!</span><span>🔥 연속으로 맞히면 🛡️방어막 · ⚡번개 · 💚회복이 <u>자동</u>으로 터져요</span><span>✨ 게이지가 가득 차면 필살기</span><button type="button">알겠어요</button>';
+  d.innerHTML='<b>싸우는 법</b><span>💬 보스가 물으면 내 머리 위 <u>4개 중 하나</u>를 골라요. 맞히면 내가 공격!</span><span>🏃 틀리면 보스가 공격해요. <u>노란 링</u>이 뜰 때 회피를 누르면 하트를 지켜요</span><span>🔥 연속으로 맞히면 🛡️방어막 · ⚡번개 · 💚회복이 <u>자동</u>으로 터져요</span><span>✨ 게이지가 가득 차면 필살기</span><button type="button">알겠어요</button>';
   d.querySelector("button").onclick=()=>d.remove(); document.body.appendChild(d); setTimeout(()=>d.remove(),9000);
 }
-function rtRemoveBar(){ const t=document.getElementById("rtTip"); if(t) t.remove(); const b=document.getElementById("skbar"); if(b) b.remove(); const v=document.getElementById("rtvig"); if(v) v.remove(); rtReset(); }
+function rtRemoveBar(){ document.body.classList.remove("tk","tk-wait","tk-def","tk-hunt","tk-2","tk-s"); Gfx.talk=false; Gfx.charge=null; state.tkLand=null;  const t=document.getElementById("rtTip"); if(t) t.remove(); const b=document.getElementById("skbar"); if(b) b.remove(); const v=document.getElementById("rtvig"); if(v) v.remove(); rtReset(); }
 document.addEventListener("keydown",e=>{
   if(!state.stage||state.retry||!document.getElementById("skbar")||state.over) return;
   const typing=document.activeElement&&document.activeElement.id==="ti";
@@ -4228,6 +4408,7 @@ function startTimer(q){
   stopTimer();
   const T=DIFF[state.diff||getDiff()].t, sec=(q.type==="spell"||q.type==="cspell")?T.spell:T.opt;
   const bar=document.getElementById("tbar"); if(!bar) return;
+  if(Gfx.talk){ const n=performance.now()/1000; Gfx.charge={t0:n,t1:n+sec}; }
   const end=Date.now()+sec*1000, fill=bar.querySelector("i"), num=bar.querySelector("b");
   state.tLeft=sec;
   const tick=()=>{
@@ -4251,12 +4432,13 @@ function timeUp(){
 function cancelHit(){ stopTimer(); if(state.pendingHit){ clearTimeout(state.pendingHit.t); state.pendingHit=null; } }
 
 function choose(btn){
-  if(state.answered) return;
+  if(state.answered||document.body.classList.contains("tk-wait")) return;
   const q=state.qs[state.i];
   const ans = (q.type==="e2k"||q.type==="ctx")? q.w.kor : q.w.target;
   const ok = btn.dataset.v===ans;
   app.querySelectorAll(".opt").forEach(b=>{ b.disabled=true; if(b.dataset.v===ans) b.classList.add("ok"); });
   if(!ok) btn.classList.add("bad");
+  if(Gfx.talk) talkPick(btn,ok);
   grade(ok, btn.dataset.v);
 }
 
@@ -4294,6 +4476,7 @@ function grade(ok, mine){
   const nb=document.getElementById("next"); nb.style.display="inline-block";
   if(state.over) nb.textContent="결과 보기";
   nb.focus({preventScroll:true});
+  if(Gfx.talk&&state.stage&&!state.retry) talkReply(ok,w,q); 
   autoNext(ok);
   if(document.body.dataset.ui==="battle" && window.matchMedia("(orientation:portrait)").matches){ const fbEl=document.getElementById("fb"); try{ (fbEl&&fbEl.textContent.trim()?fbEl:nb).scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){} }
 }
@@ -4387,12 +4570,12 @@ function finishHunt(){
   try{ rewardFX({win:false,lvUp:lv>H.startLv,lv,title:heroTitle(lv),from:0,to:0}); }catch(e){}
 }
 /* 답을 고르면 저절로 다음 문제로. 틀렸을 때는 정답을 읽고 보스 공격까지 본 뒤 넘어간다. 버튼·Enter를 누르면 바로 넘어간다 */
-const AUTO_NEXT={ok:1300, bad:3400};
+const AUTO_NEXT={ok:1300, bad:3400, talkOk:1700, talkBad:6000};
 function autoNext(ok){
   clearTimeout(state.autoT);
-  const qs=state.qs, i=state.i;
-  state.autoT=setTimeout(()=>{ if(state.answered && state.qs===qs && state.i===i && document.getElementById("next")) next(); }, ok?AUTO_NEXT.ok:AUTO_NEXT.bad);
-  const nb=document.getElementById("next"); if(nb){ nb.classList.add("auto"); nb.style.setProperty("--auto",(ok?AUTO_NEXT.ok:AUTO_NEXT.bad)+"ms"); }
+  const qs=state.qs, i=state.i, tk=Gfx.talk&&state.stage&&!state.retry, ms=typeof ok==="number"?ok:tk?(ok?AUTO_NEXT.talkOk:AUTO_NEXT.talkBad):(ok?AUTO_NEXT.ok:AUTO_NEXT.bad);
+  state.autoT=setTimeout(()=>{ if(state.answered && state.qs===qs && state.i===i && document.getElementById("next")) next(); }, ms);
+  const nb=document.getElementById("next"); if(nb){ nb.classList.add("auto"); nb.style.setProperty("--auto",ms+"ms"); }
 }
 function next(){
   if(!state.answered) return;
