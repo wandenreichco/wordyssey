@@ -986,6 +986,15 @@ body.tk-p3 .skbar .gauge,body.tk-p3 .skbar #sk_ult{display:none}
 @keyframes enNext{to{transform:translateY(4px)}}
 #ending .en-skip{position:absolute;right:14px;top:14px;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:rgba(20,16,40,.6);color:#fff;font:700 .92rem inherit;font-family:inherit;cursor:pointer}
 body.tk-end .tk-b:not(.en-b),body.tk-end .tk-o,body.tk-end .skbar,body.tk-end .hintBtn,body.tk-end .quitB,body.tk-end .scene .top,body.tk-end .bsnd,body.tk-end .tbar{visibility:hidden!important}
+  /* v46 묻는 방식 바꾸기 */
+  .hp.tick{position:relative}
+  .hp.tick::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.3% - 1px),rgba(255,255,255,.75) calc(33.3% - 1px) calc(33.3% + 1px),transparent calc(33.3% + 1px) calc(66.6% - 1px),rgba(255,255,255,.75) calc(66.6% - 1px) calc(66.6% + 1px),transparent calc(66.6% + 1px))}
+  .tk-m{display:inline-block;font-style:normal;font-weight:800;font-size:.74rem;padding:3px 9px;border-radius:99px;background:#5b2a86;color:#fff;margin:0 0 4px}
+  .tk-b.rev{border-color:#5b2a86}
+  .tk-q b.er{white-space:nowrap}
+  .tk-q b.er i{font-style:normal;display:inline-block;animation:tkEr .4s ease-in both;animation-delay:calc(var(--er-w,2.2s) + var(--k)*var(--er-p,.42s))}
+  body.tk-wait .tk-q b.er i{animation-play-state:paused}
+  @keyframes tkEr{to{opacity:.04;filter:blur(5px);transform:translateX(5px)}}
 </style>
 </head>
 <body>
@@ -2138,7 +2147,7 @@ const WEAPON_GLOW = {"🗡️":"#dfe7f2","⚔️":"#9ad1ff","🔱":"#5ff0d8","�
    - back : 인물 뒤(먼 풍경 → 벽 → 바닥 → 가운데 소품), front : 인물 앞(가까운 소품)
    - v    : 화면 값(cx,W,H,G,up,ext,t,dt,port,cam) + 무대 상태 v.s
    - v.s  : lit(밝기 0~1) rage(보스 분노) dawn(이긴 뒤 아침) word(묻는 단어) mark(동그라미/가위표) flick(깜빡임) p3
-   싸움에서 일어난 일은 Gfx.sceneEv(이름, 값)으로만 알린다: ask ok bad threat rage down p3 win lose */
+   싸움에서 일어난 일은 Gfx.sceneEv(이름, 값)으로만 알린다: ask erase ok bad threat rage down p3 win lose */
 const SCENES={};
 const Kit=(()=>{
   const cache=new Map();
@@ -2156,8 +2165,9 @@ const Kit=(()=>{
   function ev(s,name,d,t){
     s.evT=t;
     if(name==="ask"){ s.word={text:String(d||""),st:t}; s.mark=null; }
-    else if(name==="ok"){ s.okN++; s.litT=Math.min(1,s.litT+.17); s.mark={ok:true,st:t}; }
-    else if(name==="bad"){ s.litT=Math.max(.05,s.litT-.17); s.flick=t+1.1; s.mark={ok:false,st:t}; }
+    else if(name==="erase"){ if(s.word) s.word.er={st:t+d.wait,dur:Math.max(1,s.word.text.length)*d.per}; }
+    else if(name==="ok"){ s.okN++; s.litT=Math.min(1,s.litT+.17); s.mark={ok:true,st:t}; if(s.word) s.word.er=null; }
+    else if(name==="bad"){ s.litT=Math.max(.05,s.litT-.17); s.flick=t+1.1; s.mark={ok:false,st:t}; if(s.word) s.word.er=null; }
     else if(name==="threat"){ const hit=t+(d||1.25); for(let i=0;i<7;i++) s.thrown.push({t0:hit-.62+i*.045,d:.6,i,h:18+(i*17)%46,r:(i*2.1)%6}); }
     else if(name==="rage"){ s.rageT=1; s.flick=t+1.4; }
     else if(name==="down"){ s.rageT=0; s.down=t; s.flick=t+1; }
@@ -2265,7 +2275,10 @@ SCENES.SB01=(()=>{
     const sp=s.spot, box=sp?{x:Math.max(b.x0+8,Math.min(b.x1-8,sp.x)),y:Math.max(b.y0+18,Math.min(b.y1-26,sp.y)),w:Math.min(sp.w,b.x1-b.x0-16)}:{x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2,w:(b.x1-b.x0)*.7};
     const word=s.winT?{text:"참 잘했어요!",st:s.winT+.7}:s.word; c.textAlign="center"; c.textBaseline="middle";
     if(word&&word.text&&t>word.st){ let fs=port?25:44; if(!s.winT&&sp&&sp.b) fs=Math.max(18,Math.min(fs,(sp.b-b.y0-8)/1.75)); c.font=`700 ${fs}px ${HAND}`; const w0=c.measureText(word.text).width, x=s.winT?b.x0+(b.x1-b.x0)*(port?.25:low?.2:.34):box.x; let bw=s.winT?(b.x1-b.x0)*(port?.40:low?.34:.52):box.w*.92; if(w0>bw){ fs*=bw/w0; c.font=`700 ${fs}px ${HAND}`; }
-      const tw=Math.min(w0,bw), y=s.winT?b.y0+(b.y1-b.y0)*(port?.55:low?.84:.25):Math.max(b.y0+fs*.98,sp&&sp.b?Math.min(box.y,sp.b-fs*.85):box.y), k=Math.min(1,(t-word.st)/Math.min(1,.09*word.text.length+.15)); c.save(); c.beginPath(); c.rect(x-tw/2-6,y-fs,(tw+12)*k,fs*2); c.clip(); c.fillStyle=s.winT?"#ffe39a":CHALK; c.fillText(word.text,x,y); c.globalAlpha=.28; c.fillText(word.text,x+1.2,y+.9); c.restore();
+      const tw=Math.min(w0,bw), y=s.winT?b.y0+(b.y1-b.y0)*(port?.55:low?.84:.25):Math.max(b.y0+fs*.98,sp&&sp.b?Math.min(box.y,sp.b-fs*.85):box.y), k=Math.min(1,(t-word.st)/Math.min(1,.09*word.text.length+.15)); c.save(); c.beginPath(); const er=word.er?Math.max(0,Math.min(1,(t-word.er.st)/word.er.dur)):0; c.rect(x-tw/2-6+(tw+12)*er,y-fs,(tw+12)*Math.max(0,k-er),fs*2); c.clip(); c.fillStyle=s.winT?"#ffe39a":CHALK; c.fillText(word.text,x,y); c.globalAlpha=.28; c.fillText(word.text,x+1.2,y+.9); c.restore();
+      if(er>0){ /* 지우개가 왼쪽부터 쓱쓱 지운다. 지나간 자리엔 뿌연 자국 */
+        const ex=x-tw/2-6+(tw+12)*er, ey=y+(er<1?Math.sin(t*26)*fs*.3:0); c.save(); c.globalAlpha=.13; c.fillStyle="#fff"; Kit.rr(c,x-tw/2-8,y-fs*.62,(tw+14)*er,fs*1.24,fs*.3); c.fill();
+        if(er<1){ c.globalAlpha=1; c.translate(ex,ey); c.rotate(-.16); const ew=Math.max(12,fs*.62), eh=Math.max(17,fs*1.02); c.fillStyle="#2b1a12"; Kit.rr(c,-ew/2-1.4,-eh/2-1.4,ew+2.8,eh+2.8,4); c.fill(); c.fillStyle="#d9d4c7"; Kit.rr(c,-ew/2,-eh/2,ew,eh,3); c.fill(); c.fillStyle="#8a4b2a"; Kit.rr(c,-ew*.5,-eh/2,ew*.66,eh,3); c.fill(); c.fillStyle="#b46a3e"; c.fillRect(-ew*.42,-eh/2+2,ew*.14,eh-4); } c.restore(); }
       if(k<1) stick(c,x-tw/2+tw*k,y+Math.sin(t*30)*fs*.28,.5); 
       const m=s.mark; if((m||s.winT)&&k>=1){ const q=Math.min(1,(t-(m?m.st:s.winT+1.5))/.4), rx=tw/2+(port?9:13), ry=fs*.86; if(q>0){ c.lineCap="round"; c.lineWidth=port?3:4; if(!m||m.ok){ c.strokeStyle=m?"#ff8f8f":"#ff9ab0"; c.beginPath(); if(m) c.ellipse(x,y,rx,ry,-.05,-1.9,-1.9+6.6*q); else for(let i=0;i<=70*q;i++){ const a=i/70*6.283, r=1+.07*Math.sin(a*9); c[i?"lineTo":"moveTo"](x+Math.cos(a)*rx*r,y+Math.sin(a)*ry*1.35*r); } c.stroke(); }
         else { c.strokeStyle="#ffb0a0"; c.beginPath(); c.moveTo(x-tw*.32,y-ry*.7); c.lineTo(x-tw*.32+tw*.64*Math.min(1,q*2),y-ry*.7+ry*1.4*Math.min(1,q*2)); if(q>.5){ const z=(q-.5)*2; c.moveTo(x+tw*.32,y-ry*.7); c.lineTo(x+tw*.32-tw*.64*z,y-ry*.7+ry*1.4*z); } c.stroke(); } } } }
@@ -3888,7 +3901,7 @@ function start(retryWords){
   if(state.stage && !state.retry){ const hh=getHero(); state.lifeUsed=hh.life||0; if(state.lifeUsed){ hh.life=0; saveHero(hh); } }
   const DV=DIFF[getDiff()]; state.diff=getDiff(); state.hints=DV.hints;
   state.maxH=Math.max(2, hs.hearts+DV.hearts)+state.lifeUsed; state.hearts=state.maxH; state.over=false; state.dogUsed=false; state.revived=false; state.minionKills=0;
-  state.bossMax = Math.max(30, Math.round(words.length*10*0.9*DV.hp*(state.stage&&!state.retry?1.4:1))); /* 실시간 전투: 스킬·회피가 의미 있도록 보스가 더 오래 버텨요 */ state.raged=false; state.bossDown=false; state.bossHp=state.bossMax;
+  state.bossMax = Math.max(30, Math.round(words.length*10*0.9*DV.hp*(state.stage&&!state.retry?1.4:1))); /* 실시간 전투: 스킬·회피가 의미 있도록 보스가 더 오래 버텨요 */ state.raged=false; state.askSt=0; state.askN=0; state.bossDown=false; state.bossHp=state.bossMax;
   if(state.stage && state.stage.hunt){ state.bossMax=state.bossHp=1e9; state.hunt={kills:0,exp:0,gold:0,startLv:heroLevel(getHero().xp),t0:Date.now()}; }
   renderPicker();
   if(!words.length){ renderEmpty(); return; }
@@ -4209,11 +4222,14 @@ const ASK_RE=[w=>`아까 그 단어다! <b>${w}</b>!`,w=>`이번엔 기억하느
 const askP3=q=>{ const m=p3Kin()?"대장":"스승님"; return q.p3==="rest"?[w=>`${m}이 못다 물은 단어다! <b>${w}</b>!`,w=>`<b>${w}</b>! 이건 알겠느냐?`]:[w=>`네가 틀린 단어다! <b>${w}</b>!`,w=>`${m}의 복수다! <b>${w}</b>!`,w=>`아까 이걸 몰랐지? <b>${w}</b>!`]; };
 const ASK_K=[w=>`<b>${w}</b>… 영어로 뭐지?`,w=>`<b>${w}</b>! 영어로 말해 봐라!`];
 function talkBuild(p){
-  const q=state.qs[state.i], w=q.w, eng=q.type!=="k2e", L=eng?(q.p3?askP3(q):q.re?ASK_RE:ASK):ASK_K, line=L[(state.i+w.target.length)%L.length](esc(eng?(q.type==="ctx"?ctxWord(w):w.target):w.kor));
+  const q=state.qs[state.i], w=q.w, eng=q.type!=="k2e", L=q.erase?ASK_ERASE:eng?(q.p3?askP3(q):q.re?ASK_RE:ASK):ASK_K, say=eng?(q.type==="ctx"?ctxWord(w):w.target):w.kor, line=L[(state.i+w.target.length)%L.length](q.erase?`<b class="er" aria-label="${esc(say)}">${[...say].map((ch,k)=>`<i style="--k:${k}">${esc(ch)}</i>`).join("")}</b>`:esc(say));
+  const mode=q.erase?BOSS_ASK[state.stage.id].tag:q.type==="k2e"?"🔄 거꾸로 질문":"";
   const total=state.stage.hunt?"":q.p3?`<i class="tk-n re p3">${q.p3==="wrong"?"🔁 ":""}${state.i-state.p3At+1}/${state.qs.length-state.p3At}</i>`:q.re?'<i class="tk-n re">🔁 다시</i>':`<i class="tk-n">${firstN()+1}/${state.qs.filter(x=>!x.re).length}</i>`;
   const b=document.createElement("div"); b.className="tk-b"; b.id="tkB";
-  b.innerHTML=`${total}<p class="tk-q">${line}</p>`;
-  const cx=p.querySelector(".ctx"); if(cx) b.appendChild(cx);
+  b.innerHTML=`${total}${mode?`<i class="tk-m">${mode}</i>`:""}<p class="tk-q">${line}</p>`; b.classList.toggle("rev",!!mode);
+  const cx=p.querySelector(".ctx"); if(cx&&!q.erase) b.appendChild(cx);
+  /* 거꾸로 질문: 빈칸 문장을 힌트로. 문장 속 모양이 보기와 같을 때만 */
+  if(q.type==="k2e"&&w.ctx&&norm(ctxWord(w))===norm(w.target)) b.insertAdjacentHTML("beforeend",`<div class="ctx">${ctxHtml(w,true)}</div>`);
   const o=document.createElement("div"); o.className="tk-o"; o.id="tkO"; const ops=p.querySelector(".opts"); if(ops) o.appendChild(ops);
   o.insertAdjacentHTML("beforeend",'<i class="d1"></i><i class="d2"></i>');
   const hb=p.querySelector("#hintBtn"); if(hb) p.appendChild(hb);
@@ -4245,8 +4261,9 @@ function talkPlace(){
   if(r.free<0&&port){ document.body.classList.add("tk-2"); r=place(); }
   if(short||(!port&&r.free<0)){ document.body.classList.add("tk-s"); r=place(); }
   if(!port&&r.free<0){ tight=true; r=place(); }
-  { const ob=o.getBoundingClientRect(), bb=b.getBoundingClientRect(); /* 말풍선·선택지가 가리지 않는 배경 빈자리 */
-    if(port) Gfx.spot(vw-ob.right>90?{x:(ob.right+vw)/2,y:ob.top+ob.height*.36,w:vw-ob.right-34}:null); else { const y1=Math.min(ob.top,bb.top); Gfx.spot(!short&&y1-top>44?{x:vw*.485,y:(top+y1)/2,w:vw*.36,b:y1}:null); } }
+  { const R=e=>({left:e.offsetLeft,top:e.offsetTop,right:e.offsetLeft+e.offsetWidth,height:e.offsetHeight}), ob=R(o), bb=R(b); /* 튀어나오는 애니메이션 중에도 제자리 크기로 잰다 */ /* 말풍선·선택지가 가리지 않는 배경 빈자리 */
+    if(port) Gfx.spot(vw-ob.right>90?{x:(ob.right+vw)/2,y:ob.top+ob.height*.36,w:vw-ob.right-34}:null); else if(!short&&bb.top<ob.top&&bb.top-top<vh*.2&&bb.left-vw*.28>150) Gfx.spot({x:(vw*.28+bb.left)/2,y:(top+ob.top)/2,w:bb.left-vw*.28-20,b:ob.top}); /* 말풍선이 길면 단어를 왼쪽 빈자리에 */
+    else { const y1=Math.min(ob.top,bb.top); Gfx.spot(!short&&y1-top>44?{x:vw*.485,y:(top+y1)/2,w:vw*.36,b:y1}:null); } }
   talkTail();
 }
 function talkTail(){
@@ -4262,7 +4279,7 @@ function talkStart(q){
   Gfx.charge=null; state.tkLand=null; document.body.classList.remove("tk-def"); document.body.classList.toggle("tk-wait",wait>0);
   try{ talkPlace(); setTimeout(talkPlace,60); }catch(e){}
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(state.i===i&&Gfx.talk) talkPlace(); });
-  const go=()=>{ if(state.qs!==qs||state.i!==i||state.answered||!document.getElementById("tkB")) return; document.body.classList.remove("tk-wait"); Gfx.sceneEv("ask",q.type==="k2e"?q.w.kor:q.type==="ctx"?ctxWord(q.w):q.w.target); startTimer(q); };
+  const go=()=>{ if(state.qs!==qs||state.i!==i||state.answered||!document.getElementById("tkB")) return; document.body.classList.remove("tk-wait"); Gfx.sceneEv("ask",q.type==="k2e"?q.w.kor:q.type==="ctx"?ctxWord(q.w):q.w.target); if(q.erase) Gfx.sceneEv("erase",{wait:ERASE.wait,per:ERASE.per}); if(q.turn){ const sp=BOSS_ASK[state.stage.id]; fx("skill",q.turn===2&&sp?sp.start:q.turn===1?"🔄 보스가 거꾸로 묻기 시작했다!":"🔀 보스가 두 방식을 섞어 묻는다!"); Gfx.quake&&Gfx.quake(5); } startTimer(q); };
   if(wait) setTimeout(go,wait); else go();
 }
 /* 고른 단어가 빛이 되어 보스에게 날아간다 */
@@ -4457,12 +4474,29 @@ function renderEmpty(){
   app.innerHTML = `<div class="empty">📕 오답노트가 비어 있어요. 틀린 단어는 여기에 자동으로 쌓여요.</div>`;
 }
 
+/* ===== 보스가 묻는 방식: 체력이 줄수록 바뀐다 (모두 4개 중에 고르기) =====
+   1/3 넘게 깎기 전 = 단어 보고 뜻, 그다음 = 뜻 듣고 단어, 마지막 1/3 = 보스마다 다른 필살 질문.
+   필살 질문이 없는 보스는 두 방식을 섞는다. 다시 묻는 문제, 제자들, 사냥터는 항상 단어 보고 뜻 */
+const BOSS_ASK={
+  SB01:{type:"erase", tag:"🧽 지우개 질문", start:"🧽 필살 질문! 칠판의 단어를 지워 버린다!"}
+};
+const ASK_ERASE=[w=>`${w}… 다 지워지기 전에 뜻을 말해라!`,w=>`${w}! 내 지우개가 더 빠를 거다!`,w=>`잘 봐 둬라, ${w}! 곧 사라진다!`];
+const ERASE={wait:2.2,per:.42}; /* 다 보이는 시간(초), 한 글자가 지워지는 시간 */
+function askStage(){ const r=state.bossHp/Math.max(1,state.bossMax); return r>2/3?0:r>1/3?1:2; }
+function setAsk(q){
+  if(q.asked||!TALK||!state.stage||state.retry||state.stage.hunt||q.re||q.p3||state.bossDown||!q.opts) return;
+  const st=askStage(), sp=BOSS_ASK[state.stage.id], n=st===2?(state.askN=(state.askN||0)+1):0;
+  const m=st===0?"":st===1?"k2e":sp?(n%3===0?"k2e":sp.type):(n%2?"k2e":"");
+  q.asked=m||"ctx"; q.turn=st>(state.askSt||0)?st:0; state.askSt=Math.max(state.askSt||0,st);
+  if(m==="k2e"){ q.type="k2e"; q.opts=shuffle([q.w.target,...distractors(q.w,"target",DIFF[getDiff()].nOpt)]); }
+  else if(m==="erase") q.erase=1;
+}
 /* ===== 문제 화면 ===== */
 const TYPE_LABEL = {e2k:"영어 → 한글 뜻", k2e:"한글 뜻 → 영어 (빈칸)", spell:"스펠링 쓰기 (빈칸)", ctx:"문장 속 뜻 찾기", cspell:"문장 속 빈칸 쓰기"};
 
 function renderQ(){
   const q = state.qs[state.i], w=q.w, total=state.qs.length;
-  state.answered=false;
+  state.answered=false; setAsk(q);
   let body="";
   const bp = blankPhrase(w);
   const phraseBox = `<div class="phrase">${bp || '<span class="blank">&nbsp;?&nbsp;</span>'}</div>`;
@@ -4509,7 +4543,7 @@ function renderQ(){
         <button class="potBtn" id="usePot" title="회복 포션 사용 (단축키 H)">🍷 <b id="potN">${getHero().hp||0}</b></button>
         ${state.stage.hunt ? huntBarHtml() : state.p3 ? `<div class="bossbar p3"><div class="bn"><span>🔥 3단계 · ${esc(p3Name())}</span><small id="hpn">남은 힘 ${state.p3Hp} / ${state.p3N}</small></div>
           <div class="hp"><i id="hp" style="width:${state.p3Hp/state.p3N*100}%"></i></div></div>` : `<div class="bossbar"><div class="bn"><span>${esc(state.stage.name)}</span><small id="hpn">${Math.max(state.bossHp,0)} / ${state.bossMax}</small></div>
-          <div class="hp"><i id="hp" style="width:${Math.max(state.bossHp,0)/state.bossMax*100}%"></i></div></div>`}
+          <div class="hp${TALK?" tick":""}"><i id="hp" style="width:${Math.max(state.bossHp,0)/state.bossMax*100}%"></i></div></div>`}
       </div>
       <div class="actor hero-s" id="me" style="visibility:hidden"></div><div class="actor boss-s" id="boss" style="visibility:hidden"></div>
       <div class="dname">📍 ${esc(D[4])} · ${esc(setLabel(state.stage.id))}</div>
