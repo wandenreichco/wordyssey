@@ -510,7 +510,7 @@
   .w-toast.on{animation:toast 1.8s ease forwards}
   @keyframes toast{0%{opacity:0;transform:translate(-50%,-30%)}12%,75%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}
   .w-pop{position:absolute;right:12px;top:calc(60px + env(safe-area-inset-top));width:min(92vw,340px);max-height:70dvh;overflow:auto;padding:14px;border-radius:20px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 50px -18px rgba(20,30,90,.6);display:none;z-index:5}
-  .w-pop[data-k=course]{left:50%;right:auto;transform:translateX(-50%);top:calc(112px + env(safe-area-inset-top))}
+  .w-pop[data-k=course]{left:0;right:0;margin:0 auto;top:calc(112px + env(safe-area-inset-top))}
   .w-pop.on{display:block;animation:enter .25s both}
   .w-pop h4{margin:0 0 10px;font-size:.95rem}
   .w-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -858,7 +858,7 @@
   /* v29 자유 사냥터 */
   .hunt-sel .hint{margin:6px 2px 10px;color:#5a3530;font-size:.9rem;line-height:1.5}
   .hunt-src{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-  .hg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .hg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px} .hg-h{grid-column:1/-1;margin:10px 0 0;font-size:1.05rem;font-weight:900}
   @media (min-width:760px){ .hg-grid{grid-template-columns:repeat(3,1fr)} }
   .hg{position:relative;overflow:hidden;border:0;border-radius:18px;padding:14px 12px 12px;text-align:left;font:inherit;cursor:pointer;color:#fff;display:flex;flex-direction:column;gap:3px;min-height:146px;
     background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.5)),var(--sky);background-color:var(--gnd);box-shadow:0 8px 18px -10px rgba(20,30,90,.6),inset 0 0 0 2px rgba(255,255,255,.35);text-shadow:0 1px 3px rgba(0,0,0,.55)}
@@ -1005,6 +1005,29 @@ body.tk-p3 .skbar .gauge,body.tk-p3 .skbar #sk_ult{display:none}
 #ending .en-card button{width:100%;min-height:52px;border-radius:15px;font-family:inherit;font-weight:900;font-size:1.15rem;cursor:pointer;border:0}
 #ending .en-card .go{margin-top:8px;background:linear-gradient(#e0385a,#a3142f);color:#fff;box-shadow:0 5px 0 #6d0a1d}
 #ending .en-card .res{min-height:44px;background:transparent;color:#5a4f70;font-size:1rem}
+#wdB{border:0;border-radius:999px;min-height:40px;padding:0 16px;font:inherit;font-weight:800;font-size:.92rem;color:#fff;background:linear-gradient(#cf3b48,#a3142f);box-shadow:0 3px 0 #6d0a1d;cursor:pointer;white-space:nowrap}
+.w-course small{font-size:.78rem;font-weight:700;opacity:.75;margin-left:6px}
+#storyMenu .sm-l h4{margin:12px 2px 2px;font-size:.95rem;font-weight:900}
+#worlds{position:fixed;inset:0;z-index:62;overflow:auto;background:radial-gradient(circle at 50% 0,#4a1030,#160a24 70%);color:#fff;animation:enFade .25s both;overscroll-behavior:contain}
+#worlds .wd-in{box-sizing:border-box;min-height:100%;max-width:1040px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+#worlds header{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:12px}
+#worlds header>div{flex:1;min-width:0} #worlds h2{margin:0;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;color:#fff}
+#worlds header p{margin:4px 0 0;font-size:.95rem;font-weight:500;line-height:1.45;color:#eadbe6;word-break:keep-all}
+#worlds .wd-x{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+#worlds .wd-g{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(170px,1fr);gap:12px}
+#worlds .wd{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:2px;padding:12px;border:0;border-radius:18px;background:#2a1838;color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 2px rgba(255,255,255,.14),0 10px 24px rgba(0,0,0,.4);transition:transform .15s}
+#worlds .wd:active{transform:scale(.98)} #worlds .wd.on{box-shadow:0 0 0 3px var(--c),0 10px 24px rgba(0,0,0,.4)} #worlds .wd:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+#worlds .wd-p,#worlds .wd-c{position:absolute;inset:0} #worlds .wd-p canvas{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;animation:enFade .4s both} #worlds .wd-c canvas{position:absolute;left:0;top:0}
+#worlds .wd::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,6,26,0) 34%,rgba(16,6,26,.86) 82%)}
+#worlds .wd>b,#worlds .wd>small,#worlds .wd>i,#worlds .wd>em{position:relative;z-index:1}
+#worlds .wd>b{font-size:1.2rem;font-weight:900;line-height:1.2;word-break:keep-all} #worlds .wd>small{font-size:.86rem;font-weight:600;line-height:1.35;color:#eadbe6;word-break:keep-all}
+#worlds .wd>em{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:999px;background:#ffe08a;color:#3a2400;font-style:normal;font-weight:800;font-size:.82rem} #worlds .wd.done>em{background:var(--c)}
+#worlds .wd>i{display:flex;align-items:center;gap:8px;width:100%;margin-top:5px;font-style:normal;font-weight:800;font-size:.85rem} #worlds .wd>i u{flex:1;height:7px;border-radius:9px;text-decoration:none;background:linear-gradient(90deg,var(--c) var(--k),rgba(255,255,255,.24) var(--k))}
+#worlds .cst::after{background:linear-gradient(rgba(16,6,26,0) 60%,rgba(16,6,26,.7) 90%)} #worlds .cst{background:linear-gradient(#54264e,#241230)}
+#worlds .cst.go{box-shadow:0 0 0 3px #ffb04a,0 10px 24px rgba(0,0,0,.4)}
+#worlds .wd-e{align-self:center;min-height:44px;padding:0 18px;border:0;background:none;color:#eadbe6;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:700px){#worlds .wd-g{grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(150px,1fr)} #worlds .wd>b{font-size:1.35rem}}
+@media (max-height:520px){#worlds .wd-in{gap:8px;padding-top:10px} #worlds .wd-g{grid-auto-rows:minmax(132px,1fr)} #worlds h2{font-size:1.2rem} #worlds header p{font-size:.88rem;margin-top:0} #worlds .wd{padding:9px 11px} #worlds .wd>b{font-size:1.08rem} #worlds .wd:not(.cst)>small{display:none} #worlds .wd>em{left:7px;top:7px;font-size:.78rem} #worlds .wd-p canvas{object-position:50% 25%}}
 #travel{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 75% 60%,#4a1030,#160a24 65%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;text-align:center;padding:20px 0;box-sizing:border-box;animation:enFade .3s both;transition:opacity .4s}
 #travel.out{opacity:0;pointer-events:none}
 #travel canvas{width:min(100%,900px);height:min(42vh,320px);flex:0 1 auto;min-height:150px}
@@ -6040,32 +6063,32 @@ const SETS = [
 /* ===== 모험 모드: 스테이지와 보스 ===== */
 /* 분야별 보스 (쉬운 분야 → 어려운 분야). sub = 단어 분야 코드, skin = 배경·보스 그림 */
 const JAXON_STAGES = [
-  {id:"SB01",sub:"D", boss:"👻",name:"교실의 장난꾸러기 유령",skin:"T12",dname:"방과 후 교실",field:"학교·생활"},
-  {id:"SB02",sub:"F", boss:"🐱",name:"마음을 삼킨 꿈고양이",skin:"CAT",dname:"감정의 꿈나라",field:"마음·성격"},
-  {id:"SB03",sub:"A", boss:"🐧",name:"축제를 못 끝내는 펭귄",skin:"PENG",dname:"끝나지 않는 축제",field:"문화·예술"},
-  {id:"SB14",sub:"V",boss:"🐊",name:"입을 다물지 못하는 악어",skin:"SWP",dname:"끊어진 다리의 늪",field:"모험·위기"},
-  {id:"SB04",sub:"SE",boss:"👑",name:"말을 황금으로 바꾸는 파라오",skin:"EGY",dname:"황금 피라미드",field:"사회·경제"},
-  {id:"SB05",sub:"H",boss:"🐉",name:"조약을 불태운 드래곤",skin:"WAR",dname:"불타는 평화의 성채",field:"역사·전쟁"},
-  {id:"SB06",sub:"N",boss:"🐵",name:"이름을 훔치는 원숭이왕",skin:"JUN",dname:"이름을 잃은 정글",field:"자연·생물"},
-  {id:"SB15",sub:"J",boss:"🐍",name:"안고 놓아주지 않는 파이톤",skin:"AMZ",dname:"해 지는 아마존",field:"힘·자유"},
-  {id:"SB20",sub:"TG",boss:"🐯",name:"어둠 속에 숨은 산군",skin:"SAN",dname:"캄캄한 산군의 정글",field:"숲·용기"},
-  {id:"SB13",sub:"W",boss:"🦕",name:"배를 돌려보내지 않는 네시",skin:"LAK",dname:"안개 낀 깊은 호수",field:"물·지구"},
-  {id:"SB18",sub:"EG",boss:"🦅",name:"편지를 돌려보내는 독수리",skin:"WND",dname:"토네이도 절벽",field:"도전·용기"},
-  {id:"SB19",sub:"WH",boss:"🐋",name:"아무도 내보내지 않는 고래왕",skin:"BLY",dname:"고래왕의 배 속",field:"바다·구조"},
-  {id:"SB07",sub:"M",boss:"🦄",name:"병을 퍼뜨리는 유니콘",skin:"SPR",dname:"병든 치유의 샘",field:"몸·건강"},
-  {id:"SB08",sub:"P",boss:"🦁",name:"자기 말만 듣는 사자왕",skin:"CRT",dname:"야유하는 로마 콜로세움",field:"정치·법"},
-  {id:"SB16",sub:"E",boss:"🐲",name:"틀린 말을 놓지 않는 히드라",skin:"GLN",dname:"메아리 치는 북쪽 골짜기",field:"말·표현"},
-  {id:"SB09",sub:"C",boss:"🔥",name:"다시 태어나지 못하는 불사조",skin:"ASH",dname:"끓어오르는 용암 화산",field:"변화·규모"},
-  {id:"SB22",sub:"FX",boss:"🦊",name:"사람 얼굴을 훔친 구미호",skin:"GMH",dname:"달밤의 한양 저잣거리",field:"한양·이야기"},
-  {id:"SB21",sub:"DR",boss:"🐉",name:"소원을 저주로 듣는 흑룡",skin:"DRG",dname:"폭풍 위, 용의 등",field:"하늘·소원"},
-  {id:"SB23",sub:"MK",boss:"🐒",name:"1등만 기억하는 손오공",skin:"HVN",dname:"천상계 구름길",field:"천상·여정"},
-  {id:"SB24",sub:"ZS",boss:"⚡",name:"벼락부터 던지는 제우스",skin:"OLY",dname:"올림포스 구름 계단",field:"신화·날씨"},
-  {id:"SB10",sub:"L",boss:"😇",name:"모두를 의심하는 미카엘",skin:"JDG",dname:"그리스 하늘 신전",field:"생각·논리"},
-  {id:"SB11",sub:"T",boss:"🤖",name:"말을 지우는 번역 메카",skin:"LAB",dname:"침묵의 미래 연구소",field:"과학·기술"},
-  {id:"SB25",sub:"SC",boss:"🧪",name:"실패를 지우는 미친 과학자",skin:"MSL",dname:"뒤죽박죽 비밀 실험실",field:"실험·발명"},
-  {id:"SB26",sub:"AR",boss:"🪂",name:"질문을 금지한 공수대장",skin:"PAR",dname:"쿠데타의 밤, 하늘의 왕도",field:"군대·정치"},
-  {id:"SB17",sub:"K",boss:"🐕",name:"셋이 늘 다투는 케르베로스",skin:"HEL",dname:"불타는 지옥문",field:"주장·갈등"},
-  {id:"SB12",final:true,boss:"🌑",name:"검은 성의 기사왕",skin:"FIN",dname:"안개가 태어난 검은 성",field:"마지막 문장"}
+  {id:"SB01",no:0,sub:"D", boss:"👻",name:"교실의 장난꾸러기 유령",skin:"T12",dname:"방과 후 교실",field:"학교·생활"},
+  {id:"SB03",no:2,sub:"A", boss:"🐧",name:"축제를 못 끝내는 펭귄",skin:"PENG",dname:"끝나지 않는 축제",field:"문화·예술"},
+  {id:"SB11",no:21,sub:"T",boss:"🤖",name:"말을 지우는 번역 메카",skin:"LAB",dname:"침묵의 미래 연구소",field:"과학·기술"},
+  {id:"SB25",no:22,sub:"SC",boss:"🧪",name:"실패를 지우는 미친 과학자",skin:"MSL",dname:"뒤죽박죽 비밀 실험실",field:"실험·발명"},
+  {id:"SB26",no:23,sub:"AR",boss:"🪂",name:"질문을 금지한 공수대장",skin:"PAR",dname:"쿠데타의 밤, 하늘의 왕도",field:"군대·정치"},
+  {id:"SB02",no:1,sub:"F", boss:"🐱",name:"마음을 삼킨 꿈고양이",skin:"CAT",dname:"감정의 꿈나라",field:"마음·성격"},
+  {id:"SB05",no:5,sub:"H",boss:"🐉",name:"조약을 불태운 드래곤",skin:"WAR",dname:"불타는 평화의 성채",field:"역사·전쟁"},
+  {id:"SB13",no:9,sub:"W",boss:"🦕",name:"배를 돌려보내지 않는 네시",skin:"LAK",dname:"안개 낀 깊은 호수",field:"물·지구"},
+  {id:"SB07",no:12,sub:"M",boss:"🦄",name:"병을 퍼뜨리는 유니콘",skin:"SPR",dname:"병든 치유의 샘",field:"몸·건강"},
+  {id:"SB16",no:14,sub:"E",boss:"🐲",name:"틀린 말을 놓지 않는 히드라",skin:"GLN",dname:"메아리 치는 북쪽 골짜기",field:"말·표현"},
+  {id:"SB09",no:15,sub:"C",boss:"🔥",name:"다시 태어나지 못하는 불사조",skin:"ASH",dname:"끓어오르는 용암 화산",field:"변화·규모"},
+  {id:"SB22",no:16,sub:"FX",boss:"🦊",name:"사람 얼굴을 훔친 구미호",skin:"GMH",dname:"달밤의 한양 저잣거리",field:"한양·이야기"},
+  {id:"SB21",no:17,sub:"DR",boss:"🐉",name:"소원을 저주로 듣는 흑룡",skin:"DRG",dname:"폭풍 위, 용의 등",field:"하늘·소원"},
+  {id:"SB17",no:24,sub:"K",boss:"🐕",name:"셋이 늘 다투는 케르베로스",skin:"HEL",dname:"불타는 지옥문",field:"주장·갈등"},
+  {id:"SB04",no:4,sub:"SE",boss:"👑",name:"말을 황금으로 바꾸는 파라오",skin:"EGY",dname:"황금 피라미드",field:"사회·경제"},
+  {id:"SB08",no:13,sub:"P",boss:"🦁",name:"자기 말만 듣는 사자왕",skin:"CRT",dname:"야유하는 로마 콜로세움",field:"정치·법"},
+  {id:"SB14",no:3,sub:"V",boss:"🐊",name:"입을 다물지 못하는 악어",skin:"SWP",dname:"끊어진 다리의 늪",field:"모험·위기"},
+  {id:"SB06",no:6,sub:"N",boss:"🐵",name:"이름을 훔치는 원숭이왕",skin:"JUN",dname:"이름을 잃은 정글",field:"자연·생물"},
+  {id:"SB15",no:7,sub:"J",boss:"🐍",name:"안고 놓아주지 않는 파이톤",skin:"AMZ",dname:"해 지는 아마존",field:"힘·자유"},
+  {id:"SB20",no:8,sub:"TG",boss:"🐯",name:"어둠 속에 숨은 산군",skin:"SAN",dname:"캄캄한 산군의 정글",field:"숲·용기"},
+  {id:"SB18",no:10,sub:"EG",boss:"🦅",name:"편지를 돌려보내는 독수리",skin:"WND",dname:"토네이도 절벽",field:"도전·용기"},
+  {id:"SB19",no:11,sub:"WH",boss:"🐋",name:"아무도 내보내지 않는 고래왕",skin:"BLY",dname:"고래왕의 배 속",field:"바다·구조"},
+  {id:"SB23",no:18,sub:"MK",boss:"🐒",name:"1등만 기억하는 손오공",skin:"HVN",dname:"천상계 구름길",field:"천상·여정"},
+  {id:"SB24",no:19,sub:"ZS",boss:"⚡",name:"벼락부터 던지는 제우스",skin:"OLY",dname:"올림포스 구름 계단",field:"신화·날씨"},
+  {id:"SB10",no:20,sub:"L",boss:"😇",name:"모두를 의심하는 미카엘",skin:"JDG",dname:"그리스 하늘 신전",field:"생각·논리"},
+  {id:"SB12",no:25,final:true,boss:"🌑",name:"검은 성의 기사왕",skin:"FIN",dname:"안개가 태어난 검은 성",field:"마지막 문장"}
 ];
 /* 시험 코스: 코스마다 스테이지 목록. skin = 배경·보스 그림을 빌려 올 스테이지 */
 const TOEFL_STAGES = [
@@ -6084,13 +6107,15 @@ const TOEFL_STAGES = [
   {id:"TF13",boss:"👹",name:"두 얼굴의 가면 괴물",skin:"A2",dname:"천 개의 가면 신전"},
   {id:"TF14",boss:"🏜️",name:"말싸움을 거는 사막의 용",skin:"L06",dname:"메아리치는 사막"}
 ];
-/* 테마: 지도를 묶는 이름표. 한 테마를 다 깨면 그 친구들이 떠나는 나를 붙잡는다(stages/94_after.js의 STAY). 최종보스는 어느 테마에도 들지 않는다 */
+/* 테마 = 세상: 어느 세상부터 가도 되고, 세상 안에서는 적힌 차례대로 열린다. JAXON_STAGES 도 이 차례로 적는다(no = 만든 차례, 들판 그림과 예전 기록이 쓴다).
+   한 세상을 다 깨면 그 친구들이 떠나는 나를 붙잡고(stages/94_after.js의 STAY), 검은 성에 등불이 하나 켜진다(worlds.js). 최종보스는 어느 세상에도 들지 않는다.
+   sub = 고르는 카드의 소개, cover = 카드 그림으로 쓸 스테이지, c = 등불 색 */
 const THEMES = [
-  {id:"beast",name:"동물의 왕",ids:["SB14","SB06","SB15","SB20","SB18","SB19"]},
-  {id:"myth", name:"환상의 동물",ids:["SB02","SB05","SB13","SB07","SB16","SB09","SB22","SB21","SB17"]},
-  {id:"hist", name:"역사",ids:["SB04","SB08"]},
-  {id:"tale", name:"신화와 옛이야기",ids:["SB23","SB24","SB10"]},
-  {id:"now",  name:"오늘의 세상",ids:["SB01","SB03","SB11","SB25","SB26"]}
+  {id:"now",name:"오늘의 세상",sub:"학교, 축제, 연구소, 비행선",cover:"SB03",c:"#7fd0ff",ids:["SB01","SB03","SB11","SB25","SB26"]},
+  {id:"myth",name:"환상의 동물",sub:"용, 유니콘, 불사조, 구미호",cover:"SB21",c:"#c79bff",ids:["SB02","SB05","SB13","SB07","SB16","SB09","SB22","SB21","SB17"]},
+  {id:"hist",name:"역사",sub:"파라오와 로마의 왕",cover:"SB04",c:"#ffc44d",ids:["SB04","SB08"]},
+  {id:"beast",name:"동물의 왕",sub:"악어, 호랑이, 독수리, 고래",cover:"SB20",c:"#8ee06a",ids:["SB14","SB06","SB15","SB20","SB18","SB19"]},
+  {id:"tale",name:"신화와 옛이야기",sub:"손오공, 제우스, 미카엘",cover:"SB24",c:"#ff8fa8",ids:["SB23","SB24","SB10"]}
 ];
 const themeOf = id => THEMES.find(t=>t.ids.includes(id));
 const themeDone = (t,id) => t.ids.every(x=>x===id||stageStars(x)>0);
@@ -6105,6 +6130,11 @@ const COURSES = [
   {id:"suneung", label:"수능 국어", em:"📜", soon:true}
 ];
 const ALL_STAGES = COURSES.flatMap(c=>c.stages||[]);
+const stageOf = id => ALL_STAGES.find(s=>s.id===id);
+/* 앞뒤 스테이지: 같은 세상 안에서 잇고, 세상의 끝은 모두 검은 성으로 이어진다. 시험 코스는 적힌 차례대로 */
+const courseOf = st => /^TF/.test(st.id)?TOEFL_STAGES:JAXON_STAGES;
+function nextOf(st){ const t=themeOf(st.id); if(t) return stageOf(t.ids[t.ids.indexOf(st.id)+1])||JAXON_STAGES.find(s=>s.final); const L=courseOf(st); return L[L.findIndex(x=>x.id===st.id)+1]; }
+function prevOf(st){ const t=themeOf(st.id); if(t) return stageOf(t.ids[t.ids.indexOf(st.id)-1]); if(st.final) return stageOf("SB17"); const L=courseOf(st); return L[L.findIndex(x=>x.id===st.id)-1]; }
 let STAGES = JAXON_STAGES;
 /* 토플 코스는 요정에게 봉인된 뒤(vt_sealed)에만 열린다. 그 전에 깬 기록은 지우지 않고, 봉인되는 순간 그만큼 사슬이 끊어진다 */
 const sealed=()=>store.get("vt_sealed")==="1";
@@ -13886,7 +13916,22 @@ function renderShop(keep){
 const stageStars = id => +(store.get("vt_stage_"+id)||0);
 const allOpen = () => store.get("vt_allopen")==="1";
 /* 사이에 새 스테이지가 끼어도, 이미 뒤쪽을 깬 학생의 길은 막지 않는다 */
-const unlocked = k => k===0 || allOpen() || STAGES.slice(k-1).some(s=>stageStars(s.id)>0);
+const reach = (ids,k) => k===0 || ids.slice(k-1).some(id=>stageStars(id)>0);
+const worldsLeft = plus => THEMES.filter(t=>!themeDone(t,plus));
+/* plus = 방금 이겨서 아직 별이 적히지 않은 스테이지 */
+function isOpen(st,plus){
+  if(allOpen()||stageStars(st.id)>0||keptOpen().includes(st.id)) return true;
+  if(st.final) return !worldsLeft(plus).length;
+  const t=themeOf(st.id), ids=t?t.ids:courseOf(st).map(s=>s.id); return reach(ids,ids.indexOf(st.id));
+}
+const unlocked = k => !!STAGES[k] && isOpen(STAGES[k]);
+/* 지도가 한 줄이던 때의 학생: 그때 이미 열려 있던 곳은 계속 열어 둔다. 한 번만 적는다 */
+const keptOpen = () => (store.get("vt_keep")||"").split(",");
+function keepOld(){
+  if(store.get("vt_keep")!=null) return;
+  const ids=JAXON_STAGES.slice().sort((a,b)=>a.no-b.no).map(s=>s.id), keep=ids.filter((id,k)=>reach(ids,k)&&!isOpen(stageOf(id)));
+  store.set("vt_keep",keep.join(",")||"-");
+}
 const GROUP_NAME = {"누적 200":"누적 200","교재":"교재","태블릿":"태블릿","TOEFL":"TOEFL"};
 
 /* lv = 단어 단계(0이면 구문), tp = 단계별로 나눌 때 만나는 스테이지, x = 단계를 고른 학생만 만나는 단어 */
@@ -13912,7 +13957,7 @@ function stageWords(st){
   return r.slice();
 }
 const dungeonName = s => { const D=DUNGEON[skinOf(s)]||DUNGEON.L01; return s.dname||D[4]; };
-const setLabel = id => { const st=ALL_STAGES.find(x=>x.id===id&&x.field); if(st) return `${ALL_STAGES.filter(x=>x.field).indexOf(st)+1}. ${st.field}`; const s=SETS.find(s=>s.id===id); return s ? s.group==="TOEFL" ? `TOEFL ${s.label.slice(3)}. ${s.sub}` : `${s.group} ${s.label}` : id; };
+const setLabel = id => { const st=stageOf(id); if(st&&st.field) return themeOf(id)?`${themeOf(id).ids.indexOf(id)+1}. ${st.field}`:st.field; const s=SETS.find(s=>s.id===id); return s ? s.group==="TOEFL" ? `TOEFL ${s.label.slice(3)}. ${s.sub}` : `${s.group} ${s.label}` : id; };
 
 /* ===== 유틸 ===== */
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -14225,7 +14270,7 @@ const TALKS={
     small:[{en:"Are you happy or sad?",ko:"기쁜 거야, 슬픈 거야?",a:"둘 다! 아니, 지금은 화났나? 네가 대답할 때마다 바뀐단 말이야!"},
         {en:"What does [[confusion]] taste like?",ko:"혼란은 무슨 맛이야?",a:"솜사탕에 고춧가루를 뿌린 맛. 궁금하면 한 입 줄까?"},
         {en:"What happens if I win?",ko:"내가 이기면 어떻게 돼?",a:"다들 나쁜 꿈 없이 자겠지. …그럼 나도 좀 잘 수 있을까?"}],
-    end:{fall:"나를 이기다니… 너, 제법이구나.",freed:"어라…? 머릿속이 조용해. 배 속에서 울던 마음들이 다 빠져나갔어!",thanks:"고마워. ",stop:"걔도 원래는 안 그랬는데… 누가 좀 재워 줬으면 좋겠어."},
+    end:{fall:"나를 이기다니… 너, 제법이구나.",freed:"어라…? 머릿속이 조용해. 배 속에서 울던 마음들이 다 빠져나갔어!",thanks:"고마워. ",stop:"밤마다 저쪽 성에서 빨간 불이 번쩍였어. 걔도 원래는 안 그랬는데… 누가 좀 재워 줬으면 좋겠어."},
     call:"냐? 놀다 말고 왜 불러?",
     hint:["발바닥 젤리를 걸고 하나만 알려 줄게.","히히, 특별히 알려 준다!","이게 마지막이야. 귀 쫑긋해!"]
   }
@@ -14312,6 +14357,15 @@ const recTier=l=>l<3?0:l<7?1:l<12?2:l<17?3:4, TIER_ATK=[0,.2,.4,.7,1];
 /* 레벨 30까지는 빠르게, 그 뒤 100까지는 천천히 세진다 */
 const lvAtk=l=>l<=30?1+.05*(l-1):2.45+.03*(l-30), lvHeart=l=>l<=30?Math.floor(l/5):6+Math.floor((l-30)/18);
 const powerOf=(atk,hearts)=>Math.round(atk*hearts*20);
+/* 보스 세기의 차례: 구한 수호자가 늘수록 세진다. 어느 세상부터 골라도 처음 만나는 보스가 제일 약하다.
+   아직 잠긴 곳은 그 앞의 보스들을 이긴 뒤의 세기로 보여 주고, 이미 깬 곳은 깬 날의 세기(vt_rk_, 없으면 한 줄 지도였던 때의 차례) 그대로다 */
+function bossRank(st){
+  const s=stageOf(st.id), M=JAXON_STAGES.filter(x=>!x.final), top=REC_LV.length-2; if(s.final) return top;
+  if(stageStars(st.id)>0){ const r=store.get("vt_rk_"+st.id); return r!=null?+r:Math.min(top,s.no); }
+  const t=themeOf(st.id), n=M.filter(x=>x.id!==st.id&&stageStars(x.id)>0).length+t.ids.slice(0,t.ids.indexOf(st.id)).filter(id=>!stageStars(id)).length;
+  return n*top/M.length;
+}
+const rankOf=st=>/^TF/.test(st.id)?stageK(st):bossRank(st);
 function stageK(st){ const c=COURSES.find(c=>c.stages&&c.stages.some(s=>s.id===st.id)); return c?c.stages.findIndex(s=>s.id===st.id):0; }
 /* 다시 겨루기: 이길 때마다 결투 단계가 오르고, 보스가 스테이지 하나만큼 더 세진다 */
 const duelWins=id=>+(store.get("vt_re_"+id)||0), duelStep=st=>state.remId===st.id?Math.min(12,duelWins(st.id)+1):0, duelGold=n=>Math.min(300,40+20*n);
@@ -14319,13 +14373,13 @@ const duelWins=id=>+(store.get("vt_re_"+id)||0), duelStep=st=>state.remId===st.i
 function bossPower(st){
   if(!st||st.hunt) return {k:0,lv:1,hp:1,time:1,dmg:()=>1,need:0};
   /* 토플 감옥은 시즌 1을 끝낸 뒤에만 열린다: 마지막 여섯 스테이지 세기에서 시작해 두 스테이지마다 한 칸씩 */
-  const tf=/^TF/.test(st.id), n=(tf?REC_LV.length-6+stageK(st)*.5:stageK(st))+duelStep(st), k=Math.min(Math.floor(n),REC_LV.length-1), lv=tf?30+stageK(st)+2*duelStep(st):Math.round(REC_LV[k]+2*(n-k)), t=recTier(lv), atk=lvAtk(lv)*(1+TIER_ATK[t]), hearts=HEARTS+lvHeart(lv)+(lv<5?0:lv<9?1:lv<15?2:3);
+  const tf=/^TF/.test(st.id), n=(tf?REC_LV.length-6+stageK(st)*.5:bossRank(st))+duelStep(st), k=Math.min(Math.floor(n),REC_LV.length-1), lv=tf?30+stageK(st)+2*duelStep(st):Math.round(REC_LV[k]+2*(n-k)), t=recTier(lv), atk=lvAtk(lv)*(1+TIER_ATK[t]), hearts=HEARTS+lvHeart(lv)+(lv<5?0:lv<9?1:lv<15?2:3);
   return {k,lv,hp:atk*(n?1.45+2.24*n/(REC_LV.length-1):1),time:Math.max(.74,1-.022*k),dmg:(rage,gap)=>(k<2?1:k<5?(rage?2:1):(rage?3:2))+(k?(gap>=2.6?2:gap>=1.4?1:0):0),need:k?powerOf(atk,hearts):0};
 }
 /* 잠긴 던전 미리 보기: 어떤 곳이고 누가 있는지, 어떻게 싸우는지, 무엇을 깨야 열리는지 */
-function stagePeek(st,k){
-  const P=bossPower(st), prev=STAGES[k-1], tip=(PERILS[st.id]||{}).tip, o=document.createElement("div"); beep(true);
-  o.className="gate"; o.innerHTML=`<div class="gate-c pk" role="dialog" aria-modal="true" aria-label="${esc(dungeonName(st))} 미리 보기"><canvas width="700" height="500"></canvas><small>${esc(stageNo(st))} · ${esc(dungeonName(st))}</small><b>${esc(st.name)}</b>${tip?`<p>${esc(tip)}</p>`:"<p></p>"}<ul class="pk-i"><li>권장 Lv.${P.lv}</li><li>단어 ${stageWords(st).length}개</li></ul><p class="pk-l">🔒 ${prev?`「${esc(dungeonName(prev))}」${hasBatchim(dungeonName(prev))?"을":"를"} 깨면 열려요`:"아직 잠겨 있어요"}</p><button type="button" class="btn" data-a="x">알겠어요</button></div>`;
+function stagePeek(st){
+  const P=bossPower(st), prev=prevOf(st), left=st.final?worldsLeft():[], tip=(PERILS[st.id]||{}).tip, o=document.createElement("div"); beep(true);
+  o.className="gate"; o.innerHTML=`<div class="gate-c pk" role="dialog" aria-modal="true" aria-label="${esc(dungeonName(st))} 미리 보기"><canvas width="700" height="500"></canvas><small>${esc(stageNo(st))} · ${esc(dungeonName(st))}</small><b>${esc(st.name)}</b>${tip?`<p>${esc(tip)}</p>`:"<p></p>"}<ul class="pk-i"><li>권장 Lv.${P.lv}</li><li>${st.final?"지금까지 배운 단어":`단어 ${stageWords(st).length}개`}</li></ul><p class="pk-l">🔒 ${left.length?`${left.map(t=>`「${esc(t.name)}」`).join(", ")}${hasBatchim(left[left.length-1].name)?"을":"를"} 구하면 문이 열려요`:prev?`「${esc(dungeonName(prev))}」${hasBatchim(dungeonName(prev))?"을":"를"} 깨면 열려요`:"아직 잠겨 있어요"}</p><button type="button" class="btn" data-a="x">알겠어요</button></div>`;
   document.body.appendChild(o); try{ MapArt.big(o.querySelector("canvas"),st); }catch(e){ console.warn("peek",e.message); }
   const x=()=>{ removeEventListener("keydown",key); o.remove(); }, key=e=>{ if(e.key==="Escape") x(); }; addEventListener("keydown",key); o.addEventListener("click",e=>{ if(e.target===o||e.target.closest("[data-a]")) x(); });
   o.querySelector("button").focus({preventScroll:true});
@@ -14451,6 +14505,79 @@ async function askFairy(){
   { const e=document.getElementById("hintBtn"); if(e) hintLabel(e); } talkPlace(); Gfx.sceneEv("resume"); startTimer(q,left);
 }
 function hintLabel(e){ e.classList.add("palBtn"); e.innerHTML=`<canvas width="60" height="60" aria-hidden="true"></canvas><span>${esc(palName())}에게 묻기</span>${state.hints>0?`<b>${state.hints}</b>`:""}`; try{ const c=e.querySelector("canvas").getContext("2d"); c.clearRect(0,0,60,60); drawGuide(c,30,38,1.12,1,{mood:"joy",dim:.5,look:0}); }catch(_){} }
+/* ===== 세상 고르기 =====
+   던전은 테마(THEMES)마다 한 세상이다. 어느 세상부터 가도 되고, 세상 안에서는 차례대로 열린다.
+   다섯 세상을 다 구하면 검은 성(최종보스)의 등불이 모두 켜져 문이 열린다. 고른 세상은 vt_theme 에 둔다.
+   여는 규칙(isOpen)과 앞뒤 스테이지(nextOf, prevOf)는 template.html, 보스 세기(bossRank)는 guide.js 에 있다 */
+const Worlds=(()=>{
+  const cur=()=>THEMES.find(t=>t.id===store.get("vt_theme"))||null, on=()=>STAGES===JAXON_STAGES, castle=()=>JAXON_STAGES.find(s=>s.final);
+  const saved=t=>t.ids.filter(id=>stageStars(id)>0).length;
+  /* 지금 지도에 그릴 스테이지. 시험 코스는 나누지 않는다 */
+  const list=()=>on()?(cur()||THEMES[0]).ids.map(stageOf):STAGES;
+  const label=()=>on()?(cur()||THEMES[0]).name:getCourse().label;
+
+  /* ---- 검은 성: 구한 세상마다 등불이 하나. nw = 지금 막 켜지는 등불, k = 켜지는 정도 ---- */
+  function lantern(c,x,y,s,col,k,t){
+    c.save(); c.translate(x,y); c.rotate(Math.sin(t*1.6+x*.05)*.07);
+    if(k>0){ const g=c.createRadialGradient(0,14*s,2,0,14*s,46*s); g.addColorStop(0,col); g.addColorStop(1,"rgba(0,0,0,0)"); c.globalAlpha=k*(.55+.12*Math.sin(t*5+x)); c.fillStyle=g; c.fillRect(-46*s,-32*s,92*s,92*s); c.globalAlpha=1; }
+    c.lineWidth=2.2*s; c.strokeStyle="#0d0614"; c.lineJoin="round"; c.beginPath(); c.moveTo(0,-8*s); c.lineTo(0,2*s); c.stroke();
+    c.beginPath(); c.moveTo(-8*s,5*s); c.lineTo(8*s,5*s); c.lineTo(10*s,22*s); c.lineTo(-10*s,22*s); c.closePath(); c.fillStyle="#2a2038"; c.fill(); if(k>0){ c.globalAlpha=k; c.fillStyle=col; c.fill(); c.globalAlpha=1; } c.stroke();
+    if(k>0){ c.globalAlpha=k; c.fillStyle="#fffbe0"; c.beginPath(); c.ellipse(0,15*s,3.4*s,(5.5+Math.sin(t*9+x)*.8)*s,0,0,7); c.fill(); c.globalAlpha=1; }
+    c.fillStyle="#4a3a5c"; for(const [y0,w] of [[1,18],[21,22]]){ c.beginPath(); c.rect(-w/2*s,y0*s,w*s,4.5*s); c.fill(); c.stroke(); } c.restore();
+  }
+  function drawCastle(c,W,H,t,o){
+    const s=Math.min(W/430,H/250), cx=W/2, by=H-10*s, lit=o.lit||[], X=v=>cx+v*s, Y=v=>by-v*s, open=lit.length>=THEMES.length;
+    const P=(L,f)=>{ c.beginPath(); L.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1]))); c.closePath(); c.fillStyle=f; c.fill(); c.stroke(); };
+    { const g=c.createRadialGradient(cx,Y(95),10*s,cx,Y(95),210*s); g.addColorStop(0,"rgba(190,70,120,.5)"); g.addColorStop(1,"rgba(60,14,60,0)"); c.fillStyle=g; c.fillRect(0,0,W,H); }
+    c.lineWidth=2.6*s; c.strokeStyle="#0d0614"; c.lineJoin="round";
+    for(const q of [-1,1]){ P([[q*62,0],[q*62,128],[q*108,128],[q*108,0]],"#33264a"); P([[q*56,126],[q*85,186],[q*114,126]],"#4a2440"); P([[q*112,0],[q*112,84],[q*150,84],[q*150,0]],"#2a2040"); P([[q*107,82],[q*131,128],[q*155,82]],"#3f1e38"); }
+    P([[-66,0],[-66,150],[-50,150],[-50,160],[-34,160],[-34,150],[-16,150],[-16,160],[16,160],[16,150],[34,150],[34,160],[50,160],[50,150],[66,150],[66,0]],"#3d2e58"); P([[-24,158],[0,214],[24,158]],"#5a2a48");
+    c.fillStyle="#ff6a7a"; for(const [a,b] of [[-85,96],[85,96],[-131,54],[131,54],[0,176]]){ c.globalAlpha=.55+.3*Math.sin(t*2+a); c.beginPath(); c.ellipse(X(a),Y(b),4*s,8*s,0,0,7); c.fill(); } c.globalAlpha=1;
+    c.beginPath(); c.moveTo(X(-32),Y(0)); c.lineTo(X(-32),Y(52)); c.quadraticCurveTo(X(-30),Y(86),cx,Y(88)); c.quadraticCurveTo(X(30),Y(86),X(32),Y(52)); c.lineTo(X(32),Y(0)); c.closePath(); if(open){ const g=c.createLinearGradient(0,Y(88),0,Y(0)); g.addColorStop(0,"#ffe9a8"); g.addColorStop(1,"#ff9a4a"); c.fillStyle=g; } else c.fillStyle="#170d22"; c.fill(); c.stroke();
+    if(!open){ c.beginPath(); c.moveTo(cx,Y(88)); c.lineTo(cx,Y(0)); for(const v of [22,44,66]){ c.moveTo(X(-32),Y(v)); c.lineTo(X(32),Y(v)); } c.strokeStyle="#4a3a5c"; c.lineWidth=2*s; c.stroke(); c.strokeStyle="#0d0614"; }
+    THEMES.forEach((w,i)=>{ const u=i-(THEMES.length-1)/2, a=u*(220/THEMES.length); lantern(c,X(a),Y(128-u*u*5),s*1.18,w.c,w.id===o.nw?(o.k||0):lit.includes(w.id)?1:0,t); });
+    for(let i=0;i<5;i++){ const g=c.createRadialGradient(0,0,2,0,0,70*s); g.addColorStop(0,"rgba(120,84,150,.4)"); g.addColorStop(1,"rgba(120,84,150,0)"); c.save(); c.translate(X(-160+i*80+Math.sin(t*.5+i)*14),Y(2)); c.scale(1.3,.32); c.fillStyle=g; c.fillRect(-70*s,-70*s,140*s,140*s); c.restore(); }
+  }
+  /* plus = 방금 이긴 스테이지. 관리자 스토리 보기에는 기록이 없으니 적힌 차례대로 켠다 */
+  const litNow=plus=>state.story&&plus?THEMES.slice(0,THEMES.indexOf(themeOf(plus))+1).map(t=>t.id):THEMES.filter(t=>themeDone(t,plus)).map(t=>t.id);
+  /* 카드 안에 넣는 작은 성 그림 */
+  function castleCanvas(w,h,plus){ const c=document.createElement("canvas"), d=Math.min(2,window.devicePixelRatio||1); c.width=w*d; c.height=h*d; c.style.width=w+"px"; c.style.height=h+"px"; try{ const x=c.getContext("2d"); x.setTransform(d,0,0,d,0,0); drawCastle(x,w,h,.6,{lit:litNow(plus)}); }catch(e){} return c; }
+
+  /* ---- 한 세상을 다 구한 뒤: 성에 등불이 켜지는 것을 보고, 다음 세상을 고르러 간다. 다섯 번째 등불이면 바로 성으로 간다 ---- */
+  function light(st,R){
+    const th=themeOf(st.id), ok=!!R.story||themeDone(th,st.id), lit=litNow(st.id), left=THEMES.length-lit.length, o=document.createElement("div"); o.id="travel";
+    o.innerHTML=`<div class="tv-top"><b>${ok?`「${esc(th.name)}」 세상을 구했어요!`:esc(dungeonName(st))+" 정화 완료!"}</b><div class="tv-st">${[0,1,2].map(i=>`<span class="${i<R.got?"":"off"}">⭐</span>`).join("")}</div><div class="tv-r">${R.story?"<span>🎬 스토리 보기</span>":`<span>✨ EXP +${R.xp}</span><span>💰 +${R.gold}G</span>`}${R.lv?`<span class="lv">LEVEL UP! Lv.${R.lv}</span>`:""}</div></div><canvas></canvas><div class="tv-bot"><small>${ok?"검은 성에 "+(left?"등불이 하나":"마지막 등불이")+" 켜졌어요":"이 세상에 아직 구할 수호자가 남아 있어요"}</small><b>등불 ${lit.length} / ${THEMES.length}</b><span>${left?`${left}곳을 더 구하면 성문이 열려요`:"성문이 열렸어요!"}</span></div>`;
+    document.body.appendChild(o); const cv=o.querySelector("canvas"), t0=performance.now(); let raf=0, gone=false, rung=false, c=null; try{ c=cv.getContext("2d"); }catch(e){}
+    const fin=()=>{ if(gone) return; gone=true; cancelAnimationFrame(raf); clearTimeout(tm); o.classList.add("out"); if(left||R.story){ renderMap(); open(); } else { state.mode="adv"; enterStage(castle()); } setTimeout(()=>o.remove(),420); };
+    const tm=setTimeout(fin,4600); o.addEventListener("click",()=>{ if(performance.now()-t0>500) fin(); });
+    const draw=now=>{ if(gone||!c) return; raf=requestAnimationFrame(draw); const r=cv.getBoundingClientRect(), d=Math.min(2,window.devicePixelRatio||1); if(!r.width) return; if(cv.width!==Math.round(r.width*d)){ cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); }
+      const t=(now-t0)/1000, k=Math.max(0,Math.min(1,(t-1.1)/.9)); if(k>0&&ok&&!rung){ rung=true; tone([[523,0,.2],[784,.12,.25],[1047,.26,.6]],"triangle",.12); vib([30,30,60]); }
+      c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,r.width,r.height); drawCastle(c,r.width,r.height,t,{lit,nw:ok?th.id:null,k}); };
+    raf=requestAnimationFrame(draw);
+  }
+
+  /* ---- 고르는 화면. 지도 화면 두 곳(/ 와 /play)이 같이 쓴다 ---- */
+  function close(){ const o=document.getElementById("worlds"); if(!o) return false; removeEventListener("keydown",key); o.remove(); return true; }
+  const leave=()=>{ if(cur()&&close()) renderMap(); };
+  function key(e){ if(e.key==="Escape"&&!document.querySelector(".gate,#att")){ e.preventDefault(); leave(); } }
+  function open(){
+    if(!on()) return; close();
+    const c0=cur(), fin=castle(), lit=litNow(), due=endingDue(), go=isOpen(fin), none=!JAXON_STAGES.some(s=>stageStars(s.id)>0), o=document.createElement("div"); o.id="worlds"; o.setAttribute("role","dialog"); o.setAttribute("aria-modal","true"); o.setAttribute("aria-label","세상 고르기");
+    const st=stageStars(fin.id)>0?"구한 곳이에요. 다시 가 볼 수 있어요":due?"새 결말이 열렸어요":go?"문이 열렸어요. 들어가요":`등불 ${lit.length} / ${THEMES.length} · 다섯 세상을 구하면 열려요`;
+    o.innerHTML=`<div class="wd-in"><header><div><h2>${none?"어느 세상부터 구할까요?":"세상 고르기"}</h2><p>어디부터 가도 괜찮아요. 처음 만나는 보스가 가장 약하고, 구할수록 강해져요.</p></div>${c0?'<button type="button" class="wd-x" aria-label="닫기">닫기</button>':""}</header><div class="wd-g">${THEMES.map(t=>{ const n=saved(t), N=t.ids.length; return `<button type="button" class="wd ${c0===t?"on":""} ${n===N?"done":""}" data-w="${t.id}" style="--c:${t.c}"><span class="wd-p"></span>${none&&t===THEMES[0]?'<em>처음이라면 여기</em>':n===N?"<em>모두 구했어요</em>":""}<b>${esc(t.name)}</b><small>${esc(t.sub)}</small><i style="--k:${Math.round(n/N*100)}%"><u></u><span>${n} / ${N}</span></i></button>`; }).join("")}<button type="button" class="wd cst ${go?"go":""}" data-w="castle"><span class="wd-c"></span><b>검은 성</b><small>${st}</small></button></div>${window.WORLD_UI||WORLD_UI?'<button type="button" class="wd-e">시험 코스 바꾸기</button>':""}</div>`;
+    document.body.appendChild(o); addEventListener("keydown",key);
+    { const b=o.querySelector(".wd-c"), r=b.getBoundingClientRect(); b.appendChild(castleCanvas(Math.max(150,Math.round(r.width||170)),Math.max(80,Math.round((r.height||150)*.7)))); }
+    MapArt.cards(THEMES.map(t=>({el:o.querySelector(`[data-w="${t.id}"] .wd-p`),st:stageOf(t.cover),calm:themeDone(t),k:2.1})));
+    o.addEventListener("click",e=>{ if(e.target.closest(".wd-x")||e.target===o) return leave(); if(e.target.closest(".wd-e")){ close(); if(!cur()) store.set("vt_theme",THEMES[0].id); renderMap(); World.courses(); return; }
+      const b=e.target.closest("[data-w]"); if(!b) return; beep(true); const id=b.dataset.w;
+      if(id!=="castle"){ store.set("vt_theme",id); close(); renderMap(); return; }
+      if(due){ close(); watchEnding(); } else if(go){ close(); state.mode="adv"; enterStage(fin); } else stagePeek(fin); });
+    { const f=o.querySelector(".wd.on")||o.querySelector(".wd"); if(f) f.focus({preventScroll:true}); }
+  }
+  /* 지도를 그린 뒤: 아직 고른 세상이 없으면 고르기부터 */
+  const ask=()=>{ if(on()&&!cur()) open(); else if(!on()) close(); };
+  return {cur,list,label,saved,open,close,ask,light,castleCanvas,litNow,active:()=>!!document.getElementById("worlds")};
+})();
 /* ===== 영웅 모드: 레벨 31부터 헤라클레스와 여포 중 하나를 골라, 한 판에 두 번 변신한다 (그림은 modes.js) =====
    변신하면 세 문제 동안 이어진다. 고른 모드는 h.mode에 남고, 캐릭터 화면에서 언제든 바꾼다 */
 const MODE_LV=31, MODE_USES=2, MODE_LEN=3;
@@ -14494,10 +14621,9 @@ function modeOffer(){
 function modeRow(){ const open=modeOpen(), sel=getHero().mode; return `<div class="row mdrow"><h4>영웅 모드 <small>${open?`싸울 때마다 ${MODE_USES}번 변신해요`:`레벨 ${MODE_LV}이 되면 고를 수 있어요`}</small></h4><div class="${open?"":"mdlock"}">${modeCards(open?sel:null)}</div></div>`; }
 function modeRowBind(root){ const r=root.querySelector(".mdrow"); if(!r) return; modePaint(r); r.addEventListener("click",e=>{ const b=e.target.closest("[data-md]"); if(!b) return; if(!modeOpen()){ floatText(`레벨 ${MODE_LV}이 되면 열려요`); beep(false); return; } modePick(b.dataset.md); r.querySelectorAll(".mdk").forEach(x=>{ const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on); }); }); }
 
-const nextOf=st=>STAGES[STAGES.findIndex(x=>x.id===st.id)+1];
 /* 범인 지목과 인계: 다음 보스를 그림자로 보여 주고, 거기서 바로 다음 스테이지로 넘어간다 */
 function culpritCanvas(nx,px,dark){ const c=document.createElement("canvas"); c.width=c.height=px*Math.min(2,window.devicePixelRatio||1); c.style.width=c.style.height=px+"px"; Gfx.bossSprite(c,skinOf(nx),dark); return c; }
-function stageNo(st){ return `${STAGES.findIndex(x=>x.id===st.id)+1}. ${st.field||st.label||setLabel(st.id).replace(/^(\S+ )?\d+\.\s*/,"")}`.trim(); }
+function stageNo(st){ return st.field?setLabel(st.id):`${stageK(st)+1}. ${st.label||setLabel(st.id).replace(/^(\S+ )?\d+\.\s*/,"")}`.trim(); }
 function travelTo(nx,R){
   const o=document.createElement("div"); o.id="travel";
   o.innerHTML=`<div class="tv-top"><b>${/^TF/.test(nx.id)?"사슬을 끊었어요!":esc(dungeonName(state.stage))+" 정화 완료!"}</b><div class="tv-st">${[0,1,2].map(i=>`<span class="${i<R.got?"":"off"}">⭐</span>`).join("")}</div><div class="tv-r">${R.story?"<span>🎬 스토리 보기</span>":`<span>✨ EXP +${R.xp}</span><span>💰 +${R.gold}G</span>`}${R.lv?`<span class="lv">LEVEL UP! Lv.${R.lv}</span>`:""}</div></div><canvas></canvas><div class="tv-bot"><small>${/^TF/.test(nx.id)?"다음 사슬을 향해":"범인을 쫓아서"}</small><b>${esc(dungeonName(nx))}</b><span>${esc(stageNo(nx))} · ${esc(nx.name)}</span></div>`;
@@ -14516,14 +14642,14 @@ async function playEnding(done){
   if(state.stage.ws) return WSet.ending(done);
   if(state.stage.final) return Finale.ending(done);
   if(/^TF/.test(state.stage.id)) return Jail.ending(done);
-  const st=state.stage, nx=nextOf(st), t=talkOf(st); state.ending=true;
+  const st=state.stage, nx=nextOf(st), t=talkOf(st), last=!!nx&&!!nx.final, shut=last&&(state.story?JAXON_STAGES[JAXON_STAGES.findIndex(x=>x.id===st.id)+1]!==nx:!isOpen(nx,st.id)); state.ending=true; /* last = 이 세상의 마지막, shut = 검은 성이 아직 닫혀 있다 */
   document.body.classList.add("tk-end"); document.body.classList.remove("tk-wait","tk-def","tk-p3"); Music.play("ending"); Gfx.comeBack(); if(Gfx.palHeld>0) Gfx.palHeld=0;
   const T=openTalk("",st.name), o=T.el; let cul=null, out=false, ready=0, mood="go", gift="";
-  const fin=chase=>{ if(out||!o.isConnected) return; out=true; T.close(); document.body.classList.remove("tk-end"); state.ending=false; Gfx.ending=false; done(); if(chase===true&&nx&&state.lastR){ travelTo(nx,state.lastR); } };
+  const fin=chase=>{ if(out||!o.isConnected) return; out=true; T.close(); document.body.classList.remove("tk-end"); state.ending=false; Gfx.ending=false; done(); if(chase===true&&nx&&state.lastR){ if(shut||last&&!state.story) Worlds.light(st,state.lastR); else travelTo(nx,state.lastR); } };
   const showCul=()=>{ if(cul||!nx) return; cul=document.createElement("div"); cul.className="en-cul"; cul.appendChild(culpritCanvas(nx,300,true)); o.insertBefore(cul,o.firstChild); };
   const handoff=()=>{ if(!nx){ fin(); return; } T.card=true; ready=performance.now()+350; o.querySelector(".en-b").hidden=true; showCul(); cul.classList.add("dim"); o.querySelector(".en-skip").hidden=true;
-    const d=document.createElement("div"); d.className="en-card"; d.innerHTML=`<small>다음으로 구할 수호자</small><b>${esc(nx.name)}</b><span>${esc(stageNo(nx))} · ${esc(dungeonName(nx))}</span>${gift?`<em class="gf">받은 물건 <b>${esc(gift)}</b></em>`:""}<button type="button" class="go">좋아, 구하러 가자 ▶</button><button type="button" class="res">${state.story?"지도로 돌아가기":"쉬었다 갈래 (결과 보기)"}</button>`; if(mood==="rest") d.classList.add("rest");
-    d.insertBefore(culpritCanvas(nx,150,!!nx.final),d.firstChild); { const g=d.querySelector(".gf"); if(g&&GIFT_ART[st.id]) g.insertBefore(giftCanvas(st.id,34),g.firstChild); } o.appendChild(d);
+    const d=document.createElement("div"); d.className="en-card"; d.innerHTML=`${shut?`<small>검은 성의 등불</small><b>${Worlds.litNow(st.id).length} / ${THEMES.length}</b><span>다섯 세상을 모두 구하면 성문이 열려요</span>`:`<small>다음으로 구할 수호자</small><b>${esc(nx.name)}</b><span>${esc(stageNo(nx))} · ${esc(dungeonName(nx))}</span>`}${gift?`<em class="gf">받은 물건 <b>${esc(gift)}</b></em>`:""}<button type="button" class="go">${shut?"다음 세상 고르기 ▶":"좋아, 구하러 가자 ▶"}</button><button type="button" class="res">${state.story?"지도로 돌아가기":"쉬었다 갈래 (결과 보기)"}</button>`; if(mood==="rest") d.classList.add("rest");
+    d.insertBefore(shut?Worlds.castleCanvas(250,146,st.id):culpritCanvas(nx,150,!!nx.final),d.firstChild); { const g=d.querySelector(".gf"); if(g&&GIFT_ART[st.id]) g.insertBefore(giftCanvas(st.id,34),g.firstChild); } o.appendChild(d);
     T.onKey=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); if(performance.now()>ready) fin(!(document.activeElement&&document.activeElement.className==="res")); } else if(e.key==="Escape") fin(false); return true; };
     d.querySelector(".go").addEventListener("click",()=>fin(true)); d.querySelector(".res").addEventListener("click",()=>fin(false)); };
   await T.wait(1000);
@@ -14539,11 +14665,11 @@ async function playEnding(done){
     if(nx){ showCul(); Gfx.quake(.4); tone([[98,0,.5],[92,.3,.6],[69,.7,.9]],"sawtooth",.1); vib([50,60,120]); await T.say("boss",(E.blame?E.blame(`「${nx.name}」`,hasBatchim(nx.name)):`나를 타락시킨 건 「${nx.name}」${hasBatchim(nx.name)?"이야":"야"}.`)+" "+E.stop,{hold:650}); }
     else await T.say("boss",E.last||"나를 이렇게 만든 게 누구였는지… 얼굴이 떠오르지 않는구나.");
     /* 바로 떠밀지 않는다: 캐묻고, 요정과 마음을 나누고, 스스로 정한다 */
-    const C=chaseOf(st), n=STAGES.findIndex(x=>x.id===st.id);
+    const C=chaseOf(st), n=courseOf(st).findIndex(x=>x.id===st.id);
     if(nx&&!T.closed&&!T.skipped){
       T.el.querySelector(".en-cul").classList.add("low");
       if(await T.hub(C.q,[{cls:"key",en:"Now I understand.",ko:"이제 알겠어요."}])){
-        const next=async()=>{ await T.say("pal",C.pal); await T.say("pal","너는 어떻게 하고 싶어?",{hold:250}); const f=await T.ask(FEEL); if(f!=null){ mood=FEEL[f].k; await T.say("pal",FEEL[f].r[Math.max(0,n+f)%4]); } }, due=After.due(st);
+        const next=async()=>{ await T.say("pal",C.pal); if(last) await T.say("pal",state.story||themeDone(themeOf(st.id),st.id)?castleLine(Worlds.litNow(st.id).length):"그런데 이 세상에 아직 안개에 갇힌 수호자가 남아 있어. 지도에서 같이 찾아보자!"); await T.say("pal","너는 어떻게 하고 싶어?",{hold:250}); const f=await T.ask(FEEL); if(f!=null){ mood=FEEL[f].k; await T.say("pal",FEEL[f].r[Math.max(0,n+f)%4]); } }, due=After.due(st);
         if(!due) await next();
         if(C.gift){ gift=C.gift[0]; tone([[784,0,.12],[988,.1,.12],[1319,.2,.3]],"triangle",.1); await T.say("boss",C.gift[1],{hold:300}); } /* 작은 단서 */ for(const l of C.clue||[]) await T.say(l.who,l.t,{hold:300});
         /* 보스가 떠난 뒤, 쓰러졌던 그 자리에서 요정과 돌아본다 (stages/94_after.js) */
@@ -14567,7 +14693,7 @@ async function storyRun(){
 }
 function storyMenu(){
   const old=document.getElementById("storyMenu"); if(old){ old.remove(); return; }
-  const o=document.createElement("div"); o.id="storyMenu"; o.innerHTML=`<div class="sm-c"><h3>🎬 스토리 보기</h3><p>문제 없이 이야기만 이어서 봐요. 기록과 보상에는 영향이 없어요.</p><div class="sm-l"><button type="button" data-i="pro"><b>✨</b><span>첫 이야기<small>안개 속에 쓰러진 요정과의 만남</small></span><em>▶</em></button><button type="button" data-i="bet"><b>🌑</b><span>배신의 밤<small>시즌 1의 결말과 봉인</small></span><em>▶</em></button>${STAGES.map((s,i)=>`<button type="button" data-i="${i}"><b>${i+1}</b><span>${esc(s.name)}<small>${esc(s.field||s.label||"")} · ${esc(dungeonName(s))}</small></span><em>▶</em></button>`).join("")}</div><button type="button" class="sm-x">닫기</button></div>`;
+  const o=document.createElement("div"); o.id="storyMenu"; o.innerHTML=`<div class="sm-c"><h3>🎬 스토리 보기</h3><p>문제 없이 이야기만 이어서 봐요. 기록과 보상에는 영향이 없어요.</p><div class="sm-l"><button type="button" data-i="pro"><b>✨</b><span>첫 이야기<small>안개 속에 쓰러진 요정과의 만남</small></span><em>▶</em></button><button type="button" data-i="bet"><b>🌑</b><span>배신의 밤<small>시즌 1의 결말과 봉인</small></span><em>▶</em></button>${STAGES.map((s,i)=>{ const w=themeOf(s.id), k=w?w.ids.indexOf(s.id):i; return `${w&&!k?`<h4>${esc(w.name)}</h4>`:""}<button type="button" data-i="${i}"><b>${s.final?"끝":k+1}</b><span>${esc(s.name)}<small>${esc(s.field||s.label||"")} · ${esc(dungeonName(s))}</small></span><em>▶</em></button>`; }).join("")}</div><button type="button" class="sm-x">닫기</button></div>`;
   o.addEventListener("click",e=>{ const b=e.target.closest("[data-i]"), back=()=>{ if(CUR==="__admin"&&document.getElementById("tmap")) renderMap(); }; if(b&&b.dataset.i==="pro"){ o.remove(); Prologue.play(back,{replay:true}); } else if(b&&b.dataset.i==="bet"){ o.remove(); Betrayal.play(back,{replay:true}); } else if(b){ const st=STAGES[+b.dataset.i]; if(CUR!=="__admin") adminPlay(); startStory(st); } else if(e.target===o||e.target.closest(".sm-x")) o.remove(); });
   document.body.appendChild(o);
 }
@@ -14819,7 +14945,7 @@ const Prologue=(()=>{
       await say("그리고… 부탁이 하나 있어. 나한테 이름을 지어 줄래?");
       const i=await T.ask(FAIRY_NAMES.map(n=>({en:n[0],ko:n[1]})));
       if(i!=null){ const n=FAIRY_NAMES[i]; if(CUR!=="__admin"||!opt.replay) store.set("vt_fairy",n[2]); T.name(n[2]); S.mood="joy"; const f=fairyPos(); spark(f.x,f.y,50,"#ffe08a",170); tone([[784,0,.25],[988,.1,.25],[1175,.2,.25],[1568,.3,.7]],"sine",.12); await say(`${n[2]}… 「${n[1]}」${hasBatchim(n[1])?"이라는":"라는"} 뜻이구나. 마음에 들어! 절대 잊지 않을게.`,{hold:500}); }
-      S.f1=true; const s0=STAGES[0]; S.mood="calm"; await say(`첫 번째 안개는 저쪽, ${dungeonName(s0)}에서 피어오르고 있어.`);
+      S.f1=true; S.mood="calm"; await say("안개에 덮인 세상은 다섯 곳이야. 어디부터 구할지는 네가 골라도 돼."); await say(`처음이라 떨리면 ${dungeonName(stageOf("SB01"))}부터 가 보자. 거기 안개가 제일 옅거든.`);
       const g=await T.ask([{en:"Let's go together!",ko:"같이 가자!"},{en:"I will bring the words back.",ko:"내가 말을 되찾을게."}]); S.mood="joy"; if(g!=null) await say("응! 내가 길을 안내할게. 가자, 마지막 통역자!",{auto:1000});
       if(T.closed) return finish();
       T.skipped=false; T.card=true; o.querySelector(".en-b").hidden=true; o.querySelector(".en-skip").hidden=true; S.mood="joy"; S.up=true; if(S.sc!=="wood"){ go("wood"); S.go=true; S.hx=L.hx; } S.c0=S.c1=S.c2=1; S.mapT=0; const d=document.createElement("div"); d.className="pr-end"; d.innerHTML=`<small>마지막 통역자의 여정</small><b>WORDYSSEY</b><button type="button" class="go">${opt.replay?"돌아가기":"모험 시작 ▶"}</button>`; o.appendChild(d); const rdy=performance.now()+400; d.querySelector(".go").addEventListener("click",finish); T.onKey=e=>{ if(e.key==="Enter"||e.key===" "||e.key==="Escape"){ e.preventDefault(); if(performance.now()>rdy) finish(); } return true; };
@@ -14921,54 +15047,54 @@ SB01:{go:"여기가 네가 되찾을 첫 번째 땅이야. 학교인데… 아�
   seal:{t:"검은 안개가 교실 문을 막고 있어. 내가 빛을 비출 테니까, 네가 손으로 걷어 봐!",done:"걷혔다! 우리 꽤 잘 맞는데?"},
   found:"저기 있다! 유령 선생님이야. 교탁 앞에 혼자 서 계셔.",
   accuse:{en:"The children want to go home.",ko:"아이들이 집에 가고 싶대요.",a:"집이라니! 교문을 나서면 모두 나를 잊을 텐데. 아무도 못 나간다."}},
-SB02:{go:"유령 선생님이 그러셨지. 고양이가 꿈에 찾아와 '아이들은 너를 잊었어'라고 속삭였다고. 여기가 그 고양이의 꿈속이야.",
+SB02:{go:"이 땅에서는 아무도 잠에서 깨지 못한대. 악몽을 쫓아 주던 고양이가 이상해졌거든. 여기가 바로 그 고양이의 꿈속이야.",
   npc:{k:"pj",who:"잠옷 입은 아이",hi:"쉿… 나 지금 자는 중이야. 깨고 싶은데 못 깨겠어.",q:[
     {en:"Did you see a big cat?",ko:"큰 고양이 봤어?",a:"응. 예전에는 내 무서운 꿈을 냠냠 먹어 줬어. 그런데 이제는 도로 뱉어 내."},
     {en:"Why can't you wake up?",ko:"왜 못 깨는데?",a:"깬 줄 알았는데 또 꿈이야. 너도 조심해. 침대에서 눈을 떠도 믿으면 안 돼."}],give:"아, 기억났다! 고양이는 기분이 바뀔 때마다 하늘 색이 달라져. 제일 어지러운 하늘 밑을 찾아봐."},
-  trace:{at:"pillow",t:"베개에 고양이 발자국이 찍혀 있어. 옆에 폭죽 종이도 있네. 꿈속에 웬 폭죽이지?"},
-  seal:{t:"길이 끊겼어! 선생님이 주신 분필 기억나? '길을 잃거든 벽에 문을 하나 그리렴.' 지금이야!",done:"진짜 문이 열렸어! 선생님, 고마워요!"},
+  trace:{at:"pillow",t:"베개에 고양이 발자국이 찍혀 있어. 그런데 끝이 까맣게 그을렸네. 꿈속에 웬 불이지?"},
+  seal:{t:"검은 안개가 꿈길을 막고 있어. 내가 빛을 비출 테니까, 네가 손으로 걷어 봐!",done:"걷혔다! 꿈속에서도 우리 꽤 잘 맞는데?"},
   found:"저기, 웅크리고 있는 고양이 보여? 자는 척하는 것 같아.",
-  accuse:{en:"The teacher told me about you.",ko:"선생님한테 네 얘기 들었어.",a:"그 유령 선생? 흥, 나는 사실을 말해 줬을 뿐이야. 다들 결국 잊는다고. …나도 잊혔거든."}},
-SB03:{go:"고양이가 말한 축제야. 밤새 폭죽을 터뜨려서 아이들이 잠을 못 잤다고 했지. 펭귄 단장을 찾아보자!",
+  accuse:{en:"The children can't wake up.",ko:"아이들이 잠에서 못 깨고 있어.",a:"깨서 뭐 해? 눈을 뜨면 꿈 같은 건 다들 잊어버리는데. …나도 잊혔거든."}},
+SB03:{go:"유령 선생님의 학생들이 놀러 갔다가 안 돌아온 축제야. 밤새 폭죽을 터뜨린다고 했지. 펭귄 단장을 찾아보자!",
   npc:{k:"guest",who:"지친 관람객",hi:"집에… 가고 싶은데… 축제가 안 끝나. 오늘이 며칠째지?",q:[
     {en:"How long have you been here?",ko:"여기 얼마나 있었어요?",a:"백 일쯤? 솜사탕만 먹었더니 이가 다 시려."},
-    {en:"Why don't you clap?",ko:"왜 박수를 안 쳐요?",a:"칠 수가 없어. 늪을 건너다가 '우와!' 소리를 악어가 꿀꺽 삼켜 버렸거든. 그 뒤로 아무것도 신나지 않아."}],give:"그래, 그 말이야! 펭귄 단장은 제일 큰 무대 위에서 혼자 폭죽을 만들고 있어."},
+    {en:"Why don't you clap?",ko:"왜 박수를 안 쳐요?",a:"칠 수가 없어. 저쪽 연구소의 큰 기계가 '우와!'는 뜻 없는 소리라면서 지워 버렸거든. 그 뒤로 아무것도 신나지 않아."}],give:"그래, 그 말이야! 펭귄 단장은 제일 큰 무대 위에서 혼자 폭죽을 만들고 있어."},
   trace:{at:"crate",t:"폭죽 상자야. 쪽지가 붙어 있어. '마지막 한 발은 박수를 받은 다음에.' …그래서 못 끝내고 있었나 봐."},
-  seal:{t:"고양이 수염이 부르르 떨려! 큰 소리가 난다는 뜻이야. 하나, 둘… 지금 지나가자!",done:"펑! 휴, 고양이 수염 덕분에 하나도 안 맞았어."},
+  seal:{t:"축제 울타리가 끝도 없이 이어져 있는데 문이 하나도 없어. 선생님이 주신 분필 기억나? '길이 막히거든 벽에 문을 하나 그리렴.' 지금이야!",done:"진짜 문이 열렸어! 선생님, 고마워요!"},
   found:"찾았다! 저기 펭귄이 있어. 심지에 불을 붙이려고 해!",
-  accuse:{en:"Your fireworks gave the cat nightmares.",ko:"네 폭죽 때문에 고양이가 배탈이 났어.",a:"내 폭죽이? 고양이가…? 모, 몰라! 축제는 계속되어야 해, 펭! 멈추면 다 떠난단 말이야!"}},
-SB14:{bridge:1,go:"펭귄네 손님들이 목소리를 잃었다는 늪이야. 으, 질척질척해. 어디선가 이 가는 소리가 들려….",
+  accuse:{en:"The teacher is waiting for the children.",ko:"선생님이 아이들을 기다리고 계셔.",a:"집에 간다고? 아, 안 돼! 축제는 계속되어야 해, 펭! 멈추면 다 떠난단 말이야!"}},
+SB14:{bridge:1,go:"입을 다물지 못하는 악어가 사는 늪이야. 건너간 사람마다 목소리를 잃는대. 으, 질척질척해. 어디선가 이 가는 소리가 들려….",
   npc:{k:"citizen",who:"목소리를 잃은 손님",hi:"(종이에 적는다) 안녕. 나는 말을 못 해. 늪에서 웃었다가 이렇게 됐어.",q:[
     {en:"What did the crocodile do?",ko:"악어가 어떻게 했어요?",a:"(종이에 적는다) 원래는 등에 태워 줬어. 그날은 입을 벌린 채 울고 있었어. 내가 웃으니까 소리만 꿀꺽 삼켰어."},
     {en:"Is there another way across?",ko:"건너갈 다른 길이 있어요?",a:"(종이에 적는다) 낡은 다리가 하나 있어. 아주 낡았어. 아주아주."}],give:"(종이에 크게 적는다) 그 말! 내가 하고 싶던 말이야. 다리는 저쪽이야. 조심해!"},
   trace:{at:"reed",t:"갈대 사이에 부러진 이빨 조각이 있어. 그런데 끝에 금가루가 묻어 있네? 악어 이빨에 왜 금이…?"},
-  seal:{t:"늪이 너무 깜깜해서 한 발짝도 못 가겠어. 펭귄이 준 폭죽, 지금 쏘자! 깜깜할 때 쓰랬잖아.",done:"와, 하늘이 환해졌어! 저기 다리가 보여. 펭귄도 멀리서 보고 있을 거야."},
+  seal:{t:"검은 안개 때문에 늪이 깜깜해서 한 발짝도 못 가겠어. 내가 빛을 비출 테니까, 네가 손으로 걷어 봐!",done:"걷혔다! 저기 다리가 보여. …그런데 다리가 왜 저렇게 낡았지?"},
   found:"다리가 삐걱거려. 뛰지 말고 살살 건너자. …방금 물속에서 누가 눈을 떴어!",
-  accuse:{en:"You swallowed the penguin's fans' voices.",ko:"네가 펭귄 손님들의 목소리를 삼켰지!",a:"시끄러워서 삼켰다. 웃음소리가 이빨을 울리거든. 너도 조용해지고 싶으냐, 크르르."}},
-SB04:{go:"악어 이빨에 박혔던 금화가 여기서 온 거야. 저기 피라미드 좀 봐. 저게 다 누군가의 말로 만든 금이래.",
+  accuse:{en:"You swallowed everyone's voices.",ko:"네가 사람들의 목소리를 삼켰지!",a:"시끄러워서 삼켰다. 웃음소리가 이빨을 울리거든. 너도 조용해지고 싶으냐, 크르르."}},
+SB04:{go:"사람들이 말을 팔아서 금으로 바꾸는 도시야. 저기 피라미드 좀 봐. 저게 다 누군가의 말로 만든 금이래.",
   npc:{k:"trader",who:"말을 판 상인",hi:"…아. 미안, 남은 말이 몇 개 없어서 아껴 쓰는 중이야.",q:[
     {en:"Why did you sell your words?",ko:"왜 말을 팔았어요?",a:"하나쯤은 괜찮을 줄 알았지. 그런데 '미안해'를 팔고 나니까 친구랑 화해를 못 하겠어."},
     {en:"Where does the gold go?",ko:"그 금은 다 어디로 가요?",a:"피라미드 속으로. 왕은 쌓기만 하고, 한 번도 돌려준 적이 없어."}],give:"그거야, 그 말! 왕은 피라미드 앞에 서 있어. 혹시 저울에 올라가게 되면 조심해. 그 밑은 모래 구덩이야."},
   trace:{at:"pot",t:"항아리 속에 금괴가 있어. 글자가 새겨져 있네. love, thank, friend… 진짜로 다 누군가의 말이었어."},
-  seal:{t:"모래 폭풍 때문에 앞이 안 보여. 악어가 준 비늘로 얼굴을 가리고 가자! 모래도 막아 준다고 했잖아.",done:"하나도 안 따가워! 역시 늪에서 제일 튼튼한 비늘이야."},
+  seal:{t:"모래 섞인 검은 안개 때문에 앞이 안 보여. 내가 빛을 비출 테니까, 네가 손으로 걷어 봐!",done:"걷혔다! 퉤퉤, 입에 모래 들어갔어."},
   found:"저기 황금빛 왕관… 파라오야! 우리 쪽을 보고 있어.",
-  accuse:{en:"Your gold hurt the crocodile.",ko:"왕의 금화 때문에 악어가 다쳤어요.",a:"금화를 받고도 아프다 하였느냐? 말은 금보다 싸니, 금으로 답한 것이거늘. …고맙다는 말이 무엇이었더라."}},
-SB05:{go:"파라오의 약속을 태운 드래곤이 사는 성이야. '모은 말은 백성에게 돌려준다'던 조약 말이야. 어휴, 뜨거워!",
+  accuse:{en:"Please give the words back.",ko:"사람들에게 말을 돌려주세요.",a:"돌려 달라 하였느냐? 말은 금보다 싸니, 나는 제값을 치렀거늘. …고맙다는 말이 무엇이었더라."}},
+SB05:{go:"고양이가 말한 용이 사는 성이야. 밤마다 불을 뿜어서 아이들 꿈까지 뜨거워졌다고 했지. 어휴, 진짜로 뜨거워!",
   npc:{k:"soldier",who:"길 잃은 병사",hi:"멈춰! 너는 어느 편이냐? …사실 나도 내가 어느 편인지 모르겠어.",q:[
     {en:"Why are you fighting?",ko:"왜 싸우는 거예요?",a:"조약문이 타 버려서 아무도 약속을 기억 못 해. 그래서 그냥 싸워."},
     {en:"What is the dragon doing?",ko:"드래곤은 뭘 하고 있어요?",a:"밤마다 타다 남은 종이를 읽으려고 해. 그런데 읽으려고 숨을 쉬면 또 타 버려."}],give:"맞아, 그 말이 조약에 있었어! 재가 날리는 쪽으로 가면 용이 있을 거야."},
   trace:{at:"ruin",t:"타다 만 종이야. '우리는 서로의 말을 끝까지…' 그 뒤가 없어. 끝까지 어떻게 하기로 했을까?"},
-  seal:{t:"불길이 길을 막았어. 파라오가 준 말이 있었지? '불길 앞에서 꺼내 보거라.' 불한테 한번 물어봐.",done:"'괜찮아?' 하니까 불이 작아졌어! 걱정해 주는 말은 처음 들었나 봐."},
+  seal:{t:"불길이 길을 막았어. 어? 고양이 수염이 부르르 떨려! 불이 솟는다는 뜻이야. 하나, 둘… 지금 지나가자!",done:"화르륵! 휴, 고양이 수염 덕분에 머리카락 한 올도 안 탔어."},
   found:"용이다! 엄청 커… 그런데 발밑에 재를 소중하게 모아 두고 있어.",
-  accuse:{en:"You burned the Pharaoh's promise.",ko:"당신이 파라오의 약속을 태웠죠?",a:"그래, 내가 태웠다. 자기 이름도 모르는 용이 무슨 약속을 지킨단 말이냐!"}},
-SB06:{go:"드래곤의 이름표를 떼어 간 원숭이가 사는 숲이야. 이상하다, 다들 자기가 누군지 모르는 얼굴이야.",
+  accuse:{en:"Your fire gave the children nightmares.",ko:"당신의 불 때문에 아이들이 악몽을 꿨어요.",a:"악몽이라고? 나는 지켜지지 않을 약속을 태웠을 뿐이다. 다 태우고 나면… 나도 잠들 수 있을 줄 알았다."}},
+SB06:{go:"악어 사공의 이름표를 떼어 간 원숭이가 사는 숲이야. 이상하다, 다들 자기가 누군지 모르는 얼굴이야.",
   npc:{k:"tiger",who:"이름 잃은 호랑이",hi:"어흥… 아니, 야옹인가? 나는 뭐지? 혹시 내 이름 알아?",q:[
     {en:"Who took your name?",ko:"누가 네 이름을 가져갔어?",a:"원숭이왕. 강가에서 커다란 뱀한테 꽉 안긴 뒤로 이름만 보면 뺏어 가."},
     {en:"Was he always a thief?",ko:"원래 도둑이었어?",a:"아니야! 나한테 제일 멋진 이름을 지어 준 왕이야. 그게 뭐였더라…."}],give:"조금 기억나! 원숭이왕은 제일 큰 나무 밑에 이름표를 산처럼 쌓아 두고 있어."},
-  trace:{at:"bigtree",t:"나뭇가지에 이름표가 주렁주렁 걸려 있어. 드래곤 것도 있을까? 그런데 글자가 전부 하얗게 지워졌어."},
-  seal:{t:"덩굴이 네 이름을 잡아당겨! 용의 비늘을 뒤집어 봐. 뒷면에 네 이름을 새겨 줬잖아.",done:"비늘이 번쩍하니까 덩굴이 놀라서 도망갔어!"},
+  trace:{at:"bigtree",t:"나뭇가지에 이름표가 주렁주렁 걸려 있어. 악어 아저씨 것도 있을까? 그런데 글자가 전부 하얗게 지워졌어."},
+  seal:{t:"덩굴이 네 이름을 잡아당겨! 악어가 준 비늘을 뒤집어 봐. 뒷면에 네 이름을 새겨 줬잖아.",done:"비늘이 번쩍하니까 덩굴이 놀라서 도망갔어!"},
   found:"쉿, 저기! 이름표를 잔뜩 모아 둔 원숭이왕이야.",
-  accuse:{en:"Give the dragon his name back.",ko:"드래곤의 이름을 돌려줘.",a:"우끼? 그 반짝이는 이름? 싫어! 아무리 모아도 모자란단 말이야!"}},
+  accuse:{en:"Give the ferryman his name back.",ko:"사공 아저씨의 이름을 돌려줘.",a:"우끼? 그 이빨 많은 이름? 금화도 줬는데 왜! 싫어! 아무리 모아도 모자란단 말이야!"}},
 SB15:{raft:1,go:"원숭이왕을 꽉 껴안았다는 뱀이 사는 강이야. 와, 연잎이 배만 해! 그런데 이상하게 새소리가 하나도 안 들려….",
   npc:{k:"kid",who:"강가 마을 아이",hi:"쉿! 크게 말하면 뱀 아줌마가 안아 주러 와. 한번 안기면 안 놔줘.",q:[
     {en:"Is she a bad snake?",ko:"나쁜 뱀이야?",a:"아니야. 홍수 났을 때 우리 마을 아기들을 밤새 안아 줬어. 그때는 아침이 되면 놓아줬는데."},
@@ -14985,22 +15111,22 @@ SB20:{go:"파이톤의 새끼들이 넘어갔다는 산이야. 아직 해도 안
   seal:{t:"싸우려면 두 손이 다 필요한데, 등불은 어떻게 들지? 파이톤이 준 허물 밧줄로 등에 묶자! 너무 꽉은 말고.",done:"됐다! 등 뒤에서 달랑달랑해. 이제 뒤에서 다가와도 보일 거야!"},
   found:"잠깐…. 방금 풀숲에서 별 두 개가 깜박였어. 별이 왜 저렇게 낮게 떠 있지?",
   accuse:{en:"The little snakes never came home.",ko:"꼬마 뱀들이 집에 돌아오지 못했어요.",a:"크르르…. 이 길에 들어서면 누구든 그렇게 된다. 그러니 너도 돌아가라. 아직 불이 켜져 있을 때."}},
-SB13:{dock:1,go:"산군이 꼬마 뱀들을 몰래 바래다줬다는 호수야. 여기서 배를 타면 한 척도 안 돌아온대. 안개가 엄청 짙다….",
+SB13:{dock:1,go:"드래곤이 밤마다 들었다는 노래가 이 호수에서 나온대. '아무도 안 돌아와' 하는 노래. 정말로 여기서 배를 타면 한 척도 안 돌아온대. 안개가 엄청 짙다….",
   npc:{k:"sailor",who:"배를 기다리는 뱃사공",hi:"쉿. 저기 노 젓는 소리 안 들리니? …아니구나. 오늘도 안 오는구나.",q:[
     {en:"Who are you waiting for?",ko:"누구를 기다려요?",a:"우리 딸. 고기 잡으러 나갔는데 한 달째야. 호수에서 노랫소리는 들리는데, 배는 안 보여."},
     {en:"Is there a monster in the lake?",ko:"호수에 괴물이 있어요?",a:"어릴 때 안개 속에서 길을 잃었는데, 커다란 등불이 나를 물가까지 데려다줬어. 어른들은 안 믿더라."}],give:"그 말, 딸이 자주 하던 말이야! 고맙다. 부두에 빈 배가 한 척 있어. 이름도 없는 배지만 타고 가렴."},
   trace:{at:"skiff",t:"뒤집힌 배야. 바닥에 커다란 지느러미 자국이 있는데… 부순 게 아니라 뒤에서 밀어 준 자국 같아. 물가 쪽으로."},
-  seal:{t:"안개 속에 빈 배가 떠 있는데 너무 멀어. 산군이 준 방울을 흔들어 보자! 길 잃은 건 이 소리를 따라온댔어.",done:"딸랑딸랑! 정말 이쪽으로 흘러온다! 이름 없는 배네. 우리가 지어 주자. '돌아오는 호'! 꼭 돌아온다는 뜻이야."},
+  seal:{t:"안개 때문에 부두 끝이 안 보여. 드래곤이 준 비늘을 높이 들어 봐! 차가운 안개는 따뜻한 걸 피해 간다고 했잖아.",done:"안개가 스르르 비켜났어! 저기 빈 배가 있다. 이름 없는 배네. 우리가 지어 주자. '돌아오는 호'! 꼭 돌아온다는 뜻이야."},
   found:"타자! 노는 네가 저어. 등불은 내가 비출게. 물 밑에 뭔가 커다란 게 지나갔어….",
-  accuse:{en:"The tiger is still waiting for the little snakes.",ko:"산군이 아직도 꼬마 뱀들을 기다려요.",a:"그 꼬물이들? 나를 보고 꼬리를 흔들어 줬어. 처음이었어. 그러니까 못 보내. 너도 곧 갈 거잖아."}},
-SB18:{go:"네시의 편지를 거꾸로 전한 독수리가 사는 절벽이야. 으아, 바닥이 안 보여! 절대로 아래를 보지 마. 나도 안 볼 거야.",
+  accuse:{en:"The dragon heard your sad song.",ko:"드래곤이 네 슬픈 노래를 들었어요.",a:"그 노래? 나는 있었던 일을 불렀을 뿐이야. '또 올게' 하고 가서는 아무도 안 왔거든. 그러니까 못 보내. 너도 곧 갈 거잖아."}},
+SB18:{go:"산군의 편지를 거꾸로 읽어 준 독수리가 사는 절벽이야. 으아, 바닥이 안 보여! 절대로 아래를 보지 마. 나도 안 볼 거야.",
   npc:{k:"guest",who:"답장을 기다리는 아주머니",hi:"조심하렴! 바람이 세졌다는 건 우체부가 화났다는 뜻이야.",q:[
     {en:"Who are you waiting for?",ko:"누구의 답장을 기다려요?",a:"건너편 마을의 언니. 삼 년 전에 편지가 왔는데 '보기 싫다'고 적혀 있었어. 우리 언니가 그럴 리가 없는데."},
     {en:"Was the eagle always angry?",ko:"독수리는 원래 화가 나 있었어요?",a:"아니. 눈이 많이 오면 편지를 품에 안고 걸어서라도 왔어. 봉투가 늘 따뜻했지."}],give:"그 말, 언니 편지에 꼭 있던 말이야! 고맙다. 우체국은 제일 높은 바위 위에 있어. 기둥을 밟고 올라가야 해."},
   trace:{at:"postbox",t:"우체통에 편지가 꽉 차 있어. 전부 '반송' 도장이 찍혔네. 그런데 봉투마다 젖은 자국이 있어. 빗물일까, 눈물일까?"},
-  seal:{t:"구름이 짙어서 다음 바위가 안 보여. 네시가 준 작은 등불을 켜 보자! 나아갈 길도 보여 준다고 했잖아.",done:"보인다! 바위 기둥이 하늘까지 계단처럼 이어져 있어."},
+  seal:{t:"구름이 짙어서 다음 바위가 안 보여. 산군이 준 방울을 흔들어 보자! 소리가 부딪혀 돌아오는 곳에 바위가 있을 거야.",done:"딸랑! …딸랑! 들렸어? 바위 기둥이 하늘까지 계단처럼 이어져 있어."},
   found:"저 위를 봐! 회오리 한가운데에 커다란 날개가 떠 있어. 우리를 봤어!",
-  accuse:{en:"Nessie wrote, 'Don't forget me.'",ko:"네시는 '나를 잊지 마'라고 썼어요.",a:"나는 '나를 잊어'라고 읽었다. 글자가 그랬다! …그래서 이제 아무 편지도 안 읽는다."}},
+  accuse:{en:"The village wrote, 'Thank you.'",ko:"마을 사람들은 '고마워요'라고 썼어요.",a:"나는 '무서워요'라고 읽었다. 글자가 그랬다! …그래서 이제 아무 편지도 안 읽는다."}},
 SB19:{dock:2,go:"독수리 눈에 검은 물안개를 뿜은 고래왕의 바다야. 배도 사람도 통째로 삼킨대. …우리, 수영은 할 줄 알지?",
   npc:{k:"granny",who:"등대를 지키는 할머니",hi:"쉿, 저 소리 들리니? 바다 밑에서 하모니카 소리가 나. 우리 영감이 불던 노래야.",q:[
     {en:"Did the whale swallow him?",ko:"고래가 할아버지를 삼켰어요?",a:"그래. 그런데 이상하지. 삼키기 전에 고래가 울고 있었어. '밖은 위험하단다' 하면서."},
@@ -15009,30 +15135,30 @@ SB19:{dock:2,go:"독수리 눈에 검은 물안개를 뿜은 고래왕의 바다
   seal:{t:"바람이 한 점도 없어서 뗏목이 꼼짝도 안 해. 독수리의 꽁지깃을 크게 휘둘러 보자! 막힌 바람길을 열어 준다고 했어.",done:"쏴아! 등 뒤에서 바람이 분다. 멀리서 독수리가 날개를 흔들어 준 것 같아. 출발!"},
   found:"어? 바다가… 솟아오르고 있어. 아니야, 저건 바다가 아니라… 등이야!",
   accuse:{en:"Your black mist hurt the eagle's eyes.",ko:"당신의 검은 물안개 때문에 독수리 눈이 아팠어요.",a:"내 숨이… 새를 다치게 했다고? 그렇다면 더욱 입을 다물어야겠구나. 너까지 안에 넣고서."}},
-SB07:{go:"고래왕한테 기침약을 준 의사 선생님의 샘이야. 그 약을 먹고 나서 숨이 검은 안개로 변했대. 목말라도 여기 물은 마시면 안 돼!",
+SB07:{go:"네시의 등불에 이상한 약을 부은 의사 선생님의 샘이야. 샘물이 전부 검게 변했어. 목말라도 여기 물은 마시면 안 돼!",
   npc:{k:"patient",who:"기침하는 환자",hi:"콜록… 약을 먹을수록 더 아파. 그런데 아프다고 말하면 안 된대.",q:[
-    {en:"Who made that rule?",ko:"누가 그런 규칙을 만들었어요?",a:"왕의 명령이래. 그 뒤로 선생님도 '어디가 아파요?'라고 안 물어보셔."},
+    {en:"Who made that rule?",ko:"누가 그런 규칙을 만들었어요?",a:"선생님이. 골짜기에서 이상한 소리가 들려온 뒤로는 '어디가 아파요?'라고 묻지도 않으셔."},
     {en:"Is the doctor kind?",ko:"의사 선생님은 친절해요?",a:"예전에는 밤새 손을 잡아 주셨어. 지금은 웃으면서 이상한 약만 주셔."}],give:"아, 그 말! 말하고 나니까 덜 아파. 선생님은 샘이 솟는 곳에 계셔."},
   trace:{at:"spring",t:"샘 옆에 진료 기록이 있어. 환자 이름이 가득한데, 맨 끝에 작게 적혀 있어. '의사: 잠을 못 잔 지 사십 일.'"},
-  seal:{t:"독안개 때문에 숨을 쉴 수가 없어. 고래왕이 준 숨 방울 속에 머리를 쏙 넣어 보자!",done:"후아! 방울 안은 맑은 바다 냄새가 나. 이제 독안개 속도 걸어갈 수 있어."},
+  seal:{t:"독안개 때문에 한 발짝 앞도 안 보여. 네시가 준 작은 등불을 켜 보자! 나아갈 길도 보여 준다고 했잖아.",done:"보인다! 불빛이 닿는 데는 독안개가 옅어져. 등불만 따라가자."},
   found:"선생님이다. 하얀 뿔에 검은 안개가 감겨 있어.",
-  accuse:{en:"Your medicine hurt the whale.",ko:"당신의 약 때문에 고래왕이 아팠어요.",a:"어머, 그 커다란 분이요? 기침을 하시기에 약을 한 통 부어 드렸죠. 그리고 살짝 일러 드렸어요. '바깥은 전부 병들었답니다.' 호호."}},
-SB08:{go:"'아프다는 말을 듣지 마라.' 유니콘 선생님께 그 명령을 내린 왕이 콜로세움에 있어. 들려? 다들 '우우~' 하고 야유하고 있어.",
+  accuse:{en:"Your medicine hurt Nessie's light.",ko:"당신의 약 때문에 네시의 등불이 아팠어요.",a:"어머, 호수의 그분이요? 깜빡인다고 하시기에 약을 한 통 부어 드렸죠. 무슨 약이냐고요? 글쎄요, 묻는 건 이제 안 해요. 호호."}},
+SB08:{go:"파라오에게 '말을 사들여라' 하고 부추긴 왕이 이 콜로세움에 있어. 들려? 다들 '우우~' 하고 야유하고 있어.",
   npc:{k:"citizen",who:"속삭이는 시민",hi:"(속삭이며) 쉿, 크게 말하지 마. 여기서는 왕이 시킨 소리만 낼 수 있어.",q:[
     {en:"Why is everyone booing?",ko:"왜 다들 야유해요?",a:"왕의 팻말에 '우우'라고 적혀 있거든. 누구를 응원하고 싶은지는 아무도 안 물어봐. 사실 나는 네 편이야."},
     {en:"Did the king listen before?",ko:"예전에는 들어 줬어요?",a:"그럼. 꼬마들 편지에도 답장해 주셨는데, 이제는 귀를 꼭 막고 계셔."}],give:"그 말을 소리 내어 했어! 속이 다 시원하다. 왕은 경기장 한가운데에 있어. 우리도 용기 내 볼게."},
   trace:{at:"pot",t:"편지가 가득 들어 있어. 전부 뜯지도 않았네. 맨 위에 '임금님, 제 말 들리세요?'라고 적혀 있어."},
-  seal:{t:"목소리를 빼앗는 안개야. 말이 안 나와! 유니콘 선생님이 준 샘물을 마셔 봐.",done:"아아, 하나 둘! 목소리가 나온다! 끝까지 또박또박 말해 주자."},
+  seal:{t:"목소리를 빼앗는 안개야. 말이 안 나와! 파라오가 준 말 한마디를 꺼내 봐. 그 말만은 아무도 못 빼앗는댔어.",done:"'괜찮아?' …아아, 하나 둘! 목소리가 나온다! 끝까지 또박또박 말해 주자."},
   found:"왕이다. 덩치는 산만 한데, 어딘가 외로워 보여.",
-  accuse:{en:"Your order hurt the doctor.",ko:"폐하의 명령 때문에 의사 선생님이 아팠어요.",a:"뭐라? 안 들린다! 짐에게는 아무것도 안 들리노라! 작은 소리는 없는 소리다!"}},
-SB16:{go:"왕의 말실수를 밤새 되풀이했다는 메아리의 골짜기야. 야호! …어? 내 목소리가 안 돌아와.",
+  accuse:{en:"The Pharaoh bought words because of you.",ko:"폐하 때문에 파라오가 백성의 말을 사들였어요.",a:"뭐라? 안 들린다! 짐에게는 아무것도 안 들리노라! 작은 소리는 없는 소리다!"}},
+SB16:{go:"유니콘 선생님을 사십 일 동안 못 자게 한 메아리의 골짜기야. 야호! …어? 내 목소리가 안 돌아와.",
   npc:{k:"kid",who:"골짜기 양치기",hi:"쉿, 말실수하면 안 돼. 틀린 말을 하면 머리가 하나 돋아나서 꽉 물고 안 놔줘.",q:[
     {en:"Was the echo always mean?",ko:"메아리는 원래 심술궂었어?",a:"아니. 내가 글자를 못 읽던 때, 틀리게 읽으면 바른 소리로 다정하게 돌려줬어. 덕분에 책을 읽게 됐는걸."},
     {en:"How can I take the words back?",ko:"물린 말은 어떻게 되찾아?",a:"그 말을 또박또박 다시 맞히면 돼. 그러면 깜짝 놀라서 입을 딱 벌려!"}],give:"맞아, 틀려도 다시 말하면 되는 거였지! 히드라는 얼어붙은 폭포 앞에 있어."},
   trace:{at:"crystal",t:"얼음 속에 글자가 갇혀 있어. '괜찮아, 다시 말해 볼래?' …메아리가 예전에 하던 말인가 봐."},
-  seal:{t:"메아리 바람이 너무 시끄러워서 앞으로 갈 수가 없어! 왕이 준 작은 방울을 흔들어 보자. 딸랑!",done:"바람이 뚝 그쳤어. 작은 소리를 들으려고 골짜기가 조용해진 거야."},
+  seal:{t:"메아리 바람이 너무 시끄러워서 네 목소리가 다 묻혀! 유니콘 선생님이 준 샘물을 마시고 또박또박 말해 보자.",done:"'괜, 찮, 아.' …바람이 뚝 그쳤어. 또박또박 한 말을 들으려고 골짜기가 조용해진 거야."},
   found:"저기 봐, 머리가 하나, 둘, 셋…. 어? 세는 동안 또 늘었어!",
-  accuse:{en:"The king covered his ears because of you.",ko:"왕이 당신 때문에 귀를 막았어요.",a:"막았다… 막았다… 하하! 우리는 들은 대로 돌려줬을 뿐이야. 틀린 말만 골라서… 골라서…!"}},
+  accuse:{en:"The doctor couldn't sleep because of you.",ko:"당신 때문에 의사 선생님이 한숨도 못 잤어요.",a:"못 잤다… 못 잤다… 하하! 우리는 들은 대로 돌려줬을 뿐이야. 아픈 말만 골라서… 골라서…!"}},
 SB09:{go:"히드라에게 '줄어들면 사라진단다' 하고 속삭인 불사조의 땅이야. 발밑이 부글부글 끓고 있어. 검은 돌만 밟고 가자!",
   npc:{k:"bird",who:"아기 새",hi:"삐약! 불사조 할머니 못 봤어? 너무 커져서 이제 둥지에 안 들어와.",q:[
     {en:"What was she like before?",ko:"예전에는 어땠어?",a:"작아졌다가 다시 태어나면서 우리랑 같이 놀았어. 재 속에서 까꿍 하고!"},
@@ -15057,14 +15183,14 @@ SB21:{go:"구미호에게 벼락을 내린 하늘이야. 여기 산꼭대기부�
   seal:{t:"벼락이 길을 막고 있어. 천둥이 자꾸 '돌아가라, 너는 안 된다' 하고 말하는 것 같아. 여우 구슬 노리개를 흔들어 봐!",done:"딸랑! 무서운 목소리가 흩어졌어. 그냥 천둥이었잖아! 하나, 둘, 셋, 뛰어!"},
   found:"발밑을 봐. 이 산등성이… 숨을 쉬고 있어. 우리, 벌써 용의 등에 올라탄 거야!",
   accuse:{en:"The fox only told old stories.",ko:"여우는 옛이야기를 했을 뿐이에요.",a:"아니다. 그 여우는 밤마다 '하늘아, 무너져라' 하고 노래했다. 내 여의주가 똑똑히 들려주었다!"}},
-SB23:{go:"흑룡의 여의주를 밟고 간 원숭이가 여기서 달린대. 와, 구름이 폭신한 길이 됐어! 저기 큰 문에 '남천문'이라고 쓰여 있어.",
+SB23:{go:"하루에 백 번씩 하늘을 도는 원숭이가 여기서 달린대. 와, 구름이 폭신한 길이 됐어! 저기 큰 문에 '남천문'이라고 쓰여 있어.",
   npc:{k:"soldier",who:"남천문 문지기",hi:"멈추… 에취! 방금 또 지나갔지? 하루에 백 번은 지나가서 모자가 남아나질 않아.",q:[
     {en:"Who keeps running past?",ko:"누가 자꾸 지나가요?",a:"손오공이지. 하늘에서 제일 빨라. 겨룰 상대가 없어서 요즘은 자기 그림자랑 달린다더라."},
     {en:"Where are his friends?",ko:"친구들은 어디 있어요?",a:"저 아래에서 아직 걸어오고 있어. 스승님이랑 돼지랑 또 한 명. 밤마다 손오공 밥까지 차려 놓고 기다린대."}],give:"네 목소리는 바람에도 안 날아가네! 구름은 발로 타는 게 아니야. 앞을 보면 저절로 나아가지. 자, 이 흰 구름을 빌려줄게!"},
   trace:{at:"ijeong",t:"이정표야. '세상 끝까지 십만 팔천 리'. 밑에 누가 긁어 놨어. '오공 다녀감. 또 혼자 1등!' …혼자 1등이면 2등은 누구지?"},
-  seal:{t:"비웃는 소리가 뭉쳐서 길을 막고 있어. '느림보는 돌아가라!' 하는데…. 흑룡이 준 여의주 조각을 귀에 대 봐!",done:"'돌아가라'가 '기다려, 같이 가자'로 들려! 원래는 이 말이었던 거야. 누가 하던 말일까?"},
+  seal:{t:"검은 안개 속에서 비웃는 소리가 들려. '느림보는 돌아가라!' 하는데…. 내가 빛을 비출 테니까, 네가 손으로 걷어 봐!",done:"안개를 걷으니까 '돌아가라'가 '기다려, 같이 가자'로 들려! 원래는 이 말이었던 거야. 누가 하던 말일까?"},
   found:"저기, 금빛 구름 위에 누가 서 있어. 손으로 햇빛을 가리고 먼 데만 보고 있네. 우리는 안 보이나 봐.",
-  accuse:{en:"The dragon's pearl was full of wishes.",ko:"용의 여의주에는 소원이 가득했어요.",a:"소원? 빌 시간에 뛰면 되잖아! 하늘에 대고 비는 건 지는 녀석들이나 하는 거야!"}},
+  accuse:{en:"Your friends are still walking to you.",ko:"친구들이 아직 걸어오고 있어요.",a:"친구? 기다릴 시간에 뛰면 되잖아! 뒤를 돌아보는 건 지는 녀석들이나 하는 거야!"}},
 SB24:{go:"손오공에게 '뒤처진 쪽이 약속을 깬 거다'라고 소리친 신이 여기 살아. 우르릉! 들었어? 구름이 계단처럼 쌓여 있는데, 군데군데 까맣게 그을렸네.",
   npc:{k:"granny",who:"약속을 지키러 온 할머니",hi:"아이고, 벼락 조심해라. 나는 벌써 모자를 세 개나 태웠단다.",q:[
     {en:"Why did you climb up here?",ko:"여기는 왜 올라오셨어요?",a:"어릴 때 친구랑 약속했거든. 비가 그치면 여기서 같이 놀자고. 제우스 님이 그 약속을 하늘에 새겨 주셨는데, 어느 날 글자가 사라졌어."},
@@ -15081,14 +15207,14 @@ SB10:{go:"제우스에게 '맹세는 모두 거짓'이라고 써 준 천사가 �
   seal:{t:"차가운 의심의 바람이야. '틀리면 어떡하지?' 하는 생각이 자꾸 들어. 제우스가 준 꼬마 번개를 쥐어 봐!",done:"손바닥이 따뜻해졌어! '틀려도 된다. 끝까지 들어 주마.' 번개가 꼭 그렇게 말하는 것 같아. 맞아, 틀려도 괜찮아!"},
   found:"하얀 날개, 커다란 검… 미카엘이다.",
   accuse:{en:"A promise is not a lie.",ko:"약속은 거짓말이 아니에요.",a:"증거는? 네 말을 믿으라는 것이냐. 말은 증거가 되지 못한다."}},
-SB11:{go:"미카엘에게 거짓말의 숫자를 보여 준 기계가 여기 있어. 간판에 글자가 하나도 없네. 다 지워졌나 봐.",
+SB11:{go:"펭귄네 손님들의 '우와!' 소리를 지운 기계가 여기 있어. 간판에 글자가 하나도 없네. 다 지워졌나 봐.",
   npc:{k:"robot",who:"고장 난 꼬마 로봇",hi:"삐… 삑? 말하기 기능 3% 남음. 도와… 도와….",q:[
     {en:"What happened to you?",ko:"무슨 일이 있었어?",a:"큰 번역기가 '말은 모두 오류'라며 사전을 지웠다. 내 사전도. 삐."},
     {en:"Does it hate words?",ko:"그 기계는 말을 싫어해?",a:"모른다. 그런데 밤마다 한 단어만 계속 출력한다. 이상하다, 삐."}],give:"단어 복구 완료! 삐빅! 큰 번역기는 서버 한가운데에 있다. 나 대신 '안녕'이라고 전해 줘."},
   trace:{at:"server",t:"화면에 같은 단어가 끝없이 나와. friend, friend, friend… 고장 난 걸까, 부르고 있는 걸까?"},
-  seal:{t:"문에 '오류: 진심을 인식할 수 없음'이래. 미카엘이 준 깃펜으로 네 진심을 써 보자.",done:"'나는 너를 이해하고 싶어.' …문이 열렸어! 진심은 오류가 아니었어."},
+  seal:{t:"문에 '오류: 뜻 없는 소리는 들어올 수 없음'이래. 펭귄이 준 폭죽, 지금 쏘자! 하늘로!",done:"펑! …방금 문이 '우와' 하면서 열렸어! 봐, 뜻 없는 소리가 아니잖아."},
   found:"저기 빨간 불빛… 번역 기계야. 우리를 스캔하고 있어!",
-  accuse:{en:"You only counted the lies.",ko:"너는 거짓말만 세어서 미카엘에게 보여 줬잖아.",a:"부정하지 않습니다. 숫자는 정확했습니다. 웃음은… 항목에 없어서 세지 않았습니다."}},
+  accuse:{en:"You erased the word 'wow'.",ko:"네가 '우와!' 소리를 지웠잖아.",a:"부정하지 않습니다. '우와'는 사전에 뜻이 없습니다. 그래서 지웠습니다. 박수도, 웃음도… 항목에 없었습니다."}},
 SB25:{go:"번역기에게 '틀릴 수 있는 건 지워라'라고 시킨 박사가 여기 있어. 문 앞에 '실패 금지'가 스무 번이나 적혀 있네. …킁킁, 이 냄새는 뭐지?",
   npc:{k:"citizen",who:"목소리만 개구리가 된 조수",hi:"어서 오세요, 개굴! 아, 죄송해요. 아직 해독이 덜 됐어요, 개굴.",q:[
     {en:"What happened to your voice?",ko:"목소리가 왜 그래요?",a:"비커를 하나 깨뜨렸다고 실험 대상이 됐어요, 개굴. 저는 그래도 나은 편이에요. 연못에 있는 선배들을 보세요."},
@@ -15097,7 +15223,7 @@ SB25:{go:"번역기에게 '틀릴 수 있는 건 지워라'라고 시킨 박사�
   seal:{t:"문에 '틀린 적 있는 사람은 못 들어옴'이래. 그럼 아무도 못 들어가잖아! 번역기의 작은 부품을 꽂아 보자.",done:"문이 말을 바꿨어. '틀린 적 있는 친구, 환영합니다.' …문도 사실은 심심했나 봐."},
   found:"쉿, 저기 하얀 가운! 머리 위에 유리 뚜껑이…. 잠깐, 천장에서 뭔가 내려온다! 유리관이야!",
   accuse:{en:"You told the machine to erase words.",ko:"당신이 번역기에게 말을 지우라고 시켰잖아요.",a:"그랬지! 말은 언제나 틀릴 수 있으니까. 틀릴 수 있는 것을 전부 지우면 세상은 완벽해진다네. 자, 다음은 자네 차례야!"}},
-SB26:{go:"박사에게 '실패한 자는 필요 없다'고 명령한 공수대장이 여기 있어. 하룻밤 사이에 왕도를 차지했대. 이상하다, 이렇게 큰 도시인데 아무 소리도 안 들려….",
+SB26:{go:"박사에게 '실패한 자는 필요 없다'고 명령했던 공수대장이 여기 있어. 하룻밤 사이에 왕도를 차지했대. 이상하다, 이렇게 큰 도시인데 아무 소리도 안 들려….",
   npc:{k:"host",who:"속삭이는 라디오 진행자",hi:"쉿! 작게 말해. 어제까지 아침 방송을 하던 사람이야. 지금은 이렇게 속삭이는 것밖에 못 해.",q:[
     {en:"Why is everyone so quiet?",ko:"왜 다들 조용해요?",a:"질문이 금지됐거든. '몇 시예요?'도 안 되고 '밥 먹었어?'도 안 돼. 그랬더니 아무도 할 말이 없어졌어."},
     {en:"Where did the king go?",ko:"왕은 어디 갔어요?",a:"스스로 성문을 열고 나가셨어. 싸우면 백성이 다친다고. 아침마다 우리 질문을 들어 주던 분이야."}],give:"너희는 목소리가 살아 있구나. 맞는 말을 하면 창문이 열릴 거야. 다들 안에서 귀를 대고 듣고 있거든!"},
@@ -15105,15 +15231,15 @@ SB26:{go:"박사에게 '실패한 자는 필요 없다'고 명령한 공수대�
   seal:{t:"성문에 달린 확성기가 '질문 금지! 암호를 대라!'만 되풀이해. 박사가 준 실패 노트를 보여 주자.",done:"확성기가 노트를 읽었어. '망했다. 그런데 왜 망했지?' …앗, 그것도 질문이네! 확성기가 당황해서 문을 열어 버렸어."},
   found:"저기 비행선이 사다리를 내린다! 어? 사다리가 우리를 낚아챘어! 꺄악, 올라간다! 낙하산, 낙하산 꼭 잡아!",
   accuse:{en:"You told the scientist that failure is useless.",ko:"당신이 박사님에게 실패는 필요 없다고 했잖아요.",a:"그렇다! 실패한 자는 필요 없다. 이유를 묻는 자는 더 필요 없다! 이것은 명령이다!"}},
-SB17:{go:"공수대장의 대원들을 뿔뿔이 흩어지게 한 세 머리 문지기가 여기 있어. 지옥문이라니… 이, 이름만 무서운 거랬지?",
+SB17:{go:"흑룡의 여의주에 금을 낸 세 머리 문지기가 여기 있어. 지옥문이라니… 이, 이름만 무서운 거겠지?",
   npc:{k:"wisp",who:"길 잃은 불빛",hi:"집에 가고 싶은데 문이 안 열려. 문지기 셋이 고개를 같이 끄덕여야 하거든.",q:[
     {en:"Why won't they nod?",ko:"왜 안 끄덕여?",a:"맨날 싸우니까. 하나가 끄덕이면 하나는 꼭 흔들어. 여기서 기다리는 불빛이 벌써 백 개야."},
     {en:"How can I tell who is right?",ko:"누가 맞는지 어떻게 알아?",a:"목소리 크기에 속지 마. 제일 크게 짖는다고 맞는 건 아니거든. 뜻을 아는 사람은 안 속아."}],give:"고마워, 같이 있어 줘서. 큰 사슬을 따라가면 문지기가 나와. 사슬이 팽팽해지면 조심해!"},
   trace:{at:"bowl",t:"커다란 밥그릇이 반으로 깨져 있어. '셋이 하나'라고 적혀 있네. 예전에는 같이 먹었나 봐."},
-  seal:{t:"돌 얼굴 셋이 한꺼번에 소리쳐서 하나도 못 알아듣겠어! 대장이 준 물음표 훈장을 꺼내 보자.",done:"훈장 뒷면에 '질문해도 좋다'고 새겨져 있어. 그래서 하나씩 물어봤더니 셋 다 같은 말이었어. '외로워.' 돌 얼굴들이 조용히 길을 비켜 줬어."},
+  seal:{t:"돌 얼굴 셋이 한꺼번에 소리쳐서 하나도 못 알아듣겠어! 흑룡이 준 여의주 조각을 귀에 대 봐!",done:"하나씩 또렷하게 들려! 셋 다 같은 말이었어. '외로워.' 돌 얼굴들이 조용히 길을 비켜 줬어."},
   found:"저기야! 사슬에 묶인 커다란… 강아지? 머리가 셋이야. 그런데 셋 다 화났어!",
-  accuse:{en:"The captain fears questions because of your fight.",ko:"당신들이 싸워서 대장님이 질문을 무서워하게 됐어요.",a:"으르: 쟤 때문이야! 컹: 저 녀석 때문이다! 낑: …나, 나는 아니야! 봐라, 셋 다 말이 다르지 않느냐!"}},
-SB12:{go:"문지기들이 열어 준 문 너머, 검은 성이야. 여기로 들어간 사람은 많은데 돌아온 사람은 없댔지. 내 옆에 꼭 붙어 있어!",
+  accuse:{en:"Your fight cracked the dragon's pearl.",ko:"당신들이 싸워서 용의 여의주에 금이 갔어요.",a:"으르: 쟤 때문이야! 컹: 저 녀석 때문이다! 낑: …나, 나는 아니야! 봐라, 셋 다 말이 다르지 않느냐!"}},
+SB12:{go:"등불 다섯 개가 다 켜졌어. 여기가 검은 성이야. 들어간 사람은 많은데 돌아온 사람은 없댔지. 내 옆에 꼭 붙어 있어!",
   npc:{k:"knight",who:"말 없는 기사",hi:"…….",q:[
     {en:"Can you hear me?",ko:"제 말 들려요?",a:"(천천히 고개를 끄덕인다.)"},
     {en:"Do you want to talk?",ko:"말하고 싶어요?",a:"(목을 가리키더니, 고개를 푹 숙인다.)"}],give:"…길을… 비켜… 주겠다. 우리도… 다시… 말하고 싶다."},
@@ -15300,7 +15426,7 @@ const Field=(()=>{
   /* 돌아다니며 보스를 찾을 때의 자리들 */
   const SPOT={start:[120,WH*.60],npc:[WW*.30,WH*.30],trace:[WW*.50,WH*.76],seal:[WW*.70,WH*.42],boss:[WW*.86,WH*.36]};
   function build(st,mode){
-    const k=Math.max(0,STAGES.findIndex(x=>x.id===st.id)), L=LAND[st.id]||LAND[BY[BIOME_OF[st.skin||st.id]]]||LAND.SB01, A=ARRIVE[st.id], quest=mode==="quest"; let seed=k*977+31; const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    const k=rankOf(st), L=LAND[st.id]||LAND[BY[BIOME_OF[st.skin||st.id]]]||LAND.SB01, A=ARRIVE[st.id], quest=mode==="quest"; const S0=stageOf(st.id); let seed=(S0&&S0.no!=null?S0.no:stageK(st))*977+31; const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
     const w={k,st,L,skin:skinOf(st),deco:[],mon:[],sign:[],chest:[],coin:[],fxs:[],num:[],amb:[],words:[],wi:0,hero:{x:WW/2,y:WH/2+60,vx:0,vy:0,face:1,run:0},pal:{x:WW/2-40,y:WH/2},cam:{x:WW/2,y:WH/2},t:0,joy:null,keys:{},q:null,combo:0,say:null,saySt:0,read:new Set(),mode,A,poi:[],prog:+(store.get("vt_q_"+st.id)||0),fog:0,dlg:null};
     if(quest){ const P=(n,o)=>w.poi.push(Object.assign({n,x:SPOT[n][0],y:SPOT[n][1]},o)); if(!(w.prog&1)) P("npc",{npc:A.npc.k}); if(!(w.prog&2)) P("trace",{deco:A.trace.at}); if(!(w.prog&4)){ P("seal",{}); w.fog=1; } P("boss",{boss:1}); const s=w.prog&4?[WW*.66,WH*.5]:SPOT.start; w.hero.x=s[0]; w.hero.y=s[1]; w.nm=7; }
     else { w.nm=NM; if(mode==="home") w.poi.push({n:"home",x:WW/2+(innerWidth<700?95:190),y:WH/2-40,boss:!HOME[st.id]||!HOME[st.id].npc,npc:HOME[st.id]&&HOME[st.id].npc}); }
@@ -15413,7 +15539,7 @@ const Field=(()=>{
       o.gone=1; step1(w,1); gain(12,20); coins(o.x,o.y-20,7); await talk(N.who,ok?N.give:"같이 떠올려 줘서 고마워. "+N.give); if(!on()) return; endTalk(); next(w); }
     else if(o.n==="trace"){ tone([[659,0,.1],[880,.09,.18]],"sine",.08); await talk(pal,A.trace.t,null,{pal:1}); if(!on()) return; o.gone=1; step1(w,2); gain(8,15); coins(o.x,o.y-20,5); endTalk(); next(w); }
     else if(o.n==="seal"){ if((w.prog&3)!==3){ palTalk("안개가 너무 짙어. 먼저 단서를 더 찾아보자!"); return; }
-      const n=STAGES.findIndex(x=>x.id===w.st.id), G=n>0&&CHASE[STAGES[n-1].id]&&CHASE[STAGES[n-1].id].gift; await talk(pal,A.seal.t,[{key:1,ko:G?`「${G[0]}」 꺼내기`:"안개 걷기"}],{pal:1}); if(!on()) return;
+      const pv=prevOf(w.st), G=pv&&CHASE[pv.id]&&CHASE[pv.id].gift; await talk(pal,A.seal.t,[{key:1,ko:G?`「${G[0]}」 꺼내기`:"안개 걷기"}],{pal:1}); if(!on()) return;
       endTalk(); w.dlg={press(){}}; tone([[523,0,.2],[784,.12,.25],[1047,.24,.5]],"triangle",.12); vib([30,30,60]); w.fxs.push({k:"ring",x:w.hero.x,y:w.hero.y-40,r:260,c:"#fff2b0",st:w.t,d:.9}); w.open=1; o.gone=1; step1(w,4); w.look=[SPOT.boss[0]-20,SPOT.boss[1]-60]; await nap(1500); if(!on()) return;
       tone([[98,0,.5],[92,.3,.6],[69,.6,.8]],"sawtooth",.1); await talk(pal,A.seal.done,null,{pal:1}); if(!on()) return; await talk(pal,A.found,null,{pal:1}); if(!on()) return; w.look=null; endTalk(); w.poi=w.poi.filter(x=>x!==o); }
     else if(o.n==="boss") fight(w,1);
@@ -15461,7 +15587,7 @@ const Field=(()=>{
   function keyup(e){ const k=KEY[e.code]; if(k&&S) S.keys[k]=0; }
   const calm=()=>{ if(S){ S.keys={}; S.joy=null; } };
   function open(k,mode){
-    const st=typeof k==="number"?STAGES[k]:k; k=Math.max(0,STAGES.findIndex(x=>x.id===st.id)); mode=mode||(stageStars(st.id)>0?"home":"hunt"); close(); ui("sheet"); state.mode="free"; state.stage=Object.assign({},st,{hunt:true,huntK:k,name:"자유 사냥터 · "+dungeonName(st)}); Object.assign(state,{retry:false,over:false,qs:[],i:0,reN:0,reOk:0,correct:0,wrong:[],combo:0,maxCombo:0,pts:0,hunt:{kills:0,exp:0,gold:0,startLv:heroLevel(getHero().xp)}}); Gfx.avatar=avatarOf(); Music.stage(st.id,"map");
+    const st=typeof k==="number"?STAGES[k]:k; k=rankOf(st); mode=mode||(stageStars(st.id)>0?"home":"hunt"); close(); ui("sheet"); state.mode="free"; state.stage=Object.assign({},st,{hunt:true,huntK:k,name:"자유 사냥터 · "+dungeonName(st)}); Object.assign(state,{retry:false,over:false,qs:[],i:0,reN:0,reOk:0,correct:0,wrong:[],combo:0,maxCombo:0,pts:0,hunt:{kills:0,exp:0,gold:0,startLv:heroLevel(getHero().xp)}}); Gfx.avatar=avatarOf(); Music.stage(st.id,"map");
     el=document.createElement("div"); el.id="field"; el.innerHTML=`<canvas aria-label="사냥터"></canvas><div class="fd-hud"><div class="fh-a"><b class="fh-lv"></b><span class="fh-x"><i></i></span></div><span class="fh-t fh-g"></span><span class="fh-t fh-k"></span><span class="fh-t fh-c" hidden></span></div><button type="button" class="fd-out">나가기</button>${mode==="quest"?`<button type="button" class="fd-go">보스에게 바로 가기</button>`:""}<div class="fd-say" hidden></div><div class="fd-sign" hidden></div><div class="fd-tip"></div><div class="fd-q" hidden></div>`; document.body.appendChild(el); document.body.classList.add("infield");
     const w=S=build(st,mode); w.cv=el.firstChild; w.cx=w.cv.getContext("2d"); w.touch=matchMedia("(pointer:coarse)").matches; fit(); hud();
     el.querySelector(".fd-tip").textContent=mode==="quest"?(w.touch?"화면을 끌어 걸어 다녀요. 노란 화살표를 따라가 보세요":"화살표 키로 걸어 다녀요. 노란 화살표를 따라가 보세요"):w.touch?"화면을 끌어 걸어 다니고, 몬스터에게 다가가면 싸워요":"화살표 키로 걸어 다니고, 몬스터에게 다가가면 싸워요"; setTimeout(()=>{ if(S===w) el.querySelector(".fd-tip").classList.add("off"); },6500); if(mode==="quest"){ w.dlg={press(){}}; setTimeout(async()=>{ if(S!==w) return; if(w.prog&4) palTalk("저기 있어! 준비되면 가까이 가자. 더 강해지고 싶으면 몬스터를 잡아도 돼."),w.dlg=null; else { if(!w.prog){ await talk(fairyName(),w.A.go,null,{pal:1}); } if(S===w) endTalk(); } },900); }
@@ -15524,9 +15650,9 @@ const MapArt=(()=>{
   }
   /* 사냥터 카드와 보스 도감: 네모난 풍경 그림 한 장씩. bare 면 보스 없이 풍경만 */
   function cards(list){
-    const my=++job; const todo=list.filter(o=>{ const h=CACHE.get(o.key=["c",o.st.id,o.calm,!!o.bare].join("|")); if(h) o.el.replaceChildren(h); return !h; });
-    const next=()=>{ if(my!==job||!todo.length||document.body.classList.contains("w2")) return; const y=innerHeight*.45, at=o=>Math.abs(o.el.getBoundingClientRect().top-y); let b=0; todo.forEach((o,i)=>{ if(at(o)<at(todo[b])) b=i; }); const o=todo.splice(b,1)[0]; if(!o.el.isConnected) return;
-      try{ const c=document.createElement("canvas"), k=1.25; c.width=Math.round((o.bare?250:178)*k); c.height=Math.round((o.bare?200:150)*k); const f=document.createElement("canvas"); f.width=Math.round(278*k); f.height=Math.round(330*k); if(Gfx.sceneShot(f,{id:o.st.id,skin:skinOf(o.st),calm:o.calm,up:70,bx:.6,boss:!o.bare})){ c.getContext("2d").drawImage(f,(o.bare?14:167-89)*k,(o.bare?78:122)*k,c.width,c.height,0,0,c.width,c.height); CACHE.set(o.key,c); o.el.replaceChildren(c); } f.width=f.height=0; }catch(e){ console.warn("card",e.message); } setTimeout(next,12); };
+    const my=++job; const todo=list.filter(o=>{ const h=CACHE.get(o.key=["c",o.st.id,o.calm,!!o.bare,o.k||""].join("|")); if(h) o.el.replaceChildren(h); return !h; });
+    const next=()=>{ if(my!==job||!todo.length||document.body.dataset.ui==="battle") return; const y=innerHeight*.45, at=o=>Math.abs(o.el.getBoundingClientRect().top-y); let b=0; todo.forEach((o,i)=>{ if(at(o)<at(todo[b])) b=i; }); const o=todo.splice(b,1)[0]; if(!o.el.isConnected) return;
+      try{ const c=document.createElement("canvas"), k=o.k||1.25; c.width=Math.round((o.bare?250:178)*k); c.height=Math.round((o.bare?200:150)*k); const f=document.createElement("canvas"); f.width=Math.round(278*k); f.height=Math.round(330*k); if(Gfx.sceneShot(f,{id:o.st.id,skin:skinOf(o.st),calm:o.calm,up:70,bx:.6,boss:!o.bare})){ c.getContext("2d").drawImage(f,(o.bare?14:167-89)*k,(o.bare?78:122)*k,c.width,c.height,0,0,c.width,c.height); CACHE.set(o.key,c); o.el.replaceChildren(c); } f.width=f.height=0; }catch(e){ console.warn("card",e.message); } setTimeout(next,12); };
     setTimeout(next,30);
   }
   /* 땅 */
@@ -15720,7 +15846,7 @@ const World=(()=>{
     cv.addEventListener("wheel",e=>{ panY+=e.deltaY/S*.8; panUntil=t+2.5; e.preventDefault(); },{passive:false});
     root.querySelector("#wProf").addEventListener("click",()=>{ state.qs=[]; renderAvatar(); });
     root.querySelector("#wSet").addEventListener("click",e=>{ e.stopPropagation(); pop("set"); });
-    root.querySelector("#wCourse").addEventListener("click",e=>{ e.stopPropagation(); pop("course"); });
+    root.querySelector("#wCourse").addEventListener("click",e=>{ e.stopPropagation(); if(getCourse().id==="jaxon"){ beep(true); hidePop(); Worlds.open(); } else pop("course"); });
     root.querySelector("#wPop").addEventListener("click",e=>e.stopPropagation());
     root.addEventListener("click",()=>hidePop());
     root.querySelectorAll(".w-nav button").forEach(b=>b.addEventListener("click",()=>{
@@ -15734,7 +15860,7 @@ const World=(()=>{
     }));
     window.addEventListener("resize",()=>{ if(document.body.dataset.ui==="map") resize(); });
     document.addEventListener("keydown",e=>{
-      if(document.body.dataset.ui!=="map" || e.target.tagName==="INPUT") return;
+      if(document.body.dataset.ui!=="map" || e.target.tagName==="INPUT" || Worlds.active()) return;
       if(["ArrowUp","ArrowRight","d","w"].includes(e.key)){ go(+1); e.preventDefault(); }
       else if(["ArrowDown","ArrowLeft","a","s"].includes(e.key)){ go(-1); e.preventDefault(); }
       else if((e.key==="Enter"||e.key===" ") && cardFor>=0 && !moving){ enter(cardFor); e.preventDefault(); }
@@ -15776,8 +15902,8 @@ const World=(()=>{
   }
   function layout(){
     const amp=Math.min(120, W*.27);
-    nodes=STAGES.map((s,k)=>{ const D=DUNGEON[skinOf(s)]||DUNGEON.L01, sk=hexes(D[0]);
-      return {s,k,x:W/2+Math.sin(k*1.2)*amp, y:-k*SP, open:unlocked(k), st:stageStars(s.id), gnd:D[1], sky:sk[0], sky2:sk[1]||sk[0], props:[...(D[3]||"")].filter(c=>c.trim() && c!=="\ufe0f")}; });
+    nodes=Worlds.list().map((s,k)=>{ const D=DUNGEON[skinOf(s)]||DUNGEON.L01, sk=hexes(D[0]);
+      return {s,k,x:W/2+Math.sin(k*1.2)*amp, y:-k*SP, open:isOpen(s), st:stageStars(s.id), gnd:D[1], sky:sk[0], sky2:sk[1]||sk[0], props:[...(D[3]||"")].filter(c=>c.trim() && c!=="\ufe0f")}; });
     buildTerrain();
   }
   function buildTerrain(){
@@ -15789,8 +15915,8 @@ const World=(()=>{
     const u=p-i, P0=n[i-1]||n[i], P1=n[i], P2=n[i+1], P3=n[i+2]||n[i+1];
     const f=(a,b,c,d)=>.5*((2*b)+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u);
     return {x:f(P0.x,P1.x,P2.x,P3.x), y:f(P0.y,P1.y,P2.y,P3.y)}; }
-  function curNode(){ return Math.max(0,STAGES.findIndex((s,k)=>unlocked(k) && !stageStars(s.id))); }
-  function lastOpen(){ let m=0; STAGES.forEach((s,k)=>{ if(unlocked(k)) m=k; }); return m; }
+  function curNode(){ return Math.max(0,Worlds.list().findIndex(s=>isOpen(s) && !stageStars(s.id))); }
+  function lastOpen(){ let m=0; Worlds.list().forEach((s,k)=>{ if(isOpen(s)) m=k; }); return m; }
   function go(d){ const nt=Math.max(0,Math.min(lastOpen(), Math.round(target)+d)); if(nt===Math.round(target) && d>0 && Math.round(target)<nodes.length-1) toast("🔒 앞 스테이지를 깨면 열려요"); target=nt; panUntil=0; }
   function tap(px,py){
     const r=root.getBoundingClientRect(), x=(px-r.left)/S, y=(py-r.top)/S;
@@ -15800,27 +15926,27 @@ const World=(()=>{
     if(Math.abs(pos-hit.k)<.01){ enter(hit.k); return; }
     target=hit.k; panUntil=0; beep(true);
   }
-  function enter(k){ const s=STAGES[k]; if(!s||!unlocked(k)) return; beep(true); state.mode="adv"; enterStage(s); }
+  function enter(k){ const s=Worlds.list()[k]; if(!s||!isOpen(s)) return; beep(true); state.mode="adv"; enterStage(s); }
   function card(k){
     const el=root.querySelector("#wCard");
     if(k<0){ el.classList.remove("on"); cardFor=-1; return; }
     if(cardFor===k) return; cardFor=k;
-    const s=STAGES[k], st=stageStars(s.id), n=Math.min(STAGE_Q, stageWords(s).length);
+    const s=Worlds.list()[k], st=stageStars(s.id), n=Math.min(STAGE_Q, stageWords(s).length);
     el.innerHTML=`<div class="wc-b">${s.boss}</div><div class="wc-i"><small>${esc(setLabel(s.id))} · 📍 ${esc(dungeonName(s))} <span style="white-space:nowrap">· ${n}문제</span></small><b>${esc(s.name)}</b><span class="wc-s">${[0,1,2].map(i=>`<i class="${i<st?'':'off'}">★</i>`).join("")}</span></div><button class="wc-go" id="wGo">${st?"다시 도전":"입장"} ▶</button>`;
     el.querySelector("#wGo").addEventListener("click",()=>enter(k));
     el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
   }
   function hud(){
     const s=heroStats(), h=s.h, lv=s.lv, cur=h.xp-lvNeed(lv), need=lvNeed(lv+1)-lvNeed(lv);
-    const total=STAGES.reduce((a,x)=>a+stageStars(x.id),0), c=getCourse();
+    const V=Worlds.list(), total=V.reduce((a,x)=>a+stageStars(x.id),0), c=getCourse();
     root.querySelector("#wName").textContent=avatarOf().name||CUR;
     { const qb=root.querySelector('[data-w=daily]'), od=qb&&qb.querySelector('.dot'); if(od) od.remove(); if(qb && CUR!=="__admin"){ const hd=ensureDaily(getHero0()); if(hd.day.done.length<3) qb.insertAdjacentHTML('beforeend','<i class="dot"></i>'); } }
     root.querySelector("#wLv").textContent=`Lv.${lv} ${heroTitle(lv)}`;
     root.querySelector("#wXp").style.width=Math.max(4,cur/need*100)+"%";
     root.querySelector("#wGold").textContent=`💰 ${h.gold.toLocaleString()}`;
-    root.querySelector("#wStar").textContent=`⭐ ${total}/${STAGES.length*3}`;
+    root.querySelector("#wStar").textContent=`⭐ ${total}/${V.length*3}`;
     WSet.pill(root);
-    root.querySelector("#wCourse").innerHTML=`${c.em} ${esc(c.label)} <span>▾</span>`;
+    root.querySelector("#wCourse").innerHTML=c.id==="jaxon"?`${esc(Worlds.label())} <small>다른 세상 고르기</small>`:`${c.em} ${esc(c.label)} <span>▾</span>`;
     const pc=root.querySelector(".w-prof .pcv"); try{ Gfx.portrait(pc, avatarOf(), s.weaponEm); }catch(e){}
   }
   /* ---------- 그리기 ---------- */
@@ -15915,20 +16041,21 @@ const World=(()=>{
   return {
     show(){
       if(!ready) build();
-      const c=getCourse(); if(c.id!==courseId){ courseId=c.id; pos=target=curNode(); camY=-H*.72; cardFor=-1; }
+      const c=getCourse(), v=c.id==="jaxon"?Worlds.label():c.id; if(v!==courseId){ courseId=v; pos=target=curNode(); camY=-H*.72; cardFor=-1; }
       resize(); hud(); cardFor=-1;
       if(!moving){ target=Math.min(Math.round(target),lastOpen()); }
       if(!raf){ last=0; raf=requestAnimationFrame(loop); }
     },
     pause(){ if(raf){ cancelAnimationFrame(raf); raf=0; } },
-    focusNext(){ target=curNode(); }
+    focusNext(){ target=curNode(); },
+    courses(){ const p=root.querySelector("#wPop"); if(!(p.classList.contains("on")&&p.dataset.k==="course")) pop("course"); }
   };
 })();
 function renderWorld(){
   cancelHit();
-  useCourse();
+  useCourse(); keepOld();
   state.stage=null; state.qs=[]; state.mode="adv"; renderPicker(); Music.play("map");
-  ui("map"); World.show();
+  ui("map"); World.show(); Worlds.ask();
   setTimeout(maybeCheckIn,450); setTimeout(modeOffer,1300);
 }
 /* 전투 화면: 장면 아래(가로 화면은 옆)에 문제 패널 */
@@ -16188,13 +16315,13 @@ function renderMap(){
   state.story=false; document.body.classList.remove("tk-story");
   if(WORLD_UI){ Gfx.avatar=avatarOf(); Gfx.weapon=heroStats().weaponEm; return renderWorld(); }
   cancelHit(); ui("map");
-  const course=useCourse();
+  const course=useCourse(); keepOld();
   state.stage=null; state.qs=[]; renderPicker(); Music.play("map"); setTimeout(Level.check,400);
-  const total = STAGES.reduce((a,s)=>a+stageStars(s.id),0);
-  const curK = STAGES.findIndex((s,k)=>unlocked(k) && !stageStars(s.id));
+  const V = Worlds.list(), total = V.reduce((a,s)=>a+stageStars(s.id),0);
+  const curK = V.findIndex(s=>isOpen(s) && !stageStars(s.id));
   let html="";
-  STAGES.forEach((s,k)=>{
-    const st=stageStars(s.id), open=unlocked(k);
+  V.forEach((s,k)=>{
+    const st=stageStars(s.id), open=isOpen(s);
     const n=Math.min(STAGE_Q, stageWords(s).length);
     html+=`<button class="tm-n ${open?'':'lock'} ${st?'clear':''} ${k===curK?'cur':''}" data-stage="${k}" data-k="${k}" aria-label="${esc(setLabel(s.id))} ${esc(s.name)}${open?'':', 잠김, 미리 보기'}">
       <span class="tm-w"></span>
@@ -16202,28 +16329,28 @@ function renderMap(){
   });
   const jail=course.id==="toefl", left=Jail.N()-chainsCut();
   app.innerHTML = `${heroCard()}${dailyStrip()}${WSet.strip()}${endingDue()?'<button type="button" id="endB"><b>새 결말이 열렸어요</b><span>검은 성 뒤에 무슨 일이 있었는지 보러 가기 ▶</span></button>':""}
-    <div class="mapHead"><h2>${jail?"⛓️ 지옥의 감옥":"🗺️ 모험 지도"}</h2><label class="crsSel">${course.em} <select id="crsSel" aria-label="코스 바꾸기">${COURSES.filter(c=>!c.soon).map(c=>`<option value="${c.id}" ${c.id===course.id?"selected":""} ${courseLocked(c)?"disabled":""}>${courseLocked(c)?"🔒 "+c.label+" (검은 성을 깨면 열려요)":c.label}</option>`).join("")}</select></label><span class="chip">⭐ ${total} / ${STAGES.length*3}</span></div>
+    <div class="mapHead"><h2>${jail?"⛓️ 지옥의 감옥":esc(Worlds.label())}</h2>${jail?"":'<button type="button" id="wdB">다른 세상 고르기</button>'}<label class="crsSel">${course.em} <select id="crsSel" aria-label="코스 바꾸기">${COURSES.filter(c=>!c.soon).map(c=>`<option value="${c.id}" ${c.id===course.id?"selected":""} ${courseLocked(c)?"disabled":""}>${courseLocked(c)?"🔒 "+c.label+" (검은 성을 깨면 열려요)":c.label}</option>`).join("")}</select></label><span class="chip">⭐ ${total} / ${V.length*3}</span></div>
     ${jail?`<div class="jail"><canvas id="jailCv"></canvas><div><b>${left?`남은 사슬 ${left}개`:"사슬을 모두 끊었어요!"}</b><span>${left?"간수를 한 명 이길 때마다 사슬이 하나씩 끊어져요":"시즌 2에서 지옥을 올라가요"}</span></div></div>
     <p class="hint" style="margin-bottom:8px"><button type="button" class="proB" id="betB">🎬 배신의 밤 다시 보기</button></p>`:`<p class="hint" style="margin-bottom:8px">문장 속 단어를 맞혀 보스의 HP를 깎아요. 하트를 다 잃기 전에 쓰러뜨리면 클리어! <button type="button" class="proB" id="proB">🎬 ${store.get("vt_prolv")||CUR==="__admin"?"첫 이야기 다시 보기":"새로워진 첫 이야기 보기"}</button> <button type="button" class="proB" id="letB">✉️ 바다에서 온 편지</button> <button type="button" class="proB" id="lvB">단어 단계: ${Level.label()}</button></p>`}
     <div class="tmap" id="tmap"><canvas class="tm-bg"></canvas>${html}<canvas class="tm-hr" id="tmHr"></canvas></div>
     <button class="teacher" id="allopen" style="display:none">${allOpen()?'🔒 스테이지 잠금 다시 켜기':'🔓 선생님용: 모든 스테이지 열기'}</button>`;
   paintPortraits();
-  const layoutMap=()=>{ const tm=document.getElementById("tmap"); if(!tm||!tm.isConnected) return; const W=Math.max(280,tm.clientWidth), L=MapArt.layout(STAGES.length,W);
+  const layoutMap=()=>{ const tm=document.getElementById("tmap"); if(!tm||!tm.isConnected) return; const W=Math.max(280,tm.clientWidth), L=MapArt.layout(V.length,W);
     tm.style.height=L.H+"px"; tm.classList.toggle("big",MapArt.wide(W));
-    const nodes=STAGES.map((st,k)=>({...L.pts[k],k,st,L:Field.land(st),n:k+1,state:stageStars(st.id)?"clear":k===curK?"cur":unlocked(k)?"open":"lock"}));
+    const nodes=V.map((st,k)=>({...L.pts[k],k,st,L:Field.land(st),n:k+1,state:stageStars(st.id)?"clear":k===curK?"cur":isOpen(st)?"open":"lock"}));
     tm.querySelectorAll(".tm-n").forEach(b=>{ const nd=nodes[+b.dataset.k]; nd.el=b.querySelector(".tm-w"); b.classList.toggle("r",nd.right); b.style.top=nd.y-L.h/2-4+"px"; b.style.left=nd.right?"auto":nd.x-L.w/2-8+"px"; b.style.right=nd.right?W-nd.x-L.w/2-8+"px":"auto"; });
     try{ MapArt.ground(tm.querySelector(".tm-bg"),nodes,W,L.H,L); MapArt.fill(tm,nodes,W); }catch(e){}
-    const hr=document.getElementById("tmHr"); if(hr){ const nd=nodes[curK<0?STAGES.length-1:curK]; MapArt.walker(hr,nd,L); } };
+    const hr=document.getElementById("tmHr"); if(hr){ const nd=nodes[curK<0?V.length-1:curK]; MapArt.walker(hr,nd,L); } };
   layoutMap(); if(window.__tmRz) removeEventListener("resize",window.__tmRz); let rzT=0; window.__tmRz=()=>{ clearTimeout(rzT); rzT=setTimeout(layoutMap,150); }; addEventListener("resize",window.__tmRz);
-  app.querySelectorAll(".tm-n").forEach(b=>b.addEventListener("click",()=>{ const k=+b.dataset.stage; unlocked(k)?enterStage(STAGES[k]):stagePeek(STAGES[k],k); }));
+  app.querySelectorAll(".tm-n").forEach(b=>b.addEventListener("click",()=>{ const s=V[+b.dataset.stage]; isOpen(s)?enterStage(s):stagePeek(s); }));
   { const cs=app.querySelector("#crsSel"); if(cs) cs.addEventListener("change",()=>{ store.set("vt_course",cs.value); beep(true); renderMap(); }); }
   document.getElementById("shop").addEventListener("click",renderShop);
   document.getElementById("avBtn").addEventListener("click",renderAvatar);
-  { const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.addEventListener("click",()=>{ beep(true); f(); }); }; on("proB",()=>Prologue.play(renderMap,{replay:true})); on("letB",()=>Letter.open()); on("lvB",Level.change); on("setB",WSet.open); on("betB",()=>Betrayal.play(renderMap,{replay:true})); on("endB",watchEnding); const j=document.getElementById("jailCv"); if(j) Jail.strip(j); }
+  { const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.addEventListener("click",()=>{ beep(true); f(); }); }; on("proB",()=>Prologue.play(renderMap,{replay:true})); on("letB",()=>Letter.open()); on("lvB",Level.change); on("wdB",Worlds.open); on("setB",WSet.open); on("betB",()=>Betrayal.play(renderMap,{replay:true})); on("endB",watchEnding); const j=document.getElementById("jailCv"); if(j) Jail.strip(j); }
   document.getElementById("allopen").addEventListener("click",()=>{ store.set("vt_allopen",allOpen()?"0":"1"); renderMap(); });
   { const ds=document.getElementById("dstrip"); if(ds) ds.addEventListener("click",e=>{ beep(true); if(e.target.closest("#lgbtn")) renderLeague(); else renderDaily(); }); }
   window.scrollTo && window.scrollTo({top:0,behavior:"smooth"});
-  setTimeout(maybeCheckIn,350); setTimeout(modeOffer,1300);
+  Worlds.ask(); setTimeout(maybeCheckIn,350); setTimeout(modeOffer,1300);
 }
 document.getElementById("tabs").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
@@ -16829,8 +16956,8 @@ function huntInfo(k){ return {exp:1+k*.12, gold:1+k*.15}; }
 function renderHunt(){
   ui("sheet"); state.qs=[]; state.mode="free"; state.stage=null; Music.play("map"); renderPicker();
   const h=getHero(), wb=getWrongBook().size, learned=ALL_STAGES.filter(st=>stageStars(st.id)>0).length;
-  const cards=STAGES.map((st,k)=>{ const open=unlocked(k), m=huntInfo(k), D=DUNGEON[skinOf(st)]||DUNGEON.L01;
-    return `<button class="hg ${open?'':'lock'}" data-k="${k}" ${open?'':'disabled'} style="--sky:${D[0]};--gnd:${D[1]}">
+  const cards=STAGES.map((st,k)=>{ const open=unlocked(k), m=huntInfo(rankOf(st)), D=DUNGEON[skinOf(st)]||DUNGEON.L01, w=themeOf(st.id);
+    return `${w&&w.ids[0]===st.id?`<h3 class="hg-h">${esc(w.name)}</h3>`:st.final?'<h3 class="hg-h">검은 성</h3>':""}<button class="hg ${open?'':'lock'}" data-k="${k}" ${open?'':'disabled'} style="--sky:${D[0]};--gnd:${D[1]}">
       <span class="hge" data-k="${k}"></span>${open?"":'<em class="hgl">🔒</em>'}<b>${esc(dungeonName(st))}</b><small>${esc(setLabel(st.id))}</small>
       <i>${open?`EXP ×${m.exp.toFixed(1)} · 골드 ×${m.gold.toFixed(1)}`:"앞 스테이지를 깨면 열려요"}</i></button>`; }).join("");
   app.innerHTML=`${heroCard()}<div class="hunt-sel">
@@ -17110,16 +17237,17 @@ function renderResult(){
     const pct = Math.round(state.correct/answered*100);
     const got = win ? (pct>=90?3:pct>=80?2:1) : 0;
     const ws = state.stage.ws, prev = stageStars(WSet.sid(state.stage));
+    if(got&&!prev&&!ws&&themeOf(state.stage.id)) store.set("vt_rk_"+state.stage.id,String(Math.round(bossRank(state.stage)*100)/100)); /* 깬 날의 세기를 적어 둔다 */
     if(got>prev) store.set("vt_stage_"+WSet.sid(state.stage), String(got));
     if(win) gold += got*20 + (prev?0:100); const duel=state.remId===state.stage.id?duelWins(state.stage.id)+1:0; if(win&&duel){ gold+=duelGold(duel); store.set("vt_re_"+state.stage.id,String(duel)); }   /* 첫 클리어 보너스 */
-    const k = STAGES.indexOf(state.stage), nxt = ws?null:STAGES[k+1];
+    const nxt = ws?null:nextOf(state.stage), shut = nxt&&!isOpen(nxt);
     stageHtml = `<div class="bigboss">${win?'🏆':state.stage.boss}</div>
       <div class="banner ${win?'win':'lose'}">${win?(ws?'단어를 되찾았어요!':duel?`결투 ${duel}단계 승리!`:'스테이지 클리어!'):state.over?(state.p3?'똘마니들에게 졌어요':'패배… 보스가 이겼어요'):'아깝다! 보스가 버텼어요'}</div>
       ${!win&&state.fellQ?`<p class="fellq">“${esc(state.fellQ)}”</p><p class="fellq" style="font-style:normal;font-weight:500">귀환석을 깨고 무사히 돌아왔어요</p>`:""}
       <div class="stars">${[0,1,2].map(i=>`<span class="${i<got?'':'off'}">⭐</span>`).join("")}</div>
       ${got>prev && prev ? `<div class="record">⭐ 별 기록 갱신! (${prev} → ${got})</div>` : ""}
       ${ws ? (s=>s?`<p>「${esc(s.title)}」 ${s.words.length}개 가운데 ${WSet.known(s)}개를 되찾았어요</p>`:"")(WSet.list.find(s=>s.id===ws)) : win && got<3 ? `<p>정답률 90% 이상이면 ⭐⭐⭐</p>` : ""}`;
-    stageBtns = `${win && nxt ? `<button class="btn" id="nextStage">${/^TF/.test(nxt.id)?"다음 사슬":"범인 쫓아가기"} ▶ ${esc(nxt.name)}</button>` : ""}
+    stageBtns = `${win && nxt ? `<button class="btn" id="nextStage">${shut?"다음 세상 고르기 ▶":`${/^TF/.test(nxt.id)?"다음 사슬":"범인 쫓아가기"} ▶ ${esc(nxt.name)}`}</button>` : ""}
       ${state.over&&state.p3?'<button class="btn" id="againP3">똘마니들부터 다시 도전</button>':''}
       <button class="btn ghost" id="again">${state.over&&state.p3?'보스부터 다시':'다시 도전'}</button>
       ${!win&&!state.p3?'<button class="btn ghost" id="toHunt">🏹 사냥터에서 강해지기</button>':''}
@@ -17191,7 +17319,7 @@ function renderResult(){
   on("again",()=>start());
   on("toMap",renderMap);
   state.qs=[];
-  on("nextStage",()=>{ enterStage(STAGES[STAGES.indexOf(state.stage)+1]); });
+  on("nextStage",()=>{ const nx=nextOf(state.stage); if(isOpen(nx)) return enterStage(nx); state.stage=null; renderMap(); Worlds.open(); });
   try{ rewardFX(fxOpts); }catch(e){}
 }
 
@@ -18041,42 +18169,42 @@ TWIST.glitch={time:1.05,
    clue = 요정의 배신을 암시하는 아주 작은 단서. 셋뿐이고(SB02, SB07, SB10) 배신 장면에서 되살아난다(93_betrayal.js 의 CLUE) */
 const CHASE={
 SB01:{q:[
-  {en:"How did it happen, teacher?",ko:"어쩌다 그렇게 되셨어요?",a:"어느 밤, 꿈에 그 고양이가 찾아와 속삭였단다. '아이들은 이미 너를 잊었어.' 눈을 떠 보니 나는 유령이 되어 있었지."},
-  {en:"Is the cat a bad guy?",ko:"그 고양이는 나쁜 고양이예요?",a:"아니. 예전에는 아이들의 악몽을 쫓아 주던 착한 고양이였어. 그 아이도 나처럼 안개에 갇혀 울고 있을 거란다."},
+  {en:"How did it happen, teacher?",ko:"어쩌다 그렇게 되셨어요?",a:"아이들이 하나둘 축제에 가더니 돌아오지 않았단다. 밤새 터지는 불꽃 소리에 내 종소리가 묻혀 버린 게지. 남은 아이들마저 놓칠까 봐 수업을 끝내지 못했더니, 어느새 유령이 되어 있었어."},
+  {en:"Is the penguin a bad guy?",ko:"그 펭귄은 나쁜 펭귄이에요?",a:"아니. 예전에는 운동회마다 불꽃을 쏘아 주던 유쾌한 친구였어. 그 아이도 나처럼 안개에 갇혀 울고 있을 거란다."},
   {en:"Do I have to go right now?",ko:"지금 바로 가야 해요?",a:"아니란다. 숙제도 쉬어 가며 하는 거야. 가고 싶을 때 가면 돼."}],
-  pal:"선생님이 웃으시는 거 봤어? 네가 한 말 덕분이야. 그런데… 고양이도 혼자 울고 있대.",
-  gift:["분필 조각","이걸 가져가렴. 꿈속에서 길을 잃거든 벽에 문을 하나 그리는 거야."]},
+  pal:"선생님이 웃으시는 거 봤어? 네가 한 말 덕분이야. 그런데… 저 멀리서 펑펑 소리 들려? 백 일째 저러고 있대.",
+  gift:["분필 조각","이걸 가져가렴. 길이 막히거든 벽에 문을 하나 그리는 거야."]},
 SB02:{q:[
-  {en:"What did the penguin do to you?",ko:"펭귄이 너한테 뭘 했는데?",a:"밤새 폭죽을 터뜨려서 아이들이 잠을 못 잤어. 무서운 꿈이 자꾸 쌓였고, 나는 그걸 다 먹다가 배탈이 났지."},
-  {en:"Why won't the penguin stop?",ko:"펭귄은 왜 안 멈추는 거야?",a:"축제가 끝나면 다들 자기를 떠날까 봐 겁내는 거야. 나 그 마음 먹어 봤거든. 엄청 짰어."},
+  {en:"What did the dragon do to you?",ko:"드래곤이 너한테 뭘 했는데?",a:"밤새 불을 뿜어서 아이들이 뜨거운 꿈만 꿨어. 무서운 꿈이 자꾸 쌓였고, 나는 그걸 다 먹다가 배탈이 났지. 혓바닥도 데었어."},
+  {en:"Why won't the dragon stop?",ko:"드래곤은 왜 안 멈추는 거야?",a:"약속이 적힌 종이를 태우고 또 태우는 거래. 뭐가 그렇게 속상했을까? 나 그 마음 먹어 봤거든. 엄청 썼어."},
   {en:"Will you be okay alone?",ko:"혼자 있어도 괜찮아?",a:"응! 오늘은 나쁜 꿈이 없어서 나도 한숨 잘래. 그러니까 너도 졸리면 자고 가."}],
-  pal:"하아암, 나도 졸린다. 그런데 저 멀리서 펑펑 소리 들려? 백 일째 저러고 있대.",
-  gift:["고양이 수염","내 수염 하나 줄게. 큰 소리가 나기 전에 이게 먼저 떨려. 폭죽 피할 때 써!"],
+  pal:"하아암, 나도 졸린다. 그런데 저 산 너머가 빨갛게 번쩍이는 거 보여? 매일 밤 저러고 있대.",
+  gift:["고양이 수염","내 수염 하나 줄게. 뜨거운 게 솟기 전에 이게 먼저 떨려. 떨리면 얼른 피해!"],
   clue:[{who:"boss",t:"냐…? 너 말이야, 반짝이는 애. 우리 예전에 꿈에서… …아니다, 냥. 꿈이랑 헷갈렸나 봐."},{who:"pal",t:"에이, 나처럼 반짝이는 게 어디 한둘이겠어? 가자, 가자!"}]},
 SB03:{q:[
-  {en:"What happened that night?",ko:"그날 무슨 일이 있었어?",a:"집에 가려고 늪을 건넌 손님마다 목소리를 잃고 돌아왔어. '우와!' 소리도 박수 소리도 없으니까, 나는 끝낼 수가 없었어."},
-  {en:"Who lives in the swamp?",ko:"그 늪에는 누가 살아?",a:"악어 사공 아저씨! 사람들을 등에 태워 건네줬어. 내 단골이었는데, 요즘은 입만 쩍 벌리고 있대, 펭."},
+  {en:"What happened that night?",ko:"그날 무슨 일이 있었어?",a:"연구소 앞을 지난 손님마다 '우와!' 소리를 잃고 돌아왔어. 박수 소리도 웃음소리도 없으니까, 나는 끝낼 수가 없었어."},
+  {en:"What is in the lab?",ko:"연구소에는 뭐가 있어?",a:"커다란 번역 기계! 어느 나라 손님이 와도 말이 통하게 해 줬어. 내 단골이었는데, 요즘은 말을 지우기만 한대, 펭."},
   {en:"Can we enjoy the morning first?",ko:"아침 풍경 좀 보고 가도 돼?",a:"당연하지! 백 일 만의 아침인걸. 여기 앉아, 솜사탕 줄게."}],
-  pal:"사람들을 태워 주던 악어가 왜 입을 벌리고 있을까? 배가 고픈 걸까… 아니면 어디가 아픈 걸까?",
+  pal:"말을 통하게 해 주던 기계가 왜 말을 지울까? 고장이 난 걸까… 아니면 말 때문에 속상한 일이 있었던 걸까?",
   gift:["안 터진 폭죽 하나","백 일 동안 아껴 둔 거야. 깜깜한 곳에 떨어지면 하늘로 쏴. 내가 보고 응원할게!"]},
 SB14:{q:[
-  {en:"Who gave you that coin?",ko:"누가 그 금화를 줬어?",a:"황금 가면을 쓴 왕. '고맙다' 한마디 대신 금화를 던지더군. 깨물어 봤더니 이빨에 콱! 그날부터 입을 못 다물었다."},
+  {en:"Who gave you that coin?",ko:"누가 그 금화를 줬어?",a:"정글의 원숭이왕이다. 자는 사이에 이름표를 떼어 가더니 금화를 툭 던지더군. 진짜 금인지 깨물어 봤다가 이빨에 콱! 그날부터 입을 못 다물었다."},
   {en:"Why did you swallow the voices?",ko:"왜 목소리를 삼켰어?",a:"이가 아프면 작은 소리도 쾅쾅 울려. 조용해지면 나을 줄 알았다. 한 명 한 명 찾아가서 사과해야겠군."},
   {en:"Can I ride on your back?",ko:"등에 타 봐도 돼?",a:"크하하! 타라, 꼬마. 늪 한 바퀴, 공짜다. 금화는 이제 사양이야."}],
-  pal:"고맙다는 말 대신 금화를 던진 왕이라니. 말이 금보다 아까웠던 걸까? 만나면 꼭 물어보고 싶어.",
-  gift:["악어의 튼튼한 비늘","등에서 저절로 빠진 거다. 모래든 불똥이든 막아 줄 거야. 무서우면 꼭 쥐어라."]},
+  pal:"금화를 주고 이름을 가져가다니. 남의 이름이 왜 그렇게 갖고 싶었을까? 만나면 꼭 물어보고 싶어.",
+  gift:["악어의 튼튼한 비늘","등에서 저절로 빠진 거다. 뒷면에 네 이름을 새겨 뒀어. 숲에서 이름을 빼앗길 것 같으면 뒤집어 봐라."]},
 SB04:{q:[
-  {en:"What did the dragon take from you?",ko:"드래곤이 뭘 가져갔어요?",a:"약속이로다. '모은 말은 반드시 백성에게 돌려준다'는 조약을 그 녀석이 태워 버렸지. 그 뒤로 나는 돌려주는 법을 잊었다."},
-  {en:"Is the dragon dangerous?",ko:"드래곤은 위험해요?",a:"불은 뜨겁지만 마음은 더 뜨거운 용이로다. 평화를 가장 바라던 자였으니, 지금 누구보다 괴로울 것이다."},
+  {en:"What did the king tell you?",ko:"그 왕이 뭐라고 했어요?",a:"'나는 귀를 막았으니, 그대는 말을 사들이게. 그러면 온 세상이 조용해질 걸세.' 그럴듯하게 들렸노라. 조용한 광장이 그렇게 쓸쓸할 줄은 몰랐지."},
+  {en:"Is the king dangerous?",ko:"그 왕은 위험해요?",a:"목소리는 천둥 같으나 속은 외로운 자로다. 본래는 꼬마의 편지에도 답장을 쓰던 왕이었으니, 지금 누구보다 괴로울 것이다."},
   {en:"I need a break.",ko:"저 좀 쉬고 싶어요.",a:"쉬는 데는 황금이 들지 않는다. 그늘과 물을 내어 줄 테니 마음껏 쉬거라."}],
-  pal:"용이라니! 나 용은 처음 봐. 사실은 조금 궁금하기도 해. 너는 안 그래?",
-  gift:["금보다 무거운 말 한마디","'괜찮아?' 이 말을 네게 주겠다. 불길 앞에서 꺼내 보거라. 어떤 방패보다 단단할 것이다."]},
+  pal:"귀를 막은 왕이라니! 그럼 우리가 하는 말을 어떻게 들려주지? …너라면 방법을 찾을 것 같아. 안 그래?",
+  gift:["금보다 무거운 말 한마디","'괜찮아?' 이 말을 네게 주겠다. 목소리를 잃을 것 같을 때 꺼내 보거라. 이 말만은 아무도 빼앗지 못할 것이다."]},
 SB05:{q:[
-  {en:"How did you lose your name?",ko:"이름을 어떻게 잃어버렸어요?",a:"잠든 사이에 원숭이가 내 이름표를 떼어 갔다. 이름을 잃으니 내가 무엇을 지키던 용인지도 잊었지. 그래서 약속을 태웠다."},
-  {en:"Why does he steal names?",ko:"왜 이름을 훔칠까요?",a:"녀석은 본래 이름을 지어 주던 자다. 아마 자기 이름을 잃고, 남의 이름으로 빈자리를 채우는 것이겠지."},
+  {en:"Why did you burn the promise?",ko:"약속을 왜 태웠어요?",a:"지켜지지 않을 약속이라면 없는 편이 낫다고 여겼다. 두 군대가 싸우는 것을 보고서야 알았지. 약속이 없으면, 기다릴 수도 없다는 것을."},
+  {en:"Who sings in the lake?",ko:"호수에서 누가 노래해요?",a:"네시라는 등불지기다. 본래는 길 잃은 배를 물가까지 데려다주던 아이지. 노래가 어찌나 쓸쓸한지, 용인 나도 이불을 뒤집어썼다."},
   {en:"I'm tired from the fire.",ko:"불 때문에 지쳤어요.",a:"당연하다. 용과 싸우고 멀쩡하면 그게 더 이상하지. 마시멜로를 구워 줄 테니 앉아라."}],
-  pal:"이름을 잃는다는 거, 나는 알아. 네가 내 이름을 지어 주기 전까지 나도 그랬거든.",
-  gift:["식은 용의 비늘","내 비늘이다. 뒷면에 네 이름을 새겨 두었다. 숲에서 이름을 빼앗기거든 뒤집어 보아라."]},
+  pal:"돌아온다는 말을 믿고 기다렸는데 아무도 안 왔다면… 나라도 슬픈 노래가 나왔을 거야. 우리가 가서 들어 주자.",
+  gift:["따뜻한 용의 비늘","내 비늘이다. 식지 않는 온기가 들어 있지. 차가운 안개는 이 온기를 피해 간다. 앞이 막히거든 높이 들어라."]},
 SB06:{q:[
   {en:"What did the snake whisper?",ko:"뱀이 뭐라고 속삭였어요?",a:"'꽉 잡아. 놓으면 다 잊혀.' 따뜻한 목소리인데 등이 오싹했어. 그 뒤로 이름을 손에서 놓을 수가 없었어, 우끼."},
   {en:"Who lives by the river?",ko:"그 강가에는 누가 살아요?",a:"파이톤 아줌마! 홍수가 나면 새끼 동물들을 몸으로 감싸 줬어. 나도 어릴 때 안겨 봤는데 엄청 포근했어."},
@@ -18090,16 +18218,16 @@ SB15:{q:[
   pal:"길 잃은 아이를 지켜 주던 호랑이가 왜 어둠 속에 숨어 있을까? 혹시… 사람들이 먼저 무서워한 걸까?",
   gift:["파이톤의 허물 밧줄","벗어 둔 허물을 꼬아 만든 밧줄이란다. 아주 질겨. 멀어진 것을 당겨 올 때 쓰렴. 단, 너무 꽉은 말고."]},
 SB20:{q:[
-  {en:"Did the little snakes reach the lake?",ko:"꼬마 뱀들은 호수에 잘 도착했어요?",a:"그래. 벼랑에서는 앞발로 살짝 밀어 주었지. 녀석들은 바람인 줄 알더구나. 배에 오르는 것까지 보고 돌아섰다."},
-  {en:"Who lives in the lake?",ko:"호수에는 누가 살아요?",a:"네시라는 등불지기다. 산에서는 내가, 물에서는 그 아이가 길을 비췄지. 그런데 그날 밤, 그 아이의 등불이 이상한 빛으로 바뀌어 있었다."},
+  {en:"Are the little snakes okay?",ko:"꼬마 뱀들은 괜찮아요?",a:"산 너머 호숫가까지 바래다주었지. 벼랑에서는 앞발로 살짝 밀어 주었더니, 바람인 줄 알더구나. 등불이 꺼져 돌아오지 못했을 게다. 오늘 밤 불을 켜고 데리러 가마."},
+  {en:"Who read the letter to you?",ko:"편지는 누가 읽어 줬어요?",a:"절벽 위에 사는 독수리 우체부다. 벼락이 쳐도 편지를 품에 안고 날던 친구지. 그런데 그날은 눈이 새빨갰다. 글자를 자꾸 거꾸로 읽더구나."},
   {en:"Can I walk beside you?",ko:"옆에서 같이 걸어도 돼요?",a:"뒤가 아니라… 옆이라고 했느냐? 그런 말은 처음 듣는다. 발 맞추는 법부터 배워야겠구나."}],
-  pal:"산에서는 산군이, 물에서는 네시가 길 잃은 사람들을 지켜 줬구나. 그런 네시가 왜 배를 돌려보내지 않을까? 혹시… 헤어지는 게 싫었던 걸까?",
+  pal:"글자 몇 개만 바뀌어도 마음이 거꾸로 전해지는구나. 마을 사람들은 사실 뭐라고 썼을까? 우체부 아저씨한테 가서 물어보자!",
   gift:["산군의 놋쇠 방울","길을 잃은 것은 이 소리를 따라온다. 앞이 보이지 않으면 흔들어라. 어디에 있든 내가 뒤에 있겠다."]},
 SB13:{q:[
-  {en:"Who carried your letter?",ko:"편지는 누가 전했어요?",a:"절벽 위에 사는 독수리 우체부야. 비가 와도 편지를 품에 꼭 안고 날았는데, 그날은 눈이 새빨갰어. 글자를 자꾸 거꾸로 읽더라."},
-  {en:"Does it still hurt?",ko:"아직도 아파요?",a:"아니! 네가 '믿는다'고 했을 때 다 나았어. 그 우체부도 지금쯤 많이 놀랐을 거야. 자기가 전한 말이 틀렸다는 걸 알면."},
+  {en:"Who changed your light?",ko:"등불은 누가 바꿔 놨어요?",a:"치유의 샘에 사는 유니콘 선생님이야. 예전에는 '어디가 아파요?'부터 물어봐 줬는데, 그날은 웃기만 하면서 약을 통째로 부었어."},
+  {en:"Does it still hurt?",ko:"아직도 아파요?",a:"아니! 네가 '믿는다'고 했을 때 다 나았어. 그런데 그 선생님, 많이 지쳐 보였어. 눈 밑이 새까맸거든."},
   {en:"Can I visit you again?",ko:"또 놀러 와도 돼요?",a:"정말? 그럼 이번에는 안 붙잡을게. 돌아올 걸 아니까! 헤엄치기 시합하자."}],
-  pal:"보내 주는 것도 용기구나. 글자 하나만 바뀌어도 마음이 거꾸로 전해지네. 그 우체부 아저씨는 자기가 틀린 걸 알고 있을까?",
+  pal:"보내 주는 것도 용기구나. 그런데 묻지도 않고 약부터 준 의사 선생님이라니. 우리가 먼저 '괜찮아요?'라고 물어보자.",
   gift:["네시의 작은 등불","길 잃은 배를 비추던 불이야. 앞이 안 보이면 켜 봐. 돌아갈 길도, 나아갈 길도 보여 줄 거야."]},
 SB18:{q:[
   {en:"Who hurt your eyes?",ko:"누가 눈을 아프게 했어요?",a:"바다의 고래왕이다. 숨을 쉴 때마다 검은 물안개를 뿜었지. 예전에는 그 물줄기에 무지개가 걸렸는데."},
@@ -18108,24 +18236,24 @@ SB18:{q:[
   pal:"바다의 왕이 사람들을 통째로 삼켰대. 배가 고팠던 걸까? …설마 우리도 삼키려나?",
   gift:["독수리의 꽁지깃","길을 막은 바람이든 연기든, 이 깃을 크게 휘두르면 길이 열린다. 막는 데는 쓰지 마라. 여는 데만 써라."]},
 SB19:{q:[
-  {en:"Who gave you the medicine?",ko:"누가 약을 줬어요?",a:"치유의 샘에 사는 유니콘 선생이란다. 예전에는 '어디가 아파요?'부터 묻던 분인데, 그날은 웃기만 하시더구나."},
+  {en:"Where did the wind come from?",ko:"그 바람은 어디서 불어왔어요?",a:"안개 너머 검은 성에서란다. 예전에는 그 성의 종소리가 바다까지 들렸는데, 언제부터인가 아무 소리도 나지 않더구나."},
   {en:"Are the people okay?",ko:"사람들은 괜찮아요?",a:"모두 집에 갔단다. 하모니카 영감은 등대까지 헤엄쳐 갔지. 내가 태워 준다는데도 급하다면서 말이다. 허허."},
   {en:"Are you lonely now?",ko:"이제 외롭지 않아요?",a:"배 속은 텅 비었는데, 이상하게 마음은 꽉 찼단다. 손을 흔들러 오는 배가 스물세 척이나 되거든."}],
-  pal:"지켜 주려고 가둔 거였구나…. 그런데 묻지도 않고 약부터 준 의사 선생님이라니. 우리가 먼저 '괜찮아요?'라고 물어보자.",
+  pal:"지켜 주려고 가둔 거였구나…. 소중하다고 꼭 붙잡기만 하면 마음이 닿지 않나 봐. 우리는 먼저 '괜찮아?' 하고 물어보자.",
   gift:["고래왕의 숨 방울","내 맑은 숨을 담은 방울이란다. 나쁜 공기 속에서도 이 안에서는 편히 숨 쉴 수 있지. 이번에는 가두는 데 쓰지 말고, 지나가는 데 쓰렴."]},
 SB07:{q:[
-  {en:"Why did the king do that?",ko:"왕은 왜 그런 명령을 내렸어요?",a:"아프다는 말이 경기장에 가득 차니까, 듣기 힘드셨나 봐요. 그래서 귀를 막으셨어요. 저도 혼자 견디다가 그만…."},
-  {en:"Was he always like that?",ko:"원래 그런 왕이었어요?",a:"아니에요. 예전에는 꼬마의 편지에도 답장을 쓰시던 분이에요. 저는 아직도 그 편지를 갖고 있답니다."},
+  {en:"Why did you stop listening?",ko:"왜 귀를 닫았어요?",a:"아프다는 소리가 밤새 멈추지 않았거든요. 달려가 보면 아무도 없고요. 한 사람이 한 번 한 말을, 골짜기가 백 번으로 돌려보낸 거였어요. 저도 혼자 견디다가 그만…."},
+  {en:"Was the echo always like that?",ko:"메아리는 원래 그랬어요?",a:"아니에요. 예전에는 골짜기에 대고 '힘내세요' 하면 다정하게 돌려줬어요. 저도 지칠 때마다 가서 듣곤 했답니다."},
   {en:"Doctor, may I rest?",ko:"선생님, 저 쉬어도 돼요?",a:"그럼요, 의사의 명령이에요! 물 마시고, 눈도 쉬게 해 주세요. 급한 환자는 제가 볼게요."}],
   pal:"있잖아, 듣는 것도 힘이 드는 일인가 봐. 그래도 누가 내 말을 들어 주면 진짜 기분이 좋아.",
-  gift:["맑은 샘물 한 병","목이 쉴 때 드세요. 왕께는 큰 목소리보다, 끝까지 또박또박 하는 말이 더 잘 들릴 거예요."],
+  gift:["맑은 샘물 한 병","목이 쉴 때 드세요. 골짜기에서는 큰 목소리보다, 끝까지 또박또박 하는 말이 더 잘 들릴 거예요."],
   clue:[{who:"boss",t:"어머, 이상하네요. 두 분이 나란히 서 있는데, 샘물에 비친 건… 한 명뿐이네요?"},{who:"pal",t:"물이 아직 흐려서 그래! 어서 가자, 응?"}]},
 SB08:{q:[
-  {en:"What did the echo repeat?",ko:"메아리가 뭘 되풀이했어요?",a:"짐이 딱 한 번 '점심'을 '점싱'이라 했느니라. 그걸 아홉 목소리로 밤새 외치더구나. '점싱… 점싱…' 웃지 마라! …그래, 조금은 웃어도 된다."},
+  {en:"What did the voice whisper?",ko:"그 목소리가 뭘 속삭였어요?",a:"짐이 딱 한 번 '점심'을 '점싱'이라 했느니라. 그걸 밤새 귓가에 되풀이하더구나. '점싱… 점싱…' 웃지 마라! …그래, 조금은 웃어도 된다."},
   {en:"Is it hard to be a king?",ko:"왕 노릇은 힘들어요?",a:"흠… 이건 처음 말하는 것이다. 외롭다. 다들 고개만 숙이고, 아무도 '밥 먹었어요?'라고 묻지 않는다."},
   {en:"Do you order me to go?",ko:"가라고 명령하시는 거예요?",a:"아니다! 이제 명령은 하지 않는다. 부탁이다. 싫으면 싫다고 말해도 된다. 짐이 듣겠다."}],
-  pal:"왕이 부탁하는 거 처음 봤어! 그런데 실수했다고 밤새 놀리면, 나라도 귀를 막고 싶을 것 같아. 그 메아리는 왜 그랬을까?",
-  gift:["왕의 작은 방울","작은 소리를 듣고 싶을 때 짐이 흔들던 것이다. 시끄러운 골짜기도 이 소리에는 잠시 조용해질 것이다."]},
+  pal:"왕이 부탁하는 거 처음 봤어! 그런데 실수했다고 밤새 놀리면, 나라도 귀를 막고 싶을 것 같아. 누가 그런 걸 속삭였을까?",
+  gift:["왕의 작은 방울","작은 소리를 듣고 싶을 때 짐이 흔들던 것이다. 아무리 시끄러운 곳도 이 소리에는 잠시 조용해질 것이다."]},
 SB16:{q:[
   {en:"Why couldn't you let the words go?",ko:"왜 말을 못 놓아줬어요?",a:"하나라도 놓으면 우리도 사라질 것 같았어… 같았어…. 불사조가 그렇게 말했거든. 누구보다 큰 새의 말이라 믿어 버렸지."},
   {en:"Was the phoenix always like that?",ko:"불사조는 원래 그랬어요?",a:"아니… 아니…. 스스로 작아졌다가 다시 태어나던 새야. 작아져도 괜찮다는 걸 제일 잘 알던 새인데, 왜 잊어버렸을까… 을까…."},
@@ -18145,11 +18273,11 @@ SB22:{q:[
   pal:"용이래! 그것도 하늘을 다 덮는 용이래! 소원을 들어주던 용이 왜 벼락을 내릴까? …괜찮아, 떨어지면 내가 잡아 줄게. 아마도!",
   gift:["여우 구슬 노리개","무서운 소리가 들리거든 이걸 흔들어요. 딸랑, 하면 거짓말은 연기처럼 흩어지고 참말만 남는답니다."]},
 SB21:{q:[
-  {en:"Who stepped on your pearl?",ko:"누가 여의주를 밟았어요?",a:"원숭이다. 금빛 구름을 타고 다니지. 사과 한마디 없이 '비켜, 1등 지나간다!' 하더구나. 발자국이 아직도 남아 있다."},
-  {en:"Why is he in such a hurry?",ko:"왜 그렇게 급하대요?",a:"나도 물어보았다. '몰라, 멈추면 지잖아!' 하고 가 버리더구나. 예전에는 길동무 셋과 나란히 걷던 녀석이었는데."},
+  {en:"Who cracked your pearl?",ko:"누가 여의주에 금을 냈어요?",a:"지옥문의 문지기다. 몸은 하나인데 머리가 셋이지. 셋이 한꺼번에 짖으니, 그 소리가 뒤엉킨 채 하늘까지 올라왔다."},
+  {en:"Why do they fight?",ko:"왜 그렇게 싸운대요?",a:"나도 물어보았다. 셋 다 '쟤가 먼저 그랬다' 하더구나. 예전에는 한목소리로 노래해서, 그걸 들으려고 내가 구름을 낮추던 밤도 있었는데."},
   {en:"Can I make a wish, too?",ko:"저도 소원을 빌어도 돼요?",a:"오냐. …들었다. 아주 또렷하게 들렸다. 하지만 그건 내가 아니라 네 발로 이룰 소원이로구나."}],
-  pal:"구름을 타고 경주를 한대! 나 달리기는 못해도 날기는 자신 있어. 우리 팀 이름은 뭐로 할까? '번개 반딧불' 어때?",
-  gift:["맑은 여의주 조각","이 조각을 귀에 대면 어떤 말도 뒤집히지 않는다. 비웃는 소리가 들리거든, 이것으로 다시 들어 보아라."]},
+  pal:"셋이 한 몸인데 서로 말이 안 통한다니, 얼마나 답답할까? 우리가 가서 이야기를 들어 주자!",
+  gift:["맑은 여의주 조각","이 조각을 귀에 대면 어떤 말도 뒤집히지 않는다. 여럿이 한꺼번에 소리치거든, 이것으로 하나씩 들어 보아라."]},
 SB23:{q:[
   {en:"What did he shout at you?",ko:"뭐라고 소리쳤어요?",a:"'뒤처진 쪽이 약속을 깬 거다! 기다리지 마라!' 천둥이 어찌나 큰지, 내 생각은 하나도 안 들리더라."},
   {en:"What is Zeus like?",ko:"제우스는 어떤 신이에요?",a:"옛날에는 약속을 들으면 하늘에 반짝반짝 새겨 줬대. 지금은 '안'까지만 말해도 벼락이야. '안녕하세요'를 끝까지 못 해."},
@@ -18163,11 +18291,11 @@ SB24:{q:[
   pal:"하늘 위 신전까지 올라간대. 높은 데는 내가 잘 아니까 걱정 마! 그런데 너, 요즘 진짜 멋있어진 거 알아?",
   gift:["꼬마 번개","화가 나서 벼락처럼 말하고 싶을 때 이 녀석을 쥐어 보아라. 따갑지 않고 따뜻할 것이다. 말하기 전에 한 번 더 듣게 해 주지."]},
 SB10:{q:[
-  {en:"What did the machine show you?",ko:"그 기계가 뭘 보여 줬어요?",a:"사람들이 한 말 중에 거짓과 오해가 몇 개인지, 숫자로 보여 주었다. 숫자는 맞았다. 하지만 그 옆의 웃음은 세지 않았더군."},
-  {en:"Can a machine be sad?",ko:"기계도 슬플 수 있어요?",a:"모르겠다. 다만 그 기계는 같은 단어를 밤마다 되풀이해 출력한다고 한다. '친구'라는 단어를."},
+  {en:"What was on the paper?",ko:"그 종이에 뭐가 적혀 있었어요?",a:"사람들이 한 말 중에 거짓과 오해가 몇 개인지, 숫자로 적혀 있었다. 숫자는 맞았다. 하지만 그 옆의 웃음은 세지 않았더군."},
+  {en:"What is the black castle?",ko:"검은 성은 어떤 곳이에요?",a:"말이 사라진 성이다. 그곳의 주인은 한마디도 하지 않는다고 한다. 다만 밤마다 창가에 서서, 누군가를 기다리는 것처럼 보인다더군."},
   {en:"Am I really able to do this?",ko:"제가 정말 할 수 있을까요?",a:"증거를 대 볼까. 너는 틀릴 때마다 포기하지 않고 다시 대답했다. 이보다 확실한 증거는 없다."}],
-  pal:"모든 말을 지우면 싸움도 없어질까? …아니야. 그럼 우리가 나눈 이야기도 없어지는 거잖아.",
-  gift:["참말의 깃펜","이 펜은 진심만 적힌다. 기계가 '오류'라고 하거든, 네 진심을 적어 보여 주어라."],
+  pal:"모든 말을 의심하면 속을 일은 없겠지만… 같이 웃을 일도 없겠다. 그건 싫어.",
+  gift:["참말의 깃펜","이 펜은 진심만 적힌다. 네 말을 믿지 않는 자를 만나거든, 네 진심을 적어 보여 주어라."],
   clue:[{who:"boss",t:"그 펜을 네 요정에게도 한번 쥐여 보겠느냐? …아니다. 이제 의심은 그만두기로 했지."},{who:"pal",t:"나, 나는 글씨를 못 써서! 하하…."}]},
 SB11:{q:[
   {en:"Who typed that order?",ko:"그 명령을 입력한 사람은 어떻게 생겼어요?",a:"흰 가운, 짝짝이 고글, 유리로 된 머리 뚜껑. 웃음소리는 '크하하'. 본 기체가 과열되는 원인 1위입니다."},
@@ -18182,18 +18310,20 @@ SB25:{q:[
   pal:"질문을 금지하다니! 그럼 나는 하루에 백 번은 잡혀가겠다. …왜냐고? 봐, 그것도 질문이잖아!",
   gift:["실패 노트 한 장","내가 제일 크게 실패한 날의 기록이라네. 앞이 막막할 때 펼쳐 보게. 답은 늘 엉뚱한 줄에 적혀 있거든."]},
 SB26:{q:[
-  {en:"What did the three heads shout?",ko:"세 머리가 뭐라고 외쳤어요?",a:"하나는 '가!', 하나는 '멈춰!', 하나는 '돌아가!' 대원 절반은 뛰어내리고 절반은 못 뛰었지. 막내는 사흘 뒤에 감자밭에서 찾았다."},
-  {en:"Is the gate of hell scary?",ko:"지옥문은 무서운 곳이에요?",a:"이름만 그렇다. 원래는 길 잃은 불빛을 집에 보내 주던 문이지. 문지기들이 싸우기 시작한 뒤로는 불빛이 한 개도 못 돌아갔다."},
+  {en:"What did the voice say?",ko:"그 목소리가 뭐라고 했어요?",a:"처음에는 '가라', 다음에는 '멈춰라', 마지막에는 '돌아가라'. 대원 절반은 뛰어내리고 절반은 못 뛰었지. 막내는 사흘 뒤에 감자밭에서 찾았다."},
+  {en:"Is the black castle scary?",ko:"검은 성은 무서운 곳이에요?",a:"소리가 없는 곳이다. 새도 그 위로는 날지 않더군. 성문 앞에 말 없는 기사들이 서 있길래 경례를 했더니… 받아 주기는 하더라."},
   {en:"What will you do now?",ko:"이제 뭐 할 거예요?",a:"왕을 다시 모셔 오고, 아침마다 광장에서 질문을 받을 것이다. 첫 질문은 벌써 정해졌다. '대장님, 왜 맨날 감자예요?'"}],
-  pal:"셋이 한 몸인데 서로 말이 안 통한다니, 얼마나 답답할까? 우리가 가서 이야기를 들어 주자!",
+  pal:"서로 다른 말을 듣는 게 그렇게 무서웠구나. 그런데 다른 말이 들려야 '왜?'도 생기는 거잖아. …봐, 나 방금 질문했다!",
   gift:["물음표 훈장","내가 가진 훈장 중에 가장 높은 것이다. 뒷면에 '질문해도 좋다'고 새겨져 있지. 막막할 때는 하나씩 물어봐라."]},
 SB17:{q:[
   {en:"What was the voice like?",ko:"그 목소리는 어땠어요?",a:"으르: 차가웠어. 컹: 낮았다. 낑: …울고 있는 것 같았어. 이번엔 셋이 달라도 안 싸울게. 다 맞는 말일지도 모르니까."},
   {en:"What is inside the castle?",ko:"그 성 안에는 뭐가 있어요?",a:"말이 없는 기사단이 지키고 있어. 이 문을 지나간 이는 많았는데, 돌아온 이는 아직 한 명도 못 봤어."},
   {en:"Can I prepare first?",ko:"먼저 준비하고 가도 돼요?",a:"그럼! 사냥터에서 몸도 풀고, 장비도 보고, 간식도 먹고 와. 우리는 문지기라서 기다리는 건 자신 있어."}],
-  pal:"드디어 끝이 보여. 이상하지? 기쁜데, 너랑 하는 여행이 끝나는 건 조금 싫어. …그래도 같이 가 줄 거지?",
-  gift:["세 갈래 열쇠","셋이 하나씩 물고 있던 조각을 이어 붙였어. 따로 있으면 쇳조각인데, 함께 있으면 열쇠야. 검은 성의 문을 열 수 있어."]}
+  pal:"셋이 처음으로 한목소리를 냈어! 들었지? 나 조금 울 뻔했어. …안 울었어. 원래 이렇게 반짝이는 거야.",
+  gift:["세 갈래 열쇠","셋이 하나씩 물고 있던 조각을 이어 붙였어. 따로 있으면 쇳조각인데, 함께 있으면 열쇠야. 검은 성의 등불이 모두 켜지거든, 이걸로 문을 열어!"]}
 };
+/* 한 세상을 다 구했을 때 요정이 덧붙이는 말. n = 검은 성에 켜진 등불의 수 */
+const castleLine=n=>n>=THEMES.length?"봐, 등불 다섯 개가 다 켜졌어! 드디어 끝이 보여. 이상하지? 기쁜데, 너랑 하는 여행이 끝나는 건 조금 싫어. …그래도 같이 가 줄 거지?":n<=1?"저기 멀리 좀 봐! 검은 성에 등불이 하나 켜졌어. 한 세상을 구할 때마다 하나씩 켜지나 봐. 다섯 개가 다 켜지면 성문이 열릴 거야.":`검은 성의 등불이 ${["","","두","세","네"][n]} 개가 됐어. 이제 ${["","","세 곳","두 곳","한 곳"][n]}만 더 구하면 저 문이 열려!`;
 /* 요정이 마음을 물을 때 고를 수 있는 대답. 어느 쪽을 골라도 괜찮다 */
 const FEEL=[
   {k:"go",en:"I want to help them.",ko:"나도 구해 주고 싶어.",r:["역시! 그럴 줄 알았어. 길은 내가 비출게.","나도 같은 생각이었어. 우리 진짜 잘 통한다!","네가 그렇게 말해 줘서 좋아. 나 용기가 났어.","응! 여기까지 온 우리인데, 할 수 있어."]},
@@ -18576,7 +18706,7 @@ SB25:{s:"과학자 아저씨가 넘어진 자리에 별별 색 얼룩이 다 생
   m:[{en:"Failure is part of the experiment.",ko:"실패도 실험의 일부야.",a:"그러니까! 저 얼룩도 멀리서 보면 무지개 같지 않아?"},{en:"I never want to be a frog again.",ko:"개구리는 두 번 다시 안 될래.",a:"왜, 귀여웠는데! 폴짝폴짝 잘 뛰더라."}]},
 SB26:{s:"대장이 쓰러진 자리야. 모자를 두고 갔네. 이제 필요 없나 봐.",r:"왜냐고 묻지 못하게 하니까, 아무도 잘못됐다고 말하지 못했어. 나는 그게 제일 무서웠어.",
   m:[{en:"It takes courage to ask why.",ko:"'왜?'라고 묻는 데는 용기가 필요해.",a:"네가 맨 먼저 물었고, 그다음에 병사들이 하나둘 따라 물었어. 용기는 옮는 건가 봐."},{en:"I'm glad nobody was hurt.",ko:"아무도 안 다쳐서 다행이야.",a:"응. 이제 광장에서는 질문만 들리겠다. 감자 이야기도 조금."}]},
-SB17:{s:"세 머리가 한꺼번에 쓰러진 자리야. 바닥이 세 군데나 파였어.",r:"셋이 한목소리로 고맙다고 하더니 셋 다 깜짝 놀라더라. …이제 남은 건 검은 성 하나야.",
+SB17:{s:"세 머리가 한꺼번에 쓰러진 자리야. 바닥이 세 군데나 파였어.",r:"셋이 한목소리로 고맙다고 하더니 셋 다 깜짝 놀라더라. 백 년 만에 처음 맞춘 거래.",
   m:[{en:"Different voices can say one thing.",ko:"서로 달라도 한목소리를 낼 수 있어.",a:"로고리아도 곧 그렇게 될 거야. 여기까지 온 건 전부 네가 한 말 덕분이야."},{en:"I'm nervous about tomorrow.",ko:"내일이 떨려.",a:"괜찮아, 여기까지 온 너잖아. …싸움이 끝나고 이렇게 이야기하는 것도 오늘이 마지막이네. 나, 오늘은 안 잊을게."}]}
 };
 /* ===== 떠나기 싫은 날 =====
@@ -18706,7 +18836,7 @@ TALKS.SB03={
   small:[{en:"What [[inspire]]d your fireworks?",ko:"불꽃놀이의 영감은 어디서 얻어?",a:"사람들이 '우와!' 하고 벌리는 입! 그 동그란 모양을 하늘에 그리는 거야."},
       {en:"Who made your [[costume]]?",ko:"그 복장은 누가 만들었어?",a:"우리 할머니 펭귄이. 소매가 짧은 건 기분 탓이야. 날개가 짧은 게 아니라고!"},
       {en:"Aren't you sleepy?",ko:"안 졸려?",a:"백 일째 안 잤어. 눈이 말똥말… 쿨… 앗! 안 잤어, 안 잤다고!"}],
-  end:{fall:"나를 이기다니… 정말 굉장한 무대였어.",freed:"어라, 머릿속에서 치지직거리던 심지가 꺼졌어. 이제 축제를 끝낼 수 있겠다!",thanks:"고마워. 마지막 한 발은 너를 위해 쏠게. ",stop:"내 관객들의 웃음소리까지 전부 가져가 버렸어, 펭…."},
+  end:{fall:"나를 이기다니… 정말 굉장한 무대였어.",freed:"어라, 머릿속에서 치지직거리던 심지가 꺼졌어. 이제 축제를 끝낼 수 있겠다!",thanks:"고마워. 마지막 한 발은 너를 위해 쏠게. ",stop:"내 관객들의 '우와!' 소리를 뜻 없는 소리라면서 전부 지워 버렸어, 펭…."},
   call:"펭? 공연 중에 무슨 일이야?",
   hint:["관객 서비스로 하나만 알려 줄게.","앙코르 힌트다, 펭!","마지막 힌트야. 귀를 크게 열어!"]
 };
@@ -18737,7 +18867,7 @@ TALKS.SB04={
   small:[{en:"Can I [[bid]] on your golden beard?",ko:"그 황금 수염, 제가 값을 불러도 돼요?",a:"안 된다! 이건 끈으로 묶은… 흠, 못 들은 것으로 하거라."},
       {en:"Isn't that crown too [[pricey]]?",ko:"그 왕관 너무 비싼 거 아니에요?",a:"비싸다. 그리고 덥다. 사막에서 이걸 쓰고 있어 보거라."},
       {en:"Are your mummies tired?",ko:"미라들은 안 힘들어요?",a:"매일 일찍 자고 일찍 일어난다. 천 년 단위로 말이다."}],
-  end:{fall:"모래 밑에서… 네 목소리가 들렸다. 나를 부르고 있더구나.",freed:"손끝이 따뜻하다! 황금이 녹아 다시 말이 되었도다! 들어라, 광장이 온통 시끌시끌하구나!",thanks:"고맙다. 이 말은 황금 천 개보다 무겁도다. ",blame:(n,b)=>`나를 타락시킨 것은 ${n}${b?"이로다":"로다"}.`,stop:"지금쯤 평화 조약문을 한 글자씩 태우고 있을 것이다."},
+  end:{fall:"모래 밑에서… 네 목소리가 들렸다. 나를 부르고 있더구나.",freed:"손끝이 따뜻하다! 황금이 녹아 다시 말이 되었도다! 들어라, 광장이 온통 시끌시끌하구나!",thanks:"고맙다. 이 말은 황금 천 개보다 무겁도다. ",blame:(n,b)=>`나를 타락시킨 것은 ${n}${b?"이로다":"로다"}.`,stop:"'백성의 말은 시끄러우니 금으로 바꾸어 쌓아 두라' 하더구나. 지금쯤 경기장 한가운데에서 귀를 막고 있을 것이다."},
   call:"재판 중에 말을 거느냐. 좋다, 이번만은 황금을 받지 않겠다.",
   hint:["왕의 창고에서 하나 꺼내 주마.","벽에 새겨진 글을 읽어 보거라.","태양이 가려진 틈에 보여 주마."]
 };
@@ -18776,7 +18906,7 @@ TALKS.SB05={
   small:[{en:"Is it hard to read with claws?",ko:"발톱으로 책 읽기 힘들어요?",a:"책장을 넘기다 찢는다. 그래서 돌에 새겼지. 돌은 안 찢어진다."},
       {en:"Do you like marshmallows?",ko:"마시멜로 좋아하세요?",a:"…한 봉지 있다. 전투가 끝나면 구워 주마. 비밀이다."},
       {en:"Are you the [[ancestor]] of those little lizards?",ko:"저 꼬마 도마뱀들의 조상이세요?",a:"조상이라니! 심부름꾼들이다. 어제는 불 대신 딸꾹질을 뿜더군."}],
-  end:{fall:"훌륭하다, 통역자. 내 불이 네 말 한마디를 태우지 못했다.",freed:"조약의 글자들이 돌아온다… 들어라, 두 군대가 서로에게 '안녕'이라 말하고 있다!",thanks:"고맙다. 네가 전쟁을 막았다. ",blame:(n,b)=>`나를 타락시킨 것은 ${n}${b?"이다":"다"}.`,stop:"내 이름부터 훔쳐 가더니 약속까지 잊게 만들었다."},
+  end:{fall:"훌륭하다, 통역자. 내 불이 네 말 한마디를 태우지 못했다.",freed:"조약의 글자들이 돌아온다… 들어라, 두 군대가 서로에게 '안녕'이라 말하고 있다!",thanks:"고맙다. 네가 전쟁을 막았다. ",blame:(n,b)=>`나를 타락시킨 것은 ${n}${b?"이다":"다"}.`,stop:"밤마다 호수에서 노래가 들려왔다. '돌아온다던 배는 아무도 안 돌아와.' 백 밤을 듣고 나니 약속이란 게 다 거짓말 같더구나. 그래서 조약을 태웠다."},
   call:"싸움 중에 말을 걸다니. 좋다, 예의는 지키마. 불을 잠시 끄지.",
   hint:["재 속에서 이런 이야기가 보이는군.","옛 조약의 예문을 들려주마.","용의 기억력을 얕보지 마라."]
 };
@@ -18838,7 +18968,7 @@ TALKS.SB07={
   small:[{en:"Does the injection hurt?",ko:"주사 아파요?",a:"따끔해요. 안 아프다고 하는 의사는 다 거짓말쟁이예요."},
       {en:"Is broccoli a good [[nutrient]] source?",ko:"브로콜리에 영양소가 많아요?",a:"아주 많죠! 저도 싫어해요. 이건 의사끼리 비밀이에요."},
       {en:"Can your horn heal people?",ko:"그 뿔로 사람을 고칠 수 있어요?",a:"그럼요. 가끔 빨래도 널어요."}],
-  end:{fall:"완치… 네요. 당신의 말이 제 약보다 훨씬 잘 듣는군요.",freed:"보세요, 샘물이 맑아졌어요! 환자들이 전부 일어나서 뛰어다녀요! 뛰지 마세요! 아니, 뛰세요!",thanks:"고마워요. 평생 무료로 진료해 드릴게요. ",blame:(n,b)=>`저를 타락시킨 건 ${n}${b?"이에요":"예요"}.`,stop:"아프다는 사람들의 말을 듣지 말라는 왕명을 내렸어요. 그 뒤로 저도 귀를 닫고 말았죠."},
+  end:{fall:"완치… 네요. 당신의 말이 제 약보다 훨씬 잘 듣는군요.",freed:"보세요, 샘물이 맑아졌어요! 환자들이 전부 일어나서 뛰어다녀요! 뛰지 마세요! 아니, 뛰세요!",thanks:"고마워요. 평생 무료로 진료해 드릴게요. ",blame:(n,b)=>`저를 타락시킨 건 ${n}${b?"이에요":"예요"}.`,stop:"골짜기에서 밤새 '아파… 아파…' 하는 메아리가 들려왔어요. 환자가 부르는 줄 알고 달려가다가 사십 일을 못 잤죠. 그래서 그만 귀를 닫고 말았어요."},
   call:"상담 시간인가요? 진료비는 받지 않을게요. 앉으세요.",
   hint:["의학 책에는 이렇게 나와요.","환자에게 설명하듯 쉽게 말해 줄게요.","처방전 뒷면을 보세요."]
 };
@@ -18870,7 +19000,7 @@ TALKS.SB08={
   small:[{en:"Is that crown heavy?",ko:"그 왕관 무거워요?",a:"목이 삐끗한 적이 두 번 있다. 이건 국가 기밀이다!"},
       {en:"Can I [[appoint]] you as my friend?",ko:"당신을 제 친구로 임명해도 돼요?",a:"임명은 짐이 하는 것이다! …으흠, 허락한다."},
       {en:"Do you use lion shampoo?",ko:"사자 샴푸 쓰세요?",a:"갈기에는 코코넛 향이 제일이다. 이것도 법으로 정했다."}],
-  end:{fall:"짐이… 졌노라. 저 함성이 귀마개를 뚫고 들어왔다.",freed:"들린다! 다 들린다! 웃음소리, 투덜거리는 소리, 배고프다는 소리까지! 얼마나 그리웠던가!",thanks:"고맙다. 오늘부터 이 콜로세움의 첫 번째 법은 '먼저 듣는다'이다. ",blame:(n,b)=>`짐을 타락시킨 것은 ${n}${b?"이니라":"니라"}.`,stop:"짐이 잘못 말한 것만 골라, 밤새 온 나라에 되풀이했노라. 그 소리가 듣기 싫어 귀를 막았지."},
+  end:{fall:"짐이… 졌노라. 저 함성이 귀마개를 뚫고 들어왔다.",freed:"들린다! 다 들린다! 웃음소리, 투덜거리는 소리, 배고프다는 소리까지! 얼마나 그리웠던가!",thanks:"고맙다. 오늘부터 이 콜로세움의 첫 번째 법은 '먼저 듣는다'이다. ",blame:(n,b)=>`짐을 타락시킨 것은 ${n}${b?"이니라":"니라"}.`,stop:"밤마다 검은 성 쪽에서 목소리가 들렸노라. 짐이 잘못 말한 것만 골라 속삭이더구나. 그 소리가 듣기 싫어 귀를 막았지."},
   call:"경기 중에 말을 걸다니! 음… 오 분만 쉬도록 하라!",
   hint:["짐이 특별히 하나 알려 주마.","팻말 뒷면에 이런 설명이 있구나.","왕의 힌트다. 영광으로 알아라."]
 };
@@ -18945,7 +19075,7 @@ TALKS.SB10={
   small:[{en:"Is that eye watching me?",ko:"저 눈이 저를 보고 있어요?",a:"백 년째 한 번도 안 감았다. 요즘은 좀 건조하다고 하더군."},
       {en:"Did you eat my cookie?",ko:"혹시 제 쿠키 드셨어요?",a:"아, 아니다! …입가의 이건 구름 부스러기다."},
       {en:"Is a temple [[complicated]] to build?",ko:"신전은 짓기 복잡해요?",a:"기둥을 세우는 일은 쉽다. 어려운 건 지붕에 앉은 비둘기를 설득하는 일이다."}],
-  end:{fall:"기둥이… 모두 다시 섰다. 네 말은 처음부터 끝까지 참이었구나.",freed:"돌이 된 이들이여, 깨어나라! 모두 집으로 돌아가도 좋다. 그리고… 미안하다. 정말 미안하다.",thanks:"고맙다. 믿는다는 것은 가장 용감한 판결이었다. ",blame:(n,b)=>`나를 타락시킨 자는 ${n}${b?"이다":"다"}.`,stop:"'말은 모두 오류이니 지워야 한다'는 계산을 내게 보여 주었다. 나는 그 숫자를 믿고, 너희를 믿지 않았다."},
+  end:{fall:"기둥이… 모두 다시 섰다. 네 말은 처음부터 끝까지 참이었구나.",freed:"돌이 된 이들이여, 깨어나라! 모두 집으로 돌아가도 좋다. 그리고… 미안하다. 정말 미안하다.",thanks:"고맙다. 믿는다는 것은 가장 용감한 판결이었다. ",blame:(n,b)=>`나를 타락시킨 자는 ${n}${b?"이다":"다"}.`,stop:"안개 속에서 종이 한 장이 날아왔다. '말은 모두 거짓이다'라는 글 밑에 숫자가 빼곡했지. 나는 그 숫자를 믿고, 너희를 믿지 않았다. 보낸 곳은 검은 성이었다."},
   call:"재판 중에 질문이라니. …좋다, 발언을 허락한다.",
   hint:["이 증언만은 참임을 보증한다.","기둥에 새겨 둔 진실이다.","의심하지 않아도 되는 단서다."]
 };
@@ -19130,7 +19260,7 @@ VOICE.SB13={all:{
 TALKS.SB13={
   hello:"푸하아! 또 배가 왔구나. 어서 와. 그리고… 다시는 못 가.",
   qs:[{en:"Who are you?",ko:"당신은 누구예요?",a:"네시. 다들 '그런 건 없어' 하고 웃는 바로 그 괴물이야. 봐, 여기 있잖아. 나, 있잖아!"},
-      {en:"Why is this place so harsh?",ko:"여기는 왜 이렇게 혹독해요?",a:"예전엔 잔잔했어. 저 위 절벽에서 미친 바람이 불어온 뒤로 안개가 안 걷혀. 내 등불도 보라색으로 변했고."},
+      {en:"Why is this place so harsh?",ko:"여기는 왜 이렇게 혹독해요?",a:"예전엔 잔잔했어. 누가 내 등불에 이상한 약을 부은 뒤로 안개가 안 걷혀. 불빛도 보라색으로 변했고."},
       {en:"Why don't the boats go home?",ko:"배들은 왜 집에 안 가요?",a:"보내 주면 다들 뭍에서 말해. '괴물 같은 건 없었어.' 그러니까 안 보내. 여기 있으면 날 못 잊잖아."}],
   fight:{en:"I will [[evacuate]] every boat!",ko:"모든 배를 대피시킬 거예요! (싸우기)",a:"그럼 네 배부터 가라앉혀 주지. 얘들아, 양쪽에서 막아!"},
   rage:{t:"가지 마! 가지 말라고! 네가 가면, 나는 또 없는 게 되잖아!",qs:[
@@ -19140,7 +19270,7 @@ TALKS.SB13={
   small:[{en:"Do you like photos?",ko:"사진 좋아해요?",a:"좋아해! 근데 찍을 때마다 다들 손을 떨어. 그래서 전부 흐릿해."},
       {en:"What is on the lake floor?",ko:"호수 바닥에는 뭐가 있어요?",a:"장화 백 켤레, 안경 쉰 개, 그리고 누가 빠뜨린 결혼반지. 주인을 찾는 중이야."},
       {en:"Is the lake near a [[glacier]]?",ko:"이 호수는 빙하 근처예요?",a:"아주 옛날에 빙하가 땅을 긁어서 생긴 호수야. 그래서 이렇게 깊고, 발이 시려."}],
-  end:{fall:"졌어… 네 배, 이름이 '돌아오는 호'였구나. 돌아온다는 말, 믿어도 돼?",freed:"안개가 걷혀! 등불이 다시 노란색이야! 얘들아, 이쪽이야! 집으로 가는 길은 이쪽이야!",thanks:"고마워. 다들 손을 흔들어 주네. 나를 보고, 웃으면서. ",blame:(n,b)=>`나를 이렇게 만든 건 ${n}${b?"이야":"야"}.`,stop:"마을 사람들한테 '나를 잊지 마'라고 편지를 썼는데, 도착한 말은 '나를 잊어'였대. 그 뒤로 아무도 호수에 안 왔어."},
+  end:{fall:"졌어… 네 배, 이름이 '돌아오는 호'였구나. 돌아온다는 말, 믿어도 돼?",freed:"안개가 걷혀! 등불이 다시 노란색이야! 얘들아, 이쪽이야! 집으로 가는 길은 이쪽이야!",thanks:"고마워. 다들 손을 흔들어 주네. 나를 보고, 웃으면서. ",blame:(n,b)=>`나를 이렇게 만든 건 ${n}${b?"이야":"야"}.`,stop:"등불이 자꾸 깜빡인다고 했더니, 묻지도 않고 약을 한 통 부어 줬어. 그 뒤로 불빛이 보라색이 돼서, 다들 나를 보면 '괴물이다!' 하고 도망갔어."},
   call:"응? 말 걸어 주는 거야? 싸우는 건 잠깐 쉬자!",
   hint:["물속에 이런 글이 적혀 있었어.","뱃사람들이 이렇게 말하더라.","등불로 비춰 볼게. 잘 봐."]
 };
@@ -19182,7 +19312,7 @@ TALKS.SB14={
   small:[{en:"Do crocodiles brush their teeth?",ko:"악어도 양치해?",a:"새가 해 준다. 근데 요즘은 무섭다고 안 와. …조금 서운하군."},
       {en:"Don't [[hesitate]]. Say it hurts.",ko:"망설이지 말고 아프다고 말해.",a:"사공은 그런 말 안 한다. …안 하는 게 아니라 못 하는 걸지도."},
       {en:"How many teeth do you have?",ko:"이빨이 몇 개야?",a:"예순여섯 개. 하나는 지금 세기 싫다."}],
-  end:{fall:"크헉… 이빨 사이에서 뭐가 빠졌어. 금화잖아….",freed:"입이 다물어진다! 삼켰던 소리들이 돌아간다. 들리나? 다들 웃고 있어! 동생들아, 이제 안 물어도 된다!",thanks:"고맙다, 꼬마. 내 코 위가 제일 좋은 자리야. 꽉 잡아라. ",stop:"뱃삯이라며 금화를 던져 줬는데, 깨물어 보니 이빨에 박혀 버렸어. 그 뒤로 '아프다'는 말조차 할 수 없었지."},
+  end:{fall:"크헉… 이빨 사이에서 뭐가 빠졌어. 금화잖아….",freed:"입이 다물어진다! 삼켰던 소리들이 돌아간다. 들리나? 다들 웃고 있어! 동생들아, 이제 안 물어도 된다!",thanks:"고맙다, 꼬마. 내 코 위가 제일 좋은 자리야. 꽉 잡아라. ",stop:"내 이름표를 떼어 가면서 '이름값이다, 우끼!' 하고 금화를 던졌어. 깨물어 보니 이빨에 박혀 버렸지. 그 뒤로 '아프다'는 말조차 할 수 없었다."},
   call:"크릉? 매달린 채로 말도 거는군. 좋아, 입은 벌리고 듣겠다.",
   hint:["사공이 아는 건 이 정도다.","늪을 건너던 사람들이 이렇게 말했지.","크르르, 특별히 하나만."]
 };
@@ -19310,7 +19440,7 @@ TALKS.SB17={
   small:[{en:"Who eats first?",ko:"밥은 누가 먼저 먹어요?",a:"배가 하나라서 누가 먹어도 똑같이 배불러. 그런데 왜 싸웠지? …지금 생각하니 좀 웃기네."},
       {en:"Good boy! Sit!",ko:"착하지! 앉아!",a:"(털썩) …앗! 몸이 저절로! 이, 이건 비겁하다!"},
       {en:"Is your tail a snake?",ko:"꼬리가 뱀이에요?",a:"스륵이야. 뒤에서 늘 한마디 거들지. 네 번째 보기는 저 녀석 말이야. 가끔은 맞아."}],
-  end:{fall:"으르: 네 탓이야. 컹: …아니, 내 탓이다. 낑: 우리… 서로 물어볼 걸 그랬어.",freed:"으르: 너희, 정말 내 흉을 봤어? 컹: 아니! 낑: 아니! …뭐야, 우리 백 년 동안 헛싸움했네!",thanks:"하나, 둘, 셋… 고마워! 들었어? 처음으로 셋이 한목소리로 말했어! ",blame:(n,b)=>`우리 귀에 따로따로 속삭인 건 ${n}${b?"이야":"야"}. 이번엔 셋 다 같은 말이야!`,stop:"안개에 싸여 있어서 얼굴도, 진짜 이름도 못 봤어. '나머지 둘이 네 흉을 봤단다.' 그 말뿐이었지. 이 문 너머가 그 성이야. 하나, 둘, 셋! …끄덕. 열렸어."},
+  end:{fall:"으르: 네 탓이야. 컹: …아니, 내 탓이다. 낑: 우리… 서로 물어볼 걸 그랬어.",freed:"으르: 너희, 정말 내 흉을 봤어? 컹: 아니! 낑: 아니! …뭐야, 우리 백 년 동안 헛싸움했네!",thanks:"하나, 둘, 셋… 고마워! 들었어? 처음으로 셋이 한목소리로 말했어! ",blame:(n,b)=>`우리 귀에 따로따로 속삭인 건 ${n}${b?"이야":"야"}. 이번엔 셋 다 같은 말이야!`,stop:"안개에 싸여 있어서 얼굴도, 진짜 이름도 못 봤어. '나머지 둘이 네 흉을 봤단다.' 그 말뿐이었지. 저 멀리 보이는 검은 성에서 들려온 목소리였어."},
   call:"끼잉? 말을 걸었어? 좋아, 싸움은 잠깐 쉰다. 쉬어!",
   hint:["문 앞의 불빛들이 알려 줬어.","낑이 귓속말로 알려 줬어. 비밀이래.","예전에 누가 문에 적어 둔 말이야."]
 };
@@ -19331,7 +19461,7 @@ Music.add("SB17",{bpm:112,wave:"square",vol:.032,bassStep:2,bell:false,kick:true
   bass:[38,38,37,37,38,38,45,45,34,34,41,41,45,45,38,38], ch:[[62,65,69],[61,64,69],[62,65,69],[61,64,69],[58,62,65],[57,62,65],[61,64,67],[62,65,69]]},
   {boss:{mel:[86,null,86,86,null,89,88,86, 85,null,85,85,null,88,86,85, 86,null,86,86,null,93,91,89, 88,null,85,null,81,null,null,null, 82,null,82,82,null,86,84,82, 81,null,81,81,null,89,88,86, 85,88,91,88,85,88,91,93, 86,null,86,null,86,null,null,null],bass:[38,38,37,37,38,38,33,33,34,34,41,41,33,33,38,38]}});
 
-/* ===== 토네이도 절벽: 편지를 돌려보내는 독수리 (네시의 호수와 유니콘의 샘 사이) ===== */
+/* ===== 토네이도 절벽: 편지를 돌려보내는 독수리 (산군의 정글과 고래왕의 바다 사이) ===== */
 STORY.SB18={self:"나는 절벽 너머 마을마다 편지를 전하던 하늘의 우체부였다. 비가 와도 벼락이 쳐도, 단 하루도 쉰 적이 없었지."};
 P3NAME.eagle="토네이도 절벽의 똘마니들";
 BOSS_ASK.SB18={type:"gust",tag:"🌪️ 돌풍 질문",start:"🌪️ 필살 질문! 바람에 보기가 빙글빙글 돌아요!",next:"마지막에는 돌풍을 부르겠다. 보기가 바람에 돌 테니, 눈으로 끝까지 쫓아라."};
@@ -19343,7 +19473,7 @@ VOICE.SB18={all:{
 TALKS.SB18={
   hello:"멈춰라. 이 절벽 너머로는 편지 한 장도, 말 한마디도 못 건넌다. 너도 반송이다!",
   qs:[{en:"Are you the [[courier]]?",ko:"당신이 배달원이에요?",a:"배달원이었지. 이제는 돌려보내는 게 내 일이다. 건너가지 못한 말은 아무도 다치게 하지 않으니까."},
-      {en:"Why did you change Nessie's letter?",ko:"네시의 편지를 왜 바꿨어요?",a:"바꾸다니! 나는 적힌 대로 읽어 줬다. '나를 잊어.' …분명히 그렇게 보였단 말이다."},
+      {en:"Why did you change the tiger's letter?",ko:"산군의 편지를 왜 바꿨어요?",a:"바꾸다니! 나는 적힌 대로 읽어 줬다. '무서워요.' …분명히 그렇게 보였단 말이다."},
       {en:"What [[hazard]] is in the wind?",ko:"바람 속에 어떤 위험이 있어요?",a:"보내지 못한 편지들이다. 만 통쯤 돌고 있지. 종이도 이만큼 빠르면 칼날이 된다."}],
   fight:{en:"I will reach my [[destination]]!",ko:"나는 목적지에 도착할 거예요! (싸우기)",a:"그럼 올라와 봐라. 발을 헛디디면 구름 밑까지 배달해 주지!"},
   rage:{t:"내가 전한 말 때문에 두 마을이 원수가 됐다! 그런데 또 전하라고? 다시는! 아무 말도 못 건너간다!",qs:[
@@ -19395,7 +19525,7 @@ TALKS.SB19={
   small:[{en:"Do you ever [[sneeze]]?",ko:"재채기는 안 해요?",a:"백 년째 참는 중이란다. 내가 재채기를 하면 배 스무 척이 하늘을 날거든."},
       {en:"What do you eat?",ko:"뭘 먹고 살아요?",a:"새우를 조금. 사람은 안 먹는단다. 신발이 맛없거든. …먹어 본 건 아니다. 핥아 봤지."},
       {en:"Can you sing?",ko:"노래할 줄 알아요?",a:"뿌우우. 지금 이 소리는 저 건너 섬에서도 들린단다. 음이 틀린 것도 온 바다가 다 알지."}],
-  end:{fall:"졌구나. 아니… 안개가 졌다. 내 안이 이렇게 조용한 건 오랜만이다.",freed:"자, 모두 꽉 잡아라! 백 년 동안 참은 재채기다. 에… 에… 에취이이!",thanks:"고맙다, 작은 통역자. 모두 제 집으로 돌아갔단다. ",blame:(n,b)=>`내 숨을 검은 안개로 바꾼 건 ${n}${b?"이란다":"란다"}.`,stop:"기침이 나서 샘을 찾아갔더니 약을 한 통 부어 주더구나. 그러고는 속삭였지. '바깥은 전부 병들었답니다. 소중한 것은 삼켜서 지키세요.'"},
+  end:{fall:"졌구나. 아니… 안개가 졌다. 내 안이 이렇게 조용한 건 오랜만이다.",freed:"자, 모두 꽉 잡아라! 백 년 동안 참은 재채기다. 에… 에… 에취이이!",thanks:"고맙다, 작은 통역자. 모두 제 집으로 돌아갔단다. ",blame:(n,b)=>`내 숨을 검은 안개로 바꾼 건 ${n}${b?"이란다":"란다"}.`,stop:"어느 밤, 검은 성 쪽에서 차가운 바람이 불어와 기침이 났단다. 그 바람이 속삭였지. '바깥은 위험하다. 소중한 것은 삼켜서 지켜라.' 안개에 싸여 얼굴은 못 보았구나."},
   call:"잠깐 쉬려느냐? 그래, 물결도 재워 두마. 무엇이 궁금하지?",
   hint:["삼킨 배의 항해 일지에 이런 글이 있었단다.","늙은 선원이 이렇게 말하더구나.","배 벽에 누가 이렇게 새겨 놓았단다."]
 };
@@ -19442,7 +19572,7 @@ TALKS.SB20={
       {en:"Are you afraid of dried persimmons?",ko:"곶감이 무서워요?",a:"곶감? 어디! 어디 있느냐! …크흠. 전혀 무섭지 않다."},
       {en:"Who are those hunters with torches?",ko:"횃불을 든 저 사냥꾼들은 누구예요?",a:"착호갑사. 나라에서 뽑은 호랑이 잡는 군사들이다. 밤마다 나를 쫓다가 길을 잃지. 그러면 내가 뒤에서 마을 쪽으로 몰아 준다. 아직도 자기들이 나를 쫓은 줄 안다."},
       {en:"You have so much [[patience]].",ko:"참을성이 정말 많네요.",a:"산은 원래 기다리는 일을 한다. 나무 한 그루에 백 년, 길 잃은 아이 하나에 하룻밤."}],
-  end:{fall:"크르르… 등불이 저렇게 밝았던가. 내 그림자까지 다 보이는구나.",freed:"들리느냐? 내 말이 말로 들려! \"조심해\"… 이 한마디를 하려고 백 년을 뒤따라 걸었다.",thanks:"고맙다, 작은 길손. 뒤에서 나는 발소리를 무서워하지 않은 사람은 네가 처음이다. ",blame:(n,b)=>`나를 이렇게 만든 건 ${n}${b?"이다":"다"}.`,stop:"꼬마 뱀들을 호숫가까지 바래다주고 불을 켠 채 기다렸다. 그런데 호수가 배를 한 척도 돌려보내지 않더구나. 그날 밤 내 등불이 꺼졌다."},
+  end:{fall:"크르르… 등불이 저렇게 밝았던가. 내 그림자까지 다 보이는구나.",freed:"들리느냐? 내 말이 말로 들려! \"조심해\"… 이 한마디를 하려고 백 년을 뒤따라 걸었다.",thanks:"고맙다, 작은 길손. 뒤에서 나는 발소리를 무서워하지 않은 사람은 네가 처음이다. ",blame:(n,b)=>`나를 이렇게 만든 건 ${n}${b?"이다":"다"}.`,stop:"꼬마 뱀들을 바래다준 다음 날, 마을에서 편지가 왔다. 우체부가 '무서워요, 나타나지 마세요'라고 읽어 주더구나. 그날 밤 내 등불이 꺼졌다. …그 편지에는 정말 그렇게 적혀 있었을까?"},
   call:"크르르… 할 말이 있으면 해라. 등불은 잠시 건드리지 않겠다.",
   hint:["산이 아는 건 이것뿐이다.","이 길을 지나던 길손이 그렇게 말했다.","한 번만 더 알려 주마, 크르르."]
 };
@@ -19485,7 +19615,7 @@ TALKS.SB21={
   small:[{en:"Does it tickle when I run?",ko:"제가 뛰면 간지러워요?",a:"전혀. …거기, 거기 세 번째 비늘은 밟지 마라. 푸흡."},
       {en:"Did you count every [[scale]]?",ko:"비늘을 전부 세어 봤어요?",a:"여든한 개씩 여든한 줄까지 세다가 잠들었다. 삼백 년 전 일이다."},
       {en:"What is your [[forecast]] for tomorrow?",ko:"내일 날씨는 어때요?",a:"내 기분에 달렸다. 지금은 천둥, 곳에 따라 벼락. 네가 계속 맞히면… 갤지도 모르지."}],
-  end:{fall:"여의주가… 맑아졌다. 이 소리는… 노랫소리가 아니냐.",freed:"들린다! '우리 논에 비를 내려 주세요, 동생이 낫게 해 주세요!' 저주가 아니라 전부 소원이었구나. 내려라, 단비야!",thanks:"고맙다, 작은 통역자여. 꼬리에서 머리까지, 네 발소리가 천 년 만의 봄비 같았다. ",blame:(n,b)=>`내 여의주를 흐린 것은 ${n}${b?"이다":"다"}.`,stop:"구름을 타고 내 여의주를 밟고 가며 외쳤다. '소원은 지는 녀석들의 핑계야!' 그날부터 모든 말이 뒤집혀 들렸지. 그 질주를 멈춰 다오."},
+  end:{fall:"여의주가… 맑아졌다. 이 소리는… 노랫소리가 아니냐.",freed:"들린다! '우리 논에 비를 내려 주세요, 동생이 낫게 해 주세요!' 저주가 아니라 전부 소원이었구나. 내려라, 단비야!",thanks:"고맙다, 작은 통역자여. 꼬리에서 머리까지, 네 발소리가 천 년 만의 봄비 같았다. ",blame:(n,b)=>`내 여의주를 흐린 것은 ${n}${b?"이다":"다"}.`,stop:"지옥문 쪽에서 세 목소리가 한꺼번에 날아왔다. '믿어라!' '속지 마라!' '네 탓이다!' 뒤엉킨 소리에 여의주가 금이 갔고, 그날부터 모든 말이 뒤집혀 들렸지. 그 다툼을 말려 다오."},
   call:"쿠르릉…. 바람을 잠시 멈추마. 말해 보아라.",
   hint:["구름 사이로 들은 말이다.","비가 되기 전에 이 말은 이런 뜻이었다.","천둥은 같은 말을 두 번 하지 않는다. 이번만이다."]
 };
@@ -19715,7 +19845,7 @@ TALKS.SB26={
   small:[{en:"Can I [[salute]] you?",ko:"저도 경례해 봐도 돼요?",a:"손끝은 눈썹에, 어깨는 활짝! …음, 제법이군. 뿔이 없어서 좀 허전하지만."},
       {en:"Is your [[parachute]] strong enough?",ko:"낙하산이 대장님을 버틸 수 있어요?",a:"그래서 세 개다. 더는 묻지 마라. 네 개째는 주문해 뒀다."},
       {en:"What do you eat at [[headquarters]]?",ko:"본부에서는 뭘 먹어요?",a:"아침에 감자, 점심에 감자, 저녁에 으깬 감자. 왜 감자뿐이냐고 물은 대원은 지금 감자를 깎고 있다."}],
-  end:{fall:"뿔 전차가 멈췄다! 해치에서 튕겨 나간다! …어? 누가 나를 받았지? 대원들이…? 왜 나를 받아 준 거냐? …아. 방금 내가 '왜'라고 물었군.",freed:"대원들이 대답해 줬다. '대장님이 늘 이유를 알려 주셨잖아요.' 그래, 그날 하늘에서 들린 말은 '싫어요'가 아니라 '왜요?'였어! 전 대원에게 알린다! 질문 금지령을 취소한다! 마음껏 물어라!",thanks:"고맙다, 통역자. 묻는 사람은 배신자가 아니라, 함께 생각하는 사람이었군. ",blame:(n,b)=>`내가 질문을 무서워하게 만든 건 ${n}${b?"이다":"다"}.`,stop:"지옥문 위를 지나던 밤, 아래에서 머리 셋이 한꺼번에 외쳤다. '가!' '멈춰!' '돌아가!' 대원들은 뿔뿔이 흩어졌지. 그날부터 서로 다른 말이 무서워서 모두의 입을 막았다. 그 문지기들의 싸움을 말려 다오."},
+  end:{fall:"뿔 전차가 멈췄다! 해치에서 튕겨 나간다! …어? 누가 나를 받았지? 대원들이…? 왜 나를 받아 준 거냐? …아. 방금 내가 '왜'라고 물었군.",freed:"대원들이 대답해 줬다. '대장님이 늘 이유를 알려 주셨잖아요.' 그래, 그날 하늘에서 들린 말은 '싫어요'가 아니라 '왜요?'였어! 전 대원에게 알린다! 질문 금지령을 취소한다! 마음껏 물어라!",thanks:"고맙다, 통역자. 묻는 사람은 배신자가 아니라, 함께 생각하는 사람이었군. ",blame:(n,b)=>`내가 질문을 무서워하게 만든 건 ${n}${b?"이다":"다"}.`,stop:"검은 성 위를 지나던 밤, 안개 속에서 목소리가 들렸다. '가라.' '멈춰라.' '돌아가라.' 말이 자꾸 바뀌니 대원들은 뿔뿔이 흩어졌지. 그날부터 서로 다른 말이 무서워서 모두의 입을 막았다."},
   call:"전 대원, 낙하 중지! …할 말이 있나? 하나만이다. 질문이면 못 들은 걸로 하겠다.",
   hint:["확성기 말고 작은 소리로 말해 주지.","작전 지도 뒷면에 이렇게 적혀 있다.","이건 명령이 아니라 귀띔이다."]
 };
