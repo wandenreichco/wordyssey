@@ -8970,10 +8970,10 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
     if(!c.to) c.to=m.M?reach(m):Object.assign({},POSE0,m.str||{x:-14,r:-.09});
     const k=(t-c.hit)/(m.rc||.55); if(k>=1){ BM.cur=null; if(boss.state==="wind") set(boss,"idle",1); return null; }
     const miss=c.res==="dodge", off=c.res&&c.res!=="hit"&&!miss, q=m.stay&&!off?clamp01((k-m.stay)/(1-m.stay)):k, p=mixP(c.to,POSE0,off?1-Math.pow(1-k,3):ease(q)); if(off){ p.y-=Math.sin(k*3.14)*26; p.r+=Math.sin(k*3.14)*.3; } else if(m.M&&!m.stay) p.y-=Math.sin(k*3.14)*(m.back==null?14:m.back); return p; }
-  const chewK=(H,t)=>H.chew&&t<H.chew+.75?Math.sin(clamp01((t-H.chew)/.75)*3.14):0;
+  const chewK=(H,t)=>Math.max(H.chew&&t<H.chew+.75?Math.sin(clamp01((t-H.chew)/.75)*3.14):0,sqK(H,t));
   const bmAir=t=>{ const p=bmPose(t); return p?-p.y:0; };
   /* 끌려다니는 용사 */
-  function heldOff(t){ if(TS.m){ tsStep(t); if(TS.m) return; } const H=BM.hold, o=hero.off||(hero.off={x:0,y:0,r:0}), to=H&&H.m.hold.off?H.m.hold.off(t,chewK(H,t)):POSE0, k=Math.min(1,lastDt*(H?20:12)); if(H&&H.chew&&H.m.hold.spin&&t<H.chew+.75){ o.r=-ease(clamp01((t-H.chew)/.7))*6.283; H.spun=1; } else { if(H&&H.spun){ o.r=0; H.spun=0; } o.r+=((to.r||0)-o.r)*k; } o.x+=((to.x||0)-o.x)*k; o.y+=((to.y||0)-o.y)*k; if(!H&&Math.abs(o.x)+Math.abs(o.y)+Math.abs(o.r)<.2) o.x=o.y=o.r=0; }
+  function heldOff(t){ tormentStep(t); if(TS.m){ tsStep(t); if(TS.m) return; } const H=BM.hold, o=hero.off||(hero.off={x:0,y:0,r:0}), to=H&&H.m.hold.off?H.m.hold.off(t,chewK(H,t)):POSE0, k=Math.min(1,lastDt*(H?20:12)); if(H&&H.chew&&H.m.hold.spin&&t<H.chew+.75){ o.r=-ease(clamp01((t-H.chew)/.7))*6.283; H.spun=1; } else { if(H&&H.spun){ o.r=0; H.spun=0; } o.r+=((to.r||0)-o.r)*k; } o.x+=((to.x||0)-o.x)*k; o.y+=((to.y||0)-o.y)*k; if(!H&&Math.abs(o.x)+Math.abs(o.y)+Math.abs(o.r)<.2) o.x=o.y=o.r=0; }
   /* 보스를 자세대로 그린다 */
   function drawBossM(t){ Gfx.clutching=!!clutchNow(t); const p=bmPose(t), base=()=>tinted(p&&p.al<.99&&!bossTint(t)?"rgba(0,0,0,0)":bossTint(t),boss.x-215*bigK(),boss.y-290*bigK(),430*bigK(),330*bigK(),()=>drawBossJ(t)); if(!p){ base(); return; } if(p.al<.03) return; roUnder(t,p); cx.save(); if(p.c||p.cc){ const y0=p.cc&&up>W*.5&&Gfx.skyTop!=null?Gfx.skyTop-3:-up-60; cx.beginPath(); cx.rect(-80,y0,W+160,(p.c?boss.y+4+(p.c<0?p.c:0):H+ext+40)-y0); cx.clip(); } cx.globalAlpha*=p.al; cx.translate(boss.x+p.x,boss.y+p.y); cx.rotate(p.r); cx.scale(Math.abs(p.sx)<.08?.08:p.sx,p.sy); cx.translate(-boss.x,-boss.y); Gfx.air=p.c?0:-p.y; try{ base(); } finally{ Gfx.air=0; cx.restore(); } roOver(t,p); }
   const bmFront=()=>{ if(GP&&GP.own) return true; const c=BM.hold||BM.cur; if(!c&&RO.m&&RO.m.front) return true; return !!(c&&c.m.front&&(BM.hold||performance.now()/1000>c.hit-(c.m.s0||.2))); };
@@ -8983,16 +8983,16 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
   function bmPick(){ const s=stg?stg.s:{}, all=BMV[T.boss]||BMV.beast, tied=Gfx.seat>0||!!(stg&&stg.def.tie&&!stg.def.tieHold&&stg.def.tie(s)), L=all.filter(m=>(!m.if||m.if(s))&&!(tied&&m.hold)), G=BM.n===0?(L.some(m=>m.open)?L.filter(m=>m.open):L.filter(m=>m.hold)):L.filter(m=>m.n!==BM.last); const P=G.length?G:L.length?L:all; return P[Math.floor(rnd()*P.length)]; }
   function strike(o){ o=o||{}; if(!cx||!boss||!hero) return null; const t=now();
     if(Gfx.p3){ const fm=frontMinion(); if(!fm) return null; const d=o.dodge?1.25:.62; boss.base=boss.x=fm.slot; fm.leap={st:t,hit:t+d}; const m=Object.assign({},PUP,{w:((BMV[T.boss]||[])[0]||PUP).w}); BM.cur=null; BM.pup=m; pushTh(t,d,o); return m; }
-    if(Gfx.hunt||boss.dead) return null; if(BM.hold){ BM.hold.chew=t; threats.push({kind:"move",st:t,warn:.62,hit:t+.62,nod:true,chew:1,done:false}); return {n:BM.hold.m.hold.cn||"더 세게 물기",wn:BM.hold.m.hold.cw||"더 세게 조인다!",held:1}; }
+    if(Gfx.hunt||boss.dead) return null; if(BM.hold){ const H=BM.hold; H.chew=t; H.thr=canToss()&&(H.n>=1||rnd()<.55)?thrPick(H.m):null; threats.push({kind:"move",st:t,warn:.62,hit:t+.62,nod:true,chew:1,done:false}); return {n:H.m.hold.cn||"더 세게 물기",wn:H.thr?H.thr.wn:H.m.hold.cw||"더 세게 조인다!",held:1}; }
     bodyEnd(); BM.rel=null; const L=BMV[T.boss]||BMV.beast, m=o.i!=null?L[o.i%L.length]:bmPick(), d=o.dodge?Math.max(m.d,1.25):m.d*(boss.p2?.88:1); BM.last=m.n; BM.n++; BM.cur={m,st:t,hit:t+d,res:null}; set(boss,"wind",d+2); pushTh(t,d,o);
     if(m.go) m.go({d,hx:hero.base,hy:hero.y-50,hh:hero.y-88,hl:hero.y-12,gy:hero.y+4,bx:boss.base,by:boss.y,A:(x,y)=>[boss.base+x*bigK(),boss.y+y*bigK()]}); if(Gfx.onMove) Gfx.onMove(m,"go",d); return m; }
   function pushTh(t,d,o){ threats.push({kind:"move",st:t,warn:d,hit:t+d,nod:!o.dodge,done:false,cues:o.dodge?[{at:t+d,f:false}]:null}); if(o.dodge&&Gfx.onWarn) Gfx.onWarn("move",d); }
   /* 맞는 순간: 게임 쪽에 알려 하트를 정하고, 결과대로 상처·물림·튕김 */
-  function bmLand(th,t){ const dodged=!th.nod&&t<dodgeUntil, r0=Gfx.onThreat?Gfx.onThreat("move",dodged,true):"hit", res=dodged?(Gfx.defKind==="block"?"guard":"dodge"):r0||"hit", H=BM.hold, c=BM.cur, m=th.chew?H&&H.m:Gfx.p3?BM.pup:c&&c.m; if(c&&!th.chew) c.res=res; if(res==="none"){ return; }
+  function bmLand(th,t){ const dodged=!th.nod&&t<dodgeUntil; Gfx.holdX=th.chew&&BM.hold&&(BM.hold.thr||BM.hold.n)?1:0; const r0=Gfx.onThreat?Gfx.onThreat("move",dodged,true):"hit", res=dodged?(Gfx.defKind==="block"?"guard":"dodge"):r0||"hit", H=BM.hold, c=BM.cur, m=th.chew?H&&H.m:Gfx.p3?BM.pup:c&&c.m; Gfx.holdX=0; if(c&&!th.chew) c.res=res; if(res==="none"){ return; }
     const h=hpos(), hurt=res==="hit"; reactHero(res); if(!m) return;
     if(hurt){ if(m.fx&&!th.chew) m.fx({x:h.x,y:h.y-50,hh:h.y-88,hl:h.y-14,gy:h.y+4}); hitWord(m.claw&&!th.chew?"grab":m.w,h.x+(rnd()<.5?-22:26),h.y-96); wound(m.w,m.at,th.chew?1:m.wn2||1); if(m.w==="bite"||m.w==="claw"||m.w==="cut") bleed(h.x+2,h.y+PART[m.T||"body"],m.w==="bite"?16:12); }
     if(Gfx.onMove) Gfx.onMove(m,"hit",res);
-    if(th.chew){ if(!H) return; H.n++; if(!hurt||H.n>=2) bmDrop(hurt); return; }
+    if(th.chew){ if(!H) return; H.n++; if(hurt&&H.thr&&canToss()) hurlHeld(H,t); else H.thr=null; return; } /* 풀려나는 길은 정답뿐 (torment.js) */
     if(hurt&&m.toss&&c&&!th.chew&&canToss()){ bodyGo(m,t); return; }
     if(hurt&&m.hold&&c&&!overNow()){ BM.hold={m,st:t,n:0,chew:0,from:m.M?reach(m):Object.assign({},POSE0,m.str||{x:-14,r:-.09})}; BM.cur=null; if(m.hold.start) m.hold.start(h); if(Gfx.onHold) Gfx.onHold(m); } }
   const overNow=()=>{ try{ return !!state.over; }catch(e){ return false; } };
@@ -9595,8 +9595,8 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
   const mPt=(p,M)=>{ const z=bigK(), x=M[0]*z*p.sx, y=M[1]*z*p.sy, c=Math.cos(p.r), n=Math.sin(p.r); return [p.x+x*c-y*n,p.y+x*n+y*c]; };
   const canToss=()=>!!hero&&!Gfx.p3&&!Gfx.hunt&&!(Gfx.seat>0)&&!hanging()&&!(stg&&stg.def.tie&&stg.def.tie(stg.s))&&!overNow();
   const flying=()=>!!TS.m, lying=()=>!!(BM.hold&&BM.hold.m.hold.flat)||!!(TS.m&&TS.p&&TS.p.ph==="lie");
-  const tossing=()=>{ const m=BM.cur&&BM.cur.m; return m&&m.toss&&canToss()?(m.toss.k==="knock"?450:m.toss.k==="hurl"?850:950):0; };
-  function bodyGo(m,t){ const K=m.toss, from=m.M?reach(m):Object.assign({},POSE0,m.str||{x:-14,r:-.09}), port=portr(), X=wallX(); BM.cur=null; set(boss,"idle",1);
+  const tossing=()=>{ const m=BM.hold?BM.hold.thr&&{toss:BM.hold.thr}:BM.cur&&BM.cur.m; return m&&m.toss&&canToss()?(m.toss.k==="knock"?450:m.toss.k==="hurl"?850:950):0; };
+  function bodyGo(m,t){ const K=m.toss, from=m.from0||m.M&&reach(m)||Object.assign({},POSE0,m.str||{x:-14,r:-.09}), port=portr(), X=wallX(); BM.cur=null; set(boss,"idle",1);
     Object.assign(TS,{m,k:K.k,st:t,from,hit:0,n:0,wx:X-hero.base+15,wy:-(port?86:76),tl:null,rel:null});
     if(K.k==="knock"){ TS.fl=0; TS.ti=.25; TS.end=1.55; }
     else if(K.k==="hurl"){ TS.fl=.56; TS.ti=.78; TS.end=2.1; }
@@ -9616,7 +9616,7 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
     if(TS.k==="slam"){ if(e<T1){ const s=slamAt(e); return {x:s.x,y:s.y,r:s.r,ph:s.u<.12&&e>.3?"lie":"hang"}; } if(e<T1+.5) return {x:18,y:36,r:1.5,ph:"lie"}; return back(18,36,1.5,T1+.5); }
     if(TS.k==="drop"){ const hp=q=>{ if(!m.M) return [0,0]; const p=GP?GP.f(q):POSE0, a=mPt(p,m.M), b=mPt(TS.from,m.M); return [a[0]-b[0],a[1]-b[1]]; }; if(e<TS.fl){ const h=hp(t); return {x:h[0],y:h[1],r:Math.sin(t*9)*.16,ph:"hang"}; } if(!TS.rel) TS.rel=hp(TS.st+TS.fl-.01); if(e<T1){ const u=(e-TS.fl)/(T1-TS.fl); return {x:TS.rel[0]*(1-u),y:lerp(TS.rel[1],36,u*u),r:-1.5-6.283*(1-u),ph:"fly"}; } if(e<T1+.45) return {x:0,y:36,r:-1.5,ph:"lie"}; return back(0,36,-1.5,T1+.45); }
     /* 벽으로 */
-    if(e<TS.fl){ if(K.tk){ const u=ease(clamp01(e/.34)), w=clamp01((e-.42)/(TS.fl-.42)); return {x:52*u+16*w,y:-(portr()?104:88)*u+Math.sin(t*12)*3,r:.35*u+Math.sin(t*7)*.12+.3*w,ph:"hang"}; } const p=GP?GP.f(t):TS.from, a=mPt(p,m.M||[-40,-50]), b=mPt(TS.from,m.M||[-40,-50]); return {x:a[0]-b[0],y:Math.min(6,a[1]-b[1]-20*ease(clamp01(e/.4))),r:-.3*ease(clamp01(e/.4))+Math.sin(t*20)*.08,ph:"hang"}; }
+    if(e<TS.fl){ if(K.tk||K.sl){ const u=ease(clamp01(e/.34)), w=clamp01((e-.42)/(TS.fl-.42)); return {x:52*u+16*w,y:-(portr()?104:88)*u+Math.sin(t*12)*3,r:.35*u+Math.sin(t*7)*.12+.3*w,ph:"hang"}; } const p=GP?GP.f(t):TS.from, a=mPt(p,m.M||[-40,-50]), b=mPt(TS.from,m.M||[-40,-50]); return {x:a[0]-b[0],y:Math.min(6,a[1]-b[1]-20*ease(clamp01(e/.4))),r:-.3*ease(clamp01(e/.4))+Math.sin(t*20)*.08,ph:"hang"}; }
     if(e<T1){ if(!TS.rel){ TS.rel=[hero.off.x,hero.off.y,hero.off.r]; } const u=(e-TS.fl)/(T1-TS.fl); return {x:lerp(TS.rel[0],TS.wx,u),y:lerp(TS.rel[1],TS.wy,u)-Math.sin(u*Math.PI)*16,r:lerp(TS.rel[2],-6.283,u),ph:"fly"}; }
     const q=e-T1; if(q<.46) return {x:TS.wx,y:TS.wy+16*q*q,r:Math.sin(t*50)*.03*Math.exp(-q*8),ph:"splat",u:q/.46}; if(q<.7){ const u=(q-.46)/.24; return {x:TS.wx+16*u,y:lerp(TS.wy+3,30,u*u),r:1.25*u,ph:"fall"}; } if(q<.86) return {x:TS.wx+16,y:30,r:1.25,ph:"lie"}; return back(TS.wx+16,30,1.25,T1+.86); }
   /* 부딪히는 순간의 소리·먼지·상처. heldOff(moves.js)가 부른다 */
@@ -9631,7 +9631,7 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
   function bodyEnd(){ if(TS.m){ TS.m=null; if(hero.off){ const r=hero.off.r%6.283; hero.off.r=r; } if(hero.state==="hurt") set(hero,"idle",1); } if(GP&&!GP.own){ const p=GP.f(now()); GP=null; BM.rel={st:now(),d:.24,from:p,arc:0,spin:0}; } }
   const gpNow=t=>{ if(t>=GP.end){ const p=GP.f(GP.end), own=GP.own; p.r=Math.atan2(Math.sin(p.r),Math.cos(p.r)); GP=null; if(own){ RO.next=Math.max(RO.next,t+1); } BM.rel={st:t,d:.22,from:p,arc:0,spin:0}; return bmPose0(t); } return GP.f(t); };
   /* 염력의 빛, 감은 꼬리 */
-  function drawToss(t,lay){ if(!TS.m) return; const e=t-TS.st, K=TS.m.toss, h=hpos(); if(K.tk&&!lay&&e<TS.ti){ const x=h.x, y=h.y-50, a=clamp01(e*5); cx.save(); cx.globalCompositeOperation="lighter"; gl(x,y,92,K.tk,.5*a); cx.restore(); for(let i=0;i<3;i++){ cx.save(); cx.globalAlpha=a*.85; cx.strokeStyle=i%2?"#ffffff":K.tk; cx.lineWidth=3; cx.beginPath(); cx.ellipse(x,y+(i-1)*22,40+Math.sin(t*9+i)*4,11,Math.sin(t*3+i)*.3,t*7+i*2,t*7+i*2+4.3); cx.stroke(); cx.restore(); } }
+  function drawToss(t,lay){ if(!TS.m) return; if(lay) drawSling(t); const e=t-TS.st, K=TS.m.toss, h=hpos(); if(K.tk&&!lay&&e<TS.ti){ const x=h.x, y=h.y-50, a=clamp01(e*5); cx.save(); cx.globalCompositeOperation="lighter"; gl(x,y,92,K.tk,.5*a); cx.restore(); for(let i=0;i<3;i++){ cx.save(); cx.globalAlpha=a*.85; cx.strokeStyle=i%2?"#ffffff":K.tk; cx.lineWidth=3; cx.beginPath(); cx.ellipse(x,y+(i-1)*22,40+Math.sin(t*9+i)*4,11,Math.sin(t*3+i)*.3,t*7+i*2,t*7+i*2+4.3); cx.stroke(); cx.restore(); } }
     if(K.tail&&lay&&e<TS.ti+.12){ const [c,ed,sp]=K.tail, a=clamp01((TS.ti+.12-e)*9), bx=boss.x-bigL()*.1, by=boss.y-14*bigK(), y=h.y-46; cx.save(); cx.globalAlpha=a; tube([bx,by,bx-30,by-150,h.x+90,Math.min(y,by)-90,h.x+18,y-2],17*Math.min(1.5,bigK()),10,c,ed,sp); bands({x:h.x,y:h.y-28,k:1,c:0},3,9,c,ed,{top:27,rx:22}); cx.restore(); } }
 
   /* ---------- 짓누르는 커다란 발 ----------
@@ -9804,6 +9804,31 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
       setTimeout(()=>{ if(!cx) return; const [x,y]=mouthAt(now()); burst(S[0],S[1],26,["#ffffff","#ffe9a0",P.i],340,.5,3.4,0); rings.push({x:S[0],y:S[1],st:now(),d:.36,R:96,sq:1,col:"#fff3c0"}); streak(S[0],S[1],x,y,16,"#fff3c0",.9); num("갈랐다!",hx+20,hero.y-116,"sfx"); },960); }
     else { const [x,y]=mouthAt(t0), bx=boss.base-20, by=boss.y-bigH()*.5; hurl(.38,.34,x,y,hx+40,hy,26,(u,v,a,k,t)=>fireball(u,v,24,a,t,P),()=>{ if(!cx) return; hitstop(60); vfx(0,.2,k=>star4(hx+44,hy,40*(1-k)+8,.4+k,"#fff6c0")); num("되받아치기!",hx+24,hero.y-116,"sfx"); shake=Math.max(shake,.24); },P.sp); hurl(.74,.26,hx+44,hy,bx,by,18,(u,v,a,k,t)=>fireball(u,v,26,a,t,P),()=>{ if(cx) burst3(bx,by,1.4); },["#ffffff","#ffe9a0"]); }
     const lead=kind===1?980:960; setTimeout(()=>{ if(BM.cur===c){ const p=bmPose0(now())||POSE0; BM.cur=null; BM.rel={st:now(),d:.26,from:p,arc:kind===1?0:14,spin:0}; } },lead); if(Gfx.onMove) Gfx.onMove(m,"go",.7); return lead; }
+  /* ===== 잡힌 뒤: 보스는 그냥 놓아주지 않는다 =====
+     문제를 읽는 동안 세 번에 걸쳐 점점 세게 괴롭힌다(squeeze). 세 번째까지 못 풀면 하트가 깎인다(template.html의 onTorment)
+     잡힌 채 또 틀리면 내던지거나(thrPick) 더 세게 물고 늘어진다. 풀려나는 길은 정답뿐이다
+       hurl 휘둘러 벽에 · slam 바닥에 패대기 · drop 솟구쳐 떨어뜨림 · sling 공중으로 낚아 벽에 · whip 묶은 채 패대기 · kick 짓밟던 발로 걷어참 · blast 불길·고함이 터져 날아감 */
+  const SQ_AT=[[.3,.56,.8],[.22,.46,.7]], SQ_WORD={bite:["우적…","우적우적!","콰직!!"],venom:["부글…","부글부글!","치이익!!"],shock:["찌릿…","찌지직!","파지직!!"],burn:["화르르…","지글지글!","화악!!"],flat:["꾸욱…","꾸우욱!","우지끈!!"],grab:["꽈악…","꽈아악!","우두둑!!"]};
+  /* 조이는 세기 0~1: 시간이 갈수록 잔떨림이 커지고, 조이는 순간 확 커진다 */
+  const sqK=(H,t)=>{ const e=t-(H.sq||-9); return Math.max((H.tn||0)*.16,e<.75?Math.sin(clamp01(e/.75)*3.14)*(.55+.22*(H.sn||0)):0); };
+  function tormentStep(t){ const H=BM.hold; if(!H) return; if(!Gfx.charge||H.chew&&t<H.chew+.9){ H.tn=0; return; } const k=chargeK(t), i=H.si||0; if(k<.1) H.si=0; H.tn=k; if(i<3&&k>=SQ_AT[Math.min(1,H.n)][i]&&t>H.st+.8){ H.si=i+1; squeeze(H,i,t); } }
+  function squeeze(H,i,t){ if(Gfx.onTorment&&!Gfx.onTorment(i,H.n)) return; const m=H.m, h=hpos(), W3=SQ_WORD[m.hold.flat?"flat":m.w]||SQ_WORD.grab; H.sq=t; H.sn=i; shake=Math.max(shake,.12+.12*i); if(i) hitstop(30+i*25); num(W3[i],h.x+80+i*6,h.y-66-i*8,"sfx"); wound(m.w,m.at,1); if(i&&/bite|claw|cut/.test(m.w)) bleed(h.x+2,h.y+PART[m.T||"body"],6+i*5); if(Gfx.onMove) Gfx.onMove(m,"squeeze",i);
+    vfx(0,.6,k=>{ const q=hpos(), Y=q.y-(m.hold.flat?16:52), a=(1-k)*(.5+.22*i); const g=cx.createRadialGradient(q.x,Y,8,q.x,Y,96+i*22); g.addColorStop(0,`rgba(255,40,60,${.6*a})`); g.addColorStop(1,"rgba(255,40,60,0)"); cx.fillStyle=g; cx.fillRect(q.x-130,Y-130,260,260); cx.lineCap="round"; for(let j=0;j<10+i*3;j++){ const b=j*6.283/(10+i*3)+.2, r1=54+(1-out(k))*(46+i*12), r0=r1+12+i*5; cx.globalAlpha=1-k; cx.strokeStyle=j%2?"#ffffff":"#ff5a6a"; cx.lineWidth=3+i; cx.beginPath(); cx.moveTo(q.x+Math.cos(b)*r0,Y+Math.sin(b)*r0*.92); cx.lineTo(q.x+Math.cos(b)*r1,Y+Math.sin(b)*r1*.92); cx.stroke(); } });
+    if(i===2) vfx(0,.5,k=>{ const y0=-up-60, ym=y0+60+H0()/2, R=Math.hypot(W,H0()), g=cx.createRadialGradient(W/2,ym,R*.28,W/2,ym,R*.62); g.addColorStop(0,"rgba(190,0,30,0)"); g.addColorStop(1,`rgba(190,0,30,${.55*(1-k)})`); cx.fillStyle=g; cx.fillRect(-60,y0,W+120,H0()+120); }); }
+  const H0=()=>H+up+ext;
+
+  /* ---------- 내던지기 ---------- */
+  const THR_CAGE={wyrm:1,dragon:1,yong:1}, THR_ROPE={penguin:1,pharaoh:1,angel:1,hydra:1,rhino:1,gumi:1}, THR_GLOW={unicorn:"#c8a8f0",gumi:"#ff8ac8",ogong:"#ffd23f",zeus:"#ffe27a"},
+    THR_SAY={slime:"퉤! 벽에다 뱉어 버린다!",wking:"퉤! 멀리 뱉어 버린다!",cat:"뒷발로 걷어차 벽에 처박는다!",monkey:"매달린 채 빙빙 돌려 벽에 내던진다!"};
+  function thrPick(m){ const B=T.boss, C=SCRAP[B]||["#e8d8b8","#6a4a2a"], hand=!!(m.claw&&!m.claw.floor), bead=B==="gumi"&&m.w==="shock", rope=THR_ROPE[B]&&!bead;
+    const L=m.hold.flat?["kick"]:B==="yong"&&m.M?["sling"]:m.M?(hand?["hurl","slam","drop"]:["hurl","drop"]):m.claw?["sling","slam"]:THR_CAGE[B]||B==="rhino"&&m.w==="shock"?["blast"]:rope?["sling","whip"]:["sling"], P=L.filter(k=>k!==thrPick.last), k=(P.length?P:L)[Math.floor(rnd()*(P.length||L.length))]; thrPick.last=k;
+    const how=hand?"움켜쥔 채":/bite|venom/.test(m.w)?"입에 문 채":"매달린 채";
+    return {hurl:{k:"hurl",wn:THR_SAY[B]||how+" 마구 휘두른다! 벽에 내던진다!"},slam:{k:"slam",wn:"번쩍 들어 바닥에 패대기친다!"},drop:{k:"drop",wn:how+" 솟구친다! 땅으로 떨어뜨린다!"},sling:{k:"hurl",sl:1,tk:bead||!rope?THR_GLOW[B]:null,wn:B==="yong"?"입에 문 채 하늘로 낚아챈다! 벽에 내던진다!":"공중으로 낚아 올린다! 벽에 내던진다!"},whip:{k:"slam",tail:[C[0],C[1],C[1]],wn:"묶은 채로 휘둘러 바닥에 패대기친다!"},kick:{k:"knock",wn:"짓밟던 발로 걷어찬다! 벽까지 날아간다!"},blast:{k:"knock",bl:1,wn:B==="rhino"?"고함이 터진다! 벽까지 날아간다!":"불길이 폭발한다! 벽까지 날아간다!"}}[k]; }
+  function hurlHeld(H,t){ const p=bmPose0(t)||POSE0, h=hpos(), K=H.thr||thrPick(H.m), m=Object.assign({},H.m,{toss:K,from0:p,claw:K.k==="knock"?null:H.m.claw}); BM.hold=null; Gfx.jaw=null; if(H.m.hold.end) H.m.hold.end(h); if(K.bl) boom(h.x,h.y-44,1.3,T.boss==="yong"?["#ffffff","#7ac0ff"]:["#fff3c0","#ff7a2a"]); bodyGo(m,t); }
+  /* 묶어 둔 채로 다른 장면(분노의 대화, 필살기)으로 넘어갈 때도 놓아주지 않고 내던진다. 걸리는 시간(ms) */
+  function hurlOut(){ const H=BM.hold; if(!H) return 0; if(!canToss()){ bmDrop(false,46,.4); return 0; } H.thr=thrPick(H.m); hurlHeld(H,now()); return TS.end*1000; }
+  /* 낚아 올리는 동안에도 감긴 것과 줄이 그대로 이어진다 */
+  function drawSling(t){ const K=TS.m&&TS.m.toss; if(!K||!K.sl||t-TS.st>=TS.fl) return; const h=hpos(), D=TS.m.hold&&TS.m.hold.draw; if(THR_ROPE[T.boss]&&!K.tk){ const C=SCRAP[T.boss]||["#d9cfe8","#22101f"], z=bigK(), x=boss.x-46*z, y=boss.y-66*z; tube([x,y,x-30,y-90,h.x+90,h.y-120,h.x+16,h.y-46],8,6,C[0],C[1]); } if(D){ cx.save(); try{ D({x:h.x,y:h.y,k:1,c:.6},t); } finally{ cx.restore(); } } }
 
     /* ===== 필살기: 전체 화면 =====
      ult(who,o) 를 부르면 화면이 어두워지고, 얼굴이 크게 스친 뒤(CUT초) ULTS[종류]가 화면 가득 기술을 쏟는다.
@@ -10110,7 +10135,7 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
       return killed; },
     wave(){ if(!cx) return; if(minions.filter(m=>!m.dead).length<3 && rnd()<.6) spawnMinion(true); },
     /* 보스마다 다른 공격 · 지금 묶인 것 · 모두 똑같이 풀려나기 */
-    ...ultApi, stone, roNow(){ RO.next=0; RO.m=null; }, roPos:()=>RO.p, collapse, revive, isDown:()=>!!hero&&hero.state==="down", laugh(s){ Gfx.laughT=performance.now()/1000+(s||1.9); }, wake(v){ if(hero) hero.wake=v; }, strike, bound:tieNow, escape, release(){ if(BM.hold) bmDrop(false,46,.4); }, held:()=>!!BM.hold,
+    ...ultApi, stone, roNow(){ RO.next=0; RO.m=null; }, roPos:()=>RO.p, collapse, revive, isDown:()=>!!hero&&hero.state==="down", laugh(s){ Gfx.laughT=performance.now()/1000+(s||1.9); }, wake(v){ if(hero) hero.wake=v; }, strike, bound:tieNow, escape, release(){ if(BM.hold) bmDrop(false,46,.4); }, hurlOut, held:()=>!!BM.hold,
     /* 무대가 스스로 벌이는 마무리(악어 입에 빠짐, 저울이 바닥에 닿음…)가 진행 중인가 */
     finisher(){ if(!stg) return false; const s=stg.s, t=now(); return !!s.dunk||["eat","sqz","bite","sink","rush","crash"].some(k=>s[k]>0&&t<s[k]+2.2); },
     hurtBy(k,n){ if(!cx||!hero) return; const L=BMV[T.boss]||BMV.beast; wound(k||L[0].w,null,n||1); const h=hpos(); hitWord(k||L[0].w,h.x+20,h.y-96); },
@@ -10875,7 +10900,7 @@ function palReact(ok){
 }
 /* 하트를 잃는 곳은 여기 하나. 마지막 하트가 깨지려는 순간, 요정이 한 판에 한 번 막아 준다 */
 function loseHearts(){
-  const n=(state.pw?state.pw.dmg(state.raged||state.p3,state.gap||0):1)+(state.ultHit?1:0); Gfx.hitN=n;
+  let n=(state.pw?state.pw.dmg(state.raged||state.p3,state.gap||0):1)+(state.ultHit?1:0); if(Gfx.holdX&&n<3) n++; Gfx.hitN=n; /* holdX: 잡힌 채 더 당하거나 내던져질 때 */
   if(state.hearts-n<=0&&!state.palSaved&&hasPal()&&!state.stage.hunt&&!(Gfx.palHeld>0)){
     state.palSaved=true; state.hearts=Math.max(state.hearts,Math.min(state.maxH,2)); Gfx.palGuard&&Gfx.palGuard(); fx("skill",`${esc(palName())}의 별빛 방패! 마지막 하트를 지켰어요`); setTimeout(()=>palSay("안 돼! 내가 지켜 줄게! 이제 힘이 다 됐어…",2600),250); tone([[523,0,.2],[784,.1,.25],[1047,.2,.5]],"triangle",.14); return "pal"; }
   state.hearts-=n; return "hit";
@@ -12303,7 +12328,7 @@ function talkStart(q){
   const go=()=>{ if(state.qs!==qs||state.i!==i||state.answered||!document.getElementById("tkB")) return; document.body.classList.remove("tk-wait"); Gfx.sceneEv("ask",q.type==="k2e"?q.w.kor:q.type==="ctx"?ctxWord(q.w):q.w.target); if(q.erase) Gfx.sceneEv("erase",{wait:ERASE.wait,per:ERASE.per}); if(q.tw){ const o=document.getElementById("tkO"); if(o&&!o.classList.contains("tw")){ o.classList.add("tw","tw-"+q.tw); const X=TWIST[q.tw]; if(X.go) X.go(o,q); } Gfx.sceneEv("tw",q.tw); } if(q.sway){ Gfx.sceneEv("mood",q.sway); const so=document.getElementById("tkO"); if(so) so.classList.add("sw","sw-"+q.sway); } if(q.turn){ const sp=BOSS_ASK[state.stage.id]; fx("skill",q.turn===2&&sp?sp.start:q.turn===1?"🔄 보스가 거꾸로 묻기 시작했다!":"🔀 보스가 두 방식을 섞어 묻는다!"); Gfx.quake&&Gfx.quake(5); } bossUltAsk(q); startTimer(q); if(state.ultQ) setTimeout(()=>{ if(state.stage&&state.ultQ) skUse("ult"); },400); };
   const here=()=>state.qs===qs&&state.i===i&&!state.answered&&!!document.getElementById("tkB")&&!!state.stage;
   const chat=Gfx.ready()&&!q.p3&&!state.stage.hunt&&!state.bossDown?(i===0?introTalk:state.raged&&!state.rageTk?rageTalk:state.stage.id==="SB02"&&!state.woke&&askStage()===2?fakeWake:null):null;
-  if(chat){ if(i&&Gfx.release) Gfx.release(); if(chat===rageTalk) state.rageTk=true; document.body.classList.add("tk-wait"); setTimeout(async()=>{ if(!here()) return; await chat(); if(here()){ go(); if(i===0) perilTip(); } },wait||350); }
+  if(chat){ const hw=i&&Gfx.hurlOut?Gfx.hurlOut():0; if(chat===rageTalk) state.rageTk=true; document.body.classList.add("tk-wait"); setTimeout(async()=>{ if(!here()) return; await chat(); if(here()){ go(); if(i===0) perilTip(); } },(wait||350)+hw); }
   else if(wait) setTimeout(go,wait); else go();
 }
 /* 고른 단어가 빛이 되어 보스에게 날아간다 */
@@ -12781,6 +12806,7 @@ const MVSND={
 function moveSound(m,ph,x){ if(!soundOn) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
   if(ph==="go"){ const d=Math.min(1.3,x||.8); sw(0,d,70,150,.12,"sawtooth"); ns(Math.max(0,d-.3),.3,300,1800,.2); }
   else if(ph==="hit"){ if(x==="hit") (MVSND[m.w]||MVSND.bruise)(); else if(x!=="none"){ sw(0,.16,700,320,.16,"triangle"); ns(0,.08,1400,500,.2); } }
+  else if(ph==="squeeze"){ sw(0,.3+.1*x,120+x*30,48,.26+.1*x,"sawtooth"); ns(0,.12,1400,300,.2+.1*x,"bandpass",1.6); if(x>1) (MVSND[m.w]||MVSND.bruise)(); }
   else if(ph==="tug"){ ns(0,.08,700,240,.24); sw(0,.1,170,80,.2); }
   else if(ph==="free"){ ns(0,.16,1200,4200,.36,"bandpass",.8); sw(.02,.18,220,560,.2,"triangle"); sw(.12,.22,560,880,.14,"triangle"); }
 }catch(e){} }
@@ -12923,9 +12949,9 @@ function bossUltBlock(gain,type){
   state.ultWait=480+(Gfx.ultTime("boss"))+100;
 }
 function bossUltHit(land){
-  const q=state.qs[state.i], w=q.w, i0=state.i, g=(state.guard||0)>0; state.buQ=null; Gfx.charge=null; if(Gfx.bound&&Gfx.bound()){ Gfx.release(); }
-  const u=Gfx.ult("boss",{block:g,word:"",cap:[w.target,w.kor]}); ultSnd("boss",u.d);
-  setTimeout(()=>{ if(!state.stage||state.i!==i0) return; state.ultHit=true; const r=land(false); state.ultHit=false; if(r==="hit") for(let i=0;i<3;i++) setTimeout(()=>Gfx.hurtBy(null,1),i*90); },u.d);
+  const q=state.qs[state.i], w=q.w, i0=state.i, g=(state.guard||0)>0; state.buQ=null; Gfx.charge=null; const hw=Gfx.hurlOut?Gfx.hurlOut():0; /* 잡고 있었으면 먼저 내던진다 */
+  setTimeout(()=>{ if(!state.stage||state.i!==i0||state.over) return; const u=Gfx.ult("boss",{block:g,word:"",cap:[w.target,w.kor]}); ultSnd("boss",u.d);
+    setTimeout(()=>{ if(!state.stage||state.i!==i0) return; state.ultHit=true; const r=land(false); state.ultHit=false; if(r==="hit") for(let i=0;i<3;i++) setTimeout(()=>Gfx.hurtBy(null,1),i*90); },u.d); },hw);
 }
 function rtPlace(){
   const bar=document.getElementById("skbar"), pn=document.querySelector(".qpanel"); if(!bar) return;
@@ -12936,6 +12962,10 @@ function rtMount(){
   const hunt=!!state.stage.hunt;
   if(state.i===0||state.sp==null){ state.sp=0; state.guard=0; state.atkBuff=0; rtReset(); }
   Gfx.setDodgeWindow((({easy:.95,normal:.8,hard:.65}[state.diff||getDiff()])||.8)*(state.easyDodge?1.3:1)*(state.pw?1-.025*state.pw.k:1)*.8);
+  /* 잡힌 채 시간이 흐르면(torment.js): 두 번은 아프기만 하고, 세 번째에는 하트가 깎인다. 마지막 하트는 남긴다 */
+  Gfx.onTorment=(i,n)=>{ if(state.answered||state.over||state.p3||state.chat||!(state.tLeft>0)) return 0; vib([20+i*20,30,20+i*30]);
+    if(i<2){ if(!i&&!n) fx("skill","💢 놓아주지 않고 괴롭힌다! 시간이 갈수록 더 아파요"); return 1; }
+    if((state.guard||0)>0){ state.guard--; skUpdate(); fx("skill","🛡️ 방어막이 부서지며 버텼다! 어서 맞혀요"); } else if(state.hearts>1){ state.hearts--; rtRefreshHearts(); fx("skill","💔 너무 세게 당했다! 하트 -1. 맞혀야 빠져나와요"); } else fx("skill","😣 마지막 하트로 버틴다! 지금 맞혀야 해요"); return 1; };
   Gfx.onMove=moveSound; Gfx.onHold=m=>{ fx("skill",m.hold.txt); tiedUi(); };
   Gfx.combat=!hunt; Gfx.onWarn=()=>{ tone([[330,0,.1],[247,.12,.14]],"square",.07); vib([30,40,30]); }; Gfx.onCue=rtCue; Gfx.onThreat=(kind,dodged,last)=>{
     if(Gfx.talk) return state.tkLand?state.tkLand(dodged):"none";
