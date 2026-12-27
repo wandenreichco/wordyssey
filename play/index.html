@@ -3546,7 +3546,7 @@ SCENES.SB09=(()=>{
 /* ===== 4번 스테이지: 황금 피라미드 =====
    s.duel 0 바깥(처음·이긴 뒤) → 1 거대한 저울 → 2 모래 구덩이 → 3 모래 바닥(제자들)
    s.inT 피라미드 안으로 떨어진 때, s.outT 밖으로 나온 때, s.dT 지금 단계가 시작된 때
-   s.A 저울 기울기(+면 파라오 쪽이 무겁다), s.hS / s.bS 모래에 파묻힌 정도(0~1) */
+   s.T 저울 점수(-1~1, 답 하나에 약 1/3씩), s.A 실제로 보이는 기울기(+면 파라오 쪽이 무겁다), s.dunk 끝까지 기울어 모래에 빠진 때, s.hS / s.bS 모래에 파묻힌 정도(0~1) */
 SCENES.SB04=(()=>{
   const {mix,sheet,rr,ease,put}=Kit, WD=["hello","sorry","love","thank","yes","friend","please","home"], cl=(x,a,b)=>Math.max(a,Math.min(b,x));
   const ink=(g,w)=>{ g.strokeStyle="rgba(60,30,16,.75)"; g.lineWidth=w||1.6; g.stroke(); };
@@ -3572,29 +3572,38 @@ SCENES.SB04=(()=>{
 
   /* ---------- 저울과 모래의 움직임 ---------- */
   const inside=(s,t)=>s.duel?ease((t-s.inT-.3)/.28):s.outT?1-ease((t-s.outT-.15)/.8):0;
-  function begin(s,t){ if(s.duel||s.p3||s.winT) return; s.duel=1; s.inT=s.dT=t; s.A=0; s.Av=0; s.hS=.4; s.hs=0; s.bs=0; }
+  function begin(s,t){ if(s.duel||s.p3||s.winT) return; s.duel=1; s.inT=s.dT=t; s.A=s.T=s.Tv=0; s.Av=0; s.cr=0; s.nH=s.nB=2; s.drops=[]; s.dunk=null; s.hS=.45; s.bS=.18; s.hs=0; s.bs=0; }
+  /* 답 하나 = 금괴 하나. 떨어져 닿는 순간 저울이 확 기운다. 끝까지 기울면 모래에 빠졌다가 조금 되돌아온다 */
+  const LAND=.34, STEP={ok:.36,bad:-.42};
+  function weigh(s,t,k){ if(s.dunk&&t<s.dunk.t+1.7) s.T=s.dunk.who*.45; s.T=cl(s.T+STEP[k],-1,1); s.drops.push({t,me:k==='bad',w:WD[(s.nH+s.nB)%8]}); s.dunk=Math.abs(s.T)>.97?{t:t+LAND,who:Math.sign(s.T)}:null; if(s.dunk) s.T=s.dunk.who*.45; }
+  function bury(s,t,k){ if(k==='ok'){ s.hS=Math.max(.06,s.hS-.21); s.bS=Math.min(.7,s.bS+.12); s.popT=t; } else { s.hS=Math.min(1,s.hS+.27); s.bS=Math.max(.1,s.bS-.07); s.sinkT=t; if(s.hS>.95){ s.dunk={t:t+.3,who:-1}; } } }
   function ev(name,d,s){ const t=s.evT;
     if(name==="fight") begin(s,t);
-    else if(name==="ok"){ begin(s,t); if(s.duel===1) s.Av=(s.Av||0)+2.6; if(s.duel===2){ s.hS=Math.max(.08,s.hS-.12); s.popT=t; } }
-    else if(name==="bad"){ begin(s,t); if(s.duel===1) s.Av=(s.Av||0)-2.6; if(s.duel===2) s.hS=Math.min(.74,s.hS+.17); }
+    else if(name==="ok"){ begin(s,t); if(s.duel===1) weigh(s,t,'ok'); if(s.duel===2) bury(s,t,'ok'); }
+    else if(name==="bad"){ begin(s,t); if(s.duel===1) weigh(s,t,'bad'); if(s.duel===2) bury(s,t,'bad'); }
     else if(name==="threat") begin(s,t);
-    else if(name==="rage"){ begin(s,t); s.duel=2; s.dT=t; s.hS=.4; }
+    else if(name==="rage"){ begin(s,t); s.duel=2; s.dT=t; s.dunk=null; s.hS=.45; s.bS=.2; }
     else if(name==="down") s.sunk=t;
     else if(name==="p3"){ if(!s.duel) s.inT=t-2; s.duel=3; s.dT=t; }
     else if(name==="win"){ if(s.duel){ s.duel=0; s.outT=t; } }
     else if(name==="lose"){ s.lost=t; s.hS=1.3; } }
-  const R=v=>v.port?36:26;
+  /* 내려갈 때는 모래에 닿을 만큼, 올라갈 때는 선택지를 가리지 않을 만큼 */
+  const Rd=v=>v.port?64:cl((v.H+v.ext-v.G)*.62,40,78), Ru=v=>v.port?46:cl((v.up+v.G)*.12,26,60), off=(v,a)=>a>0?a*Rd(v):a*Ru(v), pitY=v=>v.G+Rd(v)-4;
+  /* 시간이 갈수록 내 쪽이 서서히 가라앉는다 (0~1) */
+  const late=()=>{ try{ return state.answered||!(state.tMax>0)||document.body.classList.contains('tk-wait')||document.body.classList.contains('tk-end')?0:cl(1-state.tLeft/state.tMax,0,1); }catch(e){ return 0; } };
   function stand(v){ const s=v.s, t=v.t, dt=Math.min(.04,v.dt||.016); if(!s.duel) return {h:0,b:0};
     const e=t-s.inT, dr=e<.3?ease(e/.3)*60:e<1?-Math.pow(1-(e-.3)/.7,2)*(v.up*.55):0;
-    if(s.duel===1){ const tg=s.lost?-1.5:s.sunk?1.7:cl(v.loss*1.9-v.d*.95,-1,1); s.Av=(s.Av||0)+((tg-s.A)*26-(s.Av||0)*4.6)*dt; s.A=cl(s.A+s.Av*dt,-1.9,1.9); if(e<.3) s.A=0; return {h:dr-s.A*R(v),b:dr+s.A*R(v)}; }
-    const q=t-s.dT, bT=s.duel===3?0:s.sunk?1.3:cl(.16+(v.loss-.45)*1.05,.12,.62), hT=s.duel===3?0:s.hS, sp=s.duel===3?5:s.sunk||s.lost?2.2:3.4; if(q<.12){ s.hs=-s.A*R(v)/92; s.bs=s.A*R(v)/150; } else { s.hs+=(hT-s.hs)*Math.min(1,dt*sp); s.bs+=(bT-s.bs)*Math.min(1,dt*sp); } const bob=s.duel===2?Math.sin(t*1.7)*2:0;
+    if(s.duel===1){ for(const d of s.drops) if(!d.hit&&t>=d.t+LAND){ d.hit=1; s.Tv=s.dunk?s.dunk.who:s.T; s.Av+=d.me?-3.4:3.4; if(d.me) s.nH=Math.min(9,s.nH+2); else s.nB=Math.min(9,s.nB+2); s.puff=t; } s.drops=s.drops.filter(d=>t<d.t+1);
+      if(s.dunk&&t>s.dunk.t+1.5&&s.Tv!==s.T){ s.Tv=s.T; if(s.dunk.who<0) s.nH=4; else s.nB=5; }
+      const L=late(); s.cr+=(L-s.cr)*Math.min(1,dt*(L<s.cr?9:3)); const dk=s.dunk&&t>=s.dunk.t&&t<s.dunk.t+1.5, tg=s.lost?-1.7:s.sunk?1.7:dk?s.dunk.who*1.36:s.Tv-s.cr*.26+Math.sin(t*1.5)*.035; s.Av+=((tg-s.A)*44-s.Av*5)*dt; s.A=cl(s.A+s.Av*dt,-1.9,1.9); if(e<.3) s.A=s.Av=0; return {h:dr+off(v,-s.A),b:dr+off(v,s.A)}; }
+    const q=t-s.dT, bT=s.duel===3?0:s.sunk?1.3:cl(s.bS+Math.max(0,v.loss-.5)*.3,.1,.72), hT=s.duel===3?0:s.lost?1.3:s.hS+late()*.16, sp=s.duel===3?5:s.sunk||s.lost?2.2:6; if(s.duel===2&&s.dunk&&t>s.dunk.t+1.3){ s.dunk=null; s.hS=.55; s.popT=t; } if(q<.12){ s.hs=off(v,-s.A)/92; s.bs=off(v,s.A)/150; } else { s.hs+=(hT-s.hs)*Math.min(1,dt*sp); s.bs+=(bT-s.bs)*Math.min(1,dt*sp); } const bob=s.duel===2?Math.sin(t*1.7)*2:0;
     return {h:dr+s.hs*92+bob,b:dr+s.bs*150-bob}; }
   /* 접시: 뒤쪽 그릇(사슬·금괴) 과 앞쪽 테두리를 나눠 그려 인물이 안에 서 보이게 한다 */
-  const pans=v=>{ const s=v.s, r=R(v); return [{x:v.hero.base,y:v.G+3-s.A*r,w:v.port?44:62,n:Math.round(v.d*5),me:1},{x:v.boss.base,y:v.G+3+s.A*r,w:v.port?62:92,n:Math.round(v.loss*9)}]; };
-  function scaleBack(v,fall){ const c=v.cx, s=v.s, P=pans(v), yB=Math.max(-v.up+46,v.G-(v.port?232:262)), px=(P[0].x+P[1].x)/2, t=v.t, r=R(v), by=v.H+v.ext;
+  const pans=v=>{ const s=v.s; return [{x:v.hero.base,y:v.G+3+off(v,-s.A),w:v.port?44:62,n:s.nH,me:1},{x:v.boss.base,y:v.G+3+off(v,s.A),w:v.port?62:92,n:s.nB}]; };
+  function scaleBack(v,fall){ const c=v.cx, s=v.s, P=pans(v), yB=Math.max(-v.up+46,v.G-(v.port?232:262)), px=(P[0].x+P[1].x)/2, t=v.t, by=v.H+v.ext;
     // 가운데 기둥
     c.save(); if(fall) c.globalAlpha=Math.max(0,1-fall*1.2); const g=c.createLinearGradient(px-14,0,px+14,0); g.addColorStop(0,"#8a5410"); g.addColorStop(.4,"#ffd766"); g.addColorStop(1,"#a8690f"); c.fillStyle=g; c.beginPath(); c.moveTo(px-5,yB); c.lineTo(px+5,yB); c.lineTo(px+15,by); c.lineTo(px-15,by); c.closePath(); c.fill(); ink(c,2); c.restore();
-    for(const [i,p] of P.entries()){ const q=i?1:-1, ey=yB+(i?1:-1)*s.A*r, f=fall||0; c.save(); if(f){ c.translate(px+q*30*f,yB+f*f*260); c.rotate(q*f*1.3); c.translate(-px,-yB); }
+    for(const [i,p] of P.entries()){ const q=i?1:-1, ey=yB+off(v,(i?1:-1)*s.A), f=fall||0; c.save(); if(f){ c.translate(px+q*30*f,yB+f*f*260); c.rotate(q*f*1.3); c.translate(-px,-yB); }
       // 저울대
       c.lineCap="round"; c.strokeStyle="#5a3208"; c.lineWidth=13; c.beginPath(); c.moveTo(px,yB); c.quadraticCurveTo((px+p.x)/2,(yB+ey)/2-12,p.x,ey); c.stroke(); c.strokeStyle="#e8ae2a"; c.lineWidth=9; c.stroke(); c.strokeStyle="#fff0a0"; c.lineWidth=2.4; c.beginPath(); c.moveTo(px,yB-3); c.quadraticCurveTo((px+p.x)/2,(yB+ey)/2-15,p.x,ey-3); c.stroke(); c.fillStyle="#d8322e"; c.beginPath(); c.arc(p.x,ey,6.5,0,7); c.fill(); ink(c,2);
       if(!f){ // 사슬
@@ -3628,14 +3637,20 @@ SCENES.SB04=(()=>{
     if(RG>.02){ c.fillStyle=`rgba(150,20,20,${.2*RG+Math.sin(t*5)*.03*RG})`; c.fillRect(-30,-top,W+60,hh); }
     Kit.word(v,{fill:"#fff6d0",edge:"#6a2c0c",glow:"#ffb03a",win:"말은 모두의 것!",wob:.03});
     if(s.duel===1){ // 저울 아래 모래 구덩이
-      const y0=G+6, k=c.createLinearGradient(0,y0,0,by); k.addColorStop(0,"rgba(30,10,8,.94)"); k.addColorStop(1,"#5a3214"); c.fillStyle=k; c.fillRect(-40,y0,W+80,by-y0+20); const sy=Math.min(by-20,G+(port?48:46)); sand(v,sy,3); for(const p of [v.hero.base,v.boss.base]) swirl(v,p,sy+10,port?70:110,port?13:15,1); scaleBack(v); }
+      const y0=G+6, k=c.createLinearGradient(0,y0,0,by); k.addColorStop(0,"rgba(30,10,8,.94)"); k.addColorStop(1,"#5a3214"); c.fillStyle=k; c.fillRect(-40,y0,W+80,by-y0+20); const sy=pitY(v); sand(v,sy,3); for(const p of [v.hero.base,v.boss.base]) swirl(v,p,sy+10,port?70:110,port?13:15,1); scaleBack(v); }
     else if(s.duel===2){ sand(v,G-16,2.5); if(q<.95) scaleBack(v,cl(q/.9,.01,1)); else { // 모래에 꽂힌 저울 조각
         const px=(v.hero.base+v.boss.base)/2; c.save(); c.translate(px,G-4); c.rotate(.34); c.strokeStyle="#5a3208"; c.lineWidth=13; c.lineCap="round"; c.beginPath(); c.moveTo(0,14); c.lineTo(0,port?-58:-84); c.stroke(); c.strokeStyle="#e8ae2a"; c.lineWidth=9; c.stroke(); c.fillStyle="#ffcf4a"; c.beginPath(); c.arc(0,port?-60:-88,13,0,7); c.fill(); ink(c,2.4); c.fillStyle="#e8622a"; c.beginPath(); c.arc(0,port?-60:-88,7.5,0,7); c.fill(); c.restore(); } }
     else sand(v,G-14,2.5);
     if(v.rnd()<v.dt*(RG>.3?14:5)) v.parts.push({x:v.rnd()*W,y:-v.up*.9,vx:(v.rnd()-.5)*10,vy:90,life:2.4,max:2.4,col:"#f3d38a",size:1.4+v.rnd()*2,g:60}); }
   function back(v){ const s=v.s, k=inside(s,v.t); if(k<1) outdoors(v); if(k>0){ v.cx.save(); v.cx.globalAlpha=k; if(k>=1||s.duel) indoors(v); else { v.cx.fillStyle="#f3d38a"; v.cx.fillRect(-40,-v.up-30,v.W+80,v.up+v.H+v.ext+60); } v.cx.restore(); } }
   function front(v){ const c=v.cx, s=v.s, t=v.t, W=v.W, G=v.G, port=v.port, by=v.H+v.ext, k=inside(s,t);
-    if(s.duel===1&&k>.5) for(const p of pans(v)) panFront(v,p);
+    if(s.duel===1&&k>.5){ const P=pans(v), sy=pitY(v), hot=cl((-s.A-.3)/.6,0,1); for(const p of P) panFront(v,p);
+      // 하늘에서 떨어지는 금괴: 무거워진 쪽 접시에 쿵
+      for(const d of s.drops) if(!d.hit){ const p=P[d.me?0:1], q=cl((t-d.t)/LAND,0,1), y0=-v.up-30; c.save(); c.translate(p.x+(d.me?-p.w*.35:p.w*.3),y0+(p.y-y0)*q*q); c.rotate((1-q)*1.2); c.shadowColor="#ffcf4a"; c.shadowBlur=14; brick(c,d.w,port?1.7:2.2); c.restore(); }
+      if(s.puff&&t-s.puff<.12) for(let i=0;i<5;i++){ const p=P[s.Av<0?0:1]; v.parts.push({x:p.x+(v.rnd()-.5)*p.w*1.6,y:p.y,vx:(v.rnd()-.5)*240,vy:-90-v.rnd()*150,life:.6,max:.6,col:i%2?"#ffd766":"#fff0a8",size:2+v.rnd()*3,g:420}); }
+      // 접시가 모래에 닿으면 삼켜진다
+      sand(v,sy+16,2.4); for(const p of P){ const dip=cl((p.y+26-sy)/40,0,1); if(dip>0){ swirl(v,p.x,sy+22,p.w*1.25,port?13:15,dip); if(v.rnd()<v.dt*60*dip) v.parts.push({x:p.x+(v.rnd()-.5)*p.w*2,y:sy+14,vx:(v.rnd()-.5)*110,vy:-60-v.rnd()*130,life:.6,max:.6,col:"#ffe2a0",size:1.6+v.rnd()*2.6,g:340}); } }
+      if(hot>0){ const a=hot*(.3+.16*Math.sin(t*9)), g=c.createLinearGradient(0,by,0,G-70); g.addColorStop(0,`rgba(255,40,20,${a})`); g.addColorStop(1,"rgba(255,40,20,0)"); c.fillStyle=g; c.fillRect(-40,G-70,W+80,by-G+90); } }
     if(s.duel===2){ const q=cl((t-s.dT-.15)/.4,0,1), y=G+3+(1-ease(q))*(by-G); sand(v,y,1.6); if(q>=1){ swirl(v,v.hero.base,y+13,port?58:86,port?13:15,.9); swirl(v,v.boss.base,y+15,port?84:128,port?16:18,1); const up=s.popT&&t-s.popT<.5; if(v.rnd()<v.dt*(up?70:12)){ const x=v.hero.base+(v.rnd()-.5)*50; v.parts.push({x,y:G,vx:(v.rnd()-.5)*(up?130:40),vy:up?-120-v.rnd()*90:-30,life:.6,max:.6,col:"#ffe2a0",size:1.6+v.rnd()*2.4,g:320}); } } }
     if(s.duel===3){ const q=cl((t-s.dT)/.7,0,1); if(q<1) sand(v,G+3+ease(q)*(by-G),1.6); }
     Kit.throwAll(v,shot);
@@ -3766,8 +3781,8 @@ const PERILS=(()=>{
         const x1=v.boss.base-(v.port?26:60), P=q=>[x-14+(x1-x+14)*q,y+13+Math.sin(q*13)*6], e=Math.max(.04,1-d); c.lineCap="round"; for(const [w,col] of [[5.5,"#2a1a14"],[2.6,"#e8c890"]]){ c.strokeStyle=col; c.lineWidth=w; c.beginPath(); for(let i=0;i<=30;i++){ const p=P(i/30*e); c[i?"lineTo":"moveTo"](p[0],p[1]); } c.stroke(); } c.globalAlpha=.4; c.fillStyle="#1a1010"; for(let q=e;q<1;q+=.05){ const p=P(q); c.beginPath(); c.arc(p[0],p[1],1.8,0,7); c.fill(); } c.globalAlpha=1;
         const p=P(e), r=6+Math.sin(t*30)*2; c.save(); c.globalCompositeOperation="lighter"; const g=c.createRadialGradient(p[0],p[1],1,p[0],p[1],r*3.2); g.addColorStop(0,"#fffbe0"); g.addColorStop(.3,"rgba(255,190,60,.9)"); g.addColorStop(1,"rgba(255,90,20,0)"); c.fillStyle=g; c.beginPath(); c.arc(p[0],p[1],r*3.2,0,7); c.fill(); c.restore(); if(v.rnd()<.6) v.parts.push({x:p[0],y:p[1],vx:(v.rnd()-.5)*90,vy:-30-v.rnd()*70,life:.4,max:.4,col:"#ffd76a",size:1.5+v.rnd()*1.5,g:200}); } },
     /* 4 피라미드: 접시가 내려가고(scenes/pyramid.js 의 stand), 모래에 파묻힌다 */
-    SB04:{tip:"틀리면 내 접시가 모래 구덩이로 내려가요",tip2:"모래에 빠졌어요! 맞힐 때마다 위로 올라와요",
-      front(v,d){ const s=v.s; if(s.dawn>.6||!s.duel) return; const c=v.cx, n=v.port?2:4, y=v.G+(s.duel===1?66:4); c.fillStyle="rgba(255,226,150,.85)"; for(let i=0;i<n;i++){ const x=v.W*(i+.5)/n+Math.sin(i*9)*20, w=2+d*4; c.globalAlpha=.25+.5*d; c.fillRect(x,-v.up,w,y+v.up); c.beginPath(); c.ellipse(x+w/2,y+3,16+d*14,4.4,0,0,7); c.fill(); } c.globalAlpha=1; if(s.duel===3) flood(v,d*(1-s.dawn),{c0:"#f3d38a",c1:"#e8bf6a",c2:"#8a5a26",edge:"#fff0b8",amp:4.6,sp:.35,max:60}); } },
+    SB04:{tip:"맞히면 파라오 쪽, 틀리면 내 쪽으로 확 기울어요. 모래에 빠지지 마세요!",tip2:"모래에 빠졌어요! 맞히면 올라오고, 틀리거나 늦으면 파묻혀요",
+      front(v,d){ const s=v.s; if(s.dawn>.6||!s.duel) return; d=Math.max(d,s.duel===1?-(s.A||0)*.8:(s.hs||0)*.8); if(d<0) d=0; const c=v.cx, n=v.port?2:4, y=v.G+(s.duel===1?66:4); c.fillStyle="rgba(255,226,150,.85)"; for(let i=0;i<n;i++){ const x=v.W*(i+.5)/n+Math.sin(i*9)*20, w=2+d*4; c.globalAlpha=.25+.5*d; c.fillRect(x,-v.up,w,y+v.up); c.beginPath(); c.ellipse(x+w/2,y+3,16+d*14,4.4,0,0,7); c.fill(); } c.globalAlpha=1; if(s.duel===3) flood(v,d*(1-s.dawn),{c0:"#f3d38a",c1:"#e8bf6a",c2:"#8a5a26",edge:"#fff0b8",amp:4.6,sp:.35,max:60}); } },
     /* 5 성채: 용암 */
     SB05:{tip:"틀릴 때마다 용암이 차올라요",
       front(v,d){ if(v.s.dawn>.6) return; flood(v,d*(1-v.s.dawn),{c0:"#ffd23f",c1:"#ff7a1e",c2:"#8a1408",edge:"#fff0a0",bub:"#ffe27a"}); if(v.rnd()<.2+d*.4) v.parts.push({x:v.rnd()*v.W,y:v.G+10-d*80,vx:(v.rnd()-.5)*20,vy:-40-v.rnd()*50,life:1,max:1,col:"#ffb03a",size:1.4+v.rnd()*2,g:0}); } },
@@ -5508,6 +5523,7 @@ const Gfx = (()=>{
     /* 배경에 싸움 소식 알리기 / 칠판처럼 글씨가 들어갈 빈자리(화면 px) */
     /* 자리에서 일어나 교탁으로 나간다 */
     standUp(){ if(!(Gfx.seat>0)) return; const t=now(); Gfx.seat=0; Gfx.seatT=t; shake=.3; burst(hero.base+20,hero.y-40,24,["#d9a066","#ffffff","#ffe07a"],240,.7,3,200); act("up",.7,{arc:60}); },
+    sceneState(){ return stg?stg.s:null; },
     sceneEv(name,d){ if(cx&&stg){ Kit.ev(stg.s,name,d,now()); if(stg.def.ev) stg.def.ev(name,d,stg.s); } },
     spot(r){ if(cx&&stg) stg.s.spot=r?{x:r.x/SS,y:r.y/SS-up,w:r.w/SS,b:r.b?r.b/SS-up:0}:null; },
     comeBack(){ if(!cx) return; Gfx.guardN=0; Gfx.atkN=0; Gfx.p3=false; Gfx.hunt=false; Gfx.combat=false; Gfx.charge=null; Gfx.ending=true; projs=[]; threats=[]; minions=[]; puffs=[]; Object.assign(boss,{dead:false,p2:false,rage:false,flashT:0,state:"idle",next:null,riseT:now(),freeT:0,home:W*(Gfx.talk?.77:.76)}); boss.base=boss.x=boss.home; set(hero,"idle",1); if(stg) stg.s.rageT=0; },
@@ -7069,7 +7085,7 @@ function talkPick(btn,ok){
   document.body.appendChild(g); setTimeout(()=>g.remove(),520);
 }
 function talkReply(ok,w,q){
-  Gfx.sceneEv(ok?"ok":"bad");
+  Gfx.sceneEv(ok?"ok":"bad"); if(!q.p3&&STAKES[state.stage.id]) STAKES[state.stage.id](ok);
   const b=document.getElementById("tkB"); if(!b) return; b.classList.add(ok?"ok":"bad");
   const t=esc(q.type==="ctx"?ctxWord(w):w.target), p=b.querySelector(".tk-q");
   const late=state.tLeft!=null&&state.tLeft<=0, V=!q.p3&&voiceOf();
@@ -7271,6 +7287,8 @@ const ERASE={wait:2.2,per:.42}; /* 다 보이는 시간(초), 한 글자가 지�
 /* 필살 질문의 방해 연출. go = 질문이 시작될 때, tick(k) = 남은 시간 비율(1→0)마다. 말 걸기로 시간이 멈추면 함께 멈춘다 */
 const twWrong=(q,o)=>{ const ans=q.type==="k2e"?q.w.target:q.w.kor; return [...o.querySelectorAll(".opt:not([disabled])")].filter(e=>e.dataset.v!==ans); };
 const q0tw=(q,k)=>q&&q.tw&&Gfx.talk&&TWIST[q.tw]&&TWIST[q.tw][k];
+/* 스테이지마다 다른 위기: 답할 때마다 불린다 (장면 ev 바로 뒤) */
+const STAKES={};
 const TWIST={
   /* 3번 펭귄: 보기마다 심지가 타들어 간다. 절반쯤에서 틀린 폭죽 하나가 먼저 터진다 */
   fuse:{time:.72, go(o){ o.querySelectorAll(".opt").forEach(e=>e.insertAdjacentHTML("beforeend",'<i class="fz"></i>')); },
@@ -8647,6 +8665,14 @@ Music.add("SB04",{bpm:122,wave:"triangle",vol:.058,bassStep:2,bell:true,kick:tru
   mel:[74,null,75,78,79,null,78,75, 74,null,72,70,74,null,null,null, 74,75,78,79,81,null,82,null, 81,79,78,75,74,null,null,null, 82,null,81,79,78,null,79,null, 81,79,78,75,78,null,74,null, 72,74,75,74,72,70,69,null, 70,null,72,null,74,null,null,null],
   bass:[38,38,38,45,43,43,38,38,38,38,36,36,39,39,38,38], ch:[[62,66,69],[62,67,70],[62,66,69],[62,66,72],[62,67,70],[62,66,69],[60,63,67],[62,66,69]]},
   {boss:{mel:[86,null,86,87,90,87,86,null, 84,82,81,82,84,null,81,null, 82,null,82,84,86,84,82,null, 81,79,78,79,81,null,null,null, 86,87,90,91,90,87,86,84, 82,84,86,84,82,81,79,null, 78,79,81,82,84,82,81,79, 78,null,75,null,74,null,null,null],bass:[38,38,39,39,43,43,38,38,38,38,43,43,39,39,38,38]}});
+
+/* 저울·모래의 위기: 끝까지 기울면 모래에 빠진다. 나는 하트 하나(마지막 하나는 남긴다), 파라오가 빠지면 방어막을 얻는다 */
+STAKES.SB04=ok=>{ const s=Gfx.sceneState(), i=state.i, here=()=>state.stage&&state.stage.id==="SB04"&&!state.over; if(!s||!s.duel||s.duel===3||state.bossDown) return;
+  const D=s.dunk, scale=s.duel===1;
+  if(scale){ tone([[ok?196:150,.3,.16],[ok?98:75,.34,.34]],"square",.13); tone([[ok?330:210,.4,.5],[ok?420:160,.62,.4]],"sawtooth",.035); setTimeout(()=>{ if(!here()) return; vib(ok?[30]:[70,40,70]); app.classList.remove("shake"); void app.offsetWidth; app.classList.add("shake"); },340); }
+  if(D&&D.who<0) setTimeout(()=>{ if(!here()) return; const lose=state.hearts>1; if(lose){ state.hearts--; rtRefreshHearts(); } vib([120,40,120]); tone([[120,0,.5],[70,.2,.7]],"sawtooth",.12); fx("skill",scale?`🏜️ 저울이 끝까지 기울어 모래에 빠졌다!${lose?" 하트 -1":""}`:`🏜️ 머리까지 파묻혔다!${lose?" 하트 -1":""}`); },760);
+  else if(D) setTimeout(()=>{ if(!here()) return; state.guard=Math.min(3,(state.guard||0)+1); skUpdate(); tone([[523,0,.12],[784,.1,.12],[1047,.2,.3]],"triangle",.13); fx("skill","🏜️ 파라오가 모래에 빠졌다! 방어막 +1"); },900);
+  else if(!ok&&(scale?s.T<-.5:s.hS>.68)) setTimeout(()=>{ if(here()&&state.i===i) fx("skill",scale?"⚠️ 한 번 더 틀리면 모래에 빠져요!":"⚠️ 한 번 더 틀리면 완전히 파묻혀요!"); },1500); };
 
 /* ===== 5번: 조약을 불태운 드래곤 ===== */
 STORY.SB05={self:"나는 네 종족의 평화 조약을 지키던 용이었다. 불을 뿜는 대신, 매일 밤 조약문을 소리 내어 읽었지."};
