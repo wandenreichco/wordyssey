@@ -11554,7 +11554,7 @@ const SeaArt=(()=>{
 })();
 
 /* ===== 첫 이야기: 집으로 가던 배가 안개에 가라앉고, 안개 속에 쓰러진 요정을 구하고, 왜 떠나는지 알게 된다 =====
-   밤바다(sea) → 물속(under) → 바닷가(shore) → 숲(wood) → 옛이야기(tale) → 숲과 지도. 편지는 letter.js, 바다 그림은 seaart.js
+   로고리아의 옛이야기(tale) → 밤바다(sea) → 물속(under) → 바닷가(shore) → 숲(wood)과 지도. 편지는 letter.js, 바다 그림은 seaart.js
    처음 한 번 저절로 나오고, 지도와 관리자 메뉴에서 다시 볼 수 있다. 요정의 비밀은 여기서 드러내지 않는다. truth=배신의 밤에 드러나는 진짜 첫날 */
 const fairyName=()=>store.get("vt_fairy")||"요정";
 const Prologue=(()=>{
@@ -11578,7 +11578,7 @@ const Prologue=(()=>{
     if(on) return; on=true; opt=opt||{}; const av0=Gfx.avatar, wp0=Gfx.weapon;
     document.body.classList.add("prOn"); Gfx.avatar=avatarOf(); Gfx.weapon=heroStats().weaponEm; if(!opt.truth) Music.play("ending");
     const T=openTalk("pro","?"), o=T.el, cv=document.createElement("canvas"); cv.className="pr-cv"; o.insertBefore(cv,o.firstChild); let c=null; try{ c=cv.getContext("2d"); }catch(e){}
-    const S={sc:opt.truth?"wood":"sea",star:1,fg:0,storm:0,paper:0,lost:0,pull:1,sink:0,sh:{},st:0,beat:0,hx:opt.truth?-150:-40,hxT:opt.truth?-150:-40,fog:opt.truth?[0,0,0]:[1,1,1],lie:opt.truth?0:1,up:!!opt.truth,cold:opt.truth?1:0,mood:opt.truth?"calm":"sleep",dim:opt.truth?.6:.35,map:0,mapT:0,first:0,sparks:[],named:0}, t0=performance.now(); let raf=0, L=null, last=0, t=0;
+    const S={sc:opt.truth?"wood":"tale",star:1,fg:0,storm:0,paper:0,lost:0,pull:1,sink:0,sh:{},st:0,beat:0,hx:opt.truth?-150:-40,hxT:opt.truth?-150:-40,fog:opt.truth?[0,0,0]:[1,1,1],lie:opt.truth?0:1,up:!!opt.truth,cold:opt.truth?1:0,mood:opt.truth?"calm":"sleep",dim:opt.truth?.6:.35,map:0,mapT:0,first:0,sparks:[],named:0}, t0=performance.now(); let raf=0, L=null, last=0, t=0;
     const go=(sc)=>{ S.prev=S.sc; S.sc=sc; S.st=t; };
     const layout=()=>{ const W=o.clientWidth||innerWidth, H=o.clientHeight||innerHeight, port=H>W, s=port?Math.min(1.7,Math.max(1,W/250)):Math.max(.85,Math.min(2.3,H/390)), gy=H*.8; return {W,H,port,s,gy,hx:port?W*.2:W*.3,fx:port?W*.72:W*.62}; };
     const fairyPos=()=>{ const q=S.lie; return {x:L.fx,y:L.gy-(1-q)*92*L.s-q*13*L.s+(1-q)*Math.sin(t*2)*5*L.s,s:1.45*L.s}; };
@@ -11648,8 +11648,13 @@ const Prologue=(()=>{
       /* 값 하나를 ms 동안 움직인다 */
       const to=(k,v,ms,Q)=>new Promise(r=>{ Q=Q||S; const a=Q[k]||0, t1=performance.now(); if(T.skipped||T.closed){ Q[k]=v; return r(); } const iv=setInterval(()=>{ const u=T.skipped||T.closed?1:Math.min(1,(performance.now()-t1)/ms); Q[k]=a+(v-a)*u; if(u>=1){ clearInterval(iv); r(); } },16); });
       const me=(en,ko,op3)=>T.say("me",TALK_LANG==="en"?en:ko,Object.assign({sub:TALK_LANG==="en"?ko:""},op3||{})), hush=()=>{ o.querySelector(".en-b").hidden=true; };
-      /* 1) 밤바다: 집까지 세 밤 남은 배 */
-      await T.wait(900); await nar("긴 여행의 끝. 배는 별을 따라 집으로 가고 있었다.");
+      /* 1) 옛이야기: 한 말로 이야기하던 땅과, 그 말을 삼킨 안개. 안개는 바다로 번진다 */
+      S.beat=0; S.bt=t; await T.wait(900); await nar("옛날, 로고리아의 모든 종족은 하나의 말로 이야기했대요. 그래서 다투어도 금방 화해할 수 있었죠.");
+      S.beat=1; S.bt=t; if(!T.skipped) tone([[110,0,.9],[104,.4,1]],"sawtooth",.07); await nar("그런데 어느 날, 검은 안개가 그 말을 삼켜 버렸어요.",{hold:900});
+      S.beat=2; S.bt=t; await nar("말이 통하지 않게 된 종족들은 서로를 의심했고, 전쟁이 코앞까지 다가왔어요.");
+      await nar("안개는 땅끝을 지나 바다로 번져 갔어요. 그 바다 위에, 아무것도 모르는 배 한 척이 있었죠.");
+      /* 2) 밤바다: 집까지 세 밤 남은 배 */
+      go("sea"); hush(); await T.wait(1100); await nar("긴 여행의 끝. 배는 별을 따라 집으로 가고 있었다.");
       await me("Three more nights, and I'll be home.","세 밤만 더 자면 집이야.");
       hush(); if(!T.skipped) tone([[784,0,.3],[988,.14,.3],[1175,.28,.6]],"sine",.09); await to("paper",1,600);
       await nar("떠나던 날, 선장님이 편지 한 통을 건네주었다. 겉에는 「집으로 가는 여행자에게」라고만 적혀 있었고, 바다 냄새가 났다.",{hold:400});
@@ -11660,27 +11665,23 @@ const Prologue=(()=>{
       to("paper",0,900); to("fg",1,1500); to("storm",1,2200); if(!T.skipped){ tone([[73,0,1.4],[69,.6,1.6]],"sawtooth",.13); vib([60,60,120]); }
       T.name("선장님"); await say("ᚠᛟ⟁! ϟЖ… ⟒ᚱ!!",{hold:500,sub:"(무슨 말인지 하나도 알아들을 수 없다)"}); await me("Captain? I can't understand you!","선장님? 무슨 말인지 모르겠어요!"); T.name("?");
       hush(); if(!T.skipped){ S.wh=1; tone([[55,0,1.6],[41,.1,1.8]],"sawtooth",.2); tone([[220,0,.1],[110,.05,.5]],"square",.14); vib([220,60,120]); await to("sink",1,1100); }
-      /* 2) 물속: 편지를 붙잡는다 */
+      /* 3) 물속: 편지를 붙잡는다 */
       go("under"); hush(); await T.wait(700); await nar("선원들은 작은 배로 옮겨 탔지만, 나는 파도에 휩쓸렸다.",{hold:300});
       await holdOn(); await T.wait(700);
-      /* 3) 바닷가: 텅 빈 편지, 별 없는 하늘 */
+      /* 4) 바닷가: 텅 빈 편지, 별 없는 하늘 */
       go("shore"); hush(); await T.wait(1200); await nar("…눈을 떠 보니, 모르는 바닷가였다."); S.sh.up=1; hush(); await T.wait(500); await to("paper",1,500,S.sh);
       await me("The letter is empty. The stars are gone, too.","편지가 텅 비었어. 별도 다 사라졌고."); to("paper",0,500,S.sh); await me("How do I get home now?","이제 집에는 어떻게 가지?");
       to("lamp",1,900,S.sh); if(!T.skipped) tone([[1319,0,.3],[1568,.3,.5]],"sine",.07); await nar("그때, 안개 속에서 작은 빛 하나가 깜빡였다.",{hold:300});
       hush(); S.sh.run=1; await to("hx",L.port?.62:.6,L.port?1500:1900,S.sh);
-      /* 4) 숲: 쓰러진 요정 */
+      /* 5) 숲: 쓰러진 요정 */
       go("wood"); S.go=true; hush(); await T.wait(L.port?1500:2100);
       await nar("빛을 따라가 보니, 작은 요정이 안개에 덮인 채 쓰러져 있었다.");
       const a=await T.ask([{en:"Are you okay?",ko:"괜찮아?"},{en:"Hold on! I will help you.",ko:"조금만 버텨! 내가 도와줄게."}]);
       await clearFog(); S.mood="calm"; S.up=true; if(!T.skipped){ const f=fairyPos(); spark(f.x,f.y,40,"#ffc0cf",150); tone([[659,0,.3],[784,.12,.3],[988,.24,.3],[1319,.36,.7]],"sine",.12); } await T.wait(1100);
       await say("으음… 어? 방금 한 말, 나 알아들었어!",{hold:300}); S.mood="sad";
       await say("안개가 퍼진 뒤로는 누구의 말도 들리지 않았는데… 네 말만은 또렷하게 들려."); S.mood="calm";
-      const key=await T.hub([{en:"Who are you?",ko:"너는 누구야?",a:"나는 요정이야. 그런데… 이름도, 어디서 왔는지도 기억나지 않아. 눈을 떠 보니 안개 속이었어."},{en:"Where am I?",ko:"여기는 어디야?",a:"여기는 로고리아야. 엘프와 용인, 천사와 악마가 다 함께 살던 땅이지. 지금은 서로 말이 통하지 않아."},{en:"Why can you understand me?",ko:"왜 내 말은 알아들어?",a:"너는 잃어버린 공용어를 타고났나 봐. 옛날에는 그런 사람을 「통역자」라고 불렀대. 이제는… 너 한 명뿐이야."}],[{cls:"key",en:"How can I go home?",ko:"집에는 어떻게 돌아가?"}]);
-      await say("집에 가려면, 먼저 이 땅에 무슨 일이 있었는지 알아야 해. 기억나는 건 이 이야기뿐이야.");
-      go("tale"); S.beat=0; S.bt=t; hush(); await T.wait(900); await nar("옛날, 로고리아의 모든 종족은 하나의 말로 이야기했대요. 그래서 다투어도 금방 화해할 수 있었죠.");
-      S.beat=1; S.bt=t; if(!T.skipped) tone([[110,0,.9],[104,.4,1]],"sawtooth",.07); await nar("그런데 어느 날, 검은 안개가 그 말을 삼켜 버렸어요. 그날부터 하늘의 별도 꺼지기 시작했고요.",{hold:900});
-      S.beat=2; S.bt=t; await nar("말이 통하지 않게 된 종족들은 서로를 의심했고, 이제 전쟁이 코앞까지 다가왔어요.");
-      go("wood"); hush(); await T.wait(700);
+      const key=await T.hub([{en:"Who are you?",ko:"너는 누구야?",a:"나는 요정이야. 그런데… 이름도, 어디서 왔는지도 기억나지 않아. 눈을 떠 보니 안개 속이었어."},{en:"Where am I?",ko:"여기는 어디야?",a:"여기는 로고리아야. 모두가 한 말로 이야기하던 땅인데, 안개가 그 말을 삼켜 버렸어. 이제는 아무도 서로를 알아듣지 못해."},{en:"Why can you understand me?",ko:"왜 내 말은 알아들어?",a:"너는 잃어버린 공용어를 타고났나 봐. 옛날에는 그런 사람을 「통역자」라고 불렀대. 이제는… 너 한 명뿐이야."}],[{cls:"key",en:"How can I go home?",ko:"집에는 어떻게 돌아가?"}]);
+      await say("별이 꺼져서 돌아가는 길도 사라졌구나…. 하지만 방법이 하나 있을지도 몰라.");
       S.mapT=1; S.mt=t; S.mood="joy"; if(!T.skipped) tone([[392,0,.4],[494,.12,.4],[587,.24,.4],[784,.36,.8]],"sine",.1);
       await say("이걸 봐! 땅마다 말을 지키는 수호자가 있었어. 지금은 안개에 갇혀서, 만나는 사람마다 무서운 질문을 던진대.",{hold:700}); S.mood="calm";
       await say("질문에 맞게 대답하면 안개가 걷혀. 말이 모두 돌아오면 「마지막 문장」이 완성되고, 집으로 가는 문도 열린대."); S.mapT=0;
