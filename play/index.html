@@ -746,12 +746,13 @@
   .tm-l::before{content:"";position:absolute;top:50%;left:-9px;width:12px;height:12px;margin-top:-6px;background:#f7e8c4;transform:rotate(45deg);box-shadow:-1.5px 1.5px 0 0 #c9973e,-3.5px 3.5px 0 0 #3a1420}
   .tm-n.r .tm-l::before{left:auto;right:-9px;transform:rotate(225deg)}
   .tm-n.cur .tm-l{margin-bottom:26px}
-  .tm-n.lock .tm-l{background:linear-gradient(#6f6388,#51466c);color:#efe6ff;box-shadow:0 0 0 1.5px #8d80ac,0 0 0 4px #251a38,0 6px 0 3px #1a1028,0 10px 14px rgba(12,4,24,.4)}
-  .tm-n.lock .tm-l::before{background:#5f5479;box-shadow:-1.5px 1.5px 0 0 #8d80ac,-3.5px 3.5px 0 0 #251a38}
+  .tm-n.lock .tm-l{background:linear-gradient(#f3ecf7,#d8cbe2);color:#33223f;box-shadow:0 0 0 1.5px #8d80ac,0 0 0 4px #2c2040,0 6px 0 3px #1a1028,0 10px 14px rgba(12,4,24,.4)}
+  .tm-n.lock .tm-l::before{background:#e6dcec;box-shadow:-1.5px 1.5px 0 0 #8d80ac,-3.5px 3.5px 0 0 #2c2040}
   .tm-l b{display:block;font-size:.95rem;font-weight:900;line-height:1.2;letter-spacing:-.02em;word-break:keep-all}
   .tm-l .bn{display:block;font-size:.76rem;font-weight:700;line-height:1.3;margin-top:2px;word-break:keep-all}
   .tm-l .dn{display:block;font-size:.7rem;color:#7a4a2a;margin-top:2px;word-break:keep-all}
-  .tm-n.lock .dn{color:#cdbfe8}
+  .tm-n.lock .dn{color:#6a5482}
+  .tm-lk{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 10px 4px;border-radius:99px;background:#4a3a66;color:#fff;font-size:.74rem;font-weight:800}
   .tm-st{display:flex;gap:2px;font-size:1.05rem;margin-top:4px;line-height:1}
   .tm-st .off{filter:grayscale(1);opacity:.28}
   .tm-go{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:6px 13px 7px;border-radius:99px;background:linear-gradient(#e04a55,#a81e2f 60%,#8a1424);color:#fff6e0;font-size:.82rem;font-weight:900;box-shadow:0 0 0 1.5px #f0c25a,0 3px 0 1px #4a0812}
@@ -1222,6 +1223,7 @@ body.prOn{overflow:hidden}
 .gate-c{width:min(380px,100%);max-height:100%;overflow:auto;background:#fbf3df;border:3px solid #b98a3a;border-radius:22px;padding:18px 20px 14px;text-align:center;color:#3a1a14}
 .gate-c canvas{width:110px;height:110px}.gate-c>b{display:block;font-size:1.2rem}.gate-c p{margin:8px 0 12px;line-height:1.55;word-break:keep-all}
 .gate-c.mdg{width:min(560px,100%)}
+.gate-c.pk canvas{display:block;width:100%;height:auto;aspect-ratio:7/5;border-radius:14px;box-shadow:0 0 0 2px #b98a3a;margin-bottom:12px}.pk small{display:block;color:#6a4a2a;font-weight:700}.pk .pk-i{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:0;list-style:none}.pk .pk-i li{background:#f0dcae;border-radius:99px;padding:4px 12px;font-size:.86rem;font-weight:700}.gate-c.pk p.pk-l{margin:0 0 12px;font-weight:800;color:#8a1c2c}
 .mdc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 8px}
 .mdk{font:inherit;color:#fff;border:3px solid #b98a3a;border-radius:16px;padding:0 0 10px;overflow:hidden;cursor:pointer;text-align:center;background:linear-gradient(#7a4a14,#2a1204)}
 .mdk.lubu{background:linear-gradient(#8c1c28,#24040a)}
@@ -11095,13 +11097,21 @@ function bossPower(st){
   const tf=/^TF/.test(st.id), n=(tf?REC_LV.length-6+stageK(st)*.5:stageK(st))+duelStep(st), k=Math.min(Math.floor(n),REC_LV.length-1), lv=tf?30+stageK(st)+2*duelStep(st):Math.round(REC_LV[k]+2*(n-k)), t=recTier(lv), atk=lvAtk(lv)*(1+TIER_ATK[t]), hearts=HEARTS+lvHeart(lv)+(lv<5?0:lv<9?1:lv<15?2:3);
   return {k,lv,hp:atk*(n?1.45+2.24*n/(REC_LV.length-1):1),time:Math.max(.74,1-.022*k),dmg:(rage,gap)=>(k<2?1:k<5?(rage?2:1):(rage?3:2))+(k?(gap>=2.6?2:gap>=1.4?1:0):0),need:k?powerOf(atk,hearts):0};
 }
+/* 잠긴 던전 미리 보기: 어떤 곳이고 누가 있는지, 어떻게 싸우는지, 무엇을 깨야 열리는지 */
+function stagePeek(st,k){
+  const P=bossPower(st), prev=STAGES[k-1], tip=(PERILS[st.id]||{}).tip, o=document.createElement("div"); beep(true);
+  o.className="gate"; o.innerHTML=`<div class="gate-c pk" role="dialog" aria-modal="true" aria-label="${esc(dungeonName(st))} 미리 보기"><canvas width="700" height="500"></canvas><small>${esc(stageNo(st))} · ${esc(dungeonName(st))}</small><b>${esc(st.name)}</b>${tip?`<p>${esc(tip)}</p>`:"<p></p>"}<ul class="pk-i"><li>권장 Lv.${P.lv}</li><li>단어 ${stageWords(st).length}개</li></ul><p class="pk-l">🔒 ${prev?`「${esc(dungeonName(prev))}」${hasBatchim(dungeonName(prev))?"을":"를"} 깨면 열려요`:"아직 잠겨 있어요"}</p><button type="button" class="btn" data-a="x">알겠어요</button></div>`;
+  document.body.appendChild(o); try{ MapArt.big(o.querySelector("canvas"),st); }catch(e){ console.warn("peek",e.message); }
+  const x=()=>{ removeEventListener("keydown",key); o.remove(); }, key=e=>{ if(e.key==="Escape") x(); }; addEventListener("keydown",key); o.addEventListener("click",e=>{ if(e.target===o||e.target.closest("[data-a]")) x(); });
+  o.querySelector("button").focus({preventScroll:true});
+}
 const mileN=()=>{ const k=state.pw?state.pw.k:0; return k<2?3:k<5?4:5; };
 function myPower(){ const s=heroStats(); return powerOf(s.atk,s.hearts); }
 /* 아직 약할 때: 막지는 않고, 얼마나 위험한지 보여 준 뒤 고르게 한다 */
 function gearGate(st,go,stay){
   const P=bossPower(st), me=myPower(); if(CUR==="__admin"||me>=P.need*.8) return go();
   const o=document.createElement("div"); o.className="gate"; o.innerHTML=`<div class="gate-c" role="dialog" aria-modal="true" aria-label="아직 위험해요"><canvas width="220" height="220"></canvas><b>${esc(st.name)}</b><p>지금 싸우면 아주 어려워요. ${stay?"몬스터를 잡아 레벨을 올리고, 상점에서 장비를 갖춰 보세요.":"사냥터에서 레벨을 올리고 장비를 갖춰 보세요."}</p><div class="gate-p"><span>내 전투력 <b>${me}</b></span><i style="--k:${Math.round(Math.min(1,me/P.need)*100)}%"></i><span>권장 <b>${P.need}</b></span></div><button type="button" class="btn" data-a="hunt">${stay?"여기서 더 강해지기":"사냥터에서 힘 기르기"}</button><button type="button" class="btn ghost" data-a="go">그래도 도전하기</button>${stay?"":`<button type="button" class="gate-x" data-a="x">돌아가기</button>`}</div>`;
-  document.body.appendChild(o); try{ Gfx.bossSprite(o.querySelector("canvas"),skinOf(st),!!st.final); }catch(e){}
+  document.body.appendChild(o); try{ Gfx.bossSprite(o.querySelector("canvas"),skinOf(st)); }catch(e){}
   o.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b&&e.target!==o) return; const a=b?b.dataset.a:"x"; o.remove(); beep(true); if(a==="go") go(); else if(stay) stay(); else if(a==="hunt"){ state.mode="free"; state.stage=null; const t=document.querySelector('#tabs button[data-mode="free"]'); if(t) t.click(); else renderHunt(); } else if(document.body.dataset.ui!=="map") renderMap(); });
   const f=o.querySelector("button"); if(f) f.focus({preventScroll:true});
 }
@@ -11250,7 +11260,7 @@ function modeCards(sel){ return `<div class="mdc">${Object.entries(HMODE).map(([
 function modePaint(root){ root.querySelectorAll(".mdk canvas").forEach(c=>{ try{ Gfx.modeShot(c,c.parentNode.dataset.md,avatarOf()); }catch(e){} }); }
 function modePick(k){ const h=getHero(); h.mode=k; h.modeSeen=1; saveHero(h); beep(true); }
 function modeOffer(){
-  if(!modeOpen()||document.querySelector(".gate,.lvov,#att")||document.body.classList.contains("infield")||document.body.classList.contains("obOn")||document.body.dataset.ui!=="map"||(typeof Prologue!=="undefined"&&Prologue.active())) return; const h=getHero(); if(h.modeSeen||HMODE[h.mode]) return;
+  if(!modeOpen()||document.querySelector(".gate,.lvov,#att")||document.body.classList.contains("infield")||document.body.classList.contains("obOn")||!(WORLD_UI?document.body.dataset.ui==="map":document.getElementById("tmap")&&document.body.dataset.ui!=="battle")||(typeof Prologue!=="undefined"&&Prologue.active())) return; const h=getHero(); if(h.modeSeen||HMODE[h.mode]) return;
   const o=document.createElement("div"); o.className="gate"; o.innerHTML=`<div class="gate-c mdg" role="dialog" aria-modal="true" aria-label="영웅 모드 고르기"><b>영웅의 힘이 깨어났어요</b><p>둘 중 하나를 골라요. 싸울 때마다 ${MODE_USES}번, ${MODE_LEN}문제 동안 변신해요. 캐릭터 화면에서 언제든 바꿀 수 있어요.</p>${modeCards(null)}<button type="button" class="gate-x" data-x="1">나중에 고르기</button></div>`;
   document.body.appendChild(o); modePaint(o);
   o.addEventListener("click",e=>{ const b=e.target.closest("[data-md]"); if(b){ modePick(b.dataset.md); o.remove(); floatText(`${HMODE[b.dataset.md].em} ${HMODE[b.dataset.md].n} 모드를 골랐어요`); return; } if(e.target.closest("[data-x]")||e.target===o){ const h2=getHero(); h2.modeSeen=1; saveHero(h2); o.remove(); } });
@@ -12096,7 +12106,7 @@ const Field=(()=>{
 })();
 
 /* ===== 모험 지도: 스테이지마다 진짜 전투 장면이 비치는 성전 창문 =====
-   깬 곳은 안개가 걷힌 밝은 풍경, 갈 수 있는 곳은 타락한 풍경, 잠긴 곳은 안개에 덮인 창.
+   깬 곳은 안개가 걷힌 밝은 풍경, 아직 안 깬 곳은 타락한 풍경. 잠긴 곳도 무엇이 있는지는 보이고, 은빛 틀과 자물쇠로만 구별한다.
    장면은 Gfx.sceneShot 이 한 번 그려 두고(CACHE), 땅의 장식은 들판(field.js)의 그림을 같이 쓴다. */
 const MapArt=(()=>{
   const INK="#3a1a24", CACHE=new Map(); let job=0;
@@ -12113,7 +12123,7 @@ const MapArt=(()=>{
     arch(c,w,h,B*.42); c.lineWidth=1.6; c.strokeStyle=lock?"rgba(255,255,255,.22)":"rgba(255,250,215,.75)"; c.stroke();
     c.save(); arch(c,w,h,B); c.fillStyle=o.L.g; c.fill(); c.clip();
     if(o.im) c.drawImage(o.im,o.sx,o.sy,o.sw,o.sh,0,0,w,h);
-    if(lock){ c.fillStyle="rgba(26,12,48,.50)"; c.fillRect(0,0,w,h); for(let i=0;i<7;i++){ const x=w*(.02+((i*37)%100)/100), y=h*(.54+((i*53)%46)/100), r=w*(.26+((i*17)%14)/100), g=c.createRadialGradient(x,y,2,x,y,r); g.addColorStop(0,"rgba(196,178,232,.40)"); g.addColorStop(1,"rgba(150,130,200,0)"); c.fillStyle=g; c.fillRect(0,0,w,h); } }
+    if(lock){ c.fillStyle="rgba(40,24,70,.14)"; c.fillRect(0,0,w,h); }
     else { const g=c.createLinearGradient(0,0,w,h); g.addColorStop(.12,"rgba(255,255,255,0)"); g.addColorStop(.2,"rgba(255,255,255,.24)"); g.addColorStop(.3,"rgba(255,255,255,.03)"); g.addColorStop(.36,"rgba(255,255,255,.14)"); g.addColorStop(.42,"rgba(255,255,255,0)"); c.fillStyle=g; c.fillRect(0,0,w,h); }
     arch(c,w,h,B); c.lineWidth=9; c.strokeStyle="rgba(20,4,16,.34)"; c.stroke(); c.restore();
     arch(c,w,h,B); c.lineWidth=2.2; c.strokeStyle=INK; c.stroke();
@@ -12123,16 +12133,17 @@ const MapArt=(()=>{
     c.fillStyle="#fff"; c.font=`900 ${r*1.02}px ${Kit.FONT}`; c.textAlign="center"; c.textBaseline="middle"; c.fillText(String(o.n),w/2,my+r*.05);
     /* 꼭대기 장식 */
     c.save(); c.translate(w/2,B*.35); c.lineWidth=2; c.strokeStyle=INK; if(clear){ c.fillStyle="#fff2b8"; Kit.star(c,0,2,B*1.05); c.fill(); c.stroke(); } else { c.fillStyle=lock?"#7a7096":"#ff5a5f"; c.beginPath(); c.moveTo(0,-B*.8); c.lineTo(B*.62,B*.2); c.lineTo(0,B*1.15); c.lineTo(-B*.62,B*.2); c.closePath(); c.fill(); c.stroke(); c.fillStyle="rgba(255,255,255,.55)"; c.beginPath(); c.moveTo(0,-B*.5); c.lineTo(-B*.34,B*.15); c.lineTo(0,B*.3); c.closePath(); c.fill(); } c.restore();
-    if(lock) padlock(c,w/2,h*.70,w*.0088);
+    if(lock) padlock(c,w*.85,h*.79,w*.0056);
   }
   function padlock(c,x,y,s){ c.save(); c.translate(x,y); c.scale(s,s); c.lineCap="round"; for(const [q,w] of [[INK,9.5],["#c9c2dc",5]]){ c.strokeStyle=q; c.lineWidth=w; c.beginPath(); c.moveTo(-8,-1); c.lineTo(-8,-9); c.arc(0,-9,8,Math.PI,0); c.lineTo(8,-1); c.stroke(); } const g=c.createLinearGradient(0,-3,0,20); g.addColorStop(0,"#ffe08a"); g.addColorStop(1,"#c07a1e"); c.fillStyle=g; Kit.rr(c,-14,-2,28,22,5); c.fill(); c.lineWidth=2.4; c.strokeStyle=INK; c.stroke(); c.fillStyle=INK; c.beginPath(); c.arc(0,7,3.4,0,7); c.fill(); c.fillRect(-1.6,8,3.2,7); c.restore(); }
-  /* 창에 비칠 장면을 찍는다. 최종보스는 이기기 전까지 얼굴을 숨긴다 */
+  /* 창에 비칠 장면을 찍는다 */
   function shoot(st,state,w,h){
-    const d=Math.min(2,window.devicePixelRatio||1), UW=178, k=w*d/UW, W0=278, c=document.createElement("canvas"); c.width=Math.round(W0*k); c.height=Math.round(330*k); const hide=st.final&&state!=="clear";
-    if(!Gfx.sceneShot(c,{id:st.id,skin:skinOf(st),calm:state==="clear",up:70,bx:.6,boss:!hide})) return null; const x=W0*.6;
-    if(hide){ const b=document.createElement("canvas"); b.width=b.height=Math.round(200*k); Gfx.bossSprite(b,skinOf(st),true); const g=c.getContext("2d"); g.setTransform(1,0,0,1,0,0); g.drawImage(b,(x-104)*k,(70+210-186)*k); }
+    const d=Math.min(2,window.devicePixelRatio||1), UW=178, k=w*d/UW, W0=278, c=document.createElement("canvas"); c.width=Math.round(W0*k); c.height=Math.round(330*k);
+    if(!Gfx.sceneShot(c,{id:st.id,skin:skinOf(st),calm:state==="clear",up:70,bx:.6,boss:true})) return null; const x=W0*.6;
     const uh=UW*h/w; return {im:c,sx:(x-UW*.49)*k,sy:Math.max(0,(70+210+26-uh)*k),sw:UW*k,sh:uh*k};
   }
+  /* 미리 보기의 큰 그림: 보스 머리 위까지 다 보이게 멀리서 찍는다. cv 는 7:5 */
+  function big(cv,st){ const w=470, h=w*5/7, up=150, k=cv.width/w, f=document.createElement("canvas"); f.width=cv.width; f.height=Math.round((up+260)*k); if(Gfx.sceneShot(f,{id:st.id,skin:skinOf(st),calm:false,w,up,bx:.6,boss:true})) cv.getContext("2d").drawImage(f,0,Math.round((up+246-h)*k),cv.width,cv.height,0,0,cv.width,cv.height); f.width=f.height=0; }
   /* 보이는 창부터 하나씩 그려서 화면이 멈추지 않게 한다 */
   function fill(tm,list,W){
     const my=++job, z=size(W); list.forEach(o=>{ const key=[o.st.id,o.state,z.w,o.k].join("|"); o.key=key; const hit=CACHE.get(key); if(hit) o.el.replaceChildren(hit); else { const cv=document.createElement("canvas"); o.cv=cv; try{ win(cv,{...z,...o}); }catch(e){} o.el.replaceChildren(cv); } });
@@ -12144,7 +12155,7 @@ const MapArt=(()=>{
   function cards(list){
     const my=++job; const todo=list.filter(o=>{ const h=CACHE.get(o.key=["c",o.st.id,o.calm,!!o.bare].join("|")); if(h) o.el.replaceChildren(h); return !h; });
     const next=()=>{ if(my!==job||!todo.length||document.body.classList.contains("w2")) return; const y=innerHeight*.45, at=o=>Math.abs(o.el.getBoundingClientRect().top-y); let b=0; todo.forEach((o,i)=>{ if(at(o)<at(todo[b])) b=i; }); const o=todo.splice(b,1)[0]; if(!o.el.isConnected) return;
-      try{ const c=document.createElement("canvas"), k=1.25, hide=o.st.final&&!o.calm; c.width=Math.round((o.bare?250:178)*k); c.height=Math.round((o.bare?200:150)*k); const f=document.createElement("canvas"); f.width=Math.round(278*k); f.height=Math.round(330*k); if(Gfx.sceneShot(f,{id:o.st.id,skin:skinOf(o.st),calm:o.calm,up:70,bx:.6,boss:!o.bare&&!hide})){ c.getContext("2d").drawImage(f,(o.bare?14:167-89)*k,(o.bare?78:122)*k,c.width,c.height,0,0,c.width,c.height); CACHE.set(o.key,c); o.el.replaceChildren(c); } f.width=f.height=0; }catch(e){ console.warn("card",e.message); } setTimeout(next,12); };
+      try{ const c=document.createElement("canvas"), k=1.25; c.width=Math.round((o.bare?250:178)*k); c.height=Math.round((o.bare?200:150)*k); const f=document.createElement("canvas"); f.width=Math.round(278*k); f.height=Math.round(330*k); if(Gfx.sceneShot(f,{id:o.st.id,skin:skinOf(o.st),calm:o.calm,up:70,bx:.6,boss:!o.bare})){ c.getContext("2d").drawImage(f,(o.bare?14:167-89)*k,(o.bare?78:122)*k,c.width,c.height,0,0,c.width,c.height); CACHE.set(o.key,c); o.el.replaceChildren(c); } f.width=f.height=0; }catch(e){ console.warn("card",e.message); } setTimeout(next,12); };
     setTimeout(next,30);
   }
   /* 땅 */
@@ -12164,8 +12175,8 @@ const MapArt=(()=>{
     const done=nodes.reduce((a,o,i)=>o.state==="clear"?i:a,-1), D2=path.filter(q=>q.k<=Math.min(n-1,done+1)+1e-6); if(done>=0&&D2.length>1){ line(D2,pw,"#f0a92a"); line(D2,pw*.62,"#ffe07a"); line(D2,2.6,"rgba(255,255,255,.9)",[1,9]); }
     items.sort((a,b)=>a.y-b.y).forEach(o=>{ const f=Field.D[o.k]; if(!f) return; c.save(); c.translate(o.x,o.y); c.scale(o.s,o.s); c.strokeStyle=INK; c.lineWidth=2.6; c.lineJoin="round"; try{ f(c,o.t,o.L); }catch(e){} c.restore(); });
     /* 아직 못 간 곳은 안개에 덮여 있다 */
-    const fg=c.createLinearGradient(0,0,0,H); nodes.forEach((o,i)=>{ const a=o.state==="lock"?.66:o.state==="clear"?.04:.2; fg.addColorStop(Math.max(0,Math.min(1,(i?o.y-z.sp*.2:0)/H)),`rgba(30,12,48,${a})`); fg.addColorStop(Math.max(0,Math.min(1,(i<n-1?o.y+z.sp*.2:H)/H)),`rgba(30,12,48,${a})`); }); c.fillStyle=fg; c.fillRect(0,0,W,H);
-    nodes.forEach(o=>{ if(o.state!=="lock") return; for(let i=0;i<9;i++){ const x=R()*W, y=o.y+(R()-.5)*z.sp*1.1, q=(big?90:62)*(.7+R()*.8); c.save(); c.translate(x,y); c.scale(1,.42); const f=c.createRadialGradient(0,0,2,0,0,q); f.addColorStop(0,"rgba(206,188,240,.30)"); f.addColorStop(.6,"rgba(180,160,226,.14)"); f.addColorStop(1,"rgba(170,150,220,0)"); c.fillStyle=f; c.fillRect(-q,-q,2*q,2*q); c.restore(); } });
+    const fg=c.createLinearGradient(0,0,0,H); nodes.forEach((o,i)=>{ const a=o.state==="lock"?.34:o.state==="clear"?.04:.2; fg.addColorStop(Math.max(0,Math.min(1,(i?o.y-z.sp*.2:0)/H)),`rgba(30,12,48,${a})`); fg.addColorStop(Math.max(0,Math.min(1,(i<n-1?o.y+z.sp*.2:H)/H)),`rgba(30,12,48,${a})`); }); c.fillStyle=fg; c.fillRect(0,0,W,H);
+    nodes.forEach(o=>{ if(o.state!=="lock") return; for(let i=0;i<9;i++){ const x=R()*W, y=o.y+(R()-.5)*z.sp*1.1, q=(big?90:62)*(.7+R()*.8); c.save(); c.translate(x,y); c.scale(1,.42); const f=c.createRadialGradient(0,0,2,0,0,q); f.addColorStop(0,"rgba(206,188,240,.16)"); f.addColorStop(.6,"rgba(180,160,226,.08)"); f.addColorStop(1,"rgba(170,150,220,0)"); c.fillStyle=f; c.fillRect(-q,-q,2*q,2*q); c.restore(); } });
     c.save(); c.globalCompositeOperation="screen"; nodes.forEach(o=>{ if(o.state==="lock") return; const q=z.w*1.05, l=c.createRadialGradient(o.x,o.y,10,o.x,o.y,q); l.addColorStop(0,o.state==="cur"?"rgba(255,180,70,.62)":"rgba(255,226,150,.34)"); l.addColorStop(1,"rgba(255,170,80,0)"); c.fillStyle=l; c.fillRect(o.x-q,o.y-q,2*q,2*q); }); c.restore();
     for(const [a,b,x0,y0,x1,y1] of [[.5,0,0,0,26,0],[.5,0,W,0,W-26,0],[.5,0,0,0,0,30],[.5,0,0,H,0,H-34]]){ const v=c.createLinearGradient(x0,y0,x1,y1); v.addColorStop(0,`rgba(28,6,16,${a})`); v.addColorStop(1,`rgba(28,6,16,${b})`); c.fillStyle=v; c.fillRect(0,0,W,H); }
   }
@@ -12179,7 +12190,7 @@ const MapArt=(()=>{
     const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches, id=cv.__w=(cv.__w||0)+1;
     const go=n=>{ if(!cv.isConnected||cv.__w!==id) return; if(f++%3===0&&!document.hidden){ const t=n/1000; c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,w,h); c.fillStyle="rgba(20,4,20,.35)"; c.beginPath(); c.ellipse(w/2,h-8,22*s*1.5,5,0,0,7); c.fill(); try{ Gfx.drawHeroAt(c,w/2,h-8,s,"idle",t,nd.right); drawGuide(c,w/2+dir*31,h-46+Math.sin(t*2.2)*4,.44,t,{look:-dir}); }catch(e){} } if(!calm) requestAnimationFrame(go); }; go(performance.now());
   }
-  return {layout,paint,ground,fill,win,shoot,size,padlock,wide,walker,cards};
+  return {layout,paint,ground,fill,win,shoot,big,size,padlock,wide,walker,cards};
 })();
 
 /* ===== 3단계: 보스가 쓰러지면 똘마니들(minions.js의 HENCH)이 나와 이번 판에서 틀린 단어로 공격한다 =====
@@ -12808,9 +12819,9 @@ function renderMap(){
   STAGES.forEach((s,k)=>{
     const st=stageStars(s.id), open=unlocked(k);
     const n=Math.min(STAGE_Q, stageWords(s).length);
-    html+=`<button class="tm-n ${open?'':'lock'} ${st?'clear':''} ${k===curK?'cur':''}" data-stage="${k}" data-k="${k}" ${open?'':'disabled'} aria-label="${esc(setLabel(s.id))} ${esc(s.name)}">
+    html+=`<button class="tm-n ${open?'':'lock'} ${st?'clear':''} ${k===curK?'cur':''}" data-stage="${k}" data-k="${k}" aria-label="${esc(setLabel(s.id))} ${esc(s.name)}${open?'':', 잠김, 미리 보기'}">
       <span class="tm-w"></span>
-      <span class="tm-l"><b>${esc(setLabel(s.id).replace(/^(\S+ )?\d+\.\s*/,""))}</b><span class="bn">${esc(s.name)}</span><span class="dn">${esc(dungeonName(s))}</span>${open?`<span class="tm-st">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">⭐</span>`).join("")}</span>`:""}${k===curK?`<span class="tm-go">도전하기 ▶</span>`:''}</span></button>`;
+      <span class="tm-l"><b>${esc(setLabel(s.id).replace(/^(\S+ )?\d+\.\s*/,""))}</b><span class="bn">${esc(s.name)}</span><span class="dn">${esc(dungeonName(s))}</span>${open?`<span class="tm-st">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">⭐</span>`).join("")}</span>`:`<span class="tm-lk">🔒 미리 보기</span>`}${k===curK?`<span class="tm-go">도전하기 ▶</span>`:''}</span></button>`;
   });
   const jail=course.id==="toefl", left=Jail.N()-chainsCut();
   app.innerHTML = `${heroCard()}${dailyStrip()}${endingDue()?'<button type="button" id="endB"><b>새 결말이 열렸어요</b><span>검은 성 뒤에 무슨 일이 있었는지 보러 가기 ▶</span></button>':""}
@@ -12827,7 +12838,7 @@ function renderMap(){
     try{ MapArt.ground(tm.querySelector(".tm-bg"),nodes,W,L.H,L); MapArt.fill(tm,nodes,W); }catch(e){}
     const hr=document.getElementById("tmHr"); if(hr){ const nd=nodes[curK<0?STAGES.length-1:curK]; MapArt.walker(hr,nd,L); } };
   layoutMap(); if(window.__tmRz) removeEventListener("resize",window.__tmRz); let rzT=0; window.__tmRz=()=>{ clearTimeout(rzT); rzT=setTimeout(layoutMap,150); }; addEventListener("resize",window.__tmRz);
-  app.querySelectorAll(".tm-n").forEach(b=>b.addEventListener("click",()=>{ enterStage(STAGES[+b.dataset.stage]); }));
+  app.querySelectorAll(".tm-n").forEach(b=>b.addEventListener("click",()=>{ const k=+b.dataset.stage; unlocked(k)?enterStage(STAGES[k]):stagePeek(STAGES[k],k); }));
   { const cs=app.querySelector("#crsSel"); if(cs) cs.addEventListener("change",()=>{ store.set("vt_course",cs.value); beep(true); renderMap(); }); }
   document.getElementById("shop").addEventListener("click",renderShop);
   document.getElementById("avBtn").addEventListener("click",renderAvatar);
@@ -12835,7 +12846,7 @@ function renderMap(){
   document.getElementById("allopen").addEventListener("click",()=>{ store.set("vt_allopen",allOpen()?"0":"1"); renderMap(); });
   { const ds=document.getElementById("dstrip"); if(ds) ds.addEventListener("click",e=>{ beep(true); if(e.target.closest("#lgbtn")) renderLeague(); else renderDaily(); }); }
   window.scrollTo && window.scrollTo({top:0,behavior:"smooth"});
-  setTimeout(maybeCheckIn,350);
+  setTimeout(maybeCheckIn,350); setTimeout(modeOffer,1300);
 }
 document.getElementById("tabs").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
