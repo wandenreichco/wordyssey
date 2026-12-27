@@ -6428,7 +6428,7 @@ const Field=(()=>{
   function chest(c,o,t){ D.sh(c,25); c.strokeStyle=INK; c.lineWidth=2.4; const op=o.open?Math.min(1,(t-o.open)/.35):0; if(!o.open){ c.save(); c.globalCompositeOperation="lighter"; const g=c.createRadialGradient(0,-16,2,0,-16,44); g.addColorStop(0,"rgba(255,211,74,.5)"); g.addColorStop(1,"rgba(255,211,74,0)"); c.fillStyle=g; c.fillRect(-46,-62,92,92); c.restore(); } c.fillStyle="#a8602e"; rr(c,-23,-22,46,23,3); c.fill(); c.stroke(); c.save(); c.translate(0,-22-op*9); c.scale(1,1-op*.35); c.fillStyle="#c47a3a"; c.beginPath(); c.moveTo(-23,0); c.quadraticCurveTo(-23,-18,0,-18); c.quadraticCurveTo(23,-18,23,0); c.closePath(); c.fill(); c.stroke(); c.restore(); if(op){ c.fillStyle="#ffd34a"; c.beginPath(); c.ellipse(0,-23,18,6,0,0,7); c.fill(); } c.fillStyle="#ffd34a"; c.fillRect(-15,-20,4,19); c.fillRect(11,-20,4,19); rr(c,-6,-26,12,12,3); c.fill(); c.stroke(); }
   function draw(){
     const w=S, t=w.t, c=w.cx, W=w.W, H=w.H, z=w.z, h=w.hero, L=w.L; c.setTransform(w.dpr,0,0,w.dpr,0,0); c.fillStyle=L.d; c.fillRect(0,0,W,H);
-    const vw=W/z, vh=H/z, ox=vw>=WW?(WW-vw)/2:Math.max(0,Math.min(WW-vw,w.cam.x-vw/2)), oy=vh>=WH?(WH-vh)/2:Math.max(0,Math.min(WH-vh,w.cam.y-vh*.52)); w.ox=ox; w.oy=oy; const sh=w.shake>t?(w.shake-t)*18:0;
+    const vw=W/z, vh=H/z, ox=vw>=WW?(WW-vw)/2:Math.max(0,Math.min(WW-vw,w.cam.x-vw/2)), F=w.fr=(w.fr||.52)+((w.q?(W<H?.25:.3):w.nr&&W<700&&W<H?.66:.52)-(w.fr||.52))*.12, M=vh*1.6*Math.abs(F-.52), oy=vh>=WH?(WH-vh)/2:Math.max(-M,Math.min(WH-vh+M,w.cam.y-vh*F)); /* 문제 카드나 표지판이 용사를 가리지 않게 */ w.ox=ox; w.oy=oy; const sh=w.shake>t?(w.shake-t)*18:0;
     c.scale(z,z); c.translate(-ox+(sh?Math.sin(t*70)*sh:0),-oy); c.drawImage(w.ground,0,0,WW,WH);
     const vis=(x,y,m)=>x>ox-m&&x<ox+vw+m&&y>oy-m*.5&&y<oy+vh+m*1.6;
     c.strokeStyle=L.d; c.lineWidth=2.6; c.lineCap="round"; for(const a of w.amb) if(a.tuft&&vis(a.x,a.y,20)){ const s=Math.sin(t*1.6+a.p)*1.6; c.beginPath(); for(const d of [-4,0,4]){ c.moveTo(a.x+d,a.y); c.lineTo(a.x+d*1.7+s,a.y-8*a.s-(d?0:3)); } if(a.fl!=="st") c.stroke(); if(a.fl==="st"){ c.fillStyle=mix(L.p,L.d,.5); c.beginPath(); c.ellipse(a.x,a.y,6*a.s,3.6*a.s,0,0,7); c.ellipse(a.x+9,a.y+3,3.6*a.s,2.3*a.s,0,0,7); c.fill(); } else if(a.fl){ c.fillStyle=a.fl; c.beginPath(); for(let i=0;i<5;i++){ const q=i*1.257; c.moveTo(a.x+s,a.y-13*a.s); c.arc(a.x+s+Math.cos(q)*2.6,a.y-13*a.s+Math.sin(q)*2.6,2.2,0,7); } c.fill(); } }
@@ -6510,7 +6510,7 @@ const Field=(()=>{
     const cv=w.cv; cv.addEventListener("pointerdown",e=>{ if(w.q||w.joy) return; w.joy={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY}; if(e.pointerType!=="mouse") w.touch=true; try{ cv.setPointerCapture(e.pointerId); }catch(x){} });
     cv.addEventListener("pointermove",e=>{ const J=w.joy; if(!J||J.id!==e.pointerId) return; J.x=e.clientX; J.y=e.clientY; const dx=J.x-J.x0, dy=J.y-J.y0, l=Math.hypot(dx,dy); if(l>70){ J.x0=J.x-dx/l*70; J.y0=J.y-dy/l*70; } });
     for(const n of ["pointerup","pointercancel","lostpointercapture"]) cv.addEventListener(n,e=>{ if(w.joy&&w.joy.id===e.pointerId) w.joy=null; });
-    el.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.closest(".fq-o")) answer(b); else if(b.classList.contains("fq-n")||b.classList.contains("fq-x")) letGo(); else if(b.classList.contains("fd-out")){ close(); finishHunt(); } });
+    el.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.closest(".fq-o")) answer(b); else if(b.classList.contains("fq-n")||b.classList.contains("fq-x")) letGo(); else if(b.classList.contains("fd-out")){ close(); finishHunt(); setTimeout(maybeCheckIn,1200); } });
     addEventListener("resize",fit); addEventListener("keydown",keydown); addEventListener("keyup",keyup); addEventListener("blur",calm); document.addEventListener("visibilitychange",calm);
     let last=performance.now(); const loop=now=>{ if(S!==w) return; if(!el.isConnected){ close(); return; } const dt=Math.min(.05,(now-last)/1000); last=now; w.t+=dt; step(dt); if(S===w){ draw(); raf=requestAnimationFrame(loop); } }; draw(); raf=requestAnimationFrame(loop); }
   function close(){ cancelAnimationFrame(raf); if(el) el.remove(); el=null; S=null; document.body.classList.remove("infield"); removeEventListener("resize",fit); removeEventListener("keydown",keydown); removeEventListener("keyup",keyup); removeEventListener("blur",calm); document.removeEventListener("visibilitychange",calm); }
@@ -7864,6 +7864,7 @@ function checkIn(){
 }
 function maybeCheckIn(){
   if(typeof needsOnboard==="function" && needsOnboard(CUR)) return;
+  if(document.body.classList.contains("infield")) return; /* 들판에서는 나온 뒤에 */
   if(document.body.classList.contains("obOn")||Prologue.active()||Prologue.need(CUR)) return;
   const c=checkIn(); if(!c) return;
   const ov=document.createElement("div"); ov.id="att";
