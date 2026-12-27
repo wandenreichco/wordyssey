@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어 독해 연습 · TOEFL Reading Prep</title>
+<style>
+  :root{
+    --bg:#f5f6fa; --card:#fff; --ink:#1d2330; --sub:#6b7385; --line:#e3e6ee;
+    --brand:#4f46e5; --brand-soft:#eef0ff; --ok:#16a34a; --ok-soft:#e8f7ee;
+    --bad:#dc2626; --bad-soft:#fdecec; --warn:#fff7d6; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+  header h1{font-size:1.35rem;margin:4px 0 2px}
+  header p{margin:0;color:var(--sub);font-size:.9rem}
+  .home-btn{white-space:nowrap;flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:.9rem;cursor:pointer;color:var(--ink)}
+  .sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .set{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:left;
+    color:var(--ink);font-size:1rem;box-shadow:0 2px 14px rgba(20,25,50,.05);transition:.15s;display:flex;flex-direction:column;gap:6px}
+  .set:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .set .t{font-weight:700;font-size:1.05rem}
+  .set .s{color:var(--sub);font-size:.85rem}
+  .set .best{font-size:.8rem;font-weight:700;color:#92400e;background:var(--warn);border-radius:99px;padding:2px 10px;align-self:flex-start}
+  .set .best.none{color:var(--sub);background:var(--bg)}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--brand);background:var(--brand-soft);
+    padding:3px 9px;border-radius:99px;align-self:flex-start}
+  .intro{background:var(--card);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px;font-size:.92rem;color:var(--sub);
+    box-shadow:0 2px 14px rgba(20,25,50,.05)}
+  .intro b{color:var(--ink)}
+  .hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .chip{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.88rem;font-weight:700}
+  .block{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:22px}
+  @media (min-width:900px){
+    .block{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+    .passage{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+  }
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:0 2px 14px rgba(20,25,50,.06);padding:20px}
+  .passage h2{font-size:1.15rem;margin:0 0 4px}
+  .passage .meta{color:var(--sub);font-size:.8rem;margin-bottom:12px}
+  .passage p{margin:0 0 14px;font-size:1.04rem;line-height:1.75;position:relative}
+  .passage p .pn{display:inline-block;font-size:.7rem;font-weight:700;color:var(--brand);background:var(--brand-soft);
+    border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+  .passage mark{background:#fff1a8;padding:0 2px;border-radius:3px;font-weight:600}
+  .doc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fafbfd;font-size:1rem;line-height:1.7}
+  .doc .hd{font-size:.85rem;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+  .doc ul{padding-left:20px;margin:8px 0}
+  .sq{display:inline-flex;align-items:center;gap:2px;font-weight:800;color:var(--brand);cursor:pointer;padding:0 3px;border-radius:4px}
+  .sq:hover{background:var(--brand-soft)}
+  .sq small{font-size:.65rem}
+  .sq.filled{color:var(--ink);font-weight:600;background:#e6f0ff;padding:1px 4px}
+  .qs{display:flex;flex-direction:column;gap:14px}
+  .qbox{background:var(--card);border-radius:var(--radius);box-shadow:0 2px 14px rgba(20,25,50,.06);padding:18px}
+  .qbox .qh{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+  .qbox .no{font-weight:800;color:var(--sub);font-size:.85rem}
+  .qbox .qt{font-size:1rem;font-weight:600;margin:0 0 12px;word-break:keep-all}
+  .qbox .ins{background:#fafbfd;border:1px dashed var(--brand);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-weight:600}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;
+    border-radius:12px;padding:11px 12px;font-size:.96rem;cursor:pointer;color:var(--ink);transition:.12s;line-height:1.45}
+  .opt:hover:not(:disabled){border-color:var(--brand)}
+  .opt b{flex:0 0 24px;height:24px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:.78rem;color:var(--sub)}
+  .opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+  .opt.sel b{background:var(--brand);color:#fff}
+  .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.ok b{background:var(--ok);color:#fff}
+  .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.bad b{background:var(--bad);color:#fff}
+  .opt:disabled{cursor:default}
+  .sumintro{background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-weight:600}
+  .ex{display:none;margin-top:12px;padding:11px 13px;border-radius:10px;font-size:.9rem;background:var(--bg);color:#334}
+  .ex.on{display:block}
+  .verdict{font-weight:800;margin-right:4px}
+  .verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+  .ctest{font-size:1.1rem;line-height:2.3}
+  .ctest input{font:inherit;font-size:1rem;border:0;border-bottom:2px solid var(--brand);background:var(--brand-soft);
+    border-radius:4px 4px 0 0;padding:0 3px;text-align:left;outline:none;color:var(--ink);letter-spacing:.06em}
+  .ctest input:focus{background:#dfe3ff}
+  .ctest input.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .ctest input.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .ctest .fix{font-size:.8rem;color:var(--ok);font-weight:700;margin-left:2px}
+  .submit-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0 24px}
+  .btn{border:0;border-radius:12px;padding:13px 22px;font-size:1rem;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
+  .btn.ghost{background:var(--brand-soft);color:var(--brand)}
+  .result{text-align:center;margin-bottom:18px}
+  .result .big{font-size:3rem;font-weight:800;color:var(--brand);line-height:1}
+  .result .big span{font-size:1.1rem;color:var(--sub);font-weight:600}
+  .stars{font-size:2rem;letter-spacing:6px;margin-bottom:6px}
+  .stars .off{filter:grayscale(1);opacity:.25}
+  .result p{color:var(--sub);margin:8px 0 0}
+  .record{display:inline-block;margin-top:10px;background:var(--warn);color:#92400e;border-radius:99px;padding:4px 12px;font-weight:700;font-size:.85rem}
+  .typebreak{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+  .typebreak .chip{font-size:.8rem;font-weight:600}
+  .typebreak .chip.miss{background:var(--bad-soft);border-color:#f5c2c2;color:#7f1d1d}
+  .pt1{--brand:#0f766e;--brand-soft:#e3f5f2}
+  .pt2{--brand:#c2410c;--brand-soft:#fff1e6}
+  .pt3{--brand:#4f46e5;--brand-soft:#eef0ff}
+  .part{margin:0 0 26px}
+  .part-hd{display:flex;align-items:center;gap:14px;background:var(--brand-soft);border-left:6px solid var(--brand);
+    border-radius:12px;padding:12px 16px;margin-bottom:12px}
+  .part-no{flex:0 0 auto;background:var(--brand);color:#fff;font-weight:800;border-radius:10px;padding:8px 12px;text-align:center;line-height:1.1;font-size:.75rem;letter-spacing:.05em}
+  .part-no b{display:block;font-size:1.5rem;letter-spacing:0}
+  .part-hd h2{margin:0;font-size:1.1rem;color:var(--brand)}
+  .part-hd p{margin:2px 0 0;font-size:.85rem;color:var(--sub)}
+  .set{border-left:5px solid var(--brand)}
+  .banner{display:flex;align-items:center;gap:14px;background:var(--brand);color:#fff;border-radius:var(--radius);padding:14px 18px;margin-bottom:12px}
+  .banner .part-no{background:#fff;color:var(--brand)}
+  .banner h2{margin:0;font-size:1.15rem}
+  .banner p{margin:2px 0 0;font-size:.85rem;opacity:.9}
+  .progress-steps{display:flex;gap:6px;margin-bottom:12px}
+  .progress-steps span{flex:1;height:6px;border-radius:99px;background:var(--line)}
+  .progress-steps span.on{background:var(--brand)}
+  .passage .hl{background:linear-gradient(transparent 55%,#cfe0ff 55%);}
+  .lv{display:flex;align-items:center;gap:10px;margin:16px 0 10px}
+  .lv:first-of-type{margin-top:4px}
+  .lv .dots{color:var(--brand);letter-spacing:2px;font-size:.9rem}
+  .lv .dots i{font-style:normal;opacity:.2}
+  .lv h3{margin:0;font-size:1rem}
+  .lv span.d{color:var(--sub);font-size:.83rem}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2330;color:#fff;padding:10px 16px;border-radius:10px;
+    font-size:.9rem;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
+  .confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:30;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+  @media (prefers-reduced-motion:reduce){.confetti{display:none}.set:hover{transform:none}}
+  @media (max-width:560px){
+    .card,.qbox{padding:16px 14px}
+    .passage p{font-size:1rem}
+    .result .big{font-size:2.6rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>📖 영어 독해 연습</h1>
+      <p id="subtitle">TOEFL Junior → iBT 징검다리 · 2026 신형 iBT 유형</p>
+    </div>
+    <button class="home-btn" id="homeBtn" hidden>← 세트 목록</button>
+  </header>
+  <main id="app"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   문항 데이터
+   - 지문 문단: **단어** → 노란 강조, [[A]] → 문장 삽입 위치(■)
+   - 문항 type: mc(4지선다) / insert(문장 삽입) / summary(6개 중 3개, 2점)
+   - C-test: {보이는부분|채울부분}
+   ========================================================= */
+const SETS = [
+{
+  id:"p1", tag:"Part 1", title:"Complete the Words", sub:"빈칸 철자 채우기 · 10문항",
+  kind:"ctest",
+  guide:"신형 TOEFL iBT의 첫 유형입니다. 단어의 뒷부분이 지워져 있어요. 문맥과 문법을 보고 빠진 철자를 채우세요. (대소문자 무관)",
+  title2:"Life in a Honeybee Colony",
+  text:"Honeybees live in large colonies that can contain tens of thousands of insects. Each bee has a specific {jo|b}, and the colony {sur|vives} only when all of {th|em} work together. Worker bees {coll|ect} nectar from flowers and {tu|rn} it into honey, which {ser|ves} as food during the {win|ter}. Other workers guard the {entr|ance} or care for the {you|ng}. The queen's main {ta|sk} is to lay eggs, sometimes more than a thousand in a single day.",
+  ex:"정답: job, survives, them, collect, turn, serves, winter, entrance, young, task. 수일치(the colony survives, honey serves)와 대명사(all of them)를 놓치지 않았는지 확인하세요."
+},
+{
+  id:"p3a", level:1, tag:"Level 1 · 역사", title:"Roads Without Wheels", sub:"잉카 제국 · 약 310단어 · 10문항",
+  kind:"read",
+  guide:"Level 1(기준 난이도). ■ 표시를 눌러도 문장 삽입 위치를 고를 수 있어요. 요약 문제는 6개 중 3개를 고르며 2점 만점(2개 맞으면 1점)입니다. 연한 파란 밑줄 문장은 '문장 단순화' 문제용이에요.",
+  blocks:[{
+    title:"Roads Without Wheels", meta:"History",
+    paras:[
+`In the fifteenth and early sixteenth centuries, the Inca Empire stretched for thousands of kilometers along the Andes Mountains of South America. Governing such a **vast** territory was an enormous challenge. The Inca solution was a **remarkable** road system, known as the Qhapaq Ñan, that eventually covered roughly 30,000 kilometers. It connected cities, farms, and military posts across what are now six countries, from Colombia in the north to Chile and Argentina in the south.`,
+`Building these roads required impressive engineering. In steep areas, workers cut stairways directly into the mountainside. To cross deep river valleys, they wove grass into thick ropes and built suspension bridges strong enough to hold people and animals. Because the grass bridges wore out, nearby communities were responsible for replacing **them** regularly. Surprisingly, the Inca did not use wheeled vehicles on these roads. Wheels would have been of little use on narrow stairways and steep slopes, so goods were carried by people and by llamas instead.`,
+`The roads were also a communication network. Trained runners called chasquis waited at small stations placed every few kilometers. A runner would carry a message to the next station, pass it to a fresh runner, and rest. ==By working in this relay system, chasquis could move a message about 240 kilometers in a single day.== Since the Inca had no written alphabet, many messages were memorized or recorded on quipus, sets of knotted strings whose colors and knots stood for numbers and other information.`,
+`[[A]] The road system helped the empire grow, but it also had an unexpected consequence. [[B]] When Spanish soldiers arrived in the 1530s, they used the same well-built roads to march quickly into the heart of the empire. [[C]] Today, sections of the Qhapaq Ñan are still walked by local people, and in 2014 the road system was named a UNESCO World Heritage Site. [[D]]`
+    ],
+    qs:[
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "vast" in paragraph 1 is closest in meaning to`,
+       opts:["crowded","dangerous","ancient","very large"], a:3,
+       ex:"vast = 광대한. 'stretched for thousands of kilometers'가 힌트입니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "remarkable" in paragraph 1 is closest in meaning to`,
+       opts:["ordinary","extraordinary","temporary","dangerous"], a:1,
+       ex:"remarkable = 주목할 만한, 놀라운. 3만 km에 이르는 도로망을 묘사하는 말이므로 extraordinary가 맞습니다."},
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 2, why did the Inca NOT use wheeled vehicles on their roads?",
+       opts:["Wheels were not practical on stairways and steep slopes.","The roads were too long for vehicles to travel.","Wheels were forbidden by Inca law.","There was not enough wood to build vehicles."], a:0,
+       ex:"\"Wheels would have been of little use on narrow stairways and steep slopes\" → 지형상 쓸모가 없었습니다. 나머지는 지문에 근거가 없습니다."},
+      {type:"mc", tag:"지시어 Reference", q:`The word "them" in paragraph 2 refers to`,
+       opts:["river valleys","nearby communities","grass bridges","people and animals"], a:2,
+       ex:"'the grass bridges wore out, nearby communities were responsible for replacing them' → 교체 대상은 닳아 버린 풀 다리입니다. 바로 앞 명사(communities)를 고르는 함정에 주의하세요."},
+      {type:"mc", tag:"추론 Inference", q:"What can be inferred from paragraph 2 about the Inca suspension bridges?",
+       opts:["They were built only for llamas.","They needed continuous care to remain safe.","They were made of stone and lasted for centuries.","They were built by Spanish engineers."], a:1,
+       ex:"풀로 만든 다리가 닳아서(wore out) 지역 공동체가 '정기적으로' 교체했다는 것은 지속적인 관리가 필요했다는 뜻입니다."},
+      {type:"mc", tag:"부정 사실 Negative Fact", q:"According to paragraph 3, all of the following are true of the chasquis EXCEPT:",
+       opts:["They waited at stations placed every few kilometers.","They passed messages on to fresh runners.","They wrote messages down using an alphabet.","They could move a message about 240 kilometers in a day."], a:2,
+       ex:"'the Inca had no written alphabet' → 알파벳으로 적었다는 진술이 틀렸습니다. 대신 암기하거나 quipu(매듭 끈)에 기록했습니다."},
+      {type:"mc", tag:"문장 단순화 Simplification", q:"Which sentence best expresses the essential information in the highlighted sentence in paragraph 3?",
+       opts:["Each chasqui was able to run about 240 kilometers every day.","The relay system was slow, so messages took a day to travel a short distance.","There were about 240 relay stations along the Inca roads.","Because runners handed messages to rested runners, a message could travel about 240 kilometers in a day."], a:3,
+       ex:"240km는 '메시지'가 이동한 거리이지 한 사람이 달린 거리가 아닙니다(A가 대표 함정). relay system(이어달리기)이라는 이유와 결과를 모두 담은 D가 정답입니다."},
+      {type:"mc", tag:"수사적 목적 Purpose", q:"Why does the author mention Spanish soldiers in paragraph 4?",
+       opts:["To show that the roads could also work against the Inca","To explain who finished building the roads","To compare Spanish roads with Inca roads","To describe how the chasquis delivered messages"], a:0,
+       ex:"'unexpected consequence(예상치 못한 결과)' 뒤에 등장합니다. 제국을 키운 도로가 침략자에게도 유리하게 쓰였다는 점을 보여주는 예시입니다."},
+      {type:"insert", tag:"문장 삽입 Insert Text", q:"Their small army moved along paths that the Inca themselves had built and carefully maintained.",
+       a:"C",
+       ex:"'Their small army'의 Their는 Spanish soldiers를 가리킵니다. 스페인 군대가 도로를 이용했다는 문장 바로 뒤(C)에 와야 의미가 이어집니다."},
+      {type:"summary", tag:"지문 요약 Summary",
+       intro:"The Inca built a huge road system to manage their empire.",
+       opts:[
+         "Llamas were the only animals strong enough to cross the bridges.",
+         "Engineers adapted the roads to the mountains with stairways and grass-rope bridges.",
+         "Quipus were made of strings of different colors.",
+         "A relay system of runners allowed information to travel quickly across the empire.",
+         "The road system was completed before the Inca Empire began to grow.",
+         "The roads strengthened the empire but also helped invaders, and parts of them are still used today."
+       ], a:[1, 3, 5],
+       ex:"정답 2·4·6번(각 문단의 핵심). 1번은 지문에 없는 내용, 3번은 사소한 세부 사항, 5번은 지문과 반대입니다."}
+    ]
+  }]
+},
+{
+  id:"p3b", level:1, tag:"Level 1 · 사회", title:"Why Crowds Sometimes Don't Help", sub:"방관자 효과 · 약 330단어 · 10문항",
+  kind:"read",
+  guide:"Level 1(기준 난이도). 실험실 결과와 실제 CCTV 연구가 어떻게 대비되는지에 주목하세요.",
+  blocks:[{
+    title:"Why Crowds Sometimes Don't Help", meta:"Psychology",
+    paras:[
+`Imagine you are sitting alone in a room when smoke begins to pour through a vent. Most people would quickly leave and report the problem. Now imagine the same situation, but two strangers in the room calmly keep working. Would you still act? In a famous 1968 experiment, psychologists Bibb Latané and John Darley tested exactly this situation. When participants were alone, about three-quarters of them reported the smoke. When **they** sat with two calm strangers who were secretly working with the researchers, only about one in ten did.`,
+`Latané and Darley called this pattern the bystander effect: people are less likely to help in an emergency when others are present. They proposed two main reasons. The first is diffusion of responsibility. When many people witness a problem, each person feels less personally responsible, assuming that someone else will take action. The second is social influence. In unclear situations, people look to others to decide how to behave. If everyone else seems calm, each person may **conclude** that nothing serious is happening, even if all of them are secretly worried.`,
+`[[A]] For decades, the bystander effect was presented as proof that crowds are unhelpful. [[B]] However, recent research suggests that the picture is more complicated. [[C]] In 2019, a team of researchers studied security-camera recordings of more than 200 real public conflicts in three countries. In about nine out of ten cases, at least one bystander stepped in to help. [[D]] Moreover, the more bystanders were present, the more likely it was that someone **intervened**.`,
+`How can these findings fit together? One explanation is that the laboratory experiments measured how likely each individual person was to act, while the camera study measured whether anyone at all acted. ==Even if each bystander is a little less likely to help, a large crowd still contains many potential helpers.== Understanding the bystander effect may also reduce it: people who know about it are more likely to take responsibility themselves rather than wait for others.`
+    ],
+    qs:[
+      {type:"mc", tag:"수사적 목적 Purpose", q:"Why does the author begin paragraph 1 by asking the reader to imagine a situation?",
+       opts:["To warn readers about the dangers of smoke","To involve the reader in the situation before describing the experiment","To prove that most people act calmly in emergencies","To criticize the methods used by Latané and Darley"], a:1,
+       ex:"독자를 상황 속에 넣어 '나라면?'을 생각하게 한 뒤 실제 실험으로 넘어가는 도입 전략입니다."},
+      {type:"mc", tag:"지시어 Reference", q:`The word "they" in paragraph 1 refers to`,
+       opts:["the participants","the researchers","the two strangers","Latané and Darley"], a:0,
+       ex:"앞 문장 'When participants were alone...'과 대비되는 'When they sat with two calm strangers' → they는 실험 참가자입니다."},
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 1, what happened when participants sat with two calm strangers?",
+       opts:["Most of them left the room immediately.","About three-quarters of them reported the smoke.","They asked the strangers for help.","Far fewer of them reported the smoke."], a:3,
+       ex:"혼자일 때 약 3/4이 신고했지만, 침착한 두 사람과 있을 때는 약 1/10만 신고했습니다. B는 '혼자일 때' 결과라 함정입니다."},
+      {type:"mc", tag:"부정 사실 Negative Fact", q:"According to paragraph 2, which is NOT given as a reason for the bystander effect?",
+       opts:["Each person feels less responsible when others are present.","People assume that someone else will take action.","People are afraid of being hurt while helping.","People copy the calm reactions of others around them."], a:2,
+       ex:"지문의 두 이유는 책임 분산(A·B)과 사회적 영향(D)입니다. '다칠까 봐 두려워서'는 지문에 나오지 않습니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "conclude" in paragraph 2 is closest in meaning to`,
+       opts:["announce","finish","pretend","decide"], a:3,
+       ex:"conclude에는 '끝내다'라는 뜻도 있지만 여기서는 '(판단해서) 결론 내리다'입니다. finish는 다의어 함정입니다."},
+      {type:"mc", tag:"추론 Inference", q:"What can be inferred from paragraph 2 about people in an unclear emergency?",
+       opts:["They usually panic when others stay calm.","They always know when a situation is serious.","Their reactions can be shaped by how others behave.","They help more often when they are worried."], a:2,
+       ex:"'people look to others to decide how to behave' → 남의 반응이 내 판단을 바꾼다는 추론이 가능합니다."},
+      {type:"insert", tag:"문장 삽입 Insert Text", q:"These conclusions, however, came mainly from carefully controlled laboratory experiments.",
+       a:"B",
+       ex:"'These conclusions'는 바로 앞의 '군중은 돕지 않는다는 증거'를 가리키고, 이어지는 실제 CCTV 연구와 '실험실 vs 현실' 대비를 만듭니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "intervened" in paragraph 3 is closest in meaning to`,
+       opts:["got involved to help","ran away quickly","recorded the event","started an argument"], a:0,
+       ex:"intervene = 개입하다. 앞 문장의 'stepped in to help'와 같은 뜻입니다."},
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 4, how can the laboratory results and the camera study both be correct?",
+       opts:["The camera study was done before the laboratory experiments.","The two studies measured different things.","The laboratory participants were braver than the people on camera.","The camera study only looked at small groups."], a:1,
+       ex:"실험실은 '개인 한 명이 행동할 확률', CCTV 연구는 '누구라도 행동했는지'를 측정했습니다."},
+      {type:"mc", tag:"문장 단순화 Simplification", q:"Which sentence best expresses the essential information in the highlighted sentence in paragraph 4?",
+       opts:["Large crowds make every person in them more likely to help.","People in crowds never help because they expect others to act.","Although each person in a crowd may be slightly less willing to help, the crowd's size makes it likely that someone will.","Small groups are more helpful than large crowds."], a:2,
+       ex:"'Even if(양보) + 개인은 덜 도움 → 그래도 군중 전체엔 도울 사람이 많다'는 두 부분을 모두 담은 C가 정답. A는 개인 확률이 높아진다고 바꿔 버렸습니다."}
+    ]
+  }]
+},
+{
+  id:"p3c", level:2, tag:"Level 2 · 생물", title:"The Secret of the Water Bear", sub:"물곰의 생존 비밀 · 약 420단어 · 10문항",
+  kind:"read",
+  guide:"Level 2. 오래된 설명(트레할로스)이 새 발견(TDP)으로 바뀌는 흐름을 따라가세요.",
+  blocks:[{
+    title:"The Secret of the Water Bear", meta:"Biology",
+    paras:[
+`Tardigrades, often called water bears, are microscopic animals that rarely grow longer than one millimeter. Under a microscope, they resemble **plump**, eight-legged bears slowly crawling through moss. Despite this gentle appearance, they are famous for surviving conditions that would destroy almost any other animal. They have been found on mountaintops, on the deep sea floor, and in the ice of Antarctica, and dried specimens have survived ten days exposed to the vacuum of space.`,
+`Much of this toughness comes from a state called cryptobiosis, meaning "hidden life." When its surroundings dry out, a tardigrade pulls in its head and legs and contracts into a dry, barrel-shaped form known as a tun. In this form it loses nearly all of the water in its body, and its metabolism falls to a level so low that it can barely be measured. The animal may remain in this condition for years, yet when water returns, it can rehydrate and **resume** its normal activity within hours.`,
+`Explaining how any organism survives such extreme drying has long puzzled biologists, because water loss normally causes the proteins and membranes inside cells to collapse. For decades, the leading explanation involved a sugar called trehalose. Many organisms that survive drying, including brine shrimp and certain yeasts, produce large amounts of this sugar, which turns into a glass-like solid as water disappears and holds cell structures in place. It seemed reasonable to assume that tardigrades relied on the same strategy.`,
+`[[A]] However, when researchers measured the sugar in tardigrades, they found surprisingly little; in some species it could not be detected at all. [[B]] In 2017, a team led by biologist Thomas Boothby identified a different answer: a group of proteins found only in tardigrades, which the team called tardigrade-specific intrinsically disordered proteins, or TDPs. [[C]] ==Unlike most proteins, which fold into fixed three-dimensional shapes, these proteins have no stable structure while the animal is hydrated.== As the tardigrade dries out, however, **they** form a glassy material that traps and protects delicate molecules, performing the same job that trehalose performs in other organisms. [[D]]`,
+`The discovery matters beyond the study of tiny animals. Many vaccines and medicines must be kept cold, which makes them difficult to deliver to places without reliable electricity. Scientists are now testing whether proteins modeled on TDPs can protect such medicines in a dry state, allowing them to be stored at room temperature. If this research succeeds, a creature too small to see with the naked eye may help solve a very large human problem.`
+    ],
+    qs:[
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "plump" in paragraph 1 is closest in meaning to`,
+       opts:["rounded","tiny","colorful","quick"], a:0,
+       ex:"plump = 통통한. 생김새 묘사이므로 rounded. tiny는 microscopic과 겹치는 함정입니다."},
+      {type:"mc", tag:"부정 사실 Negative Fact", q:"According to paragraph 1, all of the following are true of tardigrades EXCEPT:",
+       opts:["They have been found in Antarctica.","They often grow to several centimeters long.","Dried tardigrades have survived in the vacuum of space.","They have eight legs."], a:1,
+       ex:"'rarely grow longer than one millimeter' → 몇 cm까지 자란다는 B가 틀린 진술입니다."},
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 2, what happens when a tardigrade becomes a tun?",
+       opts:["It searches for a new source of water.","It grows larger to store more water.","It produces many offspring before it dies.","It loses nearly all its water, and its metabolism almost stops."], a:3,
+       ex:"\"loses nearly all of the water ... metabolism falls to a level so low that it can barely be measured\"."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "resume" in paragraph 2 is closest in meaning to`,
+       opts:["slow down","give up","begin again","measure"], a:2,
+       ex:"resume = (중단했던 것을) 다시 시작하다. 물이 돌아오면 정상 활동을 '재개'합니다. 명사 résumé(이력서)와 헷갈리지 마세요."},
+      {type:"mc", tag:"수사적 목적 Purpose", q:"Why does the author mention brine shrimp and certain yeasts in paragraph 3?",
+       opts:["To show that tardigrades are related to these organisms","To compare the sizes of different microscopic organisms","To prove that trehalose is harmful to most organisms","To explain why scientists assumed tardigrades also used trehalose"], a:3,
+       ex:"다른 건조 생존 생물들이 트레할로스를 쓰니 물곰도 그럴 것이라고 가정했다(It seemed reasonable to assume...)는 논리의 근거로 제시했습니다."},
+      {type:"mc", tag:"추론 Inference", q:"What can be inferred from paragraph 4 about the trehalose explanation?",
+       opts:["It cannot fully explain how tardigrades survive drying.","It was proven correct by Boothby's team.","It applies to tardigrades but not to brine shrimp.","It was first proposed in 2017."], a:0,
+       ex:"물곰에는 트레할로스가 거의 없거나 검출되지 않으므로, 기존 설명만으로는 물곰의 생존을 설명할 수 없다는 추론이 가능합니다."},
+      {type:"mc", tag:"문장 단순화 Simplification", q:"Which sentence best expresses the essential information in the highlighted sentence in paragraph 4?",
+       opts:["TDPs fold into fixed shapes only when the tardigrade is wet.","While most proteins have a fixed shape, TDPs have no stable shape when the tardigrade contains water.","Most proteins lose their shape in water, but TDPs do not.","TDPs are unstable and therefore harmful to the tardigrade."], a:1,
+       ex:"Unlike most proteins(대부분 고정된 형태) ↔ these proteins(수분이 있을 땐 안정된 구조 없음)의 대비를 그대로 살린 B가 정답입니다. A·C는 대비 방향을 뒤집었습니다."},
+      {type:"mc", tag:"지시어 Reference", q:`The word "they" in paragraph 4 refers to`,
+       opts:["tardigrades","TDPs","researchers","delicate molecules"], a:1,
+       ex:"앞 문장의 주어 'these proteins(TDPs)'가 건조될 때 유리 같은 물질을 형성합니다. 물곰 자체(the tardigrade)는 단수라 they가 될 수 없습니다."},
+      {type:"insert", tag:"문장 삽입 Insert Text", q:"This protective role was confirmed when the researchers blocked the genes for these proteins and the animals became far less able to survive drying.",
+       a:"D",
+       ex:"'This protective role'은 바로 앞 문장의 'traps and protects delicate molecules'를 가리킵니다. 메커니즘 설명 뒤에 검증 실험이 오는 D가 정답입니다."},
+      {type:"summary", tag:"지문 요약 Summary",
+       intro:"Tardigrades can survive extreme drying, and scientists have worked to explain how.",
+       opts:[
+         "When dried, tardigrades enter a nearly lifeless state from which they can later recover.",
+         "Brine shrimp produce more trehalose than any other organism.",
+         "Tardigrades have been found on mountaintops and in Antarctica.",
+         "Most vaccines can already be stored at room temperature.",
+         "Although scientists long assumed tardigrades used trehalose, many have little of this sugar.",
+         "Tardigrades instead rely on unique proteins that form a protective glass, a finding that may help preserve medicines."
+       ], a:[0, 4, 5],
+       ex:"정답 1·5·6. 3번은 사소한 세부, 2번은 지문에 없는 내용, 4번은 지문과 반대(냉장이 필요해서 문제)입니다."}
+    ]
+  }]
+},
+{
+  id:"p3d", level:2, tag:"Level 2 · 역사", title:"From Clay Tokens to Writing", sub:"문자의 기원 · 약 440단어 · 10문항",
+  kind:"read",
+  guide:"Level 2. 문제 → 해결 → 새로운 문제 → 해결로 이어지는 단계적 흐름을 잡아 보세요.",
+  blocks:[{
+    title:"From Clay Tokens to Writing", meta:"History",
+    paras:[
+`Writing is often treated as one of the greatest inventions in human history, but it was not invented in a single moment by a single genius. In Mesopotamia, the region between the Tigris and Euphrates Rivers in what is now Iraq, writing appears to have developed gradually over thousands of years. According to an influential theory proposed by archaeologist Denise Schmandt-Besserat, its roots lie not in literature or religion but in something far more practical: keeping track of goods.`,
+`Beginning around 8000 BCE, farmers in the Near East started using small clay tokens shaped like cones, spheres, disks, and cylinders. Each shape seems to have stood for a particular product, such as a measure of grain or a jar of oil, and a farmer could show how much was owed by counting out the matching number of tokens. This system had an obvious **drawback**, however. Tokens were small and easy to lose, and nothing prevented a dishonest person from adding or removing a few.`,
+`By about 3500 BCE, people in growing cities such as Uruk had found a solution. **They** sealed tokens inside hollow clay balls, now called envelopes, so that no one could change the number without breaking the ball. Yet this created a new problem: to check the contents, someone had to break the envelope. [[A]] To avoid this, people began pressing the tokens into the soft outer surface before sealing them inside, leaving marks that showed what the envelope contained. [[B]] Eventually, someone realized that if the marks on the outside recorded the information, the tokens inside were unnecessary. [[C]] The envelopes **gave way to** flat clay tablets carrying only the impressed signs. [[D]]`,
+`The next steps transformed these marks into true writing. At first, a tablet recording thirty jars of oil might repeat the oil sign thirty times. Over time, scribes separated the idea of quantity from the thing being counted, creating special signs for numbers that could be combined with any product. Scribes also began drawing signs with a pointed tool instead of pressing tokens, and pictures gradually became simpler wedge-shaped marks, the script known today as cuneiform. Later, some signs came to represent sounds rather than objects, which allowed scribes to record names and, eventually, laws, letters, and stories.`,
+`Not all scholars accept every part of this account. Some argue that the connection between particular token shapes and later written signs is less clear than the theory suggests, and many tokens have been found in places that never developed writing. Still, most researchers agree on its central point: writing in Mesopotamia grew out of the needs of record keeping, as a growing economy demanded more reliable ways to count and remember.`
+    ],
+    qs:[
+      {type:"mc", tag:"수사적 목적 Purpose", q:`Why does the author say that writing's roots lie "not in literature or religion" in paragraph 1?`,
+       opts:["To argue that early people had no literature or religion","To explain why Mesopotamia had many poets","To show that writing was first used by priests","To contrast a commonly expected origin with a more practical one"], a:3,
+       ex:"'not A but B' 구조로, 문학·종교라는 흔한 예상과 '물건 기록'이라는 실용적 기원을 대비시키는 장치입니다."},
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 2, what did each token shape represent?",
+       opts:["A particular farmer","A number between one and ten","A specific kind of product","A day of the year"], a:2,
+       ex:"'Each shape seems to have stood for a particular product, such as a measure of grain or a jar of oil.'"},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "drawback" in paragraph 2 is closest in meaning to`,
+       opts:["disadvantage","advantage","origin","purpose"], a:0,
+       ex:"drawback = 결점. 바로 뒤에 '잃어버리기 쉽고 조작 가능'이라는 단점이 나열됩니다."},
+      {type:"mc", tag:"지시어 Reference", q:`The word "They" in paragraph 3 refers to`,
+       opts:["farmers in 8000 BCE","tokens","dishonest people","people in growing cities such as Uruk"], a:3,
+       ex:"바로 앞 문장의 주어 'people in growing cities such as Uruk'입니다."},
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 3, why were tokens sealed inside clay envelopes?",
+       opts:["To prevent anyone from changing the number of tokens","To make them easier to carry","To keep the tokens dry","To decorate them for religious ceremonies"], a:0,
+       ex:"'so that no one could change the number without breaking the ball' → 조작 방지가 목적입니다."},
+      {type:"mc", tag:"부정 사실 Negative Fact", q:"According to paragraphs 2 and 3, all of the following were problems with earlier record-keeping methods EXCEPT:",
+       opts:["Tokens could easily be lost.","Tokens could be secretly added or removed.","Tokens were too heavy to carry between cities.","Envelopes had to be broken to check their contents."], a:2,
+       ex:"A·B는 2문단, D는 3문단에 나오는 문제입니다. 무게 문제는 언급되지 않았습니다(오히려 small)."},
+      {type:"insert", tag:"문장 삽입 Insert Text", q:"This meant that officials could now read the contents at a glance, without opening anything.",
+       a:"B",
+       ex:"'This'는 바로 앞의 '겉면에 토큰을 눌러 내용물을 보여 주는 자국'을 가리킵니다. 그 결과 '열지 않고도 확인 가능'이 되므로 B입니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The phrase "gave way to" in paragraph 3 is closest in meaning to`,
+       opts:["were stored inside","were replaced by","broke into pieces","were combined with"], a:1,
+       ex:"give way to = ~에게 자리를 내주다, ~로 대체되다. 봉투가 사라지고 평평한 점토판이 그 자리를 차지했습니다."},
+      {type:"mc", tag:"추론 Inference", q:"What can be inferred from paragraph 4 about the creation of special number signs?",
+       opts:["It caused scribes to stop recording products.","It made recording quantities much more efficient.","It happened before tokens were invented.","It was opposed by most scribes."], a:1,
+       ex:"기름 30병을 기호 30번 반복하던 방식 → '30'이라는 숫자 기호 + '기름' 기호. 기록이 훨씬 효율적이 되었음을 추론할 수 있습니다."},
+      {type:"summary", tag:"지문 요약 Summary",
+       intro:"Writing in Mesopotamia may have developed gradually from a system for tracking goods.",
+       opts:[
+         "Tokens were shaped like cones, spheres, disks, and cylinders.",
+         "Clay tokens were first used to represent and count goods, but they could be lost or changed.",
+         "Signs later developed into number signs, wedge-shaped script, and symbols for sounds, making true writing possible.",
+         "Uruk was the largest city in ancient Mesopotamia.",
+         "Marks pressed onto sealed envelopes led to tablets that carried signs alone.",
+         "All scholars now agree that every token shape became a written sign."
+       ], a:[1, 2, 4],
+       ex:"정답 2·3·5. 4번은 지문에 없음, 1번은 사소한 세부, 6번은 5문단과 반대(모든 학자가 동의하지는 않음)."}
+    ]
+  }]
+},
+{
+  id:"p3e", level:3, tag:"Level 3 · 역사·환경", title:"Rethinking the Story of Rapa Nui", sub:"이스터섬 논쟁 · 약 570단어 · 10문항",
+  kind:"read",
+  guide:"Level 3(iBT 근접). 기존 이론(ecocide)과 이를 반박하는 증거들, 그리고 글쓴이의 최종 입장을 구분하며 읽으세요.",
+  blocks:[{
+    title:"Rethinking the Story of Rapa Nui", meta:"History / Environmental science",
+    paras:[
+`Rapa Nui, also known as Easter Island, is one of the most isolated inhabited places on Earth, lying more than 2,000 kilometers from the nearest populated island. It is famous for its moai, nearly a thousand enormous stone statues carved by the island's Polynesian settlers. When the Dutch explorer Jacob Roggeveen arrived in 1722, however, he found an island with few trees and a population that seemed far too small to have built such monuments. This contrast raised a question that has fascinated researchers ever since: what happened to the society that created the statues?`,
+`For many years, the most widely accepted answer was a story of self-destruction, often called the "ecocide" theory. Studies of ancient pollen showed that the island had once been covered by a forest of large palm trees. According to the theory, the islanders cut down the forest to clear farmland and to obtain logs for moving the giant statues. Without trees, the soil eroded, crops failed, and people could no longer build canoes for fishing. A population that may once have reached 15,000 was thought to have collapsed into famine and warfare long before Europeans arrived. The writer Jared Diamond made this account well known in his 2005 book Collapse, presenting Rapa Nui as a warning about what happens when humans overuse limited resources.`,
+`In recent decades, however, several lines of evidence have challenged this **narrative**. First, radiocarbon dating suggests that people may have settled the island around 1200 CE, several centuries later than once believed, leaving less time for a large population to grow. Second, many of the palm nuts recovered by archaeologists show tooth marks made by Polynesian rats, which arrived with the first settlers. With no predators on the island, the rats multiplied rapidly, and by eating the seeds they may have prevented the forest from regrowing. Deforestation, in this view, was real, but humans were not its only cause.`,
+`Other evidence concerns how the islanders lived. Archaeologists have found extensive "rock gardens," fields in which stones were mixed into the soil to hold moisture and add nutrients, which allowed crops such as sweet potatoes to grow on a dry, windy island. A 2024 study using satellite images estimated that these gardens could have fed only about 3,000 people, suggesting the population was never as large as the ecocide theory assumed. In the same year, a genetic study found no sign of a sudden population crash before 1722. Even the supposed weapons of war have been reconsidered: an analysis of hundreds of obsidian blades concluded that their shapes were better suited for farming and preparing food than for fighting.`,
+`[[A]] If the population did not collapse before Europeans arrived, when did it? [[B]] The clearest decline came afterward. [[C]] Diseases brought by visiting ships spread through the island, and in the 1860s raiders from Peru carried off roughly 1,500 islanders to work as slaves. [[D]] By 1877, only about 111 people remained on Rapa Nui.`,
+`None of this means that the islanders had no effect on their environment; they clearly cleared land and changed the landscape. ==But many researchers now see Rapa Nui less as a tale of foolish self-destruction and more as an example of a small society that adapted successfully to difficult conditions for centuries, until it was devastated by forces from outside.== The debate shows how the stories we tell about the past can change dramatically as new evidence emerges.`
+    ],
+    qs:[
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 1, what puzzled people about Rapa Nui after 1722?",
+       opts:["The statues seemed too small for such a large population.","No one could explain how the Dutch reached the island.","The island's small population and few trees did not seem to match its huge monuments.","The statues were made of a stone not found on the island."], a:2,
+       ex:"'few trees and a population that seemed far too small to have built such monuments' → 적은 인구·나무와 거대한 석상 사이의 불일치가 수수께끼였습니다. A는 크기 관계를 뒤집은 함정입니다."},
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 2, why did the islanders cut down the forest, according to the ecocide theory?",
+       opts:["To clear farmland and get logs for moving statues","To build houses for Europeans","To stop the spread of rats","To make room for rock gardens"], a:0,
+       ex:"'to clear farmland and to obtain logs for moving the giant statues'."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "narrative" in paragraph 3 is closest in meaning to`,
+       opts:["experiment","calculation","warning","account"], a:3,
+       ex:"narrative = 서사, (사건에 대한) 이야기·설명. 2문단의 ecocide 'account'를 가리킵니다."},
+      {type:"mc", tag:"부정 사실 Negative Fact", q:"According to paragraphs 3 and 4, all of the following have been used to challenge the ecocide theory EXCEPT:",
+       opts:["A later date for the island's settlement","Pollen showing that the island was once forested","Palm nuts with marks made by rats","Genetic evidence about the island's population"], a:1,
+       ex:"꽃가루(pollen) 증거는 2문단에서 ecocide 이론을 '뒷받침'하는 근거로 쓰였습니다. 나머지는 3·4문단의 반박 증거입니다. 어느 쪽 근거인지 구분하는 것이 Level 3의 핵심이에요."},
+      {type:"mc", tag:"추론 Inference", q:"What can be inferred from paragraph 4 about the islanders?",
+       opts:["They depended entirely on fishing for food.","They built rock gardens mainly as places for ceremonies.","They had no knowledge of agriculture before Europeans arrived.","They developed farming methods suited to their difficult environment."], a:3,
+       ex:"돌을 섞어 수분과 양분을 지킨 rock garden으로 건조하고 바람 많은 섬에서도 작물을 키웠다 → 환경에 맞게 적응한 농법을 개발했다고 추론할 수 있습니다."},
+      {type:"mc", tag:"수사적 목적 Purpose", q:"Why does the author mention the analysis of obsidian blades in paragraph 4?",
+       opts:["To show that the islanders were skilled at making weapons","To explain how the moai were carved","To question the claim that widespread warfare occurred","To prove that the islanders traded with Peru"], a:2,
+       ex:"'Even the supposed weapons of war have been reconsidered' → 전쟁의 증거로 여겨지던 도구가 실은 농사·조리용이었다며 '전쟁으로 붕괴'라는 주장을 반박합니다."},
+      {type:"insert", tag:"문장 삽입 Insert Text", q:"Few of those who were taken ever returned, and some of those who did brought smallpox back with them.",
+       a:"D",
+       ex:"'those who were taken(끌려간 사람들)'은 페루 노예 사냥꾼에게 끌려간 1,500명을 가리킵니다. 그 문장 바로 뒤, 인구가 111명으로 줄었다는 결과 앞(D)이 자연스럽습니다."},
+      {type:"mc", tag:"문장 단순화 Simplification", q:"Which sentence best expresses the essential information in the highlighted sentence in paragraph 6?",
+       opts:["Many researchers now view Rapa Nui as a society that managed for centuries before outside forces ruined it, not as one that destroyed itself.","Researchers now think the islanders destroyed themselves and were then attacked by outsiders.","Small societies cannot survive difficult conditions for very long.","Researchers agree that the islanders had no effect on their environment."], a:0,
+       ex:"'less as ~(자멸) and more as ~(오래 적응하다 외부에 의해 파괴)'의 비교 구조를 정확히 옮긴 A가 정답. B는 두 설명을 섞었고, D는 같은 문단 첫 문장과 모순입니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "devastated" in paragraph 6 is closest in meaning to`,
+       opts:["slightly changed","greatly improved","carefully studied","severely damaged"], a:3,
+       ex:"devastate = 황폐화하다, 큰 타격을 입히다. 5문단의 질병과 노예 사냥으로 인구가 111명까지 줄어든 상황을 가리킵니다."},
+      {type:"summary", tag:"지문 요약 Summary",
+       intro:"The history of Rapa Nui has been reinterpreted in recent years.",
+       opts:[
+         "Evidence about rats, settlement dates, farming, and genetics suggests the population was smaller and did not collapse before 1722.",
+         "Jared Diamond was the first person to study the moai.",
+         "The ecocide theory claimed that islanders destroyed their forest and their society by overusing resources.",
+         "The island's sharpest population decline came after European contact, through disease and slave raids.",
+         "The islanders had no effect on their environment at all.",
+         "Sweet potatoes were the only crop grown on Rapa Nui."
+       ], a:[0, 2, 3],
+       ex:"정답 1·3·4(기존 이론 → 반박 증거 → 실제 붕괴 시점). 2·6번은 지문에 없는 내용, 5번은 6문단 첫 문장과 반대입니다."}
+    ]
+  }]
+},
+{
+  id:"p3f", level:3, tag:"Level 3 · 지구과학", title:"The Long Road to Plate Tectonics", sub:"대륙 이동설 · 약 560단어 · 11문항",
+  kind:"read",
+  guide:"Level 3(iBT 근접). 과학 이론이 '왜 거부되었고, 무엇이 바뀌어 받아들여졌는지'를 단락별로 정리하며 읽으세요.",
+  blocks:[{
+    title:"The Long Road to Plate Tectonics", meta:"Earth science / History of science",
+    paras:[
+`Look at a map of the world, and you may notice that the eastern coast of South America and the western coast of Africa look as though they could fit together like pieces of a puzzle. People had commented on this resemblance for centuries, but in 1912 a German scientist named Alfred Wegener turned the observation into a bold scientific claim. He proposed that all the continents had once been joined in a single giant landmass, which he called Pangaea, and that they had slowly drifted apart over millions of years.`,
+`Wegener gathered several kinds of evidence to support his theory of continental drift. Fossils of the same plants and animals, such as Mesosaurus, a small freshwater reptile, appeared on continents now separated by vast oceans; it seemed unlikely that such a creature could have swum across thousands of kilometers of salt water. Rock layers and mountain ranges also appeared to continue from one continent to another when the continents were placed side by side. In addition, Wegener pointed to evidence of ancient glaciers in regions that are now tropical, such as parts of India and Africa, suggesting that these lands had once been located much closer to the South Pole.`,
+`Despite this evidence, most geologists rejected the theory, sometimes with open hostility. Their main objection was that Wegener could not explain what force could move entire continents. He suggested that continents plowed through the ocean floor, pushed by forces related to Earth's rotation, but physicists calculated that these forces were far too weak. Critics also noted that Wegener was trained in meteorology, the study of weather, rather than geology, and some dismissed him as an outsider. Most scientists instead believed that animals had once traveled between continents across "land bridges" that had since sunk beneath the sea. Wegener died in 1930 during an expedition in Greenland, his theory still largely **dismissed**.`,
+`The turning point came decades later, from a place Wegener had little ability to study: the ocean floor. After World War II, new technology allowed scientists to map the seafloor in detail. They discovered an enormous chain of underwater mountains, the mid-ocean ridges, running through the world's oceans. In the early 1960s, the geologist Harry Hess proposed that new seafloor was being created at these ridges, where hot rock rises from below, and that the seafloor slowly spreads outward from **them**. [[A]] Then scientists studying the magnetism of seafloor rocks made a **striking** discovery. [[B]] Earth's magnetic field has reversed its direction many times in the past, and rocks record the direction of the field at the time they form. [[C]] On both sides of the ridges, the rocks showed matching stripes of normal and reversed magnetism, exactly as seafloor spreading predicted. [[D]]`,
+`By the late 1960s, these findings had been combined into the theory of plate tectonics. According to this theory, Earth's outer shell is broken into large plates that move a few centimeters each year, carrying continents with them. Importantly, plate tectonics did not simply prove Wegener right. The continents do not plow through the ocean floor as he imagined; instead, they ride on plates that include both continental and oceanic crust. ==Wegener had correctly identified that continents move, but the mechanism he proposed was wrong.== His story is often told as an example of how a correct idea can be rejected when the evidence needed to explain it is not yet available.`
+    ],
+    qs:[
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 1, what did Wegener propose?",
+       opts:["That the continents were once joined and slowly moved apart","That South America and Africa were moving toward each other","That Earth's oceans were becoming larger every year","That maps of the world were inaccurate"], a:0,
+       ex:"'all the continents had once been joined in a single giant landmass ... and that they had slowly drifted apart'."},
+      {type:"mc", tag:"수사적 목적 Purpose", q:"Why does the author mention that Mesosaurus was a freshwater reptile in paragraph 2?",
+       opts:["To explain why it became extinct","To show that it could not have crossed oceans, which suggests the continents were once connected","To argue that it lived only in Africa","To describe what scientists knew about ancient lakes"], a:1,
+       ex:"'freshwater(민물)' 파충류가 수천 km의 '바닷물'을 건널 수 없었다 → 대륙이 붙어 있었다는 근거. 세부 정보가 논증에서 하는 역할을 묻는 전형적 문제입니다."},
+      {type:"mc", tag:"부정 사실 Negative Fact", q:"According to paragraph 2, all of the following were used by Wegener as evidence EXCEPT:",
+       opts:["Matching fossils on distant continents","Rock layers that continued across continents","Measurements showing continents moving today","Signs of ancient glaciers in tropical regions"], a:2,
+       ex:"현재 대륙의 이동 속도 측정은 2문단에 없습니다. 오히려 판 이동 속도(수 cm/년)는 5문단의 플레이트 이론에서 나옵니다."},
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 3, what was the main reason most geologists rejected Wegener's theory?",
+       opts:["He had not found enough fossils.","His maps of Pangaea were incorrect.","He refused to share his data.","He could not explain what force moved the continents."], a:3,
+       ex:"'Their main objection was that Wegener could not explain what force could move entire continents.' 기상학자라는 배경 비판은 부차적 이유입니다."},
+      {type:"mc", tag:"추론 Inference", q:"What can be inferred from paragraph 3 about the idea of land bridges?",
+       opts:["It was proposed by Wegener himself.","It offered another explanation for the fossil evidence without requiring continents to move.","It was proven correct by later research.","It explained the evidence of ancient glaciers."], a:1,
+       ex:"같은 화석이 여러 대륙에 있는 이유를 '대륙 이동' 없이 '가라앉은 육교'로 설명한 대안 이론이었음을 추론할 수 있습니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "dismissed" in paragraph 3 is closest in meaning to`,
+       opts:["tested","forgotten","rejected","published"], a:2,
+       ex:"dismiss = (생각·주장을) 일축하다, 묵살하다. 문단 전체가 '거부'에 관한 내용입니다."},
+      {type:"mc", tag:"지시어 Reference", q:`The word "them" in paragraph 4 refers to`,
+       opts:["the mid-ocean ridges","the world's oceans","scientists","continents"], a:0,
+       ex:"'new seafloor was being created at these ridges ... the seafloor slowly spreads outward from them' → 해저가 퍼져 나가는 출발점은 중앙 해령입니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "striking" in paragraph 4 is closest in meaning to`,
+       opts:["violent","accidental","disappointing","remarkable"], a:3,
+       ex:"striking = 눈에 띄는, 두드러진. strike(치다)에서 온 violent는 다의어 함정입니다."},
+      {type:"insert", tag:"문장 삽입 Insert Text", q:"It was as if the seafloor were a giant tape recorder, preserving a record of Earth's magnetic history as it moved away from the ridge.",
+       a:"D",
+       ex:"'녹음기처럼 자기 역사를 기록'은 해령 양쪽의 대칭 줄무늬가 '발견된 뒤'에야 할 수 있는 비유입니다. 따라서 줄무늬 문장 뒤(D)가 정답입니다."},
+      {type:"mc", tag:"글쓴이 관점 Inference", q:"Which of the following best describes the author's view of Wegener in paragraph 5?",
+       opts:["He was completely wrong and deserved to be rejected.","He was the true inventor of plate tectonics.","He was right that continents move but wrong about how they move.","He should have studied meteorology instead of geology."], a:2,
+       ex:"'Wegener had correctly identified that continents move, but the mechanism he proposed was wrong.' 부분적으로 옳았다는 균형 잡힌 평가입니다."},
+      {type:"summary", tag:"지문 요약 Summary",
+       intro:"The theory of continental drift was rejected for decades before being accepted in a new form.",
+       opts:[
+         "Discoveries about the seafloor, including spreading at ridges and magnetic stripes, led to plate tectonics, which explained how continents move.",
+         "Wegener used fossils, rock layers, and signs of ancient glaciers to argue that the continents had once been joined.",
+         "Wegener was trained in meteorology rather than geology.",
+         "Wegener died in Greenland in 1930.",
+         "Plate tectonics proved that continents plow through the ocean floor.",
+         "Most geologists rejected his theory mainly because he could not explain how continents could move."
+       ], a:[0, 1, 5],
+       ex:"정답 1·2·6(제안과 증거 → 거부 이유 → 해저 발견과 판 구조론). 3·4번은 사소한 세부, 5번은 5문단과 반대입니다."}
+    ]
+  }]
+},
+{
+  id:"p3g", level:4, tag:"Level 4 · 역사", title:"The Hanseatic League", sub:"한자동맹 · 약 720단어 · 13문항",
+  kind:"read",
+  guide:"Level 4(iBT 실전). 6문단·고급 어휘 보기로 시중 고난도 교재 수준에 맞췄어요. 동맹의 '성장 원인 → 전성기 → 쇠퇴 원인'을 문단별로 정리하며 읽으세요.",
+  blocks:[{
+    title:"The Hanseatic League", meta:"European history",
+    paras:[
+`For roughly four centuries, commerce across northern Europe was dominated not by a single kingdom but by a loose confederation of merchant communities known as the Hanseatic League, or simply the Hansa. Emerging in the twelfth and thirteenth centuries among German traders who banded together for mutual protection, the association eventually encompassed as many as two hundred towns stretching from the Low Countries to the eastern shores of the Baltic Sea. Remarkably, it achieved this **preeminence** without a standing army, a permanent treasury, or even a formal founding charter, a fact that has led historians to describe it as one of the most unusual economic organizations of the medieval world.`,
+`The league's origins lay in the hazards that confronted long-distance merchants. Travel by sea and land exposed traders to pirates, bandits, and the arbitrary tolls of local lords, while foreign rulers frequently treated visiting merchants with suspicion. By pooling their resources, merchants from cities such as Lübeck, Hamburg, and Cologne were able to negotiate collective privileges, including reduced customs duties and the right to be judged by their own laws rather than by those of their hosts. Lübeck, strategically positioned with direct access to the Baltic Sea and, by a short overland route, to Hamburg and the North Sea, became the **de facto** capital of the network, and its legal code was adopted by dozens of other member towns.`,
+`At the heart of Hanseatic commerce lay a system of foreign trading posts called kontors. The four principal kontors, located in London, Bruges, Bergen, and Novgorod, functioned as self-governing enclaves in which German merchants lived, stored goods, and conducted business under their own officials. The London kontor, known as the Steelyard, occupied a walled compound beside the Thames, while the post at Bergen controlled much of Norway's lucrative export of dried cod. Through these outposts flowed a remarkable variety of goods: furs and wax from Russia, grain from the Baltic hinterlands, salted herring from the waters off southern Sweden, and woolen cloth from Flanders and England. [[A]] The league's characteristic ship, the cog, was a broad-bellied vessel capable of carrying large cargoes at relatively low cost. [[B]] Although slow and difficult to maneuver, it was well suited to transporting the bulky, low-value commodities on which Hanseatic profits depended. [[C]] Indeed, the league's wealth derived less from luxury items than from the steady movement of everyday necessities in enormous quantities. [[D]]`,
+`The Hansa's power was most dramatically displayed in its conflict with Denmark. When King Valdemar IV sought to control the lucrative trade passing through the straits between the North Sea and the Baltic, and seized the Hanseatic town of Visby in 1361, the member cities responded by forming a military alliance, known as the Confederation of Cologne, and waging war against him. The resulting Treaty of Stralsund in 1370 granted the league extensive trading rights and even temporary control over several Danish fortresses, marking the **zenith** of its political influence. ==That a federation of merchants could impose terms on a sovereign monarch illustrates how far the league's collective economic strength could extend into the realm of politics.==`,
+`Yet the very features that had enabled the league's rise ultimately contributed to its decline. Because membership was voluntary and decisions made at the league's assemblies, called Diets, were often ignored by cities whose interests differed, the Hansa struggled to act coherently once its members' priorities **diverged**. Meanwhile, the consolidation of powerful territorial states such as England, Sweden, and Muscovy produced rulers increasingly unwilling to tolerate foreign merchants enjoying special privileges; Ivan III closed the Novgorod kontor in 1494, and Elizabeth I revoked the Steelyard's privileges in 1598. Competition from Dutch merchants, whose ships were faster and whose commercial methods were more flexible, further eroded Hanseatic dominance, as did the gradual shift of European commerce toward the Atlantic following the voyages of exploration.`,
+`By the time the last Diet convened in 1669, attended by representatives of only nine cities, the league had long ceased to be a significant force. Nevertheless, its legacy endured. Several German cities, among them Hamburg, Bremen, and Lübeck, continued to style themselves "Hanseatic cities," a designation still visible today on their vehicle license plates, which begin with the letter H. More broadly, historians have pointed to the Hansa as an early example of how shared commercial interests can bind together communities that lack any common political authority.`
+    ],
+    qs:[
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "preeminence" in paragraph 1 is closest in meaning to`,
+       opts:["supremacy","obscurity","resilience","ambiguity"], a:0,
+       ex:"preeminence = 탁월함, 우위. 북유럽 상업을 '지배(dominated)'했다는 앞 문장과 연결됩니다. resilience(회복력)는 그럴듯한 오답입니다."},
+      {type:"mc", tag:"부정 사실 Negative Fact", q:"According to paragraph 1, all of the following are true of the Hanseatic League EXCEPT:",
+       opts:["It began among German traders seeking mutual protection.","It was established by a formal founding charter.","It eventually included as many as two hundred towns.","It operated without a standing army."], a:1,
+       ex:"'without ... even a formal founding charter' → 공식 설립 헌장 없이 성장했으므로 B가 틀린 진술입니다."},
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 2, what did merchants gain by pooling their resources?",
+       opts:["The ability to build their own fortified cities","Permission to collect tolls from local lords","Collective privileges such as lower customs duties and the right to be judged by their own laws","Exclusive control over all trade in the North Sea"], a:2,
+       ex:"'negotiate collective privileges, including reduced customs duties and the right to be judged by their own laws'. 통행세를 '걷는' 쪽은 영주였습니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The phrase "de facto" in paragraph 2 is closest in meaning to`,
+       opts:["ceremonial","provisional","disputed","effective"], a:3,
+       ex:"de facto = 사실상의. 공식 지정은 없었지만 실제로 수도 역할을 했다는 뜻이므로 effective(실질적인)가 정답입니다."},
+      {type:"mc", tag:"추론 Inference", q:"What can be inferred from paragraph 2 about Lübeck?",
+       opts:["It was the oldest city in the league.","Its location allowed it to link trade between the Baltic Sea and the North Sea.","It was the only city whose merchants were protected from pirates.","Its legal code was rejected by most other member towns."], a:1,
+       ex:"발트해에 직접 닿고, 짧은 육로로 함부르크·북해와 연결되는 위치 → 두 바다의 교역을 잇는 요충지였다는 추론이 가능합니다. D는 '수십 개 도시가 채택'과 반대입니다."},
+      {type:"mc", tag:"수사적 목적 Purpose", q:"Why does the author list furs, grain, herring, and woolen cloth in paragraph 3?",
+       opts:["To illustrate the range of goods that passed through the kontors","To argue that Russian goods were the most valuable","To explain why the cog was difficult to maneuver","To show that the league traded mainly in luxury items"], a:0,
+       ex:"'a remarkable variety of goods' 뒤의 나열이므로 '교역품의 다양성'을 보여 주는 예시입니다. D는 같은 문단 마지막 문장(사치품보다 생필품)과 반대입니다."},
+      {type:"insert", tag:"문장 삽입 Insert Text", q:"Much of this merchandise was carried in a single type of vessel.",
+       a:"A",
+       ex:"'this merchandise'는 바로 앞에 나열된 교역품(furs, grain, herring, cloth)을 가리키고, 'a single type of vessel'은 다음 문장의 cog를 소개합니다. B~D는 이미 cog 설명이 시작된 뒤라 어색합니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "zenith" in paragraph 4 is closest in meaning to`,
+       opts:["threshold","origin","peak","decline"], a:2,
+       ex:"zenith = 정점, 절정. 덴마크 왕에게 조건을 강요한 시점이 정치적 영향력의 '최고점'이었습니다."},
+      {type:"mc", tag:"수사적 목적 Purpose", q:"Why does the author discuss the league's conflict with Denmark in paragraph 4?",
+       opts:["To explain how the league first came into existence","To describe the causes of the league's decline","To show that the league usually avoided warfare","To demonstrate the political power the league could exercise"], a:3,
+       ex:"첫 문장 'The Hansa's power was most dramatically displayed...'가 목적을 직접 말해 줍니다. 상인 연합이 왕에게 조건을 강요할 만큼 정치력이 있었다는 사례입니다."},
+      {type:"mc", tag:"문장 단순화 Simplification", q:"Which sentence best expresses the essential information in the highlighted sentence in paragraph 4?",
+       opts:["The fact that merchants could force a king to accept their terms shows how much political power their economic strength gave them.","The king's ability to impose terms on merchants revealed the league's weakness.","Merchants and monarchs generally cooperated to increase their wealth.","Military strength was more important to the league than economic strength."], a:0,
+       ex:"'That + 절(상인이 왕에게 조건을 강요할 수 있었다는 사실)'이 주어, illustrates가 동사인 구조입니다. B는 누가 누구에게 강요했는지를 뒤집었습니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "diverged" in paragraph 5 is closest in meaning to`,
+       opts:["stabilized","merged","intensified","differed"], a:3,
+       ex:"diverge = (의견·이해관계가) 갈라지다. 'cities whose interests differed'라는 앞 표현을 다시 말한 것입니다. merged(합쳐지다)는 반의어 함정."},
+      {type:"mc", tag:"부정 사실 Negative Fact", q:"According to paragraph 5, all of the following contributed to the league's decline EXCEPT:",
+       opts:["the unwillingness of some cities to follow the Diets' decisions","the rise of strong territorial states","the loss of the cog fleet in a series of storms","competition from Dutch merchants"], a:2,
+       ex:"내부 결속 약화, 영토 국가의 성장, 네덜란드와의 경쟁, 대서양으로의 교역 이동이 쇠퇴 원인입니다. 폭풍으로 선단을 잃었다는 내용은 없습니다."},
+      {type:"summary", tag:"지문 요약 Summary",
+       intro:"The Hanseatic League was a powerful but loosely organized network of merchant towns.",
+       opts:[
+         "Its collective economic strength allowed it to defeat a Danish king and dictate the terms of peace.",
+         "Lübeck's legal code was eventually adopted by every town in Europe.",
+         "Formed for mutual protection, it won trading privileges and ran foreign posts through which large volumes of everyday goods flowed.",
+         "The cog was the fastest and most maneuverable ship of its time.",
+         "The Steelyard in London was surrounded by walls.",
+         "Weak internal unity, stronger states, Dutch rivals, and shifting trade routes eventually brought about its decline."
+       ], a:[0, 2, 5],
+       ex:"정답 1·3·6(성장 → 전성기 → 쇠퇴). 5번은 사소한 세부, 2번은 과장(every town), 4번은 3문단(slow and difficult to maneuver)과 반대입니다."}
+    ]
+  }]
+},
+{
+  id:"p3h", level:4, tag:"Level 4 · 생태학", title:"The Wood Wide Web Reconsidered", sub:"균근 네트워크 논쟁 · 약 700단어 · 12문항",
+  kind:"read",
+  guide:"Level 4(iBT 실전). 연구 결과 → 대중화 → 비판 → 재반박으로 이어지는 논쟁형 지문입니다. 각 주장이 '누구의 입장'인지 표시하며 읽으세요.",
+  blocks:[{
+    title:"The Wood Wide Web Reconsidered", meta:"Ecology / Science and society",
+    paras:[
+`Beneath the floor of nearly every forest lies a vast, largely invisible tangle of fungal threads. These threads, called hyphae, are far finer than a human hair, yet by some estimates a mere teaspoon of forest soil may contain several kilometers of them. Many of these fungi form intimate partnerships with plant roots known as mycorrhizae, from the Greek words for "fungus" and "root." The arrangement is **reciprocal**: the fungus, which cannot photosynthesize, receives sugars produced by the plant, while the plant gains access to water and mineral nutrients, particularly phosphorus and nitrogen, that the fungal threads can **extract** from soil far beyond the reach of its own roots. Such partnerships are both ancient and ubiquitous; most land plants are thought to form them, and fossil evidence suggests that they may have helped the first plants colonize land more than 400 million years ago.`,
+`Because a single fungus can colonize the roots of several plants at once, and a single plant can host many fungi, researchers began to suspect that mycorrhizae might link neighboring plants into what are now called common mycorrhizal networks. In 1997, the forest ecologist Suzanne Simard and her colleagues published a study in the journal Nature that appeared to confirm this suspicion. Using carbon isotopes as tracers, they reported that carbon moved between paper birch and Douglas fir seedlings growing in the same soil, apparently through fungal connections, and that shaded fir seedlings received more carbon than they gave. The journal featured the study under a memorable phrase: "the wood wide web."`,
+`Over the following two decades, the concept captured the public imagination. Best-selling books, documentaries, and countless news articles depicted forests as cooperative communities in which large "mother trees" nurture their offspring by sending them nutrients through underground networks, and in which trees warn one another of insect attacks through chemical signals. [[A]] Such portrayals presented forests less as collections of competing individuals than as something approaching a single **cohesive** organism. [[B]] For many readers, the idea offered a powerful new way of thinking about nature. [[C]] It also carried practical implications, since it suggested that cutting down large old trees might deprive younger ones of essential support. [[D]]`,
+`In 2023, a team led by ecologist Justine Karst published a review of the scientific literature that called many of these claims into question. After examining the field studies most often cited in support of the wood wide web, the authors concluded that the evidence was considerably weaker than popular accounts implied. They noted, for instance, that few studies had actually demonstrated that networks connecting different trees are widespread in forests, partly because tracing a single fungus from one tree's roots to another's is technically difficult. Where carbon or nutrients did appear to move between plants, the amounts were often small, and it was frequently unclear whether they had traveled through fungal threads or simply through the soil. Moreover, the authors found little evidence that seedlings connected to large trees consistently grew better; in some studies, they actually grew worse. They also observed that positive findings had been cited far more often than neutral or negative ones, a pattern that may have created a misleading impression of scientific **consensus**.`,
+`The debate has not ended with a simple verdict. Simard and other researchers responded that the critique set an unreasonably high standard of proof and overlooked a growing body of supporting work, while Karst and her colleagues stressed that they were not denying that mycorrhizal networks exist, only that many popular claims about them remain unproven. Both sides agree on the fundamental importance of mycorrhizal fungi to forest health, and both have called for more rigorous field experiments.`,
+`What the controversy illustrates, perhaps most clearly, is the gap that can open between scientific findings and the stories built upon them. An appealing metaphor can travel far faster than the careful qualifications that accompany the original research, and once a narrative becomes widely accepted, the evidence behind it may receive less scrutiny than it deserves. ==For scientists and readers alike, the challenge is to remain open to surprising ideas about the natural world without allowing the appeal of a story to substitute for the strength of the evidence.==`
+    ],
+    qs:[
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "reciprocal" in paragraph 1 is closest in meaning to`,
+       opts:["temporary","mutual","unequal","accidental"], a:1,
+       ex:"reciprocal = 상호의. 콜론 뒤에 '균류는 당을, 식물은 물과 양분을' 주고받는 내용이 이어집니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "extract" in paragraph 1 is closest in meaning to`,
+       opts:["dissolve","conceal","draw out","replace"], a:2,
+       ex:"extract = 추출하다, 뽑아내다. 균사가 흙 속에서 양분을 '끌어내' 식물에 전달합니다."},
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 1, what does a plant gain from its mycorrhizal partner?",
+       opts:["Sugars that the fungus produces through photosynthesis","Protection from insects that attack its roots","The ability to grow taller than neighboring plants","Water and nutrients from soil beyond the reach of its roots"], a:3,
+       ex:"'the plant gains access to water and mineral nutrients ... far beyond the reach of its own roots'. 균류는 광합성을 못 하므로 A는 주고받는 방향을 뒤집은 함정입니다."},
+      {type:"mc", tag:"사실 정보 Fact", q:"According to paragraph 2, what did Simard's 1997 study report?",
+       opts:["Carbon moved between birch and fir seedlings, and shaded firs received more than they gave.","Birch and fir seedlings competed for the same fungi.","Fungal networks were found to connect every tree in the forest.","Carbon isotopes damaged the fungal connections."], a:0,
+       ex:"'carbon moved between paper birch and Douglas fir seedlings ... shaded fir seedlings received more carbon than they gave'."},
+      {type:"mc", tag:"추론 Inference", q:"Why did Simard's team most likely use carbon isotopes in their study?",
+       opts:["To speed up the growth of the seedlings","To follow where carbon traveled between plants","To kill fungi that were not part of the network","To measure the age of the trees"], a:1,
+       ex:"'Using carbon isotopes as tracers' → tracer(추적자)라는 단어에서, 탄소가 어디로 이동하는지 추적하려 했음을 추론할 수 있습니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "cohesive" in paragraph 3 is closest in meaning to`,
+       opts:["fragile","unified","ancient","hostile"], a:1,
+       ex:"cohesive = 결속력 있는, 하나로 뭉친. 'collections of competing individuals(경쟁하는 개체들의 모음)'와 대비되는 표현입니다."},
+      {type:"mc", tag:"수사적 목적 Purpose", q:"Why does the author mention that cutting down large old trees might deprive younger ones of support?",
+       opts:["To explain how chemical warning signals work","To argue that forests should never be logged","To prove that mother trees exist","To show that the idea had consequences beyond changing how people think about nature"], a:3,
+       ex:"'It also carried practical implications' → 사고방식의 변화(앞 문장)를 넘어 실제 산림 관리에도 영향을 줄 수 있었다는 점을 보여 줍니다. 글쓴이가 벌목 금지를 주장하지는 않습니다."},
+      {type:"insert", tag:"문장 삽입 Insert Text", q:"Critics, however, would soon argue that these vivid images had outrun the evidence.",
+       a:"D",
+       ex:"'these vivid images'는 3문단 전체의 대중적 묘사를 가리키고, 'Critics ... would soon argue'는 4문단의 2023년 비판 리뷰로 넘어가는 다리 역할을 합니다. 그래서 문단 끝(D)입니다."},
+      {type:"mc", tag:"부정 사실 Negative Fact", q:"According to paragraph 4, all of the following were points made by Karst's review EXCEPT:",
+       opts:["Mycorrhizal fungi are generally harmful to forest health.","The amounts of carbon or nutrients moving between plants were often small.","Positive findings had been cited much more often than other findings.","Few studies had shown that networks linking trees are widespread."], a:0,
+       ex:"리뷰는 네트워크에 관한 '주장'의 근거가 약하다고 했을 뿐, 균근균이 해롭다고 하지 않았습니다. 5문단에서도 양측 모두 균근균이 숲에 중요하다고 동의합니다."},
+      {type:"mc", tag:"어휘 Vocabulary", q:`The word "consensus" in paragraph 4 is closest in meaning to`,
+       opts:["controversy","careful measurement","general agreement","rapid progress"], a:2,
+       ex:"consensus = 합의, 의견 일치. 긍정적 결과만 많이 인용되면 '과학계가 모두 동의한다'는 잘못된 인상이 생긴다는 뜻입니다."},
+      {type:"mc", tag:"추론 Inference", q:"Based on paragraph 5, which statement best describes the position of Karst's team?",
+       opts:["Mycorrhizal networks do not exist in real forests.","Further field experiments are unnecessary.","Simard's 1997 study was intentionally misleading.","Networks exist, but many popular claims about them lack sufficient evidence."], a:3,
+       ex:"'not denying that mycorrhizal networks exist, only that many popular claims about them remain unproven' → 존재 자체가 아니라 과장된 주장을 문제 삼았습니다."},
+      {type:"mc", tag:"문장 단순화 Simplification", q:"Which sentence best expresses the essential information in the highlighted sentence in paragraph 6?",
+       opts:["Scientists should reject ideas that seem surprising.","People should stay open to surprising ideas but judge them by the evidence rather than by how appealing they are.","A good story is often more convincing than strong evidence.","Readers are generally more open to new ideas than scientists are."], a:1,
+       ex:"'remain open to A without allowing B to substitute for C' 구조: 열린 마음 + 증거로 판단. A는 '열린 태도'를, C는 '증거 우선'을 놓쳤습니다."},
+      {type:"summary", tag:"지문 요약 Summary",
+       intro:"The idea that trees share resources through fungal networks has become popular but controversial.",
+       opts:[
+         "Hyphae are thicker than a human hair.",
+         "Mycorrhizal fungi trade nutrients with plants, and a 1997 study suggested that they also connect trees and move carbon between them.",
+         "Seedlings connected to large trees always grew worse than other seedlings.",
+         "Popular accounts went further, portraying forests as cooperative communities with nurturing \"mother trees.\"",
+         "A 2023 review argued that evidence for many of these claims is weak, starting a debate that both sides say needs more research.",
+         "The phrase \"wood wide web\" was invented by Justine Karst."
+       ], a:[1, 3, 4],
+       ex:"정답 2·4·5(연구 → 대중화 → 비판과 논쟁). 1번은 1문단과 반대, 6번은 틀린 정보(Nature가 붙인 이름), 3번은 과장(일부 연구에서만)입니다."}
+    ]
+  }]
+}
+];
+
+const PARTS={
+ 1:{name:"Complete the Words",ko:"단어 완성",desc:"문단 속 단어의 뒷부분 철자를 채워요. 문법·어휘 감각을 봐요."},
+ 2:{name:"Read in Daily Life",ko:"일상 글 읽기",desc:"이메일·공지·안내문 같은 짧은 실용문을 읽고 목적과 세부 정보를 찾아요."},
+ 3:{name:"Read an Academic Passage",ko:"학술 지문",desc:"과학·역사·사회 지문 · 지문당 10~13문항 (어휘·지시어·사실·부정 사실·추론·목적·문장 단순화·문장 삽입·요약)"}
+};
+const LEVELS={
+ 1:{name:"Level 1 · 기준",desc:"약 300단어. 대비·반전 구조가 있는 지문"},
+ 2:{name:"Level 2 · 중급",desc:"약 430단어. 기존 설명이 새 발견으로 바뀌는 단계적 흐름"},
+ 3:{name:"Level 3 · iBT 근접",desc:"약 570단어. 여러 근거를 저울질하는 논쟁형 지문"},
+ 4:{name:"Level 4 · iBT 실전",desc:"약 710단어·6문단. 고급 어휘 보기, 시중 고난도 교재 수준"}
+};
+const partOf=s=>Number(s.id[1]);
+/* ========================================================= */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const LETTERS = "ABCDEF";
+const BEST_KEY = "readingBest_v2";
+const best = JSON.parse(localStorage.getItem(BEST_KEY) || "{}");
+let state = null; // {set, answers:{}, submitted, start, timer}
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function maxScore(set){
+  if(set.kind==="ctest") return (set.text.match(/\{/g)||[]).length;
+  return set.blocks.flatMap(b=>b.qs).reduce((s,q)=>s+(q.type==="summary"?2:1),0);
+}
+function fmt(sec){const m=Math.floor(sec/60), s=sec%60; return m+":"+String(s).padStart(2,"0");}
+
+/* ---------- Home ---------- */
+function cards(list){
+  return `<div class="sets">${list.map(s=>{
+    const b=best[s.id];
+    return `<button class="set" data-id="${s.id}">
+      <span class="tag">${s.tag}</span>
+      <span class="t">${s.title}</span>
+      <span class="s">${s.sub}</span>
+      <span class="best ${b?'':'none'}">${b?`🏆 최고 ${b.score}/${b.max}`:'아직 안 풀었어요'}</span>
+    </button>`}).join("")}</div>`;
+}
+function home(){
+  stopTimer(); state=null;
+  $('#homeBtn').hidden=true;
+  window.scrollTo(0,0);
+  app.className="";
+  app.innerHTML = `
+  <div class="intro">
+    <b>신형 TOEFL iBT(2026~) 리딩 구성</b>을 따라 만든 연습 세트입니다.
+    Part 1 단어 완성으로 몸을 풀고, Part 3 학술 지문은 Level 1 → 4 순서로 난이도가 올라가요.
+    (Part 2 일상 글은 난이도가 낮아 뺐어요.) 다 풀고 <b>채점하기</b>를 누르면 해설이 나와요.
+  </div>
+  ${[1,3].map(n=>`<section class="part pt${n}">
+    <div class="part-hd"><div class="part-no">PART<b>${n}</b></div>
+      <div><h2>${PARTS[n].ko} · ${PARTS[n].name}</h2><p>${PARTS[n].desc}</p></div></div>
+    ${n===1 ? cards(SETS.filter(x=>partOf(x)===1))
+      : [1,2,3,4].map(L=>`<div class="lv"><span class="dots">${[1,2,3,4].map(i=>i<=L?'●':'<i>●</i>').join("")}</span>
+          <h3>${LEVELS[L].name}</h3><span class="d">${LEVELS[L].desc}</span></div>
+          ${cards(SETS.filter(x=>partOf(x)===3&&x.level===L))}`).join("")}
+    </section>`).join("")}`;
+  app.querySelectorAll('.set').forEach(el=>el.onclick=()=>open(el.dataset.id));
+}
+
+/* ---------- Timer ---------- */
+function startTimer(){
+  state.start=Date.now();
+  state.timer=setInterval(()=>{const el=$('#clock'); if(el) el.textContent="⏱ "+fmt(Math.floor((Date.now()-state.start)/1000));},1000);
+}
+function stopTimer(){ if(state&&state.timer){clearInterval(state.timer);state.timer=null;} }
+
+/* ---------- Set page ---------- */
+function open(id){
+  const set=SETS.find(s=>s.id===id);
+  state={set, answers:{}, submitted:false};
+  $('#homeBtn').hidden=false;
+  window.scrollTo(0,0);
+  const pn=partOf(set);
+  app.className="pt"+pn;
+  let html=`<div class="banner"><div class="part-no">PART<b>${pn}</b></div>
+      <div><h2>${PARTS[pn].ko} · ${PARTS[pn].name}</h2><p>${pn===3? set.tag+' · '+set.title : set.sub}</p></div></div>
+    <div class="hud"><span class="tag">${set.tag}</span><span class="chip" id="clock">⏱ 0:00</span>
+    <span class="chip" id="prog"></span></div>
+    <div class="intro">${set.guide}</div>
+    <div id="resultBox"></div>`;
+  if(set.kind==="ctest") html+=renderCtest(set);
+  else set.blocks.forEach((b,bi)=>html+=renderBlock(b,bi));
+  html+=`<div class="submit-row" id="submitRow"><button class="btn" id="submitBtn">채점하기</button></div>`;
+  app.innerHTML=html;
+  bind();
+  startTimer();
+  updateProg();
+}
+
+function renderCtest(set){
+  let i=0;
+  const body=esc(set.text).replace(/\{([^|]*)\|([^}]*)\}/g,(m,pre,miss)=>{
+    const k="c"+(i++);
+    return `${pre}<input data-k="${k}" data-ans="${miss}" maxlength="${miss.length+2}" style="width:${miss.length+1.6}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빈칸 ${i}">`;
+  });
+  return `<div class="card"><h2 style="margin:0 0 10px;font-size:1.15rem">${set.title2}</h2><div class="ctest">${body}</div>
+  <div class="ex" id="ex-ctest"></div></div>`;
+}
+
+function renderPara(t,bi){
+  return esc(t)
+   .replace(/\*\*(.+?)\*\*/g,"<mark>$1</mark>")
+   .replace(/==(.+?)==/g,'<span class="hl">$1</span>')
+   .replace(/\[\[([A-D])\]\]/g,(m,k)=>`<span class="sq" data-b="${bi}" data-k="${k}" role="button" tabindex="0" aria-label="삽입 위치 ${k}">■<small>${k}</small></span>`);
+}
+
+function renderBlock(b,bi){
+  const passage = b.doc
+    ? `<div class="doc">${b.html}</div>`
+    : b.paras.map((p,i)=>`<p><span class="pn">P${i+1}</span>${renderPara(p,bi)}</p>`).join("");
+  let n = 0; state.set.blocks.slice(0,bi).forEach(x=>n+=x.qs.length);
+  const qs = b.qs.map((q,qi)=>renderQ(q,`${bi}-${qi}`,n+qi+1)).join("");
+  return `<section class="block">
+    <article class="card passage"><h2>${b.title}</h2><div class="meta">${b.meta}</div>${passage}</article>
+    <div class="qs">${qs}</div></section>`;
+}
+
+function renderQ(q,key,num){
+  let body="";
+  if(q.type==="mc"){
+    body=`<p class="qt">${esc(q.q)}</p><div class="opts">${q.opts.map((o,i)=>
+      `<button class="opt" data-q="${key}" data-v="${i}"><b>${LETTERS[i]}</b><span>${esc(o)}</span></button>`).join("")}</div>`;
+  }else if(q.type==="insert"){
+    body=`<p class="qt">지문의 ■ 네 곳 중 아래 문장이 들어가기 가장 알맞은 곳은?</p>
+      <div class="ins">${esc(q.q)}</div>
+      <div class="opts" style="grid-template-columns:repeat(4,1fr)">${"ABCD".split("").map(k=>
+      `<button class="opt" data-q="${key}" data-v="${k}" style="justify-content:center"><b>■</b><span>${k}</span></button>`).join("")}</div>`;
+  }else if(q.type==="summary"){
+    body=`<p class="qt">아래 도입 문장에 이어질 요약으로, 지문의 가장 중요한 내용 <b>3개</b>를 고르세요. (2점)</p>
+      <div class="sumintro">${esc(q.intro)}</div>
+      <div class="opts">${q.opts.map((o,i)=>
+      `<button class="opt" data-q="${key}" data-v="${i}" data-multi="1"><b>${i+1}</b><span>${esc(o)}</span></button>`).join("")}</div>`;
+  }
+  return `<div class="qbox" id="q-${key}"><div class="qh"><span class="no">Q${num}</span><span class="tag">${q.tag}</span></div>
+    ${body}<div class="ex" id="ex-${key}"></div></div>`;
+}
+
+/* ---------- Interaction ---------- */
+function bind(){
+  app.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>choose(btn.dataset.q,btn.dataset.v,!!btn.dataset.multi));
+  app.querySelectorAll('.sq').forEach(sq=>{
+    const go=()=>{
+      if(state.submitted) return;
+      const bi=sq.dataset.b, set=state.set;
+      const qi=set.blocks[bi].qs.findIndex(q=>q.type==="insert");
+      if(qi<0) return;
+      choose(`${bi}-${qi}`,sq.dataset.k,false);
+      document.getElementById(`q-${bi}-${qi}`).scrollIntoView({behavior:"smooth",block:"nearest"});
+    };
+    sq.onclick=go; sq.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};
+  });
+  app.querySelectorAll('.ctest input').forEach((inp,idx,all)=>{
+    inp.oninput=()=>{state.answers[inp.dataset.k]=inp.value; updateProg();};
+    inp.onkeydown=e=>{ if(e.key==="Enter"){e.preventDefault(); (all[idx+1]||$('#submitBtn')).focus();} };
+  });
+  $('#submitBtn').onclick=submit;
+}
+
+function getQ(key){const [bi,qi]=key.split("-").map(Number);return state.set.blocks[bi].qs[qi];}
+
+function choose(key,v,multi){
+  if(state.submitted) return;
+  if(multi){
+    const cur=state.answers[key]||[]; const i=Number(v);
+    if(cur.includes(i)) state.answers[key]=cur.filter(x=>x!==i);
+    else if(cur.length<3) state.answers[key]=[...cur,i];
+    else { toast("3개까지 고를 수 있어요"); return; }
+  } else state.answers[key]= (getQ(key).type==="mc") ? Number(v) : v;
+  paint(key);
+  updateProg();
+}
+
+function paint(key){
+  const q=getQ(key), a=state.answers[key];
+  document.querySelectorAll(`.opt[data-q="${key}"]`).forEach(b=>{
+    const v=q.type==="mc"?Number(b.dataset.v):q.type==="summary"?Number(b.dataset.v):b.dataset.v;
+    const on = q.type==="summary" ? (a||[]).includes(v) : a===v;
+    b.classList.toggle('sel',on);
+  });
+  if(q.type==="insert"){
+    const bi=key.split("-")[0];
+    document.querySelectorAll(`.sq[data-b="${bi}"]`).forEach(sq=>{
+      if(sq.dataset.k===a){ sq.classList.add('filled'); sq.innerHTML=`■ ${esc(q.q)}`; }
+      else { sq.classList.remove('filled'); sq.innerHTML=`■<small>${sq.dataset.k}</small>`; }
+    });
+  }
+}
+
+function countAnswered(){
+  const set=state.set;
+  if(set.kind==="ctest") return [...app.querySelectorAll('.ctest input')].filter(i=>i.value.trim()).length;
+  let n=0; set.blocks.forEach((b,bi)=>b.qs.forEach((q,qi)=>{const a=state.answers[`${bi}-${qi}`];
+    if(q.type==="summary"? (a&&a.length===3) : a!==undefined) n++;})); return n;
+}
+function totalQs(){const s=state.set; return s.kind==="ctest"?maxScore(s):s.blocks.reduce((t,b)=>t+b.qs.length,0);}
+function updateProg(){const el=$('#prog'); if(el) el.textContent=`✏️ ${countAnswered()} / ${totalQs()}`;}
+
+/* ---------- Grading ---------- */
+function submit(){
+  if(state.submitted) return;
+  const left=totalQs()-countAnswered();
+  if(left>0 && !state.confirmLeft){ state.confirmLeft=true; toast(`아직 ${left}문항 남았어요. 그래도 채점하려면 한 번 더 누르세요.`); return; }
+  state.submitted=true; stopTimer();
+  const secs=Math.floor((Date.now()-state.start)/1000);
+  const set=state.set; let score=0; const missTypes={};
+
+  if(set.kind==="ctest"){
+    app.querySelectorAll('.ctest input').forEach(inp=>{
+      const ok=inp.value.trim().toLowerCase()===inp.dataset.ans.toLowerCase();
+      inp.classList.add(ok?'ok':'bad'); inp.readOnly=true;
+      if(ok) score++; else inp.insertAdjacentHTML('afterend',`<span class="fix">(${inp.dataset.ans})</span>`);
+    });
+    const ex=$('#ex-ctest'); ex.innerHTML=set.ex; ex.classList.add('on');
+  } else {
+    set.blocks.forEach((b,bi)=>b.qs.forEach((q,qi)=>{
+      const key=`${bi}-${qi}`, a=state.answers[key];
+      let pts=0, max=q.type==="summary"?2:1;
+      document.querySelectorAll(`.opt[data-q="${key}"]`).forEach(btn=>{
+        btn.disabled=true; btn.classList.remove('sel');
+        const v=q.type==="insert"?btn.dataset.v:Number(btn.dataset.v);
+        const isAns = q.type==="summary" ? q.a.includes(v) : q.a===v;
+        const picked = q.type==="summary" ? (a||[]).includes(v) : a===v;
+        if(isAns) btn.classList.add('ok'); else if(picked) btn.classList.add('bad');
+      });
+      if(q.type==="summary"){ const hit=(a||[]).filter(x=>q.a.includes(x)).length; pts = hit===3?2:hit===2?1:0; }
+      else pts = a===q.a ? 1 : 0;
+      score+=pts;
+      if(pts<max){ const t=q.tag.replace(/\s[A-Z].*$/,""); missTypes[t]=(missTypes[t]||0)+1; }
+      const ex=document.getElementById(`ex-${key}`);
+      const v = pts===max ? `<span class="verdict ok">정답</span>` : pts>0 ? `<span class="verdict ok">부분 점수 ${pts}/${max}</span>` : `<span class="verdict bad">오답</span>`;
+      ex.innerHTML=v+" "+q.ex; ex.classList.add('on');
+    }));
+  }
+
+  const max=maxScore(set), pct=score/max;
+  const stars = pct>=.9?3:pct>=.7?2:pct>=.5?1:0;
+  const prev=best[set.id]; let rec="";
+  if(!prev || score>prev.score){ best[set.id]={score,max}; localStorage.setItem(BEST_KEY,JSON.stringify(best)); if(prev) rec=`<div class="record">🎉 최고 기록 갱신! (이전 ${prev.score}점)</div>`; }
+  const msg = stars===3?"완벽에 가까워요! 해설로 근거를 한 번 더 확인해 보세요.":stars===2?"좋아요. 틀린 문항의 해설을 읽고 근거 문장을 찾아보세요.":"지문으로 돌아가 근거 문장에 밑줄을 그으며 다시 풀어 보세요.";
+  const typeChips = Object.keys(missTypes).length
+    ? `<div class="typebreak">${Object.entries(missTypes).map(([t,n])=>`<span class="chip miss">${t} ✕${n}</span>`).join("")}</div>` : "";
+  $('#resultBox').innerHTML=`<div class="card result">
+    <div class="stars">${[0,1,2].map(i=>`<span class="${i<stars?'':'off'}">⭐</span>`).join("")}</div>
+    <div class="big">${score}<span> / ${max}</span></div>
+    <p>소요 시간 ${fmt(secs)} · ${msg}</p>${typeChips}${rec}</div>`;
+  $('#submitRow').innerHTML=`<button class="btn ghost" id="retry">다시 풀기</button><button class="btn" id="back">세트 목록</button>`;
+  $('#retry').onclick=()=>open(set.id); $('#back').onclick=home;
+  if(stars===3) confetti();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors=["#4f46e5","#16a34a","#f59e0b","#ec4899","#06b6d4"];
+  for(let i=0;i<60;i++){const c=document.createElement('i');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';c.style.background=colors[i%5];
+    c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.4)+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}
+}
+
+$('#homeBtn').onclick=home;
+home();
+</script>
+</body>
+</html>
