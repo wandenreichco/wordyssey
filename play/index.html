@@ -5956,20 +5956,21 @@ const Para=(()=>{
    노을 속 비행선 함대 → 탐조등이 휘젓는 구름 → 밤의 왕도 → 광장(대장이 쓰러지면 착륙).
    틀릴 때마다 우리 낙하산에 구멍이 나고(s.h), 세 번째에는 찢어져 떨어진다(s.fk). 맞히면 구멍을 깁고, 두 번 맞힐 때마다 대장의 낙하산이 하나 터진다(s.b).
    s.y 떨어진 거리, s.z 고도(0 하늘 ~ 1 왕도), s.hv 지금 보이는 구멍 수, s.at 구멍이 나는 때, s.pt 기운 자리, s.sg 상승 기류, s.pop 터지는 때, s.bk 대장이 떨어지는 때, s.ld 착륙 */
-SCENES.SB26=(()=>{
+/* 1막(하늘). 체력이 절반이 되면 scenes/tankroad.js 의 2막(땅)으로 이어진다: 그때 ev("ground") 가 온다 */
+const SkyDrop=(()=>{
   const {mix,ease,put,sheet,hsh}=Kit, {K,ink,el}=Para, mod=(k,n)=>((k%n)+n)%n, cl=(x,a,b)=>Math.max(a,Math.min(b,x)), LAND=2.42, FK=1.95;
   function set(s,t){ if(s.t0!=null) return; Object.assign(s,{t0:t,y:0,z:0,h:0,hv:0,at:-9,pt:0,nw:0,ok:0,b:3,pops:[],bk:-9,sg:-9,fk:-9,rip:-9,fix:-9}); }
   function ev(name,d,s){ const t=s.evT; set(s,t);
     if(name==="ok"){ if(s.ld) return; s.sg=t; s.was=s.h; if(s.h){ s.h--; s.at=t+.35; s.fix=t+.35; s.pt=Math.min(3,s.pt+1); } s.ok++; s.hit=0; if(s.ok%2===0&&s.b>0){ s.b--; s.hit=1; s.pops.push({i:s.b,t:t+.62}); if(!s.b) s.bk=t+.8; } }
     else if(name==="bad"){ if(s.ld||typeof Gfx!=="undefined"&&Gfx.held&&Gfx.held()) return; s.h++; if(s.h>2){ s.fk=t+.05; s.h=s.hv=0; s.pt=0; s.nw=1; s.at=-9; } else s.at=t+LAND; }
-    else if(name==="rage"){ s.wild=t; s.b=3; s.pops=[]; s.bk=-9; s.ok=0; }
+    else if(name==="ground"){ s.wild=t; s.fk=-9; s.h=s.hv=0; s.ld=t; s.ldD=1.5; }
     else if(name==="down"||name==="p3"||name==="win"){ s.fk=-9; s.h=s.hv=0; if(!s.ld) s.ld=t; s.ldD=2; if(name==="p3") s.p3T=t; if(name==="win") s.wonT=t; }
     else if(name==="fell"||name==="lose"){ s.fk=-9; if(!s.ld){ s.ld=t; s.ldD=.9; } s.lost=t; } }
   const fall=(s,t)=>{ const k=(t-s.fk)/FK; return k<=0||k>=1?0:k<.4?Math.pow(k/.4,2):k<.52?1:1-ease((k-.52)/.48); }, torn=(s,t)=>{ const k=(t-s.fk)/FK; return k>0&&k<.46; }, land=(s,t)=>s.ld?ease((t-s.ld)/s.ldD):0;
   const bfall=(s,t)=>{ const k=(t-s.bk)/2.1; return k<=0||k>=1?0:k<.4?Math.pow(k/.4,2):k<.55?1:1-ease((k-.55)/.45); };
   const surge=(s,t)=>{ const u=(t-s.sg-.1)/1.15; return u>0&&u<1?Math.sin(u*3.1416):0; };
   function step(v){ const s=v.s, t=v.t; set(s,t); if(s.sT===t) return; s.sT=t; const dt=Math.min(.05,v.dt||.016), L=land(s,t); if(s.hv!==s.h&&t>=s.at){ if(s.h>s.hv) s.rip=t; s.hv=s.h; }
-    if(s.bk>0&&t>s.bk+1.1&&!s.b){ s.b=3; s.pops=[]; } let z=s.z; if(typeof state!=="undefined"&&state.bossMax&&!s.ld) z=1-state.bossHp/state.bossMax; if(s.fw&&s.fw.run>=20000) z=(s.fw.run-20000)/1000; if(s.ld) z=1; s.z+=(z-s.z)*Math.min(1,dt*(s.ld?2.2:.55));
+    if(s.bk>0&&t>s.bk+1.1&&!s.b){ s.b=3; s.pops=[]; } let z=s.z; if(typeof state!=="undefined"&&state.bossMax&&!s.ld) z=Math.min(1,(1-state.bossHp/state.bossMax)*1.9); if(s.fw&&s.fw.run>=20000) z=(s.fw.run-20000)/1000; if(s.ld) z=1; s.z+=(z-s.z)*Math.min(1,dt*(s.ld?2.2:.55));
     s.y+=dt*(1-L)*(v.port?170:210)*(1+.3*ease(s.rage)+.22*s.hv-1.7*surge(s,t)+(torn(s,t)?4.5:0)); }
   function at(v){ step(v); const s=v.s, t=v.t, port=v.port, L=land(s,t), F=1-L, dn=v.H+v.ext-v.G+170, w=1+.5*s.hv; return {h:F*(-(port?26:14)+Math.sin(t*1.7)*4*w+s.hv*(port?9:7)-surge(s,t)*(port?30:24)+fall(s,t)*dn), b:F*((port?10:22)+Math.sin(t*1.3+2)*5+(3-s.b)*5+bfall(s,t)*(v.H+v.ext-v.G+300))}; }
   const sway=(s,t)=>Math.sin(t*1.35)*(.09+.07*s.hv)+Math.sin(t*2.9)*.02*(1+s.hv);
@@ -6023,7 +6024,7 @@ SCENES.SB26=(()=>{
     // 함께 내려오는 꼬마 대원들
     if(!L) for(let i=0;i<(port?4:8);i++){ const Z=(port?.62:.8)*(.7+.6*hsh(i,2)), x=W*hsh(i,11)+Math.sin(t*.9+i*2)*9, y=mod(hsh(i,4)*(full+120)-s.y*.13*(1+hsh(i,6)),full+120)-up-20; put(v,"sd_jm"+i%2,60,80,jumper(i%2),x,y,Math.sin(t*1.6+i)*.12,Z); }
     // 광장
-    if(L>.001){ const y=G+(1-L)*(by-G+330); if(y<by+340){ const pz=port?.62:.92; c.globalAlpha=1; put(v,"sd_pl",430,360,palace,W*(port?.52:.5),y-(port?18:22),0,pz); const g=c.createLinearGradient(0,y-24,0,Math.max(y+10,by)); g.addColorStop(0,mix("#5a5688","#d8c8b0",D)); g.addColorStop(1,mix("#2c2a54","#a88c78",D)); c.fillStyle=g; c.fillRect(-20,y-24,W+40,by-y+44); c.strokeStyle=mix("#24224a","#8a7264",D); c.lineWidth=1.8; c.beginPath(); for(const d of [-24,-14,2,26,60]){ c.moveTo(-20,y+d); c.lineTo(W+20,y+d); } for(let i=-9;i<10;i++){ c.moveTo(W/2+i*W*.09,y-24); c.lineTo(W/2+i*W*.22,y+90); } c.stroke();
+    if(L>.001&&!s.gd){ const y=G+(1-L)*(by-G+330); if(y<by+340){ const pz=port?.62:.92; c.globalAlpha=1; put(v,"sd_pl",430,360,palace,W*(port?.52:.5),y-(port?18:22),0,pz); const g=c.createLinearGradient(0,y-24,0,Math.max(y+10,by)); g.addColorStop(0,mix("#5a5688","#d8c8b0",D)); g.addColorStop(1,mix("#2c2a54","#a88c78",D)); c.fillStyle=g; c.fillRect(-20,y-24,W+40,by-y+44); c.strokeStyle=mix("#24224a","#8a7264",D); c.lineWidth=1.8; c.beginPath(); for(const d of [-24,-14,2,26,60]){ c.moveTo(-20,y+d); c.lineTo(W+20,y+d); } for(let i=-9;i<10;i++){ c.moveTo(W/2+i*W*.09,y-24); c.lineTo(W/2+i*W*.22,y+90); } c.stroke();
         const n=port?7:13, on=D>.3||s.p3T; if(on&&!s.lost) for(let i=0;i<n;i++) Kit.cheer(c,W*(i+.5)/n,y-14+(i%2)*5,port?28:38,i,t,["#d8705a","#5a8ad0","#6ab87a","#e8b04a"][i%4]); } }
     // 낙하산
     const F=1-ease(cl(L*2.4-1.2,0,1)); chutes(v,F,L); }
@@ -6055,7 +6056,9 @@ SCENES.SB26=(()=>{
     if(D>.02) for(let i=0;i<(port?18:34);i++){ const x=mod(i*61+Math.sin(t+i)*14,W), y=mod(i*97+t*(34+i%4*9),full)-up; c.save(); c.globalAlpha=D; c.translate(x,y); c.rotate(t*2+i); c.fillStyle=["#ff6a7a","#ffd05a","#6ad0a0","#7ab4ff"][i%4]; c.fillRect(-3.4,-2,6.8,4); c.restore(); }
     Kit.word(v,{fill:"#fff8e0",edge:"#3a1428",glow:"#ff7a5a",win:"이제 물어봐도 돼!",wob:.06}); Kit.shadeDown(v,"14,12,40",.4*(1-D)); }
   function shot(v,x,y,i){ const c=v.cx; c.save(); c.translate(x,y); c.rotate(v.t*7+(i||0)); if((i||0)%2) Para.crate(c,.5); else { c.scale(.8,.8); Para.flyer(c,1); } c.restore(); }
-  return {back,front,shot,ev,nopup:true,ride:true,roll:true,dust:"rgba(255,255,255,.4)",noSh:(s,t)=>!(s.ld&&t>s.ld+s.ldD*.8),flow:(s,p)=>s.ld?0:p?120:200,
+  /* 땅으로 곤두박질치는 동안의 바람 줄기 */
+  function gust(v,a){ const c=v.cx, port=v.port, full=v.up+v.H+v.ext; c.strokeStyle="rgba(255,255,255,.8)"; c.lineWidth=2; c.lineCap="round"; c.beginPath(); for(let i=0;i<(port?18:34);i++){ const x=mod(i*97.3,v.W+20)-10, y=mod(i*173.1-v.t*1500,full+160)-v.up-80; c.moveTo(x,y); c.lineTo(x,y+(40+i%4*22)*a); } c.stroke(); c.lineCap="butt"; }
+  return {back,front,shot,ev,gust,zep,palace,nopup:true,ride:true,roll:true,dust:"rgba(255,255,255,.4)",noSh:(s,t)=>!(s.ld&&t>s.ld+s.ldD*.8),flow:(s,p)=>s.ld?0:p?120:200,
     stand(v){ const q=at(v); return {h:q.h,b:q.b}; },
     pose(s,t,P,h){ if(s.t0==null||s.ld&&t>s.ld+s.ldD*.8) return; const k=(t-s.fk)/FK; if(k>0&&k<.42){ P.l=(P.l||0)-ease(k/.42)*6.6; P.ax=20; P.ay=-48; P.bx=-20; P.by=-46; return; } if(P.act||h.state==="hurt") return; const w=sway(s,t), u=surge(s,t); P.bx=-7; P.by=-53; P.fx=8+w*50; P.fy=6-u*3; P.gx=-8+w*50; P.gy=8-u*2; P.l=(P.l||0)-w*.7; P.cr=0; P.wd=1.2; },
     goal:(p,W,s)=>s.fw.run};
@@ -6332,6 +6335,140 @@ SCENES.SB14=(()=>{
     fling:s=>{ s.sv=(s.sv||0)+6.5; s.vy=(s.vy||0)-2.4; },rise:true,solo:true};
 })();
 
+/* ===== 공수대장 2막: 왕궁으로 가는 길의 전차전 =====
+   하늘에서의 싸움(scenes/skydrop.js 의 SkyDrop)은 대장의 체력이 절반이 되면 끝난다. 돌풍에 밀려 둘 다 성 밖 들판길로 떨어지고,
+   대장은 뿔 전차에 올라타 왕궁으로 달린다. 우리는 뒤쫓다가 꼬마 전차를 얻어 타고 맞붙는다.
+   s.gd 땅으로 떨어지기 시작한 때(0이면 아직 하늘), s.on 꼬마 전차에 탔다, s.rd 올라탄 때, s.wr 우리 전차가 멈춘 때,
+   s.h 떨어진 장갑판 수(0~2, 셋째에는 멈춘다), s.esc 남은 적 꼬마 전차, s.al 우리 편이 되어 나란히 달리는 전차가 온 때,
+   s.b 뿔 전차의 남은 부품(3 온전, 2 뿔 부러짐, 1 옆 장갑 떨어짐, 0 포신 휨), s.fire 우리가 쏜 때, s.shot 대장이 쏜 때,
+   s.tkE 이때까지는 뿔 전차가 대장의 몸짓을 따라 움직인다(들이받기·깔아뭉개기), s.dn 뿔 전차가 멈춘 때, s.alt 왕궁의 자리 */
+const Tank=(()=>{
+  const {K,ink,el}=Para, C={foe:{a:"#8c9660",b:"#4c5636",c:"#b6c084",t:"#3a3448"},ours:{a:"#5aa6de",b:"#2c679f",c:"#b4e2ff",t:"#fff2d8"}};
+  const shape=(g,P,f,w)=>{ g.beginPath(); P.forEach((p,i)=>g[i?"lineTo":"moveTo"](p[0],p[1])); g.closePath(); g.fillStyle=f; g.fill(); ink(g,w||2.8); };
+  const grad=(g,y0,y1,a,b,c)=>{ const q=g.createLinearGradient(0,y0,0,y1); q.addColorStop(0,a); q.addColorStop(.4,b); q.addColorStop(1,c); return q; };
+  const rivets=(g,L)=>{ g.fillStyle="rgba(26,20,32,.7)"; for(const [x,y] of L){ el(g,x,y,1.7,1.7); g.fill(); } };
+  /* 굴러가는 궤도. 아래쪽 이빨은 땅과 함께 왼쪽으로, 위쪽은 오른쪽으로 흐른다 */
+  function tracks(c,x0,x1,h,n,run){ const r=h*.5, sp=9, o=((run%sp)+sp)%sp; c.beginPath(); c.roundRect(x0,-h,x1-x0,h,r); c.fillStyle="#2b2733"; c.fill(); ink(c,3); c.strokeStyle="#77707f"; c.lineWidth=3.2; c.beginPath(); for(let x=x0+r;x<x1-r-sp;x+=sp){ c.moveTo(x+sp-o,-2.2); c.lineTo(x+sp-o+4,-2.2); c.moveTo(x+o,-h+2.2); c.lineTo(x+o+4,-h+2.2); } c.stroke();
+    const R=h*.33, w=(x1-x0-h)/(n-1); for(let i=0;i<n;i++){ const x=x0+r+i*w, a=run/R+i; el(c,x,-h/2,R,R); c.fillStyle="#6d6878"; c.fill(); ink(c,2); c.strokeStyle="#2b2733"; c.lineWidth=2.4; c.beginPath(); c.moveTo(x-Math.cos(a)*R*.7,-h/2-Math.sin(a)*R*.7); c.lineTo(x+Math.cos(a)*R*.7,-h/2+Math.sin(a)*R*.7); c.stroke(); el(c,x,-h/2,R*.34,R*.34); c.fillStyle="#e8ac34"; c.fill(); } }
+  /* 고슴도치 대원의 머리 */
+  function kid(g,x,y,red,joy){ g.save(); g.translate(x,y); g.fillStyle="#5a4632"; g.beginPath(); for(let i=0;i<9;i++){ const a=2.8+i*.46; g[i?"lineTo":"moveTo"](Math.cos(a)*(i%2?14:10),Math.sin(a)*(i%2?14:10)); } g.closePath(); g.fill(); ink(g,1.8); g.fillStyle="#f0cfa0"; el(g,0,1,8.4,7.8); g.fill(); ink(g,1.6); g.fillStyle=red?"#dc2f46":"#4c5636"; g.beginPath(); g.arc(0,-2,8.6,3.1,6.3); g.closePath(); g.fill(); ink(g,1.6); g.strokeStyle=K; g.fillStyle=K; g.lineWidth=1.6; if(joy){ for(const e of [-3,3]){ g.beginPath(); g.arc(e,1.4,1.8,3.3,6.1); g.stroke(); } g.beginPath(); g.arc(0,3.4,2.6,.2,2.94); g.stroke(); } else { for(const e of [-3,3]){ el(g,e,1.4,1.3,1.8); g.fill(); } g.beginPath(); g.moveTo(-2,5.4); g.lineTo(2,5.4); g.stroke(); } g.restore(); }
+  /* 꼬마 전차(궤도 빼고). 원점은 궤도 바닥 가운데, 포신은 왼쪽(적) 또는 오른쪽(우리) */
+  const mini=ours=>g=>{ const p=C[ours?"ours":"foe"], d=ours?1:-1; g.lineJoin="round"; g.lineCap="round";
+    g.save(); g.translate(d*22,-42); g.rotate(-d*.07); g.fillStyle=p.b; g.beginPath(); g.roundRect(d>0?0:-40,-4.6,40,9.2,2); g.fill(); ink(g,2.4); g.fillStyle=p.c; g.beginPath(); g.roundRect(d>0?34:-47,-6.6,13,13.2,3); g.fill(); ink(g,2.4); g.restore();
+    kid(g,ours?-41:6,ours?-45:-64,ours,ours); g.beginPath(); g.moveTo(-29,-32); g.bezierCurveTo(-31,-60,31,-60,29,-32); g.closePath(); g.fillStyle=grad(g,-56,-30,p.c,p.a,p.b); g.fill(); ink(g,2.8); g.fillStyle=p.b; if(ours){ g.beginPath(); g.roundRect(-17,-57,34,8,4); } else el(g,6,-52.4,12,3.6); g.fill(); ink(g,2);
+    shape(g,[[-54,-22],[-46,-34],[46,-34],[54,-22],[50,-14],[-50,-14]],grad(g,-34,-12,p.c,p.a,p.b)); rivets(g,[[-42,-28],[-30,-28],[30,-28],[42,-28]]);
+    if(ours){ g.save(); g.translate(8,-43); g.rotate(-.2); g.fillStyle="#ffcf4a"; g.beginPath(); g.roundRect(-6,-5,12,10,2); g.fill(); ink(g,1.5); g.restore(); g.save(); g.translate(-22,-25); g.rotate(.15); g.fillStyle="#ff8a7a"; g.beginPath(); g.roundRect(-7,-5,14,10,2); g.fill(); ink(g,1.5); g.restore(); el(g,14,-24,8,8); g.fillStyle="#fff8e8"; g.fill(); ink(g,2); g.fillStyle="#2c679f"; g.font=`900 13px ${Kit.FONT}`; g.textAlign="center"; g.textBaseline="middle"; g.fillText("?",14,-23.4); } else Para.ban(g,0,-24,8); };
+  const rolling=(v,ours,x,y,z,rot,run)=>{ const c=v.cx; c.save(); c.translate(x,y+Math.sin(run*.07+x*.1)*1.1*z); if(rot) c.rotate(rot); c.scale(z,z); put(v,"tk_m"+(ours?1:0),150,112,mini(ours),0,0); tracks(c,-56,56,21,5,run/z); c.restore(); };
+  const put=(v,k,w,h,f,x,y,r,s)=>Kit.put(v,k,w,h,f,x,y,r,s);
+  /* 뿔 전차의 차체: 대장의 다리를 가리는 앞쪽 껍데기. b = 남은 부품 수 */
+  const bigHull=b=>g=>{ g.lineJoin="round"; g.lineCap="round"; const S=["#dfe8f6","#a4b0c4","#67738c"], O=["#b8c46a","#8d9a44","#566226"];
+    for(const x of [96,106]){ g.strokeStyle=K; g.lineWidth=11; g.beginPath(); g.moveTo(x,-36); g.quadraticCurveTo(x+2,-56,x+12,-62); g.stroke(); g.strokeStyle="#77707f"; g.lineWidth=6; g.stroke(); }
+    shape(g,[[-98,-24],[-90,-43],[96,-43],[114,-26],[106,-12],[-96,-12]],grad(g,-43,-12,O[0],O[1],O[2]),3);
+    if(b>1) for(let i=0;i<4;i++){ const x=-86+i*46; g.fillStyle=grad(g,-30,-6,S[0],S[1],S[2]); g.beginPath(); g.roundRect(x,-30,42,22,3); g.fill(); ink(g,2.6); rivets(g,[[x+5,-25],[x+37,-25],[x+5,-13],[x+37,-13]]); } else { g.strokeStyle="rgba(26,20,32,.7)"; g.lineWidth=2; g.beginPath(); for(let i=0;i<4;i++){ const x=-70+i*46; g.moveTo(x-9,-32); g.lineTo(x,-24); g.lineTo(x+7,-33); } g.stroke(); }
+    // 포탑: 왼쪽을 노려보는 강철 코뿔소의 머리
+    const head=()=>{ g.beginPath(); g.moveTo(64,-40); g.lineTo(58,-60); g.quadraticCurveTo(54,-67,44,-67); g.lineTo(-40,-67); g.quadraticCurveTo(-64,-68,-80,-60); g.quadraticCurveTo(-100,-60,-112,-50); g.quadraticCurveTo(-119,-40,-108,-33); g.quadraticCurveTo(-80,-28,-52,-35); g.lineTo(64,-37); g.closePath(); };
+    if(b>2){ g.beginPath(); g.moveTo(-84,-58); g.quadraticCurveTo(-98,-74,-122,-90); g.quadraticCurveTo(-124,-66,-109,-49); g.closePath(); const q=g.createLinearGradient(-90,-50,-122,-88); q.addColorStop(0,"#8a94a8"); q.addColorStop(.5,"#ffffff"); q.addColorStop(1,"#a4b0c4"); g.fillStyle=q; g.fill(); ink(g,3); } else shape(g,[[-84,-58],[-92,-68],[-97,-61],[-103,-66],[-108,-50]],"#a4b0c4");
+    shape(g,[[-66,-62],[-76,-78],[-84,-58]],"#c8d2e0",2.4); head(); g.fillStyle=grad(g,-68,-34,S[0],S[1],S[2]); g.fill(); g.save(); head(); g.clip(); g.fillStyle=O[1]; g.fillRect(-18,-70,90,40); g.fillStyle="rgba(255,255,255,.28)"; g.fillRect(-18,-66,90,6); g.strokeStyle="rgba(26,20,32,.6)"; g.lineWidth=2.2; g.beginPath(); g.moveTo(-18,-70); g.lineTo(-18,-30); g.moveTo(-44,-68); g.quadraticCurveTo(-38,-50,-46,-34); g.stroke(); g.restore(); head(); ink(g,3.2); rivets(g,[[-10,-60],[-10,-42],[16,-60],[48,-60],[52,-44],[-36,-60],[-34,-42]]);
+    g.fillStyle=K; g.beginPath(); g.moveTo(-76,-55); g.lineTo(-56,-59); g.lineTo(-56,-50); g.closePath(); g.fill(); g.fillStyle="#ff5a3a"; g.beginPath(); g.moveTo(-72,-54.6); g.lineTo(-58,-57); g.lineTo(-58,-52); g.closePath(); g.fill(); g.fillStyle=K; el(g,-107,-45,2.6,1.8,-.4); g.fill(); Para.ban(g,24,-52,11); for(const x of [-34,-24]) shape(g,[[x-6,-66],[x-2,-80],[x+5,-66]],"#8a94a8",2.2); };
+  /* 포신은 따로: 쏠 때 뒤로 밀리고, 마지막 부품이 망가지면 축 늘어진다 */
+  function barrel(c,b,rc,L,aim){ c.save(); c.translate(-106,-41); c.rotate(aim); c.translate(rc*13,0); c.lineCap="round"; c.lineJoin="round"; if(b<1){ for(const [w,q] of [[15,K],[9.6,"#67738c"]]){ c.strokeStyle=q; c.lineWidth=w; c.beginPath(); c.moveTo(2,0); c.quadraticCurveTo(-L*.8,-4,-L*.9,17); c.stroke(); } } else { c.fillStyle="#67738c"; c.beginPath(); c.roundRect(-L,-5.6,L+6,11.2,2); c.fill(); ink(c,2.6); c.fillStyle="#a4b0c4"; c.beginPath(); c.roundRect(-L-12,-9,15,18,4); c.fill(); ink(c,2.8); c.fillStyle=K; el(c,-L-12,0,3,6); c.fill(); } c.restore(); }
+  const smoke=(c,x,y,t,n,dk,sp)=>{ for(let i=0;i<n;i++){ const q=(t*(sp||.9)+i/n)%1; c.globalAlpha=(1-q)*.6; c.fillStyle=dk?"#3a3444":"#c8c0d0"; el(c,x+q*26+Math.sin(i*2+t)*4,y-q*44,4+q*13,4+q*11); c.fill(); } c.globalAlpha=1; };
+  return {C,tracks,kid,mini,rolling,bigHull,barrel,smoke,put};
+})();
+SCENES.SB26=(()=>{
+  const {mix,ease,hsh,lane,tile,ridge}=Kit, {K,ink,el}=Para, put=Tank.put, cl=(x,a,b)=>Math.max(a,Math.min(b,x)), FALL=1.5, DROP=1.95, PAR=.9, LIFT=18, held=()=>typeof Gfx!=="undefined"&&Gfx.held&&Gfx.held();
+  const Z=v=>v.z*.84, MZ=p=>p?.82:1.1, HT=p=>MZ(p)*55-23, HZ=v=>v.G-(v.port?50:66);
+  function ev(name,d,s){ const t=s.evT;
+    if(name==="rage"&&!s.ld){ SkyDrop.ev("ground",d,s); Object.assign(s,{gd:t,b:3,ok:0,h:0,on:0,rd:-9,wr:-9,esc:2,al:0,more:0,tx:0,up:0,bump:-9,tkH:0,fire:-9,shot:-9,pop:-9,bk:-9,fix:-9,off:-9,near:-9,tkE:-9,join:0,hit:0,was:0}); return; }
+    if(!s.gd) return SkyDrop.ev(name,d,s);
+    if(name==="ok"){ if(s.dn) return; s.hit=s.was=s.join=s.more=0;
+      if(!s.on){ s.on=1; s.join=1; s.h=0; s.rd=t+.95; s.esc=Math.max(0,s.esc-1); return; }
+      if(s.h){ s.h--; s.fix=t+.35; s.was=1; } s.fire=t+.5; s.ok++; if(s.ok%2===0){ s.b=(s.b||3)-1; s.hit=1; s.pop=t+.85; if(!s.b) s.bk=t+.95; } if(s.ok===3&&s.esc){ s.esc--; s.al=t+.4; s.more=1; } }
+    else if(name==="bad"){ s.stop=0; if(s.dn||held()) return; if(!s.on){ s.near=t; return; } s.h++; s.off=t+DROP; if(s.h>2){ s.h=0; s.on=0; s.stop=1; s.wr=t+DROP; s.wrun=null; s.esc=Math.max(1,s.esc); } }
+    else if(name==="down"||name==="p3"||name==="win"){ if(!s.dn){ s.dn=t; s.dr=s.fw?s.fw.run:0; } s.h=0; s.wonT=name==="win"?t:0; if(name==="p3") s.p3T=t; }
+    else if(name==="lose"||name==="fell"){ s.lost=t; if(s.on){ s.on=0; s.wr=t+.15; s.wrun=null; } } }
+  const land=(s,t)=>ease((t-s.gd)/FALL);
+  /* 전차 위에 올라선 정도 0~1. 왕궁에 닿으면 내린다 */
+  const seat=(s,t)=>{ if(s.rd<0) return 0; if(s.wonT&&s.winT) return s.on?1-ease((t-s.winT-(s.fw&&s.fw.wd||2.4)-.1)/.5):0; if(s.wr>s.rd) return 1-ease((t-s.wr)/.45); return ease((t-s.rd)/.4); };
+  const hop=(s,t)=>{ let q=0; for(const a of [s.rd,s.wr]){ const u=(t-a)/.45; if(u>0&&u<1) q=Math.sin(u*3.1416); } return q; };
+  const rumble=(v,k)=>Math.sin(v.run*.07+k)*1.1;
+  function stand(v){ const s=v.s, t=v.t, q=s.gd&&t>s.gd+FALL+.2?{h:0,b:0}:SkyDrop.stand(v); if(!s.gd) return q; const p=v.port, k=seat(s,t); s.lv=k*HT(p); const in1=ease((t-s.gd-FALL+.3)/.35), out=s.dn?1-ease((t-s.dn)/.5):1; return {h:q.h-k*(HT(p)+rumble(v,0))-hop(s,t)*34,b:q.b-in1*out*(LIFT*Z(v)+rumble(v,2)),m:-54*Z(v)*out}; }
+
+  /* ---- 들판길의 그림 ---- */
+  const night=g=>{ g.globalCompositeOperation="source-atop"; g.fillStyle="rgba(30,26,78,.62)"; g.fillRect(-260,-420,520,440); g.fillStyle="#ffd67a"; g.globalCompositeOperation="source-over"; };
+  const farCastle=lit=>g=>{ SkyDrop.palace(g); if(!lit){ night(g); for(const [x,y] of [[-168,-120],[-104,-160],[-104,-124],[104,-160],[104,-124],[168,-120],[-58,-106],[58,-106],[-58,-56],[58,-56]]){ g.beginPath(); g.roundRect(x-6,y,12,17,[6,6,0,0]); g.fill(); } el(g,0,-186,14,14); g.fill(); } };
+  const mill=g=>{ shape(g,[[-17,0],[-11,-64],[11,-64],[17,0]],"#d8c4a8"); shape(g,[[-15,-62],[0,-84],[15,-62]],"#a8485a"); g.fillStyle="#6a3420"; g.beginPath(); g.roundRect(-6,-20,12,20,[6,6,0,0]); g.fill(); ink(g,2); g.fillStyle="#ffd67a"; g.beginPath(); g.roundRect(-4,-46,8,11,3); g.fill(); ink(g,1.6); };
+  const shape=(g,P,f)=>{ g.beginPath(); P.forEach((q,i)=>g[i?"lineTo":"moveTo"](q[0],q[1])); g.closePath(); g.fillStyle=f; g.fill(); ink(g,2.6); };
+  const bale=g=>{ g.fillStyle="#e0b04e"; g.beginPath(); g.roundRect(-24,-30,48,30,13); g.fill(); ink(g,2.6); g.strokeStyle="#a8742a"; g.lineWidth=2; for(const r of [10,6,2.4]){ g.beginPath(); g.arc(-9,-15,r,0,7); g.stroke(); } g.beginPath(); for(const y of [-24,-15,-7]){ g.moveTo(5,y); g.lineTo(20,y+1); } g.stroke(); };
+  /* 길가의 것들: 0 등불 1 왕궁 이정표 2 질문 금지 벽보 3 모래주머니 */
+  const side=k=>g=>{ g.lineJoin="round"; g.lineCap="round"; const post=(x,h)=>{ g.strokeStyle=K; g.lineWidth=8; g.beginPath(); g.moveTo(x,0); g.lineTo(x,-h); g.stroke(); g.strokeStyle="#8a5a34"; g.lineWidth=4; g.stroke(); };
+    if(k===0){ post(0,86); g.strokeStyle=K; g.lineWidth=5; g.beginPath(); g.moveTo(0,-84); g.quadraticCurveTo(12,-94,20,-84); g.stroke(); g.fillStyle="#ffe08a"; g.beginPath(); g.roundRect(12,-82,16,20,4); g.fill(); ink(g,2.6); g.fillStyle="#3a3448"; g.beginPath(); g.moveTo(9,-82); g.lineTo(20,-92); g.lineTo(31,-82); g.closePath(); g.fill(); ink(g,2); }
+    else if(k===1){ post(0,58); shape(g,[[-30,-62],[24,-62],[38,-50],[24,-38],[-30,-38]],"#e8c890"); g.fillStyle="#4a2414"; g.font=`900 15px ${Kit.FONT}`; g.textAlign="center"; g.textBaseline="middle"; g.fillText("왕궁",0,-49.4); }
+    else if(k===2){ post(-22,60); post(22,60); g.fillStyle="#fff2d4"; g.beginPath(); g.roundRect(-30,-70,60,48,3); g.fill(); ink(g,2.8); Para.ban(g,0,-46,17); }
+    else { for(const [x,y] of [[-26,0],[0,0],[26,0],[-13,-14],[13,-14],[0,-28]]){ g.fillStyle="#c8b080"; g.beginPath(); g.roundRect(x-15,y-15,30,15,7); g.fill(); ink(g,2.2); g.strokeStyle="#8a7448"; g.lineWidth=1.6; g.beginPath(); g.moveTo(x+8,y-12); g.lineTo(x+8,y-3); g.stroke(); } } };
+  const road=(g,tw,h)=>{ const q=g.createLinearGradient(0,0,0,h); q.addColorStop(0,"#b08a64"); q.addColorStop(1,"#8a6448"); g.fillStyle=q; g.fillRect(0,0,tw,h); g.fillStyle="rgba(60,34,26,.32)"; for(const y of [h*.3,h*.7]) g.fillRect(0,y,tw,h*.13); g.fillStyle="rgba(255,226,180,.4)"; for(let i=0;i<22;i++){ el(g,hsh(i,1)*tw,hsh(i,2)*h,2+hsh(i,3)*4,1+hsh(i,4)*1.4); g.fill(); } g.fillStyle="rgba(50,28,22,.4)"; for(let i=0;i<16;i++){ el(g,hsh(i,5)*tw,hsh(i,6)*h,2+hsh(i,7)*3,1.2); g.fill(); } };
+  const wheat=(g,tw,h)=>{ const q=g.createLinearGradient(0,0,0,h); q.addColorStop(0,"#e0b458"); q.addColorStop(1,"#a8782e"); g.fillStyle=q; g.beginPath(); g.moveTo(0,h); for(let x=0;x<=tw;x+=6) g.lineTo(x,5+Math.sin(x/tw*6.283*4)*2.4+(x/6%2?3:0)); g.lineTo(tw,h); g.closePath(); g.fill(); g.strokeStyle="rgba(120,74,20,.5)"; g.lineWidth=1.6; g.beginPath(); for(let i=0;i<tw/7;i++){ const x=i*7+hsh(i,1)*4; g.moveTo(x,h); g.lineTo(x+2,9+hsh(i,2)*6); } g.stroke(); };
+  const grass=(g,tw,h)=>{ const q=g.createLinearGradient(0,0,0,h); q.addColorStop(0,"#7a9a4a"); q.addColorStop(.3,"#54783a"); q.addColorStop(1,"#2c4a30"); g.fillStyle=q; g.beginPath(); g.moveTo(0,h); for(let x=0;x<=tw;x+=8) g.lineTo(x,(x/8%2?2:8)); g.lineTo(tw,h); g.closePath(); g.fill(); g.strokeStyle="rgba(190,220,110,.45)"; g.lineWidth=2; g.beginPath(); for(let i=0;i<tw/15;i++){ const x=hsh(i,8)*tw, y=16+hsh(i,9)*(h-24); g.moveTo(x-4,y); g.lineTo(x-2,y-7); g.moveTo(x,y); g.lineTo(x,y-9); g.moveTo(x+4,y); g.lineTo(x+3,y-7); } g.stroke(); for(let i=0;i<7;i++){ const x=hsh(i,11)*tw, y=16+hsh(i,12)*(h*.5); g.fillStyle=["#ffe08a","#ff9ab0","#ffffff"][i%3]; for(let j=0;j<5;j++){ const a=j*1.257; el(g,x+Math.cos(a)*2.8,y+Math.sin(a)*2.8,1.9,1.9); g.fill(); } } };
+  function field(v,e){ const c=v.cx, s=v.s, t=v.t, W=v.W, G=v.G, p=v.port, by=v.H+v.ext, D=ease(s.dawn), R=ease(s.rage)*(1-D), hz=HZ(v), dy=(1-e)*(by-hz+90), full=v.up+by;
+    c.save(); c.globalAlpha=e; Kit.sky(v,[mix(mix("#12143c","#2a0c2c",R*.6),"#4aa8f0",D),mix(mix("#4a3272","#8a2444",R*.6),"#a8dcf8",D),mix("#f0784e","#ffeec8",D)]);
+    if(D<.98){ c.fillStyle="#fff6dc"; for(let i=0;i<(p?26:50);i++){ const x=hsh(i,1)*W, y=-v.up+hsh(i,2)*(hz+v.up)*.7, r=.7+hsh(i,3)*1.1; c.globalAlpha=e*(1-D)*(.3+.5*Math.abs(Math.sin(t*1.3+i))); c.fillRect(x-r,y-r,r*2,r*2); } }
+    // 머리 위를 따라오는 비행선
+    c.globalAlpha=e*(1-D)*.9; for(let i=0;i<(p?1:3);i++){ const q=(p?.44:.6)*(i%2?.7:1), x=Kit.wrap(v,W*(.3+i*.42)-t*6,.05,W+360*q,180*q), y=-v.up+(p?170:96)+i*46+Math.sin(t*.7+i)*5; put(v,"sd_zp1",330,150,SkyDrop.zep(1),x,y,Math.sin(t*.5+i)*.02,q); }
+    // 탐조등
+    if(D<.95){ c.globalAlpha=1; c.globalCompositeOperation="lighter"; for(let i=0;i<(p?2:3);i++){ const x=W*(.2+i*(p?.55:.32)), a=-1.571+Math.sin(t*(.45+i*.13)+i*2.1)*.45, len=full, y0=hz+dy, g=c.createRadialGradient(x,y0,10,x,y0,len); g.addColorStop(0,`rgba(${R>.5?"255,110,80":"214,226,255"},${.26*e*(1-D)})`); g.addColorStop(1,"rgba(214,226,255,0)"); c.fillStyle=g; c.beginPath(); c.moveTo(x-6,y0); c.lineTo(x+Math.cos(a-.07)*len,y0+Math.sin(a-.07)*len); c.lineTo(x+Math.cos(a+.07)*len,y0+Math.sin(a+.07)*len); c.lineTo(x+6,y0); c.fill(); } c.globalCompositeOperation="source-over"; }
+    // 조명탄: 뒤쪽 하늘에서 천천히 내려온다
+    if(R>.05){ c.globalAlpha=e; for(let i=0;i<(p?2:4);i++){ const h=hz-50+v.up, q=((i*139+t*24)%h)/h, x=W*(.14+i*(p?.5:.25))+Math.sin(t+i*2)*8, y=q*h-v.up, g=c.createRadialGradient(x,y,1,x,y,30), a=R*Math.min(1,(1-q)*5,q*8); g.addColorStop(0,`rgba(255,240,200,${.9*a})`); g.addColorStop(.25,`rgba(255,90,60,${.6*a})`); g.addColorStop(1,"rgba(255,60,40,0)"); c.fillStyle=g; c.fillRect(x-30,y-30,60,60); } }
+    c.restore(); c.save(); c.translate(0,dy);
+    // 멀리 보이는 왕궁: 싸울수록 가까워진다
+    const near=typeof state!=="undefined"&&state.bossMax&&!s.dn?cl((.5-state.bossHp/state.bossMax)*2,0,1):s.dn?1:0; s.cs=(s.cs==null?near:s.cs+(near-s.cs)*Math.min(1,(v.dt||.016)*.8)); const cs=(p?.3:.44)*(1+.75*s.cs);
+    c.fillStyle=mix("#2c2a5e","#8ab4c8",D); ridge(v,.03,90,hz+8,i=>hz-14-hsh(i,3)*20); c.globalAlpha=1-ease((t-(s.winT||1e9))/1.4); if(c.globalAlpha>.02) put(v,"tr_cs0",430,360,farCastle(0),W*(p?.43:.52),hz+3,0,cs); c.globalAlpha=1;
+    c.fillStyle=mix("#34325e","#8ec07a",D); ridge(v,.1,120,hz+10,i=>hz-4-hsh(i,5)*13);
+    lane(v,W*.2,.16,p?270:430,(x,k)=>{ const z=(p?.5:.74)*(.85+.3*hsh(k,4)), y=hz+3; put(v,"tr_ml",60,96,mill,x,y,0,z); c.save(); c.translate(x,y-66*z); c.rotate(t*.8+k); c.scale(z,z); for(let i=0;i<4;i++){ c.rotate(1.571); c.fillStyle="#fff2dc"; c.beginPath(); c.moveTo(-2,0); c.lineTo(-2,-40); c.lineTo(8,-38); c.lineTo(3,0); c.closePath(); c.fill(); ink(c,2); } c.restore(); });
+    tile(v,"tr_wh",360,(p?30:42),hz-2,.42,g=>wheat(g,360,p?30:42)); lane(v,W*.45,.5,p?190:300,(x,k)=>put(v,"tr_bl",60,42,bale,x,hz+(p?19:27),0,(p?.6:.86)*(.85+.3*hsh(k,6))));
+    const y0=G-(p?24:30), rh=p?46:58; lane(v,W*.1,.78,p?150:250,(x,k)=>put(v,"tr_sd"+((k%4+4)%4),90,110,side((k%4+4)%4),x,y0+3,0,p?.66:.94)); tile(v,"tr_rd",420,rh,y0,1,g=>road(g,420,rh)); c.fillStyle="rgba(50,26,24,.55)"; c.fillRect(-20,y0-1,W+40,2.4); tile(v,"tr_gr",460,by-y0-rh+16,y0+rh-9,1.18,g=>grass(g,460,by-y0-rh+16));
+    // 밤빛과 등불빛
+    if(D<.98){ c.fillStyle=`rgba(${R>.5?"60,16,48":"24,20,70"},${.3*(1-D)})`; c.fillRect(-20,hz-60,W+40,by-hz+80); c.globalCompositeOperation="lighter"; lane(v,W*.1,.78,p?150:250,(x,k)=>{ if((k%4+4)%4) return; const X=x+20*(p?.66:.94), Y=y0-68*(p?.66:.94), g=c.createRadialGradient(X,Y,2,X,Y,p?46:70); g.addColorStop(0,`rgba(255,206,110,${.62*(1-D)})`); g.addColorStop(1,"rgba(255,170,80,0)"); c.fillStyle=g; c.fillRect(X-70,Y-70,140,140); }); c.globalCompositeOperation="source-over"; } else { c.fillStyle="rgba(255,240,200,.16)"; c.fillRect(-20,hz-60,W+40,by-hz+80); }
+    // 이긴 뒤 닿는 왕궁
+    if(s.alt!=null){ const x=s.alt-(v.run-v.cam)*PAR, z=p?.72:1.05; if(x<W+260){ put(v,"sd_pl",430,360,SkyDrop.palace,x,y0+4,0,z); const n=p?8:14; for(let i=0;i<n;i++) Kit.cheer(c,x+(i-(n-1)/2)*(p?30:46),y0+3+(i%2)*4,p?26:36,i,t,["#d8705a","#5a8ad0","#6ab87a","#e8b04a"][i%4]); } }
+    c.restore(); }
+  /* 우리 전차가 있는 자리 {x,y,z,rot,al}. 길 뒤쪽에서 옆으로 다가와 태우고, 멈추면 땅과 함께 뒤로 밀려난다 */
+  function ours(v){ const s=v.s, t=v.t, p=v.port, z=MZ(p); if(!s.gd||s.rd<0) return null; const y=v.G+4; if(s.wr>s.rd){ if(t<s.wr) return {x:v.hero.base,y,z,al:1}; if(s.wrun==null){ s.wrun=v.run; s.wx=v.hero.base; } const x=s.wx-(v.run-s.wrun); return x<-110?null:{x,y,z,al:1,dead:1}; }
+    if(s.winT&&t>s.winT+(s.fw&&s.fw.wd||2.4)){ if(s.pk==null) s.pk=v.hero.base; return {x:s.pk-(p?6:26),y:y-8,z,al:1,still:1}; } const k=ease((t-s.rd+.75)/.75); if(k<=0) return null; const x0=v.W*(p?.52:.46); return {x:x0+(v.hero.base-x0)*k,y:v.G-12+16*k,z:z*(.66+.34*k),al:1}; }
+  const escX=(v,i)=>v.W*(v.port?[.44,.62][i]:[.36,.52][i])+Math.sin(v.t*.5+i*2)*9, bigX=v=>{ const s=v.s; return v.boss.base+4*Z(v)+(1-ease((v.t-s.gd-.35)/(FALL-.45)))*(v.W*.7)+(s.tx||0); };
+  function plates(v,q){ const c=v.cx, s=v.s, t=v.t, p=v.port; if(!s.on||s.dn||t<s.rd) return; const n=s.h&&t<s.off?s.h-1:s.h; for(let i=0;i<3;i++){ const bad=i>=3-n, fresh=bad&&i===3-n?t-s.off:9, x=q.x+(p?56:68)+(i-1)*(p?17:22), y=v.G+(p?17:18), z=(p?.7:.86)*(fresh<.5?1+Math.sin(fresh*40)*.16:1); c.save(); c.translate(x,y); c.scale(z,z); c.beginPath(); c.moveTo(-9,-9); c.lineTo(9,-9); c.lineTo(9,2); c.quadraticCurveTo(7,9,0,12); c.quadraticCurveTo(-7,9,-9,2); c.closePath(); c.fillStyle=bad?"rgba(40,34,60,.75)":"#b4e2ff"; c.fill(); ink(c,2.6); if(bad){ c.lineCap="round"; for(const [w,k] of [[6,K],[3.2,"#ff4a5a"]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(-5,-5); c.lineTo(5,6); c.moveTo(5,-5); c.lineTo(-5,6); c.stroke(); } } else { c.fillStyle="rgba(255,255,255,.75)"; c.fillRect(-6,-6.4,4,8); } c.restore(); } }
+  function back(v){ const s=v.s, t=v.t; if(!s.gd) return SkyDrop.back(v); const c=v.cx, p=v.port, e=land(s,t); if(e<1) SkyDrop.back(v); field(v,e); const run=v.run; s.tn=t; if(s.bk>0&&t>s.bk+2.4&&!s.dn){ s.b=3; s.bk=-9; }
+    { const on=t<s.tkE||s.tkH, to=on&&v.bp?v.bp.x||0:0, dt=Math.min(.05,v.dt||.016), h=v.hero; s.tx=(s.tx||0)+(to-(s.tx||0))*Math.min(1,dt*(on?45:7)); s.up=s.tkH&&h.state==="e_lift"?ease((t-h.st)/.5):Math.max(0,(s.up||0)-dt*3); }
+    // 뒤따르는 꼬마 전차들
+    const in1=ease((t-s.gd-1)/1), z=MZ(p)*.66, y=v.G-12; if(!s.dn&&in1>0) for(let i=0;i<s.esc;i++){ const x=escX(v,1-i)+(1-in1)*v.W*.7; Tank.smoke(c,x+50*z,y-26*z,t+i,3,0); Tank.rolling(v,0,x,y,z,0,run); }
+    if(s.al&&t>s.al){ const k=ease((t-s.al)/1), x=escX(v,1)+(v.W*(p?.1:.12)-escX(v,1))*k; Tank.rolling(v,1,x,y-2,z,0,run); }
+    if(s.dn){ const k=ease((t-s.dn)/.8), x=v.boss.base+4*Z(v)+k*70-(run-s.dr); if(x>-190) big(v,x,v.G-4,k*.07,1); } else { const x=bigX(v); c.fillStyle="#1c1824"; el(c,x+2*Z(v),v.G-66*Z(v),44*Z(v),8*Z(v)); c.fill(); ink(c,3); }
+    if(!(seat(s,t)>.55)||s.wonT) mine(v); }
+  function mine(v){ const s=v.s, t=v.t, c=v.cx, p=v.port, run=v.run, q=ours(v); if(!q) return; const r=t-s.fire, rc=r>0&&r<.3?1-r/.3:0; c.fillStyle="rgba(20,10,20,.3)"; el(c,q.x,q.y,58*q.z,6*q.z); c.fill(); if(!q.dead&&!q.still) Tank.smoke(c,q.x-46*q.z,q.y-34*q.z,t,3,0); { const u=t-s.bump, j=u>0&&u<.6?Math.exp(-u*6)*Math.cos(u*22):0; Tank.rolling(v,1,q.x-rc*7*q.z-j*16*q.z,q.y,q.z,(q.dead?-.05:0)-rc*.05-j*.09,q.still||q.dead?0:run); } if(q.dead) Tank.smoke(c,q.x,q.y-46*q.z,t,7,1); if(!q.dead) plates(v,q); }
+  function big(v,x,y,rot,wreck){ const c=v.cx, s=v.s, t=v.t, z=Z(v), r=t-s.shot, rc=r>0&&r<.45?1-r/.45:0, sk=t-s.pop, jolt=sk>0&&sk<.4?Math.sin(sk*50)*4*(1-sk/.4):0, b=s.pop>t?s.b+1:s.b, L=v.port?13:44; c.fillStyle="rgba(20,10,20,.36)"; el(c,x,y+1,112*z,8*z); c.fill(); c.save(); c.translate(x+jolt+rc*9*z,y+rumble(v,2)*(wreck?0:1)); c.rotate((rot||0)+rc*.035); if(s.up>0){ c.translate(100*z,0); c.rotate(.2*s.up); c.translate(-100*z,0); } c.scale(z,z); Tank.barrel(c,b,rc,L,.02+Math.sin(t*1.3)*.025); put(v,"tk_b"+b,280,130,Tank.bigHull(b),0,0); Tank.tracks(c,-98,104,27,7,wreck?0:(s.tkH?t*190:v.run)/z); if(rc>.55){ c.globalCompositeOperation="lighter"; c.fillStyle="#ffd87a"; Kit.star(c,-124-L,-41,26*rc+8,t*9,7); c.fill(); c.globalCompositeOperation="source-over"; } c.restore(); if(!wreck) Tank.smoke(c,x+116*z,y-62*z,t,4,b<2); if(b<1||wreck) Tank.smoke(c,x-30*z,y-66*z,t,7,1); }
+  function front(v){ const s=v.s, t=v.t; if(!s.gd) return SkyDrop.front(v); const c=v.cx, p=v.port, W=v.W, G=v.G, D=ease(s.dawn), R=ease(s.rage)*(1-D), e=land(s,t), by=v.H+v.ext; if(e<1){ c.save(); c.globalAlpha=1-e; SkyDrop.gust(v,1-e); c.restore(); }
+    Kit.throwAll(v,SkyDrop.shot); if(seat(s,t)>.55&&!s.wonT) mine(v); if(!s.dn&&t>s.gd+.35){ const x=bigX(v); big(v,x,G+4); }
+    // 우리 포탄: 커다란 물음표
+    const q=ours(v), u=(t-s.fire)/.35; if(q&&!s.dn){ const z=q.z, x0=q.x+66*z, y0=q.y-46*z, x1=v.boss.base-60*Z(v), y1=G-54*Z(v); if(u>0&&u<.3){ c.fillStyle="#fff0a8"; Kit.star(c,x0,y0,30*z*(1-u*2),t*8,7); c.fill(); ink(c,2,"#e8782a"); } if(u>0&&u<1){ const x=x0+(x1-x0)*u, y=y0+(y1-y0)*u-Math.sin(u*3.14)*(p?20:46); c.save(); c.translate(x,y); c.rotate(u*3); el(c,0,0,p?12:17,p?12:17); c.fillStyle="#ffcf4a"; c.fill(); ink(c,3); c.fillStyle="#7a2a14"; c.font=`900 ${p?17:24}px ${Kit.FONT}`; c.textAlign="center"; c.textBaseline="middle"; c.fillText("?",0,1); c.restore(); } if(u>=1&&u<2.2){ const k=(u-1)/1.2; c.globalAlpha=1-k; c.fillStyle="#fff2b0"; Kit.star(c,x1,y1,(p?26:40)*(.6+k*1.5),t*3,9); c.fill(); ink(c,3,"#e8782a"); c.globalAlpha=1; } }
+    // 떨어져 나가는 부품
+    { const k=(t-s.pop)/.95; if(k>0&&k<1&&!s.dn){ const x=v.boss.base-70*Z(v), y=G-60*Z(v); for(let i=0;i<7;i++){ const a=-2.7+i*.36, d=k*(90+i*16)*(p?.8:1.2); c.save(); c.globalAlpha=1-k*k; c.translate(x+Math.cos(a)*d,y+Math.sin(a)*d+k*k*190); c.rotate(a+k*9); c.fillStyle=i%2?"#a4b0c4":"#8d9a44"; c.beginPath(); c.roundRect(-11,-7,22,14,3); c.fill(); ink(c,2.4); c.restore(); } } }
+    // 우리 장갑판이 떨어진다, 고친 자리가 반짝인다
+    if(q){ let k=(t-s.off)/.8; if(k>0&&k<1){ c.save(); c.globalAlpha=1-k*k; c.translate(q.x-30-k*60,q.y-20-Math.sin(k*3)*40+k*k*50); c.rotate(-k*8); c.fillStyle="#b4e2ff"; c.beginPath(); c.roundRect(-13,-9,26,18,3); c.fill(); ink(c,2.6); c.restore(); } k=(t-s.fix)/.7; if(k>0&&k<1){ c.fillStyle="#fff6b0"; for(let i=0;i<8;i++){ const a=i*.785; c.globalAlpha=1-k; Kit.star(c,q.x+Math.cos(a)*(24+k*44),q.y-28+Math.sin(a)*(14+k*26),7*(1-k)+2,a,4); c.fill(); } c.globalAlpha=1; } k=(t-s.wr)/.6; if(k>0&&k<1){ c.globalAlpha=1-k; c.fillStyle="#ffb45a"; Kit.star(c,q.x,q.y-34,(p?44:66)*(.5+k),t*2,10); c.fill(); ink(c,3,"#a83a1a"); c.globalAlpha=1; } }
+    // 뒤집힌 흙먼지: 땅에 닿는 순간
+    { const k=(t-s.gd-FALL+.25)/.9; if(k>0&&k<1) for(const [X,n] of [[v.hero.base,1],[v.boss.base,1.8]]) for(let i=0;i<8;i++){ const a=3.14+i*.449, d=(18+k*70)*n; c.globalAlpha=(1-k)*.8; c.fillStyle="#d8c0a0"; el(c,X+Math.cos(a)*d,G+Math.sin(a)*d*.3,(9+k*12)*n,(7+k*9)*n); c.fill(); } c.globalAlpha=1; }
+    // 왕궁에서 날리는 색종이
+    if(D>.02) for(let i=0;i<(p?18:34);i++){ const x=(i*61+Math.sin(t+i)*14)%W, y=(i*97+t*(34+i%4*9))%(v.up+by)-v.up; c.save(); c.globalAlpha=D; c.translate(x,y); c.rotate(t*2+i); c.fillStyle=["#ff6a7a","#ffd05a","#6ad0a0","#7ab4ff"][i%4]; c.fillRect(-3.4,-2,6.8,4); c.restore(); }
+    Kit.word(v,{fill:"#fff8e0",edge:"#3a1428",glow:"#ff7a5a",win:"이제 물어봐도 돼!",wob:.06}); Kit.shadeDown(v,"14,12,40",.4*(1-D)); }
+  const sky=s=>!s.gd;
+  return {back,front,shot:SkyDrop.shot,ev,stand,nopup:true,dust:"rgba(216,188,150,.6)",
+    /* 전차 밑에 깔린 동안은 길도 멈춘다 */
+    get roll(){ const s=typeof Gfx!=="undefined"&&Gfx.sceneState&&Gfx.sceneState(); return !(s&&s.gd&&s.tkH); },
+    ride:s=>sky(s)||!!s.on||s.wr>(s.tn||0), low:s=>!!s.gd,
+    get tagY(){ const s=typeof Gfx!=="undefined"&&Gfx.sceneState&&Gfx.sceneState(); return s&&s.gd&&s.lv||0; }, noSh:(s,t,b)=>sky(s)?SkyDrop.noSh(s,t):b?!s.dn:t<s.gd+FALL*.8||seat(s,t)>.3,
+    flow:(s,p,t)=>sky(s)?SkyDrop.flow(s,p):t<s.gd+FALL?0:p?92:165,
+    pose(s,t,P,h){ if(sky(s)||t<s.gd+FALL*.8) SkyDrop.pose(s,t,P,h); },
+    goal:(p,W,s)=>{ if(sky(s)) return s.fw.run; const to=s.fw.run+(p?620:1040); s.alt=to*PAR+W*(p?.54:.56); return to; }};
+})();
+
 /* ===== 불사조 스테이지: 끓어오르는 용암 화산 =====
    용사는 돌 뗏목(발판 다섯)을 타고 용암 강을 떠내려간다. 틀리면 용암이 차올라 발판이 하나씩 잠기고, 맞히면 식어서 새 발판이 솟는다.
    풍경은 주상절리 협곡, 거대한 용의 뼈, 불의 신전으로 돌아가며 바뀌고, 이기면 풀이 돋은 강가(s.end)에 닿는다.
@@ -6491,7 +6628,7 @@ const PERILS=(()=>{
     SB09:{tip:"틀리면 용암이 차올라 발판이 잠기고, 맞히면 식어서 새 발판이 솟아요",tip2:"화산이 터졌어요! 발판이 모두 잠기면 발이 데어요"},
     /* 14 그리스 신전: 기둥과 지붕은 scenes/acropolis.js가 그린다 */
     SB22:{tip:"맞히면 가짜가 하나씩 연기로 사라지고, 틀리면 여우 구슬이 기운을 빨아가요!",tip2:"아홉 꼬리가 드러났어요! 맞히면 여우불이 하나씩 꺼져요. 구슬이 가득 차면 홀려 버려요"},
-    SB26:{tip:"틀리면 우리 낙하산에 구멍이 나고, 두 번 맞힐 때마다 대장의 낙하산이 하나씩 터져요!",tip2:"조명탄이 올랐어요! 구멍이 세 번 나면 낙하산이 찢어져요"},
+    SB26:{tip:"틀리면 우리 낙하산에 구멍이 나고, 두 번 맞힐 때마다 대장의 낙하산이 하나씩 터져요!",tip2:"땅에 내렸어요! 맞히면 꼬마 전차가 우리 편이 돼요. 장갑판 세 장이 다 떨어지면 멈춰요"},
     SB25:{tip:"두 번 맞히면 유리관이 깨지고, 틀리면 약물 때문에 작아지거나 개구리로 변해요!",tip2:"약물이 더 세졌어요! 세 번 이어서 틀리면 약물이 넘쳐요"},
     SB24:{tip:"맞히면 번개를 붙잡아 셋이 모이면 되던지고, 틀리면 발밑 구름이 뚫려요!",tip2:"폭풍이 거세졌어요! 발밑이 세 번 뚫리면 아래로 떨어져요"},
     SB23:{tip:"맞히면 우리 구름이 앞서가고, 틀리면 여의봉에 맞아 뒤처져요!",tip2:"세상 끝의 다섯 기둥이 보여요! 너무 뒤처지면 구름이 흩어져 떨어져요"},
@@ -9780,8 +9917,10 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
     /* 공수대장: 배낭 로켓으로 하늘을 한 바퀴 돌고, 용사 머리 위로 내리꽂히고, 낙하산 줄에 매달려 그네를 탄다 */
     rhino:{gap:[1,1.9],rest:bob(1.8,2,4),L:[
       skyLap(["#ffe27a","#ff8a3a","#ff4a3a","#ffffff"],5.4),
-      {n:"낙하산 줄에 매달려 그네 타기",d:4.8,f:(k,t,E)=>{ const S=E.sky(.72), X=E.port?W*.3:W*.36; return path(k,[[0,0,0],[.1,8,10,1,1,.08],[.26,-X*.5,-S*.5,.74,1,.34],[.42,-X*1.1,-S*.72,.72,1,.1],[.58,-X*.4,-S*.36,.72,-1,-.3],[.74,-X*1.05,-S*.66,.72,-1,-.06],[.88,-X*.2,-S*.42,.82,1,.2],[1,0,0]]); },fx:trail(["#ffffff","#ffe27a"],1,{h:.6})},
-      {n:"머리 위로 솟았다 급강하",d:4.4,f:(k,t,E)=>{ const S=E.sky(.6), s=.6; return path(k,[[0,0,0],[.12,4,12,1,1,0],[.3,E.hx*.6,-S*1.1,s,1,-.1],[.46,E.hx*.8,-S*1.05,s,-1,.06],[.56,E.hx*.55,-S*.2,s,-1,.5],[.68,E.hx*.2,-S*.7,.7,-1,-.2],[.84,-10,-S*.5,.84,1,.1],[1,0,0]]); },fx:trail(["#ff8a3a","#ffe27a","#b8b0c8"],2,{h:.3})}]},
+      {n:"낙하산 줄에 매달려 그네 타기",if:E=>!E.s.gd,d:4.8,f:(k,t,E)=>{ const S=E.sky(.72), X=E.port?W*.3:W*.36; return path(k,[[0,0,0],[.1,8,10,1,1,.08],[.26,-X*.5,-S*.5,.74,1,.34],[.42,-X*1.1,-S*.72,.72,1,.1],[.58,-X*.4,-S*.36,.72,-1,-.3],[.74,-X*1.05,-S*.66,.72,-1,-.06],[.88,-X*.2,-S*.42,.82,1,.2],[1,0,0]]); },fx:trail(["#ffffff","#ffe27a"],1,{h:.6})},
+      {n:"머리 위로 솟았다 급강하",d:4.4,f:(k,t,E)=>{ const S=E.sky(.6), s=.6; return path(k,[[0,0,0],[.12,4,12,1,1,0],[.3,E.hx*.6,-S*1.1,s,1,-.1],[.46,E.hx*.8,-S*1.05,s,-1,.06],[.56,E.hx*.55,-S*.2,s,-1,.5],[.68,E.hx*.2,-S*.7,.7,-1,-.2],[.84,-10,-S*.5,.84,1,.1],[1,0,0]]); },fx:trail(["#ff8a3a","#ffe27a","#b8b0c8"],2,{h:.3})},
+      {n:"뿔 전차로 바짝 다가오기",if:E=>E.s.gd&&!E.s.dn,open:1,d:3.8,f:(k,t,E)=>{ E.s.tkE=t+.15; const D=Math.min(E.D*.26,E.port?30:120), e=k<.42?SN(k/.42*PI/2):k<.6?1:.5+.5*Math.cos((k-.6)/.4*PI); return {x:-D*e+SN(t*40)*1.2*e,y:-Math.abs(SN(t*17))*2*e,r:-.03*e,sx:1,sy:1,al:1}; }},
+      {n:"전차를 좌우로 흔들며 몰기",if:E=>E.s.gd&&!E.s.dn,d:3.4,f:(k,t,E)=>{ E.s.tkE=t+.15; const e=SN(k*PI), D=E.port?14:54; return {x:SN(k*4*PI)*D*e-D*.4*e,y:-Math.abs(SN(t*17))*2*e,r:Math.cos(k*4*PI)*.04*e,sx:1,sy:1,al:1}; }}]},
     /* 과학자: 연기 폭탄으로 사라졌다 나타나고, 로켓 신발로 한 바퀴 날고, 레일에 매달려 그네를 탄다 */
     prof:{gap:[1,1.9],rest:bob(2,2.2,3),L:[
       {n:"연기 폭탄 펑!",d:4,f:(k,t,E)=>blink(k,E.port?[[0,0,1,1,0,.5],[E.hx+14,-E.sky(.5)*.9,.5,-1,-.08,.9],[-W*.26,-E.sky(.6)*.6,.6,1,.08,.9],[0,0,1,1,0,.7]]:[[0,0,1,1,0,.5],[E.hx-16,-E.sky(.52)*.9,.52,-1,-.08,.9],[E.hx*.5,-E.sky(.6)*.6,.6,1,.08,.9],[E.R(.6)*.3,-E.sky(.6)*.85,.6,1,.05,.8],[0,0,1,1,0,.7]],["#c8ff8a","#8dff3c","#ff8ad8"]),fx:(p,t,E)=>{ if(rnd()<.6) PT(boss.x+p.x+(rnd()-.5)*E.L*1.4,boss.y+p.y-rnd()*E.h*p.sy,(rnd()-.5)*50,-20,.7,["#c8ff8a","#ffffff","#ff8ad8"][Math.floor(rnd()*3)],4+rnd()*6,-20); }},
@@ -9931,7 +10070,7 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
   const flying=()=>!!TS.m, lying=()=>!!(BM.hold&&BM.hold.m.hold.flat)||!!(TS.m&&TS.p&&TS.p.ph==="lie");
   const tossing=()=>{ const m=BM.hold?BM.hold.thr&&{toss:BM.hold.thr}:BM.cur&&BM.cur.m; return m&&m.toss&&canToss()?(m.toss.k==="knock"?450:m.toss.k==="hurl"?850:950):0; };
   function bodyGo(m,t){ const K=m.toss, from=m.from0||m.M&&reach(m)||Object.assign({},POSE0,m.str||{x:-14,r:-.09}), port=portr(), X=wallX(); BM.cur=null; set(boss,"idle",1);
-    Object.assign(TS,{m,k:K.k,st:t,from,hit:0,n:0,wx:X-hero.base+15,wy:-(port?86:76),tl:null,rel:null});
+    Object.assign(TS,{m,k:K.k,st:t,from,hit:0,n:0,wx:X-hero.base+15,wy:-(port?86:76),tl:null,rel:null,lo:stg&&stg.def.low&&stg.def.low(stg.s)?Math.max(0,H-50-hero.y):0});
     if(K.k==="knock"){ TS.fl=0; TS.ti=.25; TS.end=1.55; }
     else if(K.k==="hurl"){ TS.fl=.56; TS.ti=.78; TS.end=2.1; }
     else if(K.k==="slam"){ TS.S=[[0,0,0],[.36,46,1.5],[.7,-24,-1.5],[1.04,18,1.5]]; TS.ti=1.04; TS.end=2.1; }
@@ -9952,7 +10091,7 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
     /* 벽으로 */
     if(e<TS.fl){ if(K.tk||K.sl){ const u=ease(clamp01(e/.34)), w=clamp01((e-.42)/(TS.fl-.42)); return {x:52*u+16*w,y:-(portr()?104:88)*u+Math.sin(t*12)*3,r:.35*u+Math.sin(t*7)*.12+.3*w,ph:"hang"}; } const p=GP?GP.f(t):TS.from, a=mPt(p,m.M||[-40,-50]), b=mPt(TS.from,m.M||[-40,-50]); return {x:a[0]-b[0],y:Math.min(6,a[1]-b[1]-20*ease(clamp01(e/.4))),r:-.3*ease(clamp01(e/.4))+Math.sin(t*20)*.08,ph:"hang"}; }
     if(e<T1){ if(!TS.rel){ TS.rel=[hero.off.x,hero.off.y,hero.off.r]; } const u=(e-TS.fl)/(T1-TS.fl); return {x:lerp(TS.rel[0],TS.wx,u),y:lerp(TS.rel[1],TS.wy,u)-Math.sin(u*Math.PI)*16,r:lerp(TS.rel[2],-6.283,u),ph:"fly"}; }
-    const q=e-T1; if(q<.46) return {x:TS.wx,y:TS.wy+16*q*q,r:Math.sin(t*50)*.03*Math.exp(-q*8),ph:"splat",u:q/.46}; if(q<.7){ const u=(q-.46)/.24; return {x:TS.wx+16*u,y:lerp(TS.wy+3,30,u*u),r:1.25*u,ph:"fall"}; } if(q<.86) return {x:TS.wx+16,y:30,r:1.25,ph:"lie"}; return back(TS.wx+16,30,1.25,T1+.86); }
+    const q=e-T1; if(q<.46) return {x:TS.wx,y:TS.wy+16*q*q,r:Math.sin(t*50)*.03*Math.exp(-q*8),ph:"splat",u:q/.46}; if(q<.7){ const u=(q-.46)/.24; return {x:TS.wx+16*u,y:lerp(TS.wy+3,30+TS.lo,u*u),r:1.25*u,ph:"fall"}; } if(q<.86) return {x:TS.wx+16,y:30+TS.lo,r:1.25,ph:"lie"}; return back(TS.wx+16,30+TS.lo,1.25,T1+.86); }
   /* 부딪히는 순간의 소리·먼지·상처. heldOff(moves.js)가 부른다 */
   function tsStep(t){ const o=hero.off||(hero.off={x:0,y:0,r:0}), e=t-TS.st; if(e>=TS.end){ TS.m=null; o.r=0; return; } const p=tsNow(t); TS.p=p; o.x=p.x; o.y=p.y; o.r=p.r; const x=hero.base+p.x, y=hero.y;
     if(TS.k==="slam"){ const n=TS.S.findIndex((s,i)=>i>TS.n&&e>=s[0]); if(n>0){ TS.n=n; const last=n===3; if(last) groundHit(x,y+2,38,"쾅!!"); else { pit(x,y+2,24); thud(x,y); bodySnd("bruise"); num("퍽!",x,y-60,"sfx"); hitstop(40); } wound("bruise",["face","body","armF"]); } }
@@ -10011,6 +10150,18 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
     add("gumi",PRESS("하얀 앞발로 짓누르기","커다란 앞발이 달을 가린다!",{k:"paw",c:"#d9cfe8",e:"#22101f",h:"#ffffff",nail:"#fff6dc",from:[-20,-50],s:1.25},"🦊 여우 앞발에 짓눌렸다! 맞히면 밀어 올려요","아홉 꼬리의 무게까지 싣는다!","여우 앞발 밀어 올리기"));
     add("gumi",HURL("물고 지붕 너머로 던지기","이빨을 드러내고 덤벼든다!",[-30,-80],"arm",{toss:{k:"drop"}})); knock("gumi","발톱 세워 할퀴기");
     add("rhino",HURL("멱살 잡아 비행선에 내던지기","두꺼운 손이 쑥 뻗어 온다!",[-102,-87],"body",{w:"bruise",toss:{k:"hurl"},claw:{from:[-35,-92],a:-.1,s:1.06,n:4,c:"#a9b6cc",e:"#1a1420",h:"#dfe8f6",w:[24,17],tw:10.5},fx(h){ boom(h.x,h.y-10,.8,["#ffffff","#ffd23f"]); }}));
+    /* 공수대장 2막(땅): 뿔 전차의 공격. 전차 그림은 scenes/tankroad.js. s.shot 쏘는 때, s.tkE 이때까지 전차가 대장의 몸짓을 따라간다, s.tkH 궤도에 깔린 동안 */
+    { const zz=()=>bigK()*.84, TKX=()=>hero.base+10+98*zz()-boss.base-4*zz(), RAM=()=>Math.min(-16,hero.base+(portr()?46:64)+116*zz()-boss.base-4*zz()), road=s=>s.gd&&!s.dn, tk=o=>{ if(stg) Object.assign(stg.s,o); };
+      const shell=()=>spr("rhsh",74,40,()=>{ cx.beginPath(); cx.moveTo(-28,-13); cx.lineTo(6,-13); cx.quadraticCurveTo(24,-10,32,0); cx.quadraticCurveTo(24,10,6,13); cx.lineTo(-28,13); cx.closePath(); const g=cx.createLinearGradient(0,-13,0,13); g.addColorStop(0,"#fff0b8"); g.addColorStop(.45,"#e8ac34"); g.addColorStop(1,"#8a5a14"); cx.fillStyle=g; cx.fill(); cx.strokeStyle="#1a1420"; cx.lineWidth=3; cx.stroke(); cx.fillStyle="#dc2f46"; cx.fillRect(-21,-12,7,24); cx.strokeRect(-21,-12,7,24); });
+      const aim=(x,y,k,t,R)=>{ const r=R*(1.9-.9*ease(k)), al=Math.min(1,k*5); cx.lineCap="round"; for(const [w,q] of [[8,"rgba(26,20,32,.75)"],[4,"#ff4a5a"]]){ cx.globalAlpha=al; cx.strokeStyle=q; cx.lineWidth=w; cx.beginPath(); cx.arc(x,y,r,0,7); for(let i=0;i<4;i++){ const a=t*1.6+i*1.571; cx.moveTo(x+Math.cos(a)*r*.7,y+Math.sin(a)*r*.7); cx.lineTo(x+Math.cos(a)*r*1.3,y+Math.sin(a)*r*1.3); } cx.stroke(); } cx.fillStyle="#ff4a5a"; cx.beginPath(); cx.arc(x,y,4,0,7); cx.fill(); };
+      add("rhino",
+        {n:"뿔 전차 주포 발사",wn:"뿔 전차의 포신이 우리를 겨눈다!",if:road,d:1.06,w:"burn",wn2:2,at:["body","face","legF"],T:"body",toss:{k:"knock"},pre:a=>({x:4*a,y:-3*a,r:.05*a}),str:{x:9,y:-2,r:.09},stay:.4,go(c){ const z=zz(), L=portr()?13:44, x=c.bx+4*z-(122+L)*z, y=H-50-41*z, h0=c.d-.26; tk({shot:now()+h0}); vfx(0,h0,(k,t)=>{ aim(c.hx,c.hy,k,t,portr()?26:32); cx.globalCompositeOperation="lighter"; gl(x,y,16+40*k*(.8+.2*Math.sin(t*40)),"#ffb040",.9*k); }); hurl(h0,.26,x,y,c.hx,c.hy,6,(u,v,a)=>stamp(shell(),u,v,a,portr()?1:1.3,1),()=>{ if(cx) boom(c.hx,c.hy,1.5,["#ffffff","#ffd23f","#ff7a2a"]); },["#ffe27a","#ff8a3a","#6a6478"]); },fx(h){ num("쾅!!",h.x+30,h.y-78,"sfx"); shake=Math.max(shake,.6); }},
+        {n:"궤도로 깔아뭉개기",wn:"뿔 전차가 으르렁대며 달려든다!",if:s=>road(s)&&!s.on,d:1,s0:.3,rc:.7,w:"bruise",at:["body","legF","legB"],T:"leg",pre:a=>({x:24*a,y:0,r:.05*a}),get str(){ return {x:TKX(),y:0,r:-.07}; },go(c){ tk({tkE:now()+c.d+.5}); vfx(c.d-.3,.34,k=>{ for(let i=0;i<2;i++) parts.push({x:lerp(c.bx-70,c.hx+40,k)+rnd()*60,y:c.gy-4,vx:60+rnd()*90,vy:-30-rnd()*70,life:.6,max:.6,col:i?"#d8c0a0":"#a08a70",size:4+rnd()*6,g:120}); }); },fx(h){ groundHit(h.x+22,h.gy,48,"우르릉 쿵!!"); },hold:{flat:1,txt:"🚜 뿔 전차의 궤도에 깔렸다! 맞히면 밀어 올려요",cw:"궤도가 제자리에서 빙글빙글 돈다!",cn:"궤도로 더 짓누르기",hk:["lift","뿔 전차 밀어 올리기",1],off:()=>({x:0,y:0,r:0}),pose(p,t,w){ p.x=TKX()+Math.sin(t*36)*(1+3*w); p.y+=Math.sin(t*31)*1.2; p.r=-.05+Math.sin(t*5)*.02; },start(){ tk({tkH:1}); },end(){ tk({tkH:0,tkE:now()+.5}); }}},
+        {n:"뿔로 들이받기",wn:"뿔 전차가 뿔을 낮추고 달려든다!",if:s=>road(s)&&s.on&&s.shot>0,d:.98,s0:.24,rc:.7,w:"bruise",at:["body","legF","armB"],T:"body",pre:a=>({x:26*a,y:0,r:.06*a}),get str(){ return {x:RAM(),y:0,r:-.1}; },go(c){ tk({tkE:now()+c.d+.6}); },fx(h){ tk({bump:now()}); boom(h.x+(portr()?46:66),h.gy-26,1.3,["#ffffff","#ffd23f","#c8d2e0"]); num("콰앙!!",h.x+34,h.y-78,"sfx"); shake=Math.max(shake,.6); hitstop(70); }},
+        {n:"조준 포격",wn:"조준경으로 노려본다! 하늘에서 포탄이 떨어진다!",if:s=>road(s)&&s.shot>0,d:1.12,w:"burn",at:["face","body","armF"],T:"body",pre:a=>({x:10*a,y:-6*a,r:.08*a}),str:{x:-8,r:-.08},stay:.4,go(c){ const L=[[-30,4,-.2],[24,-8,-.08],[0,0,.04]]; vfx(0,c.d-.1,(k,t)=>aim(c.hx,c.hy,k,t,portr()?34:42)); for(const [dx,dy,q] of L) hurl(c.d+q-.42,.42,c.hx+dx+70,-up-60,c.hx+dx,c.hy+dy,0,(u,v,a)=>stamp(shell(),u,v,a,portr()?.8:1,1),()=>{ if(!cx) return; boom(c.hx+dx,c.hy+dy,1,["#ffffff","#ffd23f","#ff7a2a"]); shake=Math.max(shake,.35); },["#ffe27a","#6a6478"]); },fx(h){ num("펑! 펑! 쾅!",h.x+28,h.y-78,"sfx"); }},
+        Object.assign({},BMV.rhino.find(m=>m.n==="멱살 잡아 비행선에 내던지기"),{n:"멱살 잡아 장갑차에 내던지기",wn:"해치에서 뛰쳐나와 멱살을 노린다!"}));
+      const air=["보급 상자 폭격","붙잡고 매달리기","고함: 질문 금지!","멱살 잡아 비행선에 내던지기"], tank=["뿔 전차 주포 발사","궤도로 깔아뭉개기","뿔로 들이받기","조준 포격"]; /* 땅에서의 첫 공격은 주포나 궤도 */
+      for(const m of BMV.rhino){ const f=m.if; if(tank.includes(m.n)) continue; m.if=air.includes(m.n)?s=>!s.gd&&(!f||f(s)):m.n==="멱살 잡아 장갑차에 내던지기"?s=>road(s)&&s.shot>0:s=>(!s.gd||road(s)&&s.shot>0)&&(!f||f(s)); } }
     add("prof",PRESS("왕비커로 짓누르기","천장에서 커다란 비커가 내려온다!",{k:"beaker",c:"#c8ff8a",e:"#1c1024",h:"#ffffff",top:1,s:1.1},"🧪 왕비커에 짓눌렸다! 맞히면 밀어 올려요","비커에 약물을 더 붓는다! 무거워진다!","왕비커 밀어 올리기",{if:s=>!s.gl,str:{x:-6,y:-12,r:-.08}}));
     add("prof",HURL("목덜미 잡아 내던지기","고무장갑을 쫙 당겨 낀다!",[-102,-87],"body",{if:s=>!s.gl,w:"bruise",toss:{k:"hurl"},claw:{from:[-35,-97],a:-.1,s:1,n:4,c:"#2f9a6a",e:"#1c1024",h:"#8af0b8",w:[22,16],tw:10},fx(h){ boom(h.x,h.y-10,.8,["#ffffff","#8dff3c"]); }})); knock("prof","실험대 폭주시키기","폭발 플라스크 던지기");
     add("zeus",PRESS("신전 기둥으로 짓누르기","신전 기둥이 통째로 기울어진다!",{k:"column",c:"#fbf6ea",e:"#5a4a3a",h:"#ffffff",top:1,s:1.2},"🏛️ 신전 기둥에 짓눌렸다! 맞히면 밀어 올려요","기둥 위에 구름까지 올라앉았다!","신전 기둥 밀어 올리기",{str:{x:-6,y:-12,r:-.08}}));
@@ -10164,7 +10315,7 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
   function thrPick(m){ const B=T.boss, C=SCRAP[B]||["#e8d8b8","#6a4a2a"], hand=!!(m.claw&&!m.claw.floor), bead=B==="gumi"&&m.w==="shock", rope=THR_ROPE[B]&&!bead;
     const L=m.hold.flat?["kick"]:B==="yong"&&m.M?["sling"]:m.M?(hand?["hurl","slam","drop"]:["hurl","drop"]):m.claw?["sling","slam"]:THR_CAGE[B]||B==="rhino"&&m.w==="shock"?["blast"]:rope?["sling","whip"]:["sling"], P=L.filter(k=>k!==thrPick.last), k=(P.length?P:L)[Math.floor(rnd()*(P.length||L.length))]; thrPick.last=k;
     const how=hand?"움켜쥔 채":/bite|venom/.test(m.w)?"입에 문 채":"매달린 채";
-    return {hurl:{k:"hurl",wn:THR_SAY[B]||how+" 마구 휘두른다! 벽에 내던진다!"},slam:{k:"slam",wn:"번쩍 들어 바닥에 패대기친다!"},drop:{k:"drop",wn:how+" 솟구친다! 땅으로 떨어뜨린다!"},sling:{k:"hurl",sl:1,tk:bead||!rope?THR_GLOW[B]:null,wn:B==="yong"?"입에 문 채 하늘로 낚아챈다! 벽에 내던진다!":"공중으로 낚아 올린다! 벽에 내던진다!"},whip:{k:"slam",tail:[C[0],C[1],C[1]],wn:"묶은 채로 휘둘러 바닥에 패대기친다!"},kick:{k:"knock",wn:"짓밟던 발로 걷어찬다! 벽까지 날아간다!"},blast:{k:"knock",bl:1,wn:B==="rhino"?"고함이 터진다! 벽까지 날아간다!":"불길이 폭발한다! 벽까지 날아간다!"}}[k]; }
+    return {hurl:{k:"hurl",wn:THR_SAY[B]||how+" 마구 휘두른다! 벽에 내던진다!"},slam:{k:"slam",wn:"번쩍 들어 바닥에 패대기친다!"},drop:{k:"drop",wn:how+" 솟구친다! 땅으로 떨어뜨린다!"},sling:{k:"hurl",sl:1,tk:bead||!rope?THR_GLOW[B]:null,wn:B==="yong"?"입에 문 채 하늘로 낚아챈다! 벽에 내던진다!":"공중으로 낚아 올린다! 벽에 내던진다!"},whip:{k:"slam",tail:[C[0],C[1],C[1]],wn:"묶은 채로 휘둘러 바닥에 패대기친다!"},kick:{k:"knock",wn:B==="rhino"?"궤도를 홱 돌려 튕겨 낸다! 벽까지 날아간다!":"짓밟던 발로 걷어찬다! 벽까지 날아간다!"},blast:{k:"knock",bl:1,wn:B==="rhino"?"고함이 터진다! 벽까지 날아간다!":"불길이 폭발한다! 벽까지 날아간다!"}}[k]; }
   function hurlHeld(H,t){ const p=bmPose0(t)||POSE0, h=hpos(), K=H.thr||thrPick(H.m), m=Object.assign({},H.m,{toss:K,from0:p,claw:K.k==="knock"?null:H.m.claw}); BM.hold=null; Gfx.jaw=null; if(H.m.hold.end) H.m.hold.end(h); if(K.bl) boom(h.x,h.y-44,1.3,T.boss==="yong"?["#ffffff","#7ac0ff"]:["#fff3c0","#ff7a2a"]); bodyGo(m,t); }
   /* 묶어 둔 채로 다른 장면(분노의 대화, 필살기)으로 넘어갈 때도 놓아주지 않고 내던진다. 걸리는 시간(ms) */
   function hurlOut(){ const H=BM.hold; if(!H) return 0; if(!canToss()){ const f=stg&&stg.def.fling; bmDrop(!!f,46,.4); if(!f) return 0; f(stg.s); num("휙!",hpos().x+30,hpos().y-90,"sfx"); shake=Math.max(shake,.3); return 620; } H.thr=thrPick(H.m); hurlHeld(H,now()); return TS.end*1000; }
@@ -16180,28 +16331,32 @@ Music.add("SB25",{bpm:126,wave:"square",vol:.034,bassStep:2,bell:true,kick:true,
 
 /* ===== 질문을 금지한 공수대장 (미친 과학자와 지옥문 사이) =====
    부하들의 '왜요?'에 끝까지 답해 주던 대장. 안개가 '왜요?'를 '싫어요!'로 들리게 해서, 질문을 금지하고 왕도를 차지했다 */
+/* 싸움은 두 막: 하늘의 낙하산 싸움, 체력이 절반이 되면 왕궁으로 가는 길의 전차전(scenes/tankroad.js). 땅에 있는지에 따라 대사와 규칙이 바뀐다 */
+const coupGround=()=>{ const s=typeof Gfx!=="undefined"&&Gfx.sceneState&&Gfx.sceneState(); return !!(s&&s.gd); };
 STORY.SB26={self:"나는 뛰어내리기 전에 대원들의 '왜요?'에 끝까지 답해 주던 대장이었다. 이유를 알아야 용기가 나거든."};
 P3NAME.rhino="공수대장을 따르는 꼬마 대원들";
 BOSS_ASK.SB26={type:"censor",tag:"📻 가려진 질문",start:"📻 필살 질문! 보기가 검은 띠로 가려졌어요. 띠가 한 칸씩 떨어질 때 글자를 읽어요!",next:"보기를 전부 검열했다! 검은 띠 뒤에 무엇이 적혀 있는지 맞혀 봐라!"};
 VOICE.SB26={all:{
-  ask:[w=>`차렷! <b>${w}</b>의 뜻을 보고하라!`,w=>`질문은 나만 한다! <b>${w}</b>, 무슨 뜻이냐?`,w=>`<b>${w}</b>! 틀리면 낙하산에 구멍이 난다!`],
+  ask:[w=>`차렷! <b>${w}</b>의 뜻을 보고하라!`,w=>`질문은 나만 한다! <b>${w}</b>, 무슨 뜻이냐?`,w=>`<b>${w}</b>! 틀리면 ${coupGround()?"뿔 전차가 불을 뿜는다":"낙하산에 구멍이 난다"}!`],
   k:[w=>`암호를 대라! <b>${w}</b>, 영어로 뭐냐?`,w=>`<b>${w}</b>! 영어로 보고하라!`],
   tw:[w=>`검열 완료! <b>${w}</b>의 뜻을 찾을 수 있겠나?`,w=>`전부 가려 버렸다! <b>${w}</b>! 어느 것이 맞나?`],
-  bad:["틀렸다! 낙하산에 구멍 하나!","그것 봐라! 모르면 조용히 있어야지!"],late:"시간 초과! 하늘은 기다려 주지 않는다!",ok:["뭐, 뭣? 보고가 정확하다!","누가 너에게 답을 알려 줬지?","내 낙하산이! 전 대원, 흔들리지 마라!"]}};
+  get bad(){ return coupGround()?["틀렸다! 주포, 발사 준비!","그것 봐라! 이대로 왕궁까지 밀고 간다!"]:["틀렸다! 낙하산에 구멍 하나!","그것 봐라! 모르면 조용히 있어야지!"]; },
+  get late(){ return coupGround()?"시간 초과! 전차는 기다려 주지 않는다!":"시간 초과! 하늘은 기다려 주지 않는다!"; },
+  get ok(){ return coupGround()?["뭐, 뭣? 보고가 정확하다!","내 전차가 흔들린다! 전 대원, 대열을 지켜라!","저 전차는 왜 저쪽에… 아니다! 방금 건 질문이 아니다!"]:["뭐, 뭣? 보고가 정확하다!","누가 너에게 답을 알려 줬지?","내 낙하산이! 전 대원, 흔들리지 마라!"]; }}};
 TALKS.SB26={
   hello:"정지! 이 하늘은 지금부터 나의 하늘이다. 질문 금지! 대답만 허락한다! …왜냐고? 방금 그게 질문이다! 경고 하나!",
   qs:[{en:"Why did you start this [[coup]]?",ko:"왜 이런 쿠데타를 일으켰어요?",a:"왕은 아침마다 백성의 질문을 들어 주었다. 시끄러웠지! 그래서 어젯밤 이 나라를 차지하고 모두에게 '조용히'를 명령했다. 고요하지 않은가?"},
       {en:"Do your [[troops]] agree with you?",ko:"대원들도 같은 생각이에요?",a:"물론이다! 물어봤더니 모두 조용하더군. …질문을 금지해서 조용한 게 아니냐고? 그것도 질문이다! 경고 둘!"},
       {en:"Is that horn a [[weapon]]?",ko:"그 뿔은 무기예요?",a:"무기이자, 나침반이자, 모자걸이다! 베레모가 바람에 날아가면 늘 여기 걸리지."}],
   fight:{en:"I will [[protest]] with my words!",ko:"나는 말로 맞서겠어요! (싸우기)",a:"말로 맞서겠다고? 좋다. 땅에 닿기 전에 끝내 주지. 전 대원, 뛰어내려라!"},
-  rage:{t:"그만! 그만! 대원들이 수군거린다! '왜요?'가 하늘에 번지고 있다! 조명탄을 올려라! 총공격이다!",qs:[
+  rage:{t:"그만! 대원들이 수군거린다! '왜요?'가 하늘에 번지고 있다! 좋다, 하늘은 끝이다. 땅에서 결판을 내자! 뿔 전차, 시동! 이대로 왕궁까지 밀고 간다!",qs:[
       {en:"Were you always a [[dictator]]?",ko:"원래부터 독재자였어요?",a:"독재자라니! 나는 대원들과 별을 보며 밤새 이야기하던… 아니! 그런 기억은 없다! 지워라! 전부 지워라!"},
       {en:"What was your first [[mission]]?",ko:"첫 임무는 뭐였어요?",a:"눈에 갇힌 마을에 빵을 떨어뜨리는 일이었다. 막내가 물었지. '왜 꼭 밤에 가요?' 나는 대답했다. '배고픈 사람은 아침까지 못 기다리니까.' …왜 그 말이 지금 떠오르지?"}]},
   free:[{en:"Asking why is not treason.",ko:"왜냐고 묻는 건 반역이 아니에요.",a:"반역이 아니라고? 그럼 그날 대원들이 외친 말은 뭐였지? 분명 '싫어요!'였는데. …아니, '왜요?'였나?"}],
   small:[{en:"Can I [[salute]] you?",ko:"저도 경례해 봐도 돼요?",a:"손끝은 눈썹에, 어깨는 활짝! …음, 제법이군. 뿔이 없어서 좀 허전하지만."},
       {en:"Is your [[parachute]] strong enough?",ko:"낙하산이 대장님을 버틸 수 있어요?",a:"그래서 세 개다. 더는 묻지 마라. 네 개째는 주문해 뒀다."},
       {en:"What do you eat at [[headquarters]]?",ko:"본부에서는 뭘 먹어요?",a:"아침에 감자, 점심에 감자, 저녁에 으깬 감자. 왜 감자뿐이냐고 물은 대원은 지금 감자를 깎고 있다."}],
-  end:{fall:"낙하산이 전부 터졌다! 떨어진다! …어? 누가 나를 받았지? 대원들이…? 왜 나를 받아 준 거냐? …아. 방금 내가 '왜'라고 물었군.",freed:"대원들이 대답해 줬다. '대장님이 늘 이유를 알려 주셨잖아요.' 그래, 그날 하늘에서 들린 말은 '싫어요'가 아니라 '왜요?'였어! 전 대원에게 알린다! 질문 금지령을 취소한다! 마음껏 물어라!",thanks:"고맙다, 통역자. 묻는 사람은 배신자가 아니라, 함께 생각하는 사람이었군. ",blame:(n,b)=>`내가 질문을 무서워하게 만든 건 ${n}${b?"이다":"다"}.`,stop:"지옥문 위를 지나던 밤, 아래에서 머리 셋이 한꺼번에 외쳤다. '가!' '멈춰!' '돌아가!' 대원들은 뿔뿔이 흩어졌지. 그날부터 서로 다른 말이 무서워서 모두의 입을 막았다. 그 문지기들의 싸움을 말려 다오."},
+  end:{fall:"뿔 전차가 멈췄다! 해치에서 튕겨 나간다! …어? 누가 나를 받았지? 대원들이…? 왜 나를 받아 준 거냐? …아. 방금 내가 '왜'라고 물었군.",freed:"대원들이 대답해 줬다. '대장님이 늘 이유를 알려 주셨잖아요.' 그래, 그날 하늘에서 들린 말은 '싫어요'가 아니라 '왜요?'였어! 전 대원에게 알린다! 질문 금지령을 취소한다! 마음껏 물어라!",thanks:"고맙다, 통역자. 묻는 사람은 배신자가 아니라, 함께 생각하는 사람이었군. ",blame:(n,b)=>`내가 질문을 무서워하게 만든 건 ${n}${b?"이다":"다"}.`,stop:"지옥문 위를 지나던 밤, 아래에서 머리 셋이 한꺼번에 외쳤다. '가!' '멈춰!' '돌아가!' 대원들은 뿔뿔이 흩어졌지. 그날부터 서로 다른 말이 무서워서 모두의 입을 막았다. 그 문지기들의 싸움을 말려 다오."},
   call:"전 대원, 낙하 중지! …할 말이 있나? 하나만이다. 질문이면 못 들은 걸로 하겠다.",
   hint:["확성기 말고 작은 소리로 말해 주지.","작전 지도 뒷면에 이렇게 적혀 있다.","이건 명령이 아니라 귀띔이다."]
 };
@@ -16210,8 +16365,18 @@ TWIST.censor={time:1.1,
   go(o,q){ const s=Gfx.sceneState(), N=7; q.cnL=[]; o.querySelectorAll(".opt").forEach((e,j)=>{ e.classList.add("cen"); const L=shuffle([...Array(N).keys()]).map(i=>{ const b=document.createElement("i"); b.className="cnb"; b.style.left=`calc(44px + (100% - 52px)*${(i/N).toFixed(4)})`; b.style.width=`calc((100% - 52px)/${N} + 1px)`; b.style.setProperty("--r",((i*37+j*53)%50-25)+"deg"); e.appendChild(b); return b; }); q.cnL.push(L); }); q.cn=0; q.cn0=s&&s.t0!=null&&!s.hv?.03:.09; tone([[196,0,.07],[196,.09,.07],[196,.18,.07],[147,.27,.16]],"square",.05); },
   tick(k,o,q){ if(!q.cnL) return; const n=Math.max(0,Math.min(7,Math.ceil(((1-k)-q.cn0)/.075))); while(q.cn<n){ for(const L of q.cnL) if(L[q.cn]) L[q.cn].classList.add("off"); q.cn++; tone([[330+q.cn*60,0,.05]],"triangle",.06); if(q.cn===7) o.querySelectorAll(".opt").forEach(e=>e.classList.add("clr")); } },
   end(o){ o.querySelectorAll(".opt").forEach(e=>{ e.classList.remove("cen","clr"); e.querySelectorAll(".cnb").forEach(b=>b.remove()); }); }};
+/* 땅의 위기: 첫 정답에 꼬마 전차가 우리 편이 되어 태워 준다. 그 뒤로는 맞히면 물음표 포탄을 쏘고, 두 번마다 뿔 전차의 부품이 떨어진다. 틀리면 우리 장갑판이 떨어지고 셋째에는 멈춘다 */
+function coupTank(ok,s,here){
+  if(ok&&!s.dn){
+    if(s.join){ tone([[392,.5,.08],[523,.6,.08],[659,.7,.18]],"triangle",.07); setTimeout(()=>{ if(here()) fx("skill","🚙 “왜 우리가 왕궁을 공격해야 하죠?” 꼬마 전차가 우리 편이 됐어요!"); },900); return; }
+    tone([[150,.5,.07],[90,.56,.16]],"sawtooth",.07);
+    if(s.hit){ const last=s.b<1, nm=["포신이 휘었다","옆 장갑이 떨어졌다","뿔이 부러졌다"][s.b]; tone([[900,.86,.05],[210,.9,.24]],"square",.07); vib([20,30,last?140:70]); setTimeout(()=>{ if(!here()||state.bossDown||state.p3) return; const dm=Math.min(Math.round(state.bossMax*(last?.07:.035)),state.bossHp-1); if(dm>0) hitBoss("free",dm,true,120); fx("skill",`💥 뿔 전차의 ${nm}!${last?" 대장이 허둥지둥 새 부품을 끼워요":""}`); },950); }
+    else setTimeout(()=>{ if(here()) fx("skill",s.more?"🚙 한 대 더! 옆 전차도 총구를 돌려 우리와 나란히 달려요":s.was?"🔧 대원들이 장갑판을 다시 붙였어요! 한 번 더 맞히면 뿔 전차의 부품이 떨어져요":"❓ 물음표 포탄 명중! 한 번 더 맞히면 뿔 전차의 부품이 떨어져요"); },950); }
+  else if(!ok&&!s.dn&&!(Gfx.held&&Gfx.held())){
+    if(s.stop) setTimeout(()=>{ if(!here()) return; const lose=state.hearts>1; if(lose){ state.hearts--; rtRefreshHearts(); } tone([[220,0,.2],[110,.18,.5]],"sawtooth",.06); vib([180]); fx("skill",`💨 우리 전차가 멈췄다!${lose?" 하트 -1.":""} 맞히면 다른 전차가 태워 줘요`); },2000);
+    else setTimeout(()=>{ if(!here()) return; if(!s.on) return Gfx.held()?0:fx("skill","🚙 꼬마 전차가 망설이고 있어요. 맞히면 우리를 태워 줘요!"); tone([[520,0,.05],[160,.05,.22]],"square",.05); fx("skill",s.h>1?"🛡️ 장갑판이 한 장 남았어요! 다 떨어지면 전차가 멈춰요":"🛡️ 장갑판이 떨어졌어요! 맞히면 다시 붙여 줘요"); },2400); } }
 /* 하늘의 위기: 틀리면 우리 낙하산에 구멍, 세 번째에는 찢어진다. 맞히면 구멍을 깁고, 두 번마다 대장의 낙하산이 하나 터진다 */
-STAKES.SB26=ok=>{ const s=Gfx.sceneState(), here=()=>state.stage&&state.stage.id==="SB26"&&!state.over; if(!s||s.t0==null||s.ld||state.bossDown) return;
+STAKES.SB26=ok=>{ const s=Gfx.sceneState(), here=()=>state.stage&&state.stage.id==="SB26"&&!state.over; if(!s||s.t0==null||state.bossDown) return; if(s.gd) return coupTank(ok,s,here); if(s.ld) return;
   if(ok){ const t=s.evT; if(s.was) tone([[523,.3,.07],[659,.37,.07],[784,.44,.14]],"triangle",.06);
     if(s.hit){ const last=s.bk>t, left=s.b; tone([[1200,.6,.04],[240,.62,.18]],"square",.07); vib([20,30,last?140:60]); setTimeout(()=>{ if(!here()||state.bossDown||state.p3) return; const dm=Math.min(Math.round(state.bossMax*(last?.07:.035)),state.bossHp-1); if(dm>0) hitBoss("free",dm,true,120); fx("skill",last?"💥 낙하산이 전부 터졌다! 대장이 까마득히 떨어져요":`💥 대장의 낙하산이 터졌다! ${left}개 남았어요`); },700); }
     else setTimeout(()=>{ if(here()) fx("skill",s.was?"🧵 요정이 낙하산 구멍을 꿰맸어요! 한 번 더 맞히면 대장의 낙하산이 터져요":"💨 바람을 타고 솟았다! 한 번 더 맞히면 대장의 낙하산이 터져요"); },750); }
