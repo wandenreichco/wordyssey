@@ -1200,6 +1200,10 @@ body.prOn{overflow:hidden}
 /* v61 움직이는 화면 위에서는 유리 흐림을 쓰지 않는다 (렉의 원인) */
 body.w2 .bossbar,body.w2 .hearts,body.w2 .bsnd button,body.w2 .w-prof,body.w2 .w-pill,body.w2 .w-icon,body.w2 .w-nav,body.w2 .w-card,body.w2 #world::after,body[data-ui=battle] .card,body[data-ui=battle] .panel,body[data-ui=battle] .who,body[data-ui=battle] .snd,.lvov,#att{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .scene canvas.gcv{transform:translateZ(0)}
+
+/* v62 */
+body.seat #atks{display:none}body.seat .skrow::before{content:"수업 중! 맞히면 종이비행기로 반격해요";flex:1;align-self:center;text-align:center;color:#fff3da;font-weight:700;font-size:.9rem;padding:0 8px;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#wake{position:fixed;inset:0;z-index:66;background:#07020f}#wake canvas{width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
@@ -3044,7 +3048,7 @@ SCENES.SB01=(()=>{
     for(const p of D){ if(left<=0) break; c.beginPath(); c.moveTo(x0+p[0][0]*sz,y0+p[0][1]*sz); for(let i=1;i<p.length&&left>0;i++){ const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]), q=Math.min(1,left/d); left-=d; tip=[x0+(p[i-1][0]+(p[i][0]-p[i-1][0])*q)*sz,y0+(p[i-1][1]+(p[i][1]-p[i-1][1])*q)*sz]; c.lineTo(tip[0],tip[1]); } c.stroke(); } c.restore();
     if(tip&&k<.56){ stick(c,tip[0],tip[1],.5+Math.sin(v.t*16)*.14); if(v.rnd()<.25) v.parts.push({x:tip[0],y:tip[1],vx:(v.rnd()-.5)*10,vy:10+v.rnd()*14,life:.7,max:.7,col:"rgba(255,255,255,.7)",size:.9,g:20}); } }
   function board(v,l,D){ const c=v.cx, s=v.s, t=v.t, b=l.board, port=v.port; c.save(); c.beginPath(); c.rect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0); c.clip();
-    const low=port||innerHeight<520; if((!s.rage||s.rage<.4)&&!(low&&s.winT)) doodle(v,l);
+    const low=port||innerHeight<520; if(s.winT&&!low) doodle(v,l); /* 싸우는 동안에는 이 자리에 출석부가 적힌다 (perils.js) */
     const sp=s.spot, box=sp?{x:Math.max(b.x0+8,Math.min(b.x1-8,sp.x)),y:Math.max(b.y0+18,Math.min(b.y1-26,sp.y)),w:Math.min(sp.w,b.x1-b.x0-16)}:{x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2,w:(b.x1-b.x0)*.7};
     const word=s.winT?{text:"참 잘했어요!",st:s.winT+.7}:s.word; c.textAlign="center"; c.textBaseline="middle";
     if(word&&word.text&&t>word.st){ let fs=port?25:44; if(!s.winT&&sp&&sp.b) fs=Math.max(18,Math.min(fs,(sp.b-b.y0-8)/1.75)); c.font=`700 ${fs}px ${HAND}`; const w0=c.measureText(word.text).width, x=s.winT?b.x0+(b.x1-b.x0)*(port?.25:low?.2:.34):box.x; let bw=s.winT?(b.x1-b.x0)*(port?.40:low?.34:.52):box.w*.92; if(w0>bw){ fs*=bw/w0; c.font=`700 ${fs}px ${HAND}`; }
@@ -3093,7 +3097,7 @@ SCENES.SB01=(()=>{
     const g=c.createLinearGradient(0,v.H,0,v.H+v.ext); g.addColorStop(0,"rgba(8,8,32,0)"); g.addColorStop(1,`rgba(8,8,32,${.42*(1-D*.7)})`); c.fillStyle=g; c.fillRect(-30,v.H,W+60,v.ext+10);
   }
   const shot=(v,x,y,i)=>{ stick(v.cx,x,y,v.t*15+(i||0),"#fff"); };
-  return {back,front,shot,rise:true};
+  return {desk,chair,back,front,shot,rise:true};
 })();
 
 /* ===== 8번 스테이지: 귀를 닫은 왕궁 법정 ===== */
@@ -3639,6 +3643,77 @@ SCENES.SB10=(()=>{
   return {back,front,shot,rise:true};
 })();
 
+/* ===== 맵마다 다른 위기 =====
+   PERILS[스테이지 id] = { tip, back(v,d), front(v,d) }   d = 위험 0(멀쩡) ~ 1(끝). 하트가 줄면 커지고, 회복하면 줄어든다
+   back : 배경 바로 뒤에 그린다(인물 뒤)   front : 인물 앞 */
+const PERILS=(()=>{
+  const {mix,rr,ease}=Kit, HAND='"Chalkboard SE","Comic Sans MS","Segoe Print","Pretendard Variable",Pretendard,sans-serif';
+  const me=()=>{ let n=""; try{ n=(avatarOf().name||CUR||"").trim(); }catch(e){} return [...(n||"JAXON")].slice(0,8); };
+  /* 아래에서 차오르는 것(용암·독·모래·물). lv = 표면 높이 */
+  function flood(v,d,o){ const c=v.cx, W=v.W, t=v.t, by=v.H+v.ext, y=v.G+(v.port?34:26)-d*(o.max||92), a=o.amp||3.4;
+    const path=(q,p)=>{ c.beginPath(); c.moveTo(-30,by+20); for(let x=-30;x<=W+30;x+=14) c.lineTo(x,y+q+Math.sin(x*.045+t*(o.sp||1.6)+p)*a+Math.sin(x*.017-t*.9)*a*.7); c.lineTo(W+30,by+20); c.closePath(); };
+    path(-5,1.4); c.fillStyle=o.c0; c.fill(); path(0,0); const g=c.createLinearGradient(0,y,0,by); g.addColorStop(0,o.c1); g.addColorStop(1,o.c2); c.fillStyle=g; c.fill(); c.strokeStyle=o.edge; c.lineWidth=2.4; c.beginPath(); for(let x=-30;x<=W+30;x+=14) c[x>-30?"lineTo":"moveTo"](x,y+Math.sin(x*.045+t*(o.sp||1.6))*a+Math.sin(x*.017-t*.9)*a*.7); c.stroke();
+    if(o.bub) for(let i=0;i<(v.port?5:10);i++){ const q=(t*.5+i*.37)%1, x=((i*83)%100)/100*W, r=(2+i%3*2)*Math.min(1,q*2); c.globalAlpha=q>.85?(1-q)/.15:.9; c.fillStyle=o.bub; c.beginPath(); c.arc(x,y+16-q*14,r,0,7); c.fill(); } c.globalAlpha=1; return y; }
+  const rope=(c,x0,y0,x1,y1,w)=>{ c.lineCap="round"; c.strokeStyle="#3a2414"; c.lineWidth=(w||4)+2; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.strokeStyle="#c79a5a"; c.lineWidth=w||4; c.stroke(); };
+  const near=d=>d>.72?(d-.72)/.28:0;
+  return {
+    /* 1 교실: 틀릴 때마다 칠판 출석부에 내 이름이 한 글자씩 적힌다 */
+    SB01:{tip:"틀릴 때마다 칠판의 출석부에 내 이름이 적혀요",
+      /* 세로 화면은 보스가 묻는 단어 바로 위, 가로 화면은 칠판 왼쪽 */
+      back(v,d){ const c=v.cx, s=v.s, L=me(), n=s.dawn>.2?0:Math.min(L.length,Math.ceil(d*L.length-.05)), port=v.port, t=v.t, fs=port?17:24, gap=port?Math.min(16,96/L.length):21, sp=s.spot; if(s.winT) return; if(s.nmN==null) s.nmN=n; if(n!==s.nmN){ s.nmT=t; s.nmUp=n>s.nmN; s.nmN=n; }
+        const tw=gap*L.length, bw=Math.max(tw,port?64:92), x0=port?Math.min(v.W-bw-16,(sp?sp.x:v.W*.8)-bw/2):sp?v.W*.5:v.W*.43, y=port?(sp?sp.y-31:-20):sp?sp.y-12:v.G-88, pd=port?0:4;
+        c.save(); c.translate(v.cam*.5,0); c.textBaseline="middle"; c.textAlign="left";
+        c.save(); c.shadowColor="rgba(0,0,0,.5)"; c.shadowBlur=8; rr(c,x0-11-pd,y-fs*1.65-pd,bw+20+pd*2,fs*2.5+pd*2,6); c.fillStyle="#7a4a26"; c.fill(); c.restore(); rr(c,x0-7-pd,y-fs*1.42-pd,bw+12+pd*2,fs*2.05+pd*2,4); c.fillStyle="#23483f"; c.fill();
+        c.fillStyle="rgba(255,236,170,.95)"; c.font=`700 ${port?9.5:13}px ${HAND}`; c.fillText("영원한 출석부",x0,y-fs*.95);
+        c.font=`700 ${fs}px ${HAND}`; let x=x0; L.forEach((ch,i)=>{ const last=i===n-1&&s.nmUp&&t-s.nmT<1.1, k=last?Math.min(1,(t-s.nmT)/.7):1; c.strokeStyle="rgba(255,255,255,.35)"; c.lineWidth=1.3; c.beginPath(); c.moveTo(x,y+fs*.55); c.lineTo(x+gap*.76,y+fs*.55); c.stroke();
+          if(i<n){ c.save(); c.beginPath(); c.rect(x-2,y-fs,(gap+4)*k,fs*2); c.clip(); c.fillStyle=near(d)?"#ff9a8a":"#fff"; c.shadowColor="#ff3a3a"; c.shadowBlur=near(d)*12; c.fillText(ch,x,y+(near(d)?Math.sin(t*30+i)*near(d)*1.2:0)); c.restore(); if(last&&k<1){ c.save(); c.translate(x+gap*k,y+Math.sin(t*34)*fs*.3); c.rotate(.5); c.fillStyle="#fff"; rr(c,-1.8,-13,3.6,13,1.6); c.fill(); c.restore(); } } x+=gap; }); c.restore(); } },
+    /* 2 고양이: 틀릴수록 악몽이 깊어지고, 맞힐수록 걷힌다 */
+    SB02:{tip:"틀리면 악몽이 깊어지고, 맞히면 한 겹씩 걷혀요",
+      front(v,d){ const c=v.cx, W=v.W, t=v.t, top=-v.up-24, by=v.H+v.ext+20, D=v.s.dawn, k=Math.max(0,Math.min(1,.16+d*.9-(v.s.okN||0)*.012))*(1-ease(D)); if(k<.02) return; const h=by-top, cx=W/2, lid=h*(.07+.30*k)*(1+Math.sin(t*.9)*.04);
+        c.save(); for(const [o,a] of [[26,.35],[0,.92]]){ c.fillStyle=`rgba(14,4,34,${a})`; c.beginPath(); c.moveTo(-30,top); c.lineTo(W+30,top); c.lineTo(W+30,top+lid*.35+o); c.quadraticCurveTo(cx,top+lid*1.5+o,-30,top+lid*.35+o); c.fill(); c.beginPath(); c.moveTo(-30,by); c.lineTo(W+30,by); c.lineTo(W+30,by-lid*.2-o); c.quadraticCurveTo(cx,by-lid*.72-o,-30,by-lid*.2-o); c.fill(); }
+        /* 악몽의 손 */ const n=v.port?4:8; for(let i=0;i<n;i++){ const x=W*(i+.5)/n+Math.sin(t*.8+i)*8, H=(16+88*k)*(.7+((i*7)%5)*.12), y0=v.G+(v.port?52:36), sw=Math.sin(t*1.7+i*2)*9; c.strokeStyle="rgba(24,6,50,.9)"; c.lineCap="round"; c.lineWidth=9; c.beginPath(); c.moveTo(x,y0+40); c.quadraticCurveTo(x-sw,y0-H*.4,x+sw,y0-H); c.stroke(); c.lineWidth=3.4; for(let f=-2;f<3;f++){ c.beginPath(); c.moveTo(x+sw,y0-H); c.quadraticCurveTo(x+sw+f*5,y0-H-9,x+sw+f*4+Math.sin(t*3+f+i)*2,y0-H-17); c.stroke(); } }
+        c.restore(); } },
+    /* 3 축제: 로켓에 묶여 있다. 틀릴수록 심지가 짧아진다 */
+    SB03:{tip:"큰 폭죽에 묶였어요! 틀리면 심지가 짧아져요",
+      back(v,d){ if(v.s.dawn>.4) return; const c=v.cx, x=v.hero.base-20, y=v.G+4, t=v.t, sh=near(d)*Math.sin(t*50)*2; c.save(); c.translate(x+sh,y); rr(c,-19,-104,38,98,7); c.fillStyle="#d8324a"; c.fill(); c.strokeStyle="#2a1020"; c.lineWidth=3; c.stroke(); c.save(); rr(c,-19,-104,38,98,7); c.clip(); c.fillStyle="#ffd34a"; for(let i=-1;i<6;i++){ c.beginPath(); c.moveTo(-20,-100+i*24); c.lineTo(20,-116+i*24); c.lineTo(20,-105+i*24); c.lineTo(-20,-89+i*24); c.fill(); } c.restore(); c.beginPath(); c.moveTo(-25,-102); c.quadraticCurveTo(-6,-124,0,-146); c.quadraticCurveTo(6,-124,25,-102); c.closePath(); c.fillStyle="#3f7fe0"; c.fill(); c.stroke(); c.fillStyle="#ffd34a"; for(const s of [-1,1]){ c.beginPath(); c.moveTo(s*18,-34); c.lineTo(s*34,-4); c.lineTo(s*18,-10); c.closePath(); c.fill(); c.stroke(); } c.restore(); },
+      front(v,d){ if(v.s.dawn>.4) return; const c=v.cx, x=v.hero.base-20, y=v.G, t=v.t, sh=near(d)*Math.sin(t*50)*2; for(const o of [-30,-19]) rope(c,x-19+sh,y+o,x+38+sh,y+o+5,3.4);
+        const x1=v.boss.base-(v.port?26:60), P=q=>[x-14+(x1-x+14)*q,y+13+Math.sin(q*13)*6], e=Math.max(.04,1-d); c.lineCap="round"; for(const [w,col] of [[5.5,"#2a1a14"],[2.6,"#e8c890"]]){ c.strokeStyle=col; c.lineWidth=w; c.beginPath(); for(let i=0;i<=30;i++){ const p=P(i/30*e); c[i?"lineTo":"moveTo"](p[0],p[1]); } c.stroke(); } c.globalAlpha=.4; c.fillStyle="#1a1010"; for(let q=e;q<1;q+=.05){ const p=P(q); c.beginPath(); c.arc(p[0],p[1],1.8,0,7); c.fill(); } c.globalAlpha=1;
+        const p=P(e), r=6+Math.sin(t*30)*2; c.save(); c.globalCompositeOperation="lighter"; const g=c.createRadialGradient(p[0],p[1],1,p[0],p[1],r*3.2); g.addColorStop(0,"#fffbe0"); g.addColorStop(.3,"rgba(255,190,60,.9)"); g.addColorStop(1,"rgba(255,90,20,0)"); c.fillStyle=g; c.beginPath(); c.arc(p[0],p[1],r*3.2,0,7); c.fill(); c.restore(); if(v.rnd()<.6) v.parts.push({x:p[0],y:p[1],vx:(v.rnd()-.5)*90,vy:-30-v.rnd()*70,life:.4,max:.4,col:"#ffd76a",size:1.5+v.rnd()*1.5,g:200}); } },
+    /* 4 시장·피라미드: 모래가 차오른다 */
+    SB04:{tip:"틀릴 때마다 모래가 차올라요",
+      front(v,d){ if(v.s.dawn>.6) return; const c=v.cx, y=flood(v,d*(1-v.s.dawn),{c0:"#f3d38a",c1:"#e8bf6a",c2:"#8a5a26",edge:"#fff0b8",amp:4.6,sp:.35,max:104}); c.fillStyle="rgba(255,226,150,.85)"; const n=v.port?2:4; for(let i=0;i<n;i++){ const x=v.W*(i+.5)/n+Math.sin(i*9)*20, w=2+d*4; c.globalAlpha=.35+.5*d; c.fillRect(x,-v.up,w,y+v.up); c.beginPath(); c.ellipse(x+w/2,y+3,18+d*16,5,0,0,7); c.fill(); } c.globalAlpha=1; } },
+    /* 5 성채: 용암 */
+    SB05:{tip:"틀릴 때마다 용암이 차올라요",
+      front(v,d){ if(v.s.dawn>.6) return; flood(v,d*(1-v.s.dawn),{c0:"#ffd23f",c1:"#ff7a1e",c2:"#8a1408",edge:"#fff0a0",bub:"#ffe27a"}); if(v.rnd()<.2+d*.4) v.parts.push({x:v.rnd()*v.W,y:v.G+10-d*80,vx:(v.rnd()-.5)*20,vy:-40-v.rnd()*50,life:1,max:1,col:"#ffb03a",size:1.4+v.rnd()*2,g:0}); } },
+    /* 6 정글: 덩굴이 감기고 이름표의 글자가 사라진다 */
+    SB06:{tip:"틀리면 덩굴이 감기고 내 이름이 한 글자씩 사라져요",
+      front(v,d){ const k=d*(1-v.s.dawn), c=v.cx, x=v.hero.x, y=v.G, t=v.t, L=me(), left=L.length-Math.floor(k*L.length+.05); c.save(); c.lineCap="round"; const n=Math.ceil(k*5); for(let i=0;i<n;i++){ const g=Math.min(1,k*5-i), yy=y-8-i*15; for(const [w,col] of [[8,"#16351c"],[5,i%2?"#4fa03e":"#3a8a3a"]]){ c.strokeStyle=col; c.lineWidth=w; c.beginPath(); c.moveTo(x-34,y+8); c.quadraticCurveTo(x-40,yy+8,x-26,yy); c.quadraticCurveTo(x,yy+13,x-26+54*g,yy-5+Math.sin(t*2+i)*1.5); c.stroke(); } c.fillStyle="#74c850"; for(const q of [.3,.75]) if(g>q){ c.save(); c.translate(x-26+54*q,yy+6-q*5); c.rotate(-.6+q+Math.sin(t*2+i)*.15); c.beginPath(); c.ellipse(0,-7,3.6,7.5,0,0,7); c.fill(); c.restore(); } }
+        const w=L.length*12+20, px=x, py=y+(v.port?36:27); c.fillStyle="#5a3820"; rr(c,px-w/2-2,py-12,w+4,24,6); c.fill(); c.fillStyle="#ffe9b0"; rr(c,px-w/2,py-10,w,20,4); c.fill(); c.font="900 14px "+Kit.FONT; c.textAlign="center"; c.textBaseline="middle"; L.forEach((ch,i)=>{ c.fillStyle=i<left?"#7a2a1a":"rgba(90,60,30,.3)"; c.fillText(i<left?ch:"_",px+(i-(L.length-1)/2)*12,py+1); }); c.restore(); } },
+    /* 7 샘: 독물 */
+    SB07:{tip:"틀릴 때마다 오염된 샘물이 차올라요",
+      front(v,d){ if(v.s.dawn>.6) return; c7(v,d); } },
+    /* 8 콜로세움: 위에서 철창이 내려온다 */
+    SB08:{tip:"틀릴 때마다 철창이 내려와요",
+      front(v,d){ const k=ease(v.s.dawn), c=v.cx, x=v.hero.base+4, w=108, h=118, y=(v.G+4-h)-(1-d)*(v.port?96:118)-k*400, sh=near(d)*Math.sin(v.t*40)*1.5; if(k>=1) return; c.save(); c.translate(x+sh,y); c.strokeStyle="#241a1a"; c.lineWidth=5; c.setLineDash([9,5]); c.beginPath(); c.moveTo(0,-500); c.lineTo(0,-16); c.stroke(); c.strokeStyle="#d8b45a"; c.lineWidth=2.4; c.stroke(); c.setLineDash([]); const g=c.createLinearGradient(-w/2,0,w/2,0); g.addColorStop(0,"#8a6a2a"); g.addColorStop(.5,"#ffe08a"); g.addColorStop(1,"#8a6a2a"); for(let i=0;i<=5;i++){ const u=-w/2+i*w/5; c.fillStyle="#241a1a"; c.fillRect(u-3.4,0,6.8,h); c.beginPath(); c.moveTo(u-5,h); c.lineTo(u,h+13); c.lineTo(u+5,h); c.fill(); c.fillStyle=g; c.fillRect(u-1.8,2,3.6,h-3); } c.fillStyle="#241a1a"; rr(c,-w/2-9,-15,w+18,19,5); c.fill(); c.fillStyle=g; rr(c,-w/2-6,-12,w+12,13,4); c.fill(); c.fillStyle="#241a1a"; c.fillRect(-w/2-5,h*.55,w+10,7); c.fillStyle=g; c.fillRect(-w/2-4,h*.55+2,w+8,3); c.restore(); } },
+    /* 9 둥지: 불의 고리가 좁혀 온다 */
+    SB09:{tip:"틀릴 때마다 불의 고리가 좁아져요",
+      back(v,d){ ring(v,d,0); }, front(v,d){ ring(v,d,1); } },
+    /* 10 신전: 심판의 검이 내려온다 */
+    SB10:{tip:"틀릴 때마다 심판의 검이 내려와요",
+      front(v,d){ const k=ease(v.s.dawn); if(k>=1) return; const c=v.cx, x=v.hero.base+2, tip=v.G-106-(1-d)*(v.port?120:150)-k*500, t=v.t, a=near(d)*Math.sin(t*36)*.02; c.save(); c.translate(x,tip); c.rotate(a); c.save(); c.globalCompositeOperation="lighter"; const g=c.createLinearGradient(0,-230,0,60); g.addColorStop(0,"rgba(255,240,180,0)"); g.addColorStop(1,`rgba(255,240,180,${.12+.3*d})`); c.fillStyle=g; c.beginPath(); c.moveTo(-10,-240); c.lineTo(10,-240); c.lineTo(46,110); c.lineTo(-46,110); c.fill(); c.restore();
+        const b=c.createLinearGradient(-13,0,13,0); b.addColorStop(0,"#aebfe0"); b.addColorStop(.49,"#ffffff"); b.addColorStop(.51,"#c6d2ec"); b.addColorStop(1,"#7f92bd"); c.fillStyle=b; c.strokeStyle="#2b2a4a"; c.lineWidth=2.6; c.beginPath(); c.moveTo(0,0); c.lineTo(13,-24); c.lineTo(13,-150); c.lineTo(-13,-150); c.lineTo(-13,-24); c.closePath(); c.fill(); c.stroke(); c.fillStyle="#f3c65b"; rr(c,-36,-162,72,14,6); c.fill(); c.stroke(); c.fillStyle="#7a3a9a"; c.fillRect(-5.5,-196,11,35); c.strokeRect(-5.5,-196,11,35); c.fillStyle="#f3c65b"; c.beginPath(); c.arc(0,-203,10,0,7); c.fill(); c.stroke(); c.restore(); } },
+    /* 11 연구소: 양쪽 벽이 조여 온다 */
+    SB11:{tip:"틀릴 때마다 양쪽 벽이 조여 와요",
+      front(v,d){ const k=ease(v.s.dawn), c=v.cx, t=v.t, hx=v.hero.base, by=v.H+v.ext, top=-v.up-20, sh=near(d)*Math.sin(t*44)*1.3; for(const s of [-1,1]){ const open=(s<0?hx+16:v.W*.40), gap=26+(1-d)*open*.92+k*260, x=hx+s*gap+sh; const g=c.createLinearGradient(x,0,x+s*30,0); g.addColorStop(0,"#dfe8f2"); g.addColorStop(.4,"#8a9ab0"); g.addColorStop(1,"#4a566c"); const y0=v.G-124, h=130; c.save(); c.fillStyle="#1c2230"; rr(c,s<0?x-34:x-3,y0-4,37,h+8,5); c.fill(); c.fillStyle=g; rr(c,s<0?x-31:x,y0,31,h,4); c.fill(); c.save(); rr(c,s<0?x-31:x,y0,31,h,4); c.clip(); for(let i=-1;i<9;i++){ c.fillStyle=i%2?"#ffcf2a":"#22242e"; const u=s<0?x-9:x; c.beginPath(); c.moveTo(u,y0+i*18); c.lineTo(u+9,y0+i*18-9); c.lineTo(u+9,y0+i*18+9); c.lineTo(u,y0+i*18+18); c.fill(); } c.restore();
+            c.fillStyle="#6a788e"; c.strokeStyle="#1c2230"; c.lineWidth=2; for(const yy of [y0+34,y0+96]){ const ex=s<0?x-34:x+34, L=Math.max(0,s<0?ex+30:Math.min(120,(1-d)*40+40)); c.fillRect(s<0?ex-L:ex,yy-6,L,12); c.strokeRect(s<0?ex-L:ex,yy-6,L,12); } c.fillStyle=Math.sin(t*(5+d*14))>0?"#ff3a3a":"#5a1a1a"; c.beginPath(); c.arc(s<0?x-20:x+20,y0+12,5,0,7); c.fill(); c.restore(); } } },
+    /* 12 검은 성: 안개가 삼킨다 */
+    SB12:{tip:"틀릴 때마다 검은 안개가 다가와요",
+      front(v,d){ const k=(.1+d*.9)*(1-ease(v.s.dawn)); if(k<.02) return; const c=v.cx, t=v.t, by=v.H+v.ext; c.save(); for(let i=0;i<14;i++){ const u=i/13, y=-v.up+(by+v.up)*u, x=-46+k*(v.hero.base+34)*(1+.28*Math.sin(i*2.1+t*.9)), r=52+((i*5)%4)*11; const g=c.createRadialGradient(x,y,6,x,y,r); g.addColorStop(0,"rgba(8,2,16,.96)"); g.addColorStop(.6,"rgba(24,6,40,.66)"); g.addColorStop(1,"rgba(50,14,80,0)"); c.fillStyle=g; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); } c.fillStyle="rgba(8,2,16,.94)"; c.fillRect(-40,-v.up-20,Math.max(0,k*(v.hero.base-20)),by+v.up+40); c.restore(); } }
+  };
+  function c7(v,d){ flood(v,d*(1-v.s.dawn),{c0:"#c8f06a",c1:"#7ac83a",c2:"#1f5a3a",edge:"#efffb0",bub:"#e2ff8a",max:98}); if(v.rnd()<.12+d*.25) v.parts.push({x:v.rnd()*v.W,y:v.G-d*70,vx:(v.rnd()-.5)*14,vy:-16-v.rnd()*18,life:1.8,max:1.8,col:"rgba(170,240,90,.6)",size:3+v.rnd()*4,g:0}); }
+  function ring(v,d,fr){ const k=1-ease(v.s.dawn); if(k<.05) return; const c=v.cx, t=v.t, x=v.hero.base+4, y=v.G+2, R=34+(1-d)*(v.port?52:86), n=16; c.save(); c.globalAlpha=k; for(let i=0;i<n;i++){ const a=i/n*6.283+t*.35, fy=Math.sin(a); if((fy>0)!==!!fr) continue; const px=x+Math.cos(a)*R, py=y+fy*R*.24, h=(24+d*24)*(1+.22*Math.sin(t*9+i*2)); for(const [col,q] of [["#ff4a1a",1],["#ffa02e",.66],["#fff0a0",.34]]){ c.fillStyle=col; c.beginPath(); c.moveTo(px-8*q,py); c.quadraticCurveTo(px-10*q,py-h*.5*q,px+Math.sin(t*8+i)*3,py-h*q); c.quadraticCurveTo(px+10*q,py-h*.5*q,px+8*q,py); c.fill(); } } c.restore(); }
+})();
+
 const Gfx = (()=>{
   let stg=null; /* 살아 있는 배경: {def, s} */
   let cv=null, cx=null, W=0, H=230, ext=0, up=0, SS=1, dpr=1, raf=0, stageId=null, T=null, t0=0, last=0;
@@ -3779,13 +3854,19 @@ const Gfx = (()=>{
   }
   function minionT(m,t){ if(!(m.flashT>t||m.dead)){ drawMinion(m,t); return; } const mx=m.x==null?W*.5:m.x; tinted("rgba(255,255,255,.65)",mx-150,H-300,300,330,()=>drawMinion(m,t)); }
   function bossTint(t){ if(boss.flashT>t) return "rgba(255,255,255,.7)"; if(boss.p2&&!boss.dead){ const P=(BX[T.boss]&&BX[T.boss].p2)||P2[T.boss]||P2.beast; return `rgba(${P.col},${BX[T.boss]?.13:.26})`; } return null; }
-  function sceneV(t){ return {cx,W,H,G:H-50,up,ext,t,dt:lastDt,s:stg.s,scale:dpr*SS,port:up>W*.5,cam:Math.sin(t*.23)*(5+W*.006)-(hero.x-hero.base)*.05,parts,rnd,hero,boss}; }
+  /* 위험: 잃은 하트만큼. 진행 중인 판이 없으면 0 */
+  function dangerNow(){ try{ if(!state.stage||state.stage.hunt||state.retry||state.story||!state.maxH||Gfx.ending||state.bossDown&&!Gfx.p3) return 0; return state.over?1:Math.max(0,Math.min(.92,(1-state.hearts/state.maxH)*1.06)); }catch(e){ return 0; } }
+  const peril=(k,v)=>{ const P=!Gfx.ending&&PERILS[Gfx.art]; if(P&&P[k]){ cx.save(); try{ P[k](v,v.d); } finally { cx.restore(); } } };
+  /* 교실: 앉아 있을 때 의자(뒤)와 책상(앞). 일어서면 책상이 날아간다 */
+  function drawSeat(t,fr){ const S=SCENES.SB01, u=Gfx.seat>0?0:Gfx.seatT?(t-Gfx.seatT)/.9:1; if(u>=1||!S.desk) return; const x=hero.base, y=hero.y+4; cx.save(); if(u>0){ cx.globalAlpha=1-u; cx.translate(-u*120*(fr?1:-.6),-u*150+u*u*90); } cx.translate(fr?x+24:x-6,y); if(u>0) cx.rotate((fr?-1:1)*u*2.4); if(fr) S.desk(cx,1.5,3); else S.chair(cx,1.55,true);
+    if(fr&&!u){ cx.fillStyle="#fffdf2"; cx.strokeStyle="#5a3a20"; cx.lineWidth=1.2; cx.save(); cx.translate(12,-54); cx.transform(1,0,-.35,.4,0,0); cx.fillRect(-16,-12,34,17); cx.strokeRect(-16,-12,34,17); cx.fillStyle="#9ab0d0"; for(let i=0;i<3;i++) cx.fillRect(-12,-8+i*5,24-i*6,1.8); cx.restore(); } cx.restore(); }
+  function sceneV(t){ return {cx,W,H,G:H-50,up,ext,t,dt:lastDt,s:stg.s,scale:dpr*SS,port:up>W*.5,d:stg.s.dg||0,cam:Math.sin(t*.23)*(5+W*.006)-(hero.x-hero.base)*.05,parts,rnd,hero,boss}; }
   function drawBG(t){
-    if(stg&&!Gfx.previewMode){ Kit.step(stg.s,lastDt);
-      if(!q){ cx.save(); stg.def.back(sceneV(t)); cx.restore(); return; }
+    if(stg&&!Gfx.previewMode){ Kit.step(stg.s,lastDt); { const g=dangerNow(); stg.s.dg=stg.s.dg==null?g:stg.s.dg+(g-stg.s.dg)*Math.min(1,lastDt*2.6); }
+      if(!q){ const v=sceneV(t); cx.save(); stg.def.back(v); cx.restore(); peril("back",v); return; }
       if(!bgC){ bgC=document.createElement("canvas"); bgX=bgC.getContext("2d"); lightShadow(bgX); } const RH=(up+H+ext), k=Math.min(dpr,q>1?1:1.25)*SS, key=[W,RH,k,stageId].join();
       if(bgKey!==key){ bgKey=key; bgC.width=Math.ceil((W+24)*k); bgC.height=Math.ceil((RH+24)*k); bgN=0; }
-      if(bgN--<=0){ bgN=q>1?2:1; const main=cx, d0=dpr; bgX.setTransform(k,0,0,k,12*k,(up+12)*k); cx=bgX; dpr=k/SS; cx.save(); try{ stg.def.back(sceneV(t)); } finally { cx.restore(); cx=main; dpr=d0; } }
+      if(bgN--<=0){ bgN=q>1?2:1; const main=cx, d0=dpr; bgX.setTransform(k,0,0,k,12*k,(up+12)*k); cx=bgX; dpr=k/SS; cx.save(); try{ const v=sceneV(t); stg.def.back(v); cx.restore(); cx.save(); peril("back",v); } finally { cx.restore(); cx=main; dpr=d0; } }
       cx.drawImage(bgC,-12,-up-12,bgC.width/k,bgC.height/k); return; }
     if(Gfx.previewMode) t=t*.4;
     let g=cx.createLinearGradient(0,-up,0,H); g.addColorStop(0,T.sky[0]); g.addColorStop(1,T.sky[1]); cx.fillStyle=g; cx.fillRect(0,-up-20,W,H+up+20);
@@ -3980,6 +4061,8 @@ const Gfx = (()=>{
   function heroPose(a,h,k,t){
     const c=STANCE[a.cls]?a.cls:"warrior", S=Object.assign({},P0,STANCE[c]), M=MOVES[c], s=h.state, q=(ALIAS[c]||{})[s]||s, mv=M[q], pv=Gfx.previewMode;
     const P=Object.assign({},S);
+    if(Gfx.seat>0&&!pv){ /* 앉은 학생 */ Object.assign(P,P0,{y:-11,l:.05+Math.sin(t*2)*.015,ax:17,ay:-23,bx:4,by:-23,fx:9,fy:-3,gx:1,gy:-3,nw:1}); if(s==="cast"){ const u=Math.sin(Math.min(1,k*1.15)*Math.PI); P.ax=17-10*u; P.ay=-23-42*u; P.l-=.12*u; } if(s==="hurt"){ const u=Math.sin(k*Math.PI); P.x-=8*u; P.l-=.4*u; P.hd-=.2*u; } if(s==="dodge"){ const u=Math.sin(k*Math.PI); P.cr=14*u; P.l+=.5*u; P.hd+=.2*u; } if(s==="win"){ P.ay=-60; P.y-=5*Math.abs(Math.sin(t*6)); } return P; }
+    if(s==="up"){ P.fx=14; P.fy=-10; P.gx=-12; P.gy=-6; P.ax=10; P.ay=-60; P.l=-.1+.3*k; P.wd=1.4; P.act=1; return P; }
     if(mv){ let i=0; const kk=s==="win"?(t*(c==="mage"?.7:1.1))%1:k; while(i<mv.length-2&&kk>mv[i+1][0]) i++; const A=mv[i], B=mv[i+1], u=ease(Math.max(0,Math.min(1,(kk-A[0])/Math.max(.001,B[0]-A[0])))), pa=Object.assign({},S,A[1]), pb=Object.assign({},S,B[1]);
       for(const n of PK) P[n]=pa[n]+(pb[n]-pa[n])*u; const near=u<.6?pa:pb; P.aim=near.aim; P.dual=near.dual; P.one=near.one; P.act=1; if(s==="win"&&c!=="ninja"&&c!=="fist") P.y-=10*Math.abs(Math.sin(t*6)); return P; }
     if(s==="run"||s==="back"){ const sp=s==="back"?-1:1, f=t*(c==="ninja"?34:c==="warrior"?20:27); P.fx=Math.sin(f)*17*sp; P.fy=-Math.max(0,Math.cos(f))*9; P.gx=-Math.sin(f)*17*sp; P.gy=-Math.max(0,-Math.cos(f))*9; P.y+=-Math.abs(Math.cos(f))*3; P.wd=1.4*sp; P.l=(c==="ninja"?.95:c==="fist"?.4:c==="mage"?.35:.32)*sp; if(c==="ninja"){ P.hd=-.7*sp; P.ax=-22; P.ay=-34; P.bx=-26; P.by=-30; P.w=1.3; } if(c==="mage"){ P.fx=2; P.gx=-12; P.fy=2; P.gy=2; P.y=-22; } if(s==="back"){ P.l=-.12; P.hd=0; const up=Math.sin(k*Math.PI); if(c!=="mage"){ P.y-=up*(c==="ninja"?46:c==="fist"?30:22); P.fy-=up*8; P.gy-=up*6; } } return P; }
@@ -4003,7 +4086,7 @@ const Gfx = (()=>{
   function sleeve(a){ return a.outfit==="armor"?"#b9c2cf":a.outfit==="tee"?a.skin:a.outfit==="ninja"?"#2b2d3a":a.outCol; }
   function hand(x,y,a,r){ cx.fillStyle=a.cls==="ninja"?"#1d1f2b":a.skin; cx.beginPath(); cx.arc(x,y,r||4,0,7); cx.fill(); cx.strokeStyle=INK; cx.lineWidth=1.3; cx.stroke(); }
   /* 손에 든 무기. (x,y) = 쥔 손 */
-  function holdWeapon(a,P,x,y,w,glow){ const n=wtier(Gfx.weapon), s=P.ws; cx.save(); cx.translate(x,y);
+  function holdWeapon(a,P,x,y,w,glow){ if(P.nw) return; const n=wtier(Gfx.weapon), s=P.ws; cx.save(); cx.translate(x,y);
     if(a.cls==="archer"){ const R=24+n*2; cx.rotate(P.gz); cx.scale(s,s); if(P.aim){ cx.translate(-(R-8),0); cx.rotate(-1.57); drawWeapon(a,glow,"aim"); } else { cx.translate(-(6+R),-22); drawWeapon(a,glow,""); } }
     else { cx.rotate(w); cx.scale(s,s); if(a.cls==="mage") cx.translate(0,-20); drawWeapon(a,glow,""); } cx.restore(); }
   /* 직업을 한눈에 알아보게 하는 장비 (옷은 그대로 두고 덧그린다) */
@@ -4938,7 +5021,7 @@ const Gfx = (()=>{
   /* ---------- 분위기: 빛줄기·전경 실루엣·비네팅 ---------- */
   function drawAtmos(t){
     if(Gfx.previewMode) return;
-    if(stg){ cx.save(); stg.def.front(sceneV(t)); cx.restore(); return; }
+    if(stg){ const v=sceneV(t); if(!Gfx.hunt||Gfx.p3) peril("front",v); cx.save(); stg.def.front(v); cx.restore(); return; }
     const dark=/^#[0-3]/.test(T.sky[0]), sw=Math.sin(t*.35);
     // 빛줄기
     cx.save(); cx.globalCompositeOperation="lighter";
@@ -5083,7 +5166,7 @@ const Gfx = (()=>{
     cx.save();
     if(zoom>.001){ const z=1+zoom; cx.translate(W/2,H*.62); cx.scale(z,z); cx.translate(-W/2,-H*.62); zoom*=Math.pow(.0016,dt); }
     if(shake>0){ shake-=dt; cx.translate((rnd()-.5)*10,(rnd()-.5)*8); }
-    drawBG(t); if(Gfx.previewMode) drawDummy(t); if(!Gfx.previewMode){ if(!Gfx.hunt){ drawP2Back(t); if(Gfx.ending) drawFreed(t); else tinted(bossTint(t),boss.x-215,boss.y-290,430,330,()=>drawBossJ(t)); } if(Gfx.p3){ drawP3(t); [...minions].sort((a,b)=>b.slot-a.slot).forEach(m=>minionT(m,t)); } else for(const m of minions) minionT(m,t); } minions=minions.filter(m=>!m.dead||t-m.deadT<(m.pupil?1.2:.6)); drawPal(t); tinted(hero.flashT>t?"rgba(255,50,40,.55)":null,hero.x-130,hero.y-270,260,300,()=>drawHero(t)); drawGuardAura(t); drawCharge(t); drawThreats(t); drawAtmos(t); drawHitFX(t);
+    drawBG(t); if(Gfx.previewMode) drawDummy(t); if(!Gfx.previewMode){ if(!Gfx.hunt){ drawP2Back(t); if(Gfx.ending) drawFreed(t); else tinted(bossTint(t),boss.x-215,boss.y-290,430,330,()=>drawBossJ(t)); } if(Gfx.p3){ drawP3(t); [...minions].sort((a,b)=>b.slot-a.slot).forEach(m=>minionT(m,t)); } else for(const m of minions) minionT(m,t); } minions=minions.filter(m=>!m.dead||t-m.deadT<(m.pupil?1.2:.6)); drawPal(t); drawSeat(t,0); tinted(hero.flashT>t?"rgba(255,50,40,.55)":null,hero.x-130,hero.y-270,260,300,()=>drawHero(t)); drawSeat(t,1); drawGuardAura(t); drawCharge(t); drawThreats(t); drawAtmos(t); drawHitFX(t);
     // 번개
     bolts=bolts.filter(b=>t<b.end); for(const b of bolts){ cx.strokeStyle="#fff"; cx.shadowColor="#9ad1ff"; cx.shadowBlur=20; cx.lineWidth=4*(b.end-t)/.35+1; cx.beginPath(); b.pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])); cx.stroke(); cx.shadowBlur=0; }
     // 입자
@@ -5223,6 +5306,8 @@ const Gfx = (()=>{
   function ghostHero(x,y,st,k,al){ const h=hero, av=Gfx.avatar, g=Gfx.guardN; hero=Object.assign({},h,{x,y,base:x,state:st,st:now()-k*.3,dur:.3,flashT:0,hideT:0}); Gfx.avatar=Object.assign({},av,{name:""}); cx.save(); cx.globalAlpha=al; try{ drawHero(now()); } finally{ cx.restore(); hero=h; Gfx.avatar=av; Gfx.guardN=g; } }
   const HX=()=>hero.base+31, HY=()=>hero.y-41;
   const STR={
+    /* 1번 교실에서 앉아 있을 때 */
+    plane:{d:520,col:"#ffffff",go(bx,by){ set(hero,"cast",.55); const pl=(x,y,a)=>{ cx.translate(x,y); cx.rotate(a); cx.scale(1.5,1.5); cx.fillStyle="#ffffff"; cx.strokeStyle="#3a4a7a"; cx.lineWidth=1.2; cx.beginPath(); cx.moveTo(15,0); cx.lineTo(-11,-9); cx.lineTo(-6,0); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle="#cfdcf4"; cx.beginPath(); cx.moveTo(15,0); cx.lineTo(-6,0); cx.lineTo(-10,8); cx.closePath(); cx.fill(); cx.stroke(); }; [0,.07,.14].forEach((o,i)=>hurl(.08+o,.4,hero.base+12,hero.y-66,bx-10+i*12,by-34+i*18,46-i*14,pl,()=>boom(bx-10+i*12,by-34+i*18,.45,["#ffffff","#ffe07a","#9ad4ff"]))); }},
     /* ---- 숙련도로 열리는 공격 ---- */
     quake:{d:620,col:"#ffb36b",wide:true,go(bx,by){ const c=wcol(), gy=boss.y+4, x0=hero.base+44; act("plant",.66); later(.38,()=>{ shake=Math.max(shake,.4); hitstop(60); burst(x0-14,gy,16,["#c9a27a","#ffffff"],230,.5,3.6,420); }); for(let i=0;i<9;i++){ const x=lerp(x0,bx+46,i/8), h=26+i*5+((i*31)%17), tl=((i*13)%7-3)*.05; vfx(.38+i*.032,.6,k=>{ const g=k<.18?out(k/.18):1, al=k>.65?(1-k)/.35:1; cx.translate(x,gy); cx.rotate(tl); cx.globalAlpha=al; cx.fillStyle=c; cx.shadowColor=c; cx.shadowBlur=16; cx.fillRect(-17,-3,34,5); cx.shadowBlur=0; cx.fillStyle="#7a5238"; cx.beginPath(); cx.moveTo(-15,0); cx.lineTo(-8,-h*g*.7); cx.lineTo(0,-h*g); cx.lineTo(9,-h*g*.62); cx.lineTo(16,0); cx.fill(); cx.fillStyle="#b98a5c"; cx.beginPath(); cx.moveTo(-15,0); cx.lineTo(-8,-h*g*.7); cx.lineTo(0,-h*g); cx.lineTo(-2,0); cx.fill(); }); setTimeout(()=>{ if(cx) burst(x,gy-10,5,["#c9a27a",c],150,.4,3,420); },160+i*40); } }},
     bash:{d:330,col:"#a9d4ff",go(bx,by){ const c=wcol(); act("shoulder",.22,{to:bx-60,then:()=>{ act("shoulder",.2,{to:bx-50}); jolt(36,0,.32,.18); hitstop(70); }}); vfx(0,.5,(k,t)=>{ const x=hero.x+30, y=hero.y-32, a=k>.7?(1-k)/.3:1; cx.globalAlpha=a; cx.translate(x,y); cx.shadowColor=c; cx.shadowBlur=20; const g=cx.createLinearGradient(-16,0,18,0); g.addColorStop(0,c); g.addColorStop(1,"#ffffff"); cx.fillStyle=g; cx.beginPath(); cx.moveTo(-4,-34); cx.quadraticCurveTo(20,-28,20,-4); cx.quadraticCurveTo(18,20,-4,34); cx.quadraticCurveTo(4,0,-4,-34); cx.fill(); cx.shadowBlur=0; cx.fillStyle="#e3b341"; cx.fillRect(6,-14,4,28); cx.fillRect(-1,-3,17,5); for(let i=1;i<4;i++){ cx.globalAlpha=a*(.3-i*.07); cx.fillStyle=c; cx.fillRect(-i*22-10,-22+i*3,20,40-i*6); } }); setTimeout(()=>{ if(cx){ boom(bx-16,by+8,1,["#ffffff",c]); } },330); }},
@@ -5324,6 +5409,8 @@ const Gfx = (()=>{
     wave(){ if(!cx) return; if(minions.filter(m=>!m.dead).length<3 && rnd()<.6) spawnMinion(true); },
     p3:false, ending:false, kind:()=>T&&T.boss,
     /* 배경에 싸움 소식 알리기 / 칠판처럼 글씨가 들어갈 빈자리(화면 px) */
+    /* 자리에서 일어나 교탁으로 나간다 */
+    standUp(){ if(!(Gfx.seat>0)) return; const t=now(); Gfx.seat=0; Gfx.seatT=t; shake=.3; burst(hero.base+20,hero.y-40,24,["#d9a066","#ffffff","#ffe07a"],240,.7,3,200); act("up",.7,{arc:60}); },
     sceneEv(name,d){ if(cx&&stg){ Kit.ev(stg.s,name,d,now()); if(stg.def.ev) stg.def.ev(name,d,stg.s); } },
     spot(r){ if(cx&&stg) stg.s.spot=r?{x:r.x/SS,y:r.y/SS-up,w:r.w/SS,b:r.b?r.b/SS-up:0}:null; },
     comeBack(){ if(!cx) return; Gfx.guardN=0; Gfx.atkN=0; Gfx.p3=false; Gfx.hunt=false; Gfx.combat=false; Gfx.charge=null; Gfx.ending=true; projs=[]; threats=[]; minions=[]; puffs=[]; Object.assign(boss,{dead:false,p2:false,rage:false,flashT:0,state:"idle",next:null,riseT:now(),freeT:0,home:W*(Gfx.talk?.77:.76)}); boss.base=boss.x=boss.home; set(hero,"idle",1); if(stg) stg.s.rageT=0; },
@@ -5853,11 +5940,11 @@ const hasBatchim=w=>{ const c=w.charCodeAt(w.length-1)-0xAC00; return c>=0&&c<11
 const TALK_LANG="en";
 const TALKS={
   SB01:{
-    hello:"수업에 늦었구나. 거기 앉아라!",
+    hello:"지각이구나. 네 자리에 앉아라. 이 수업은 영원히 끝나지 않는다.",
     qs:[{en:"Who are you?",ko:"당신은 누구예요?",a:"나는 이 교실의 마지막 선생. 이제 여기서는 아무도 말을 배우지 못한다."},
         {en:"Where are all the students?",ko:"학생들은 다 어디 갔어요?",a:"검은 안개가 내린 밤, 목소리를 잃고 모두 사라졌다. 칠판의 글자처럼."},
         {en:"How can I pass your [[assessment]]?",ko:"어떻게 하면 당신의 평가를 통과해요?",a:"힘이 빠지면 나는 뜻을 말하고 영어를 묻는다. 그리고 마지막에는 칠판을 지워 버리지. 어이쿠, 말해 버렸군!"}],
-    fight:{en:"Check my [[attendance]]. I'm here!",ko:"출석 체크하세요. 저 왔어요! (싸우기)",a:"좋다. 시험을 시작한다!"},
+    fight:{en:"Check my [[attendance]]. I'm here!",ko:"출석 체크하세요. 저 왔어요! (싸우기)",a:"틀릴 때마다 칠판 출석부에 네 이름을 한 글자씩 적겠다. 다 적히면 너도 영원히 하교하지 못한다!"},
     rage:{t:"이럴 리가 없다… 누가 너에게 그 말을 가르쳤느냐!",qs:[
         {en:"I [[organize]] my words every night.",ko:"매일 밤 단어를 정리했어요.",a:"흥, 성실한 녀석이군. 그럼 더 까다롭게 물어 주마!"},
         {en:"It was your [[assignment]], teacher!",ko:"선생님이 내주신 과제잖아요!",a:"선생님이라고…? 으윽, 머리가…! 그 이름으로 나를 부르지 마라!"}]},
@@ -5938,9 +6025,12 @@ function openTalk(cls,name){
   return T;
 }
 /* 싸우기 전: 궁금한 걸 묻고, 준비되면 싸운다 */
-async function introTalk(){ if(state.stage.final) return Finale.intro(); const t=talkOf(state.stage), T=openTalk("",state.stage.name); document.body.classList.add("tk-end"); await T.say("boss",t.hello); const l=await T.hub(t.qs,[Object.assign({cls:"key"},t.fight)]); if(l) await T.say("boss",l.a,{auto:900}); T.close(); document.body.classList.remove("tk-end"); }
+function stand(){ if(!(Gfx.seat>0)) return; Gfx.standUp(); document.body.classList.remove("seat"); fx("skill","🔥 교탁 앞으로 나왔다! 이제 맞대결이다!"); tone([[392,0,.12],[523,.1,.12],[784,.2,.35]],"square",.09); }
+/* 싸움이 시작될 때 이 맵의 위기를 한 줄로 알려 준다 */
+function perilTip(){ const P=PERILS[state.stage&&state.stage.id]; if(P&&!state.story) fx("skill","⚠️ "+P.tip); }
+async function introTalk(){ if(state.stage.final) return Finale.intro(); const t=talkOf(state.stage), T=openTalk("",state.stage.name); document.body.classList.add("tk-end"); for(const l of t.open||[]) await T.say(l.who,l.t,{sub:l.sub}); await T.say("boss",t.hello); const l=await T.hub(t.qs,[Object.assign({cls:"key"},t.fight)]); if(l) await T.say("boss",l.a,{auto:900}); T.close(); document.body.classList.remove("tk-end"); }
 /* 화났을 때: 한 번 주고받는다 */
-async function rageTalk(){ const t=talkOf(state.stage), T=openTalk("",state.stage.name); document.body.classList.add("tk-end"); await T.say("boss",t.rage.t); await seizePal(T); const i=await T.ask(t.rage.qs); if(i!=null) await T.say("boss",t.rage.qs[i].a,{auto:1100}); T.close(); document.body.classList.remove("tk-end"); }
+async function rageTalk(){ const t=talkOf(state.stage), T=openTalk("",state.stage.name); document.body.classList.add("tk-end"); await T.say("boss",t.rage.t); await seizePal(T); if(Gfx.seat>0){ await T.say("me",TALK_LANG==="en"?"I'm not sitting here anymore!":"더는 앉아 있지 않겠어!",{sub:"더는 앉아 있지 않겠어!",hold:300}); stand(); await T.wait(900); } const i=await T.ask(t.rage.qs); if(i!=null) await T.say("boss",t.rage.qs[i].a,{auto:1100}); T.close(); document.body.classList.remove("tk-end"); }
 const CHO=["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
 const choOf=t=>[...t].map(c=>{ const k=c.charCodeAt(0)-0xAC00; return k>=0&&k<11172?CHO[Math.floor(k/588)]:c; }).join("");
 function hintText(q){ const w=q.w; if(q.type==="k2e") return `「${w.target[0]}」로 시작하고, 글자는 모두 ${w.target.length}개야.`; return HINTS[norm(w.target)]||`우리말 뜻의 초성은 「${choOf(w.kor)}」이야.`; }
@@ -6114,6 +6204,7 @@ async function storyRun(){
   await introTalk(); if(!on()) return;
   state.raged=true; Music.stage(st.id,"boss"); fx("skill",`🔥 2페이즈 돌입! ${Gfx.phase2(st.name)||"분노 모드"}`); await nap(1900); if(!on()) return;
   await rageTalk(); if(!on()) return;
+  if(st.id==="SB02"){ await fakeWake(); if(!on()) return; }
   await nap(300); Gfx.rage(false); Gfx.clearThreats(); Gfx.combat=false; state.bossDown=true; Gfx.die(); fx("skill","💥 보스 격파!"); await nap(2700); if(!on()) return;
   state.lastR={xp:0,gold:0,got:3,lv:0,story:true};
   playEnding(()=>{ const chase=state.stage; setTimeout(()=>{ if(!document.getElementById("travel")&&state.story&&state.stage===chase) renderMap(); },0); });
@@ -6295,7 +6386,7 @@ function start(retryWords){
   if(state.stage && !state.retry){ const hh=getHero(); state.lifeUsed=hh.life||0; if(state.lifeUsed){ hh.life=0; saveHero(hh); } }
   const DV=DIFF[getDiff()]; state.diff=getDiff(); state.hints=DV.hints;
   state.maxH=Math.max(2, hs.hearts+DV.hearts)+state.lifeUsed; state.hearts=state.maxH; state.over=false; state.dogUsed=false; state.revived=false; state.minionKills=0;
-  state.pw=state.stage&&!state.retry?bossPower(state.stage):null; state.gap=state.pw?state.pw.need/Math.max(1,myPower()):0; state.palSaved=false; state.lastCh=false; state.long=false; Gfx.palHeld=0; Gfx.hitN=1;
+  state.pw=state.stage&&!state.retry?bossPower(state.stage):null; state.gap=state.pw?state.pw.need/Math.max(1,myPower()):0; state.palSaved=false; state.lastCh=false; state.long=false; Gfx.palHeld=0; Gfx.hitN=1; Gfx.seat=state.stage&&state.stage.id==="SB01"&&!state.retry?1:0; Gfx.seatT=0; state.woke=false; document.body.classList.toggle("seat",Gfx.seat>0);
   state.bossMax = Math.max(30, Math.round(words.length*10*0.9*DV.hp*(state.pw?1.4*state.pw.hp:1))); /* 실시간 전투: 스킬·회피가 의미 있도록 보스가 더 오래 버텨요 */ state.raged=false; state.askSt=0; state.askN=0; state.rageTk=false; state.smallN=0; state.chat=false; state.bossDown=false; state.bossHp=state.bossMax;
   if(state.stage && state.stage.hunt){ state.bossMax=state.bossHp=1e9; state.hunt={kills:0,exp:0,gold:0,startLv:heroLevel(getHero().xp),t0:Date.now()}; }
   renderPicker();
@@ -6686,8 +6777,8 @@ function talkStart(q){
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(state.i===i&&Gfx.talk) talkPlace(); });
   const go=()=>{ if(state.qs!==qs||state.i!==i||state.answered||!document.getElementById("tkB")) return; document.body.classList.remove("tk-wait"); Gfx.sceneEv("ask",q.type==="k2e"?q.w.kor:q.type==="ctx"?ctxWord(q.w):q.w.target); if(q.erase) Gfx.sceneEv("erase",{wait:ERASE.wait,per:ERASE.per}); if(q.tw){ const o=document.getElementById("tkO"); if(o&&!o.classList.contains("tw")){ o.classList.add("tw","tw-"+q.tw); const X=TWIST[q.tw]; if(X.go) X.go(o,q); } Gfx.sceneEv("tw",q.tw); } if(q.sway){ Gfx.sceneEv("mood",q.sway); const so=document.getElementById("tkO"); if(so) so.classList.add("sw","sw-"+q.sway); } if(q.turn){ const sp=BOSS_ASK[state.stage.id]; fx("skill",q.turn===2&&sp?sp.start:q.turn===1?"🔄 보스가 거꾸로 묻기 시작했다!":"🔀 보스가 두 방식을 섞어 묻는다!"); Gfx.quake&&Gfx.quake(5); } startTimer(q); };
   const here=()=>state.qs===qs&&state.i===i&&!state.answered&&!!document.getElementById("tkB")&&!!state.stage;
-  const chat=Gfx.ready()&&!q.p3&&!state.stage.hunt&&!state.bossDown?(i===0?introTalk:state.raged&&!state.rageTk?rageTalk:null):null;
-  if(chat){ if(i) state.rageTk=true; document.body.classList.add("tk-wait"); setTimeout(async()=>{ if(!here()) return; await chat(); if(here()) go(); },wait||350); }
+  const chat=Gfx.ready()&&!q.p3&&!state.stage.hunt&&!state.bossDown?(i===0?introTalk:state.raged&&!state.rageTk?rageTalk:state.stage.id==="SB02"&&!state.woke&&askStage()===2?fakeWake:null):null;
+  if(chat){ if(chat===rageTalk) state.rageTk=true; document.body.classList.add("tk-wait"); setTimeout(async()=>{ if(!here()) return; await chat(); if(here()){ go(); if(i===0) perilTip(); } },wait||350); }
   else if(wait) setTimeout(go,wait); else go();
 }
 /* 고른 단어가 빛이 되어 보스에게 날아간다 */
@@ -7046,11 +7137,12 @@ function fx(cls,html,x,y,extra){
 /* 보스가 주인공: 준비한 단어를 다 묻기 전에는 쓰러지지 않는다 (남은 첫 질문 비율의 절반만큼은 버틴다) */
 function bossFloor(){ const f=q=>!q.re&&!q.x, left=state.qs.slice(state.i+1).filter(f).length; return left?Math.ceil(state.bossMax*.5*left/Math.max(1,state.qs.filter(f).length)):0; }
 function hitBoss(sk,d,crit){
+  if(Gfx.seat>0&&sk!=="bolt"&&sk!=="finale"&&sk!=="finaleX") sk="plane"; /* 수업 중에는 종이비행기로 */
   const delay = Gfx.strikeDelay(sk);
   atkSound(sk); Gfx.attack(sk,d,crit);
   state.bossHp = Math.max(bossFloor(), state.bossHp-d);
   const hp=Math.max(state.bossHp,0), hpEl=document.getElementById("hp"), hpN=document.getElementById("hpn");
-  const killNow = !state.bossDown && state.bossHp<=0; if(killNow) state.bossDown=true;
+  const killNow = !state.bossDown && state.bossHp<=0; if(killNow){ state.bossDown=true; setTimeout(stand,700); }
   const p2Now = !killNow && !state.raged && state.bossHp>0 && state.bossHp/state.bossMax<=.5; if(p2Now) state.raged=true;
   const stName=state.stage.name;
   setTimeout(()=>{
@@ -7073,7 +7165,7 @@ function battle(ok,gain,type){
   if(ok){
     const crit = state.combo>=state.hs.critAt, x=atkTake(crit), sk=x.id;
     const d = Math.round(gain*state.hs.atk*x.m);
-    fx("skill",(crit?"⚡ ":"")+x.em+" "+x.name+(crit?` · ${state.combo}연속!`:"")+atkEffText(x)); atkEffect(x); mastAdd(); skUpdate(); { const tq=state.qs[state.i]; if(q0tw(tq,"ok")) TWIST[tq.tw].ok(tq); }
+    fx("skill",(crit?"⚡ ":"")+(Gfx.seat>0&&!crit?"✈️ 종이비행기":x.em+" "+x.name)+(crit?` · ${state.combo}연속!`:"")+atkEffText(x)); atkEffect(x); mastAdd(); skUpdate(); { const tq=state.qs[state.i]; if(q0tw(tq,"ok")) TWIST[tq.tw].ok(tq); }
     if(state.p3) p3Hit(sk,d,crit); else hitBoss(sk,d,crit);
   } else if(Gfx.talk){ talkWrong();
   } else {
@@ -8089,6 +8181,49 @@ TWIST.glitch={time:1.05,
   go(o,q){ q.twL=[...o.querySelectorAll(".opt")].map(e=>{ const n=[...e.childNodes].find(x=>x.nodeType===3); return {n,t:n?n.textContent:"",at:Math.random()*.3}; }); TWIST.glitch.tick(1,o,q); },
   tick(k,o,q){ if(!q.twL) return; const u=1-k; q.twL.forEach(w=>{ if(!w.n) return; const L=[...w.t], d=Math.floor(L.length*Math.max(0,Math.min(1,(u-w.at*.35)/.4))); w.n.textContent=L.map((c,i)=>i<d||c===" "?c:GLITCH[(Math.random()*GLITCH.length)|0]).join(""); }); },
   end(o,q){ (q.twL||[]).forEach(w=>{ if(w.n) w.n.textContent=w.t; }); }};
+
+/* 2번 꿈고양이: 이미 악몽 속에서 시작하고, 마지막 질문 앞에서 한 번 가짜로 깨어난다 */
+TALKS.SB02.open=[
+  {who:"nar",t:"눈을 감은 기억이 없는데… 발밑에서 구름이 출렁인다."},
+  {who:"pal",t:"이상해. 우린 방금까지 길을 걷고 있었잖아. 설마… 여기 네 꿈속이야?"}];
+TALKS.SB02.hello="냐하, 이제 알았어? 넌 벌써 잠들었어. 내 질문에 다 답하기 전까지는 이 악몽에서 못 깨어나!";
+TALKS.SB02.fight={en:"I won't [[ignore]] this nightmare. Wake me up!",ko:"이 악몽을 그냥 두지 않을 거야. 날 깨워 줘! (싸우기)",a:"맞히면 한 겹씩 걷히고, 틀리면 더 깊이 가라앉아. 자, 어디까지 내려갈래?"};
+async function fakeWake(){
+  state.woke=true; stopTimer(); const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const w=document.createElement("div"); w.id="wake"; w.innerHTML="<canvas></canvas>"; document.body.appendChild(w);
+  const cv=w.firstChild, c=cv.getContext("2d"), S={t0:performance.now(),night:0,eye:0,look:0,st:"idle",out:0}; let W,H,D,raf=0,last=0;
+  const fit=()=>{ D=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight; cv.width=W*D; cv.height=H*D; }; fit(); addEventListener("resize",fit);
+  const mix=Kit.mix, rr=Kit.rr, ez=k=>1-Math.pow(1-Math.max(0,Math.min(1,k)),3);
+  const G=()=>H*(W<H?.80:.84), k=()=>Math.max(.95,Math.min(W/430,H/560)), hx=()=>W<H?W*.30:W*.30, wx=()=>W<H?W*.66:W*.64, hs=()=>k()*1.5;
+  function draw(){ const t=(performance.now()-S.t0)/1000, n=S.n=(S.n||0)+(S.night-(S.n||0))*.07, e=S.e=(S.e||0)+(S.eye-(S.e||0))*.13, s=k(), g=G(); c.setTransform(D,0,0,D,0,0);
+    let q=c.createLinearGradient(0,0,0,g); q.addColorStop(0,mix("#ffe9c4","#1b1036",n)); q.addColorStop(1,mix("#ffd3a0","#2c1650",n)); c.fillStyle=q; c.fillRect(0,0,W,H);
+    c.fillStyle=mix("#fff6e0","#241344",n); c.globalAlpha=.5; for(let x=0;x<W;x+=54*s) c.fillRect(x,0,18*s,g); c.globalAlpha=1;
+    c.fillStyle=mix("#b87a48","#1c0f34",n); c.fillRect(0,g,W,H-g); c.fillStyle=mix("#fff1d6","#3a2260",n); c.fillRect(0,g-9*s,W,9*s);
+    /* 창문 */ const ww=Math.min(W*.52,250*s), wh=Math.min(H*.36,230*s), x=wx()-ww/2, y=Math.max(H*.20,g-wh-150*s); c.save(); rr(c,x,y,ww,wh,10*s); c.fillStyle="#5a3a24"; c.fill(); rr(c,x+8*s,y+8*s,ww-16*s,wh-16*s,6*s); c.clip(); q=c.createLinearGradient(0,y,0,y+wh); q.addColorStop(0,mix("#8fd0ff","#0b0420",n)); q.addColorStop(1,mix("#fff0c0","#3a0f5e",n)); c.fillStyle=q; c.fillRect(x,y,ww,wh);
+    if(n<.6){ c.globalAlpha=1-n/.6; c.fillStyle="#fff6c0"; c.beginPath(); c.arc(x+ww*.72,y+wh*.4,24*s,0,7); c.fill(); c.fillStyle="#ffffff"; for(const a of [.2,.55]) for(let i=0;i<3;i++){ c.beginPath(); c.arc(x+ww*((a+t*.01)%1)+i*14*s,y+wh*(.3+a*.3),(9+i%2*4)*s,0,7); c.fill(); } c.globalAlpha=1; }
+    /* 고양이 눈 */ if(e>.01){ const ey=y+wh*.5, r=ww*.19; for(const d of [-1,1]){ const X=x+ww*(.5+d*.22); c.save(); c.beginPath(); c.ellipse(X,ey,r,r*.86*e,d*.12,0,7); c.fillStyle="#ffd83a"; c.shadowColor="#ff9a2a"; c.shadowBlur=26; c.fill(); c.shadowBlur=0; c.clip(); c.fillStyle="#160626"; c.beginPath(); c.ellipse(X-r*.3+Math.sin(t*.9)*r*.12,ey+r*.2,r*.17,r*.72,0,0,7); c.fill(); c.fillStyle="rgba(255,255,255,.8)"; c.beginPath(); c.arc(X-r*.42,ey-r*.26,r*.1,0,7); c.fill(); c.restore(); } }
+    c.restore(); c.strokeStyle="#5a3a24"; c.lineWidth=6*s; c.beginPath(); c.moveTo(x+ww/2,y+6*s); c.lineTo(x+ww/2,y+wh-6*s); c.moveTo(x+6*s,y+wh/2); c.lineTo(x+ww-6*s,y+wh/2); c.stroke();
+    c.fillStyle=mix("#e8485a","#5a1446",n); for(const d of [-1,1]){ const X=d<0?x-12*s:x+ww+12*s; c.beginPath(); c.moveTo(X,y-10*s); c.lineTo(X-d*ww*.22,y-10*s); c.quadraticCurveTo(X-d*ww*.16+Math.sin(t+d)*4,y+wh*.5,X-d*ww*.05,y+wh+16*s); c.lineTo(X,y+wh+16*s); c.closePath(); c.fill(); }
+    if(n<.9){ c.globalAlpha=.2*(1-n); c.fillStyle="#fff6c0"; c.beginPath(); c.moveTo(x+10,y+wh); c.lineTo(x+ww-10,y+wh); c.lineTo(x+ww*.6,g+60*s); c.lineTo(x-ww*.5,g+60*s); c.closePath(); c.fill(); c.globalAlpha=1; }
+    /* 침대 */ const bx=hx()-104*s, bw=250*s; c.fillStyle=mix("#8a5630","#2a1540",n); rr(c,bx-12*s,g-108*s,18*s,112*s,6*s); c.fill(); rr(c,bx+bw-6*s,g-66*s,16*s,70*s,6*s); c.fill(); rr(c,bx,g-40*s,bw,26*s,6*s); c.fill(); c.fillStyle=mix("#fffaf0","#5a4488",n); rr(c,bx+2*s,g-58*s,bw-4*s,24*s,10*s); c.fill(); rr(c,bx+6*s,g-82*s,62*s,30*s,13*s); c.fill();
+    const up=ez((t-2)/.7); Gfx.drawHeroAt(c,hx(),g-(16+10*up)*s,hs(),S.st,t,0,false);
+    c.fillStyle=mix("#5a8fe0","#3a2470",n); c.beginPath(); c.moveTo(bx+30*s,g-12*s); c.lineTo(bx+30*s,g-46*s); c.quadraticCurveTo(hx(),g-66*s-6*s*Math.sin(t*1.6),bx+bw-6*s,g-54*s); c.lineTo(bx+bw-6*s,g-12*s); c.closePath(); c.fill(); c.fillStyle=mix("#ffffff","#7a62b0",n); c.fillRect(bx+30*s,g-48*s,9*s,36*s);
+    if(n>.05){ q=c.createRadialGradient(W/2,H*.5,Math.min(W,H)*.25,W/2,H*.5,Math.max(W,H)*.72); q.addColorStop(0,"rgba(10,2,26,0)"); q.addColorStop(1,`rgba(10,2,26,${.85*n})`); c.fillStyle=q; c.fillRect(0,0,W,H); }
+    /* 눈꺼풀 */ const o=ez((t-.5)/1.3)-(t>.95&&t<1.25?.35:0); if(o<1){ c.fillStyle="#07020f"; const h=H*.62*(1-o); c.beginPath(); c.moveTo(0,0); c.lineTo(W,0); c.lineTo(W,h*.8); c.quadraticCurveTo(W/2,h*1.35,0,h*.8); c.fill(); c.beginPath(); c.moveTo(0,H); c.lineTo(W,H); c.lineTo(W,H-h*.8); c.quadraticCurveTo(W/2,H-h*1.35,0,H-h*.8); c.fill(); }
+    if(S.out){ const u=Math.min(1,(performance.now()-S.out)/700); c.strokeStyle="#fff"; c.lineWidth=2.5*s; const ox=wx(), oy=y+wh/2; for(let i=0;i<11;i++){ const a=i*.571+.2, r=Math.max(W,H)*u; c.beginPath(); c.moveTo(ox,oy); c.lineTo(ox+Math.cos(a)*r*.4+9*s,oy+Math.sin(a)*r*.4-7*s); c.lineTo(ox+Math.cos(a+.1)*r,oy+Math.sin(a+.1)*r); c.stroke(); } c.fillStyle=`rgba(255,255,255,${u*u})`; c.fillRect(0,0,W,H); } }
+  const loop=ts=>{ if(!w.isConnected) return; if(ts-last>30){ last=ts; draw(); } raf=requestAnimationFrame(loop); }; draw(); raf=requestAnimationFrame(loop);
+  document.body.classList.add("tk-end"); const T=openTalk("wk",state.stage.name), here=state.qs;
+  T.anchor=()=>{ const s=k(), wh=Math.min(H*.36,230*s), y=Math.max(H*.20,G()-wh-150*s); return {hx:hx()+10*s,hy:G()-100*hs(),bx:wx(),by:Math.max(150,y-4),px:hx()+70*s,py:G()-110*hs(),s}; };
+  Music.stop&&Music.stop(); tone([[1320,.9,.08],[1320,1.05,.08],[1320,1.2,.08],[1320,1.6,.08],[1320,1.75,.08],[1320,1.9,.08]],"sine",.05);
+  await T.wait(reduce?300:2700); const alive=()=>state.qs===here&&state.stage;
+  if(alive()) await T.say("nar","알람 소리… 창밖이 환하다. 내 방이다.");
+  if(alive()) await T.say("me",TALK_LANG==="en"?"Phew. It was only a dream.":"휴, 그냥 꿈이었구나.",{sub:TALK_LANG==="en"?"휴, 그냥 꿈이었구나.":"",hold:300});
+  S.night=1; tone([[220,0,.5],[156,.35,.9],[78,.9,1.2]],"sawtooth",.06); await T.wait(1100); S.eye=1; vib([40,60,120]); tone([[90,0,.4],[60,.2,.8]],"square",.09); await T.wait(700);
+  if(alive()) await T.say("boss","좋은 아침? 냐하하! 누가 벌써 깨도 된다고 했어?");
+  if(alive()) await T.say("pal","아직 꿈속이야! 마지막 질문까지 맞혀야 진짜로 깨어날 수 있어!");
+  S.out=performance.now(); tone([[1800,0,.1],[1400,.05,.12],[900,.1,.2]],"triangle",.12); if(!T.skipped) await new Promise(r=>setTimeout(r,720));
+  T.close(); cancelAnimationFrame(raf); removeEventListener("resize",fit); w.remove(); document.body.classList.remove("tk-end"); if(alive()){ Music.stage(state.stage.id,"boss"); if(!state.story) fx("skill","😼 가짜 아침이었다! 진짜로 깨어나자!"); }
+}
 
 /* ===== 3번: 축제를 못 끝내는 펭귄 ===== */
 STORY.SB03={self:"나는 원래 축제의 마지막을 가장 아름답게 장식하던 불꽃놀이 장인이었어."};
