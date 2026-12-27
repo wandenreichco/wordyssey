@@ -1205,6 +1205,8 @@ body.w2 .bossbar,body.w2 .hearts,body.w2 .bsnd button,body.w2 .w-prof,body.w2 .w
 .scene canvas.gcv{transform:translateZ(0)}
 
 .tk-o .opt.eat::after{content:"";position:absolute;top:-2px;bottom:-2px;right:-2px;width:var(--e,0%);background:linear-gradient(90deg,#fffbe8 0 13px,#3f8a46 13px 19px,#2a5f34 19px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,13px 88%,0 75%,13px 63%,0 50%,13px 38%,0 25%,13px 12%);border-radius:0 24px 24px 0;transition:width .14s cubic-bezier(.2,1.6,.4,1)}
+.tk-o .opt.snk::after{content:"";position:absolute;top:-3px;bottom:-3px;right:-4px;width:0;border-radius:26px;background:radial-gradient(ellipse 11px 9px at 50% 50%,#f4c85e 0 38%,#5a2a14 42% 96%,transparent 100%) 0 50%/34px 100% repeat-x,linear-gradient(#f4c85e,#cf8c2c 45%,#a8641e);box-shadow:inset 0 0 0 2.5px #2a120c;opacity:0;transition:width .42s cubic-bezier(.5,.1,.3,1),opacity .1s .32s;pointer-events:none}
+.tk-o .opt.snk.on::after{width:calc(100% - 36px);opacity:1;transition:width .42s cubic-bezier(.5,.1,.3,1),opacity .05s}
 /* v62 */
 body.seat #atks{display:none}body.seat .skrow::before{content:"수업 중! 맞히면 종이비행기로 반격해요";flex:1;align-self:center;text-align:center;color:#fff3da;font-weight:700;font-size:.9rem;padding:0 8px;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 #wake{position:fixed;inset:0;z-index:66;background:#07020f}#wake canvas{width:100%;height:100%;display:block}
@@ -1304,10 +1306,10 @@ const RAW = [
 ["A1", "shelter", "food, clothing, and shelter", "주거지", "Food, clothing, and [[shelter]] are basic needs for every human being. Without a safe place to live, people cannot stay healthy.", "N"],
 ["A1", "species", "rare species", "종", "The tiger is a rare [[species]] that may disappear from the wild. Only a few thousand remain in forests across Asia.", "N"],
 ["A1", "critical", "critical mistake", "중대한", "Forgetting to check the brakes was a [[critical]] mistake. It caused the accident that injured three people.", "L"],
-["A1", "robust", "robust build", "건장한", "The wrestler had a [[robust]] build, with thick arms and broad shoulders. He looked strong enough to lift a small car.", "M"],
+["A1", "robust", "robust build", "건장한", "The wrestler had a [[robust]] build, with thick arms and broad shoulders. He looked strong enough to lift a small car.", "J"],
 ["A1", "comparison", "price comparison", "비교", "Before buying a laptop, she made a price [[comparison]] across five websites. She found the same model was fifty dollars cheaper at one store.", "L"],
 ["A1", "dense", "dense substance", "밀도가 높은", "Lead is a [[dense]] substance, so even a small piece feels surprisingly heavy. Its particles are packed tightly together.", "T"],
-["A1", "agile", "agile boxer", "민첩한", "The [[agile]] boxer moved quickly around the ring. His opponent could barely land a punch.", "M"],
+["A1", "agile", "agile boxer", "민첩한", "The [[agile]] boxer moved quickly around the ring. His opponent could barely land a punch.", "J"],
 ["A1", "adaptation", "adaptation to the new environment", "적응", "Moving to a new country requires [[adaptation]] to the new environment. It took her a year to get used to the food, weather, and language.", "N"],
 ["A1", "build", "muscular build", "체격", "Swimmers usually have a muscular [[build]], with wide shoulders and strong backs. Their body shape helps them move through the water.", "M"],
 ["A1", "retain", "retain the original shape", "유지하다", "This plastic can [[retain]] its original shape even after being heated. Engineers use it to make parts that must not bend.", "C"],
@@ -1325,7 +1327,7 @@ const RAW = [
 ["A1", "prominent", "prominent teeth", "돌출된", "Early humans had [[prominent]] teeth that pushed forward from their jaws. Over time, their faces became flatter.", "C"],
 ["A1", "cavity", "oral cavity", "빈 부분", "Food enters the body through the oral [[cavity]]. This open space inside the mouth contains the teeth and tongue.", "M"],
 ["A1", "subtle", "subtle figure painting", "섬세한", "The artist was famous for [[subtle]] figure painting. She used soft colors and fine lines to show tiny changes in expression.", "L"],
-["A1", "manipulate", "manipulate a machine", "조작하다", "Only trained workers are allowed to [[manipulate]] the machine. One wrong move with its controls could cause serious injury.", "T"],
+["A1", "manipulate", "manipulate a machine", "조작하다", "Only trained workers are allowed to [[manipulate]] the machine. One wrong move with its controls could cause serious injury.", "J"],
 ["A1", "enable", "enable space travel", "가능하게 하다", "New rocket technology may [[enable]] space travel for ordinary people. Trips to the moon could someday be as common as overseas flights.", "C"],
 ["A1", "tiny", "tiny insects like fleas", "아주 작은", "[[Tiny]] insects like fleas can jump more than a hundred times their own body length. They are so small that you can barely see them.", "D"],
 ["A1", "anthropologist", "cultural anthropologist", "인류학자", "The cultural [[anthropologist]] lived with a remote tribe for two years. She studied their customs, beliefs, and daily lives.", "T"],
@@ -1370,7 +1372,7 @@ const RAW = [
 ["A2", "outbreak", "cholera outbreak", "(질병의) 발생", "A cholera [[outbreak]] killed hundreds of people in the crowded city. The disease spread quickly through contaminated drinking water.", "M"],
 ["A2", "healthcare facility", "healthcare facility", "의료 시설", "The nearest [[healthcare facility]] was three hours away by car. Villagers with serious injuries often could not reach a doctor in time.", "M"],
 ["A2", "inadequacy", "inadequacy of training", "부족", "The accident was blamed on the [[inadequacy]] of training given to new workers. Many had never been taught how to operate the machines safely.", "C"],
-["A2", "crippling", "crippling poverty", "극심한", "Millions of people in the region live in [[crippling]] poverty. They cannot afford medicine, school fees, or even three meals a day.", "C"],
+["A2", "crippling", "crippling poverty", "극심한", "Millions of people in the region live in [[crippling]] poverty. They cannot afford medicine, school fees, or even three meals a day.", "J"],
 ["A2", "illiteracy rate", "illiteracy rate", "문맹률", "The country's [[illiteracy rate]] fell sharply after free schools opened. Today, almost every adult can read and write.", "SE"],
 ["A2", "adequate", "adequate water supply", "충분한", "Without an [[adequate]] water supply, farmers cannot grow enough crops. Building new wells has become the village's top priority.", "C"],
 ["A2", "unwarranted", "unwarranted criticism", "부당한", "The actor said the newspaper's attack was [[unwarranted]] criticism. He insisted that the story was based on false information.", "L"],
@@ -1402,12 +1404,12 @@ const RAW = [
 ["A2", "example", "key example", "사례", "The teacher gave a key [[example]] to explain the rule. Seeing one clear case helped everyone understand.", "L"],
 ["A2", "notable", "notable example", "주목할 만한", "The Eiffel Tower is a [[notable]] example of iron architecture. When it was built, many people thought its design was ugly, but now it is admired worldwide.", ""],
 ["A2", "moving", "moving love story", "감동적인", "The film tells a [[moving]] love story about an elderly couple. By the end, almost everyone in the theater was in tears.", ""],
-["A2", "embrace", "embrace new cultures", "받아들이다", "Young people often [[embrace]] new cultures more easily than their parents. They quickly adopt foreign music, food, and fashion.", "F"],
+["A2", "embrace", "embrace new cultures", "받아들이다", "Young people often [[embrace]] new cultures more easily than their parents. They quickly adopt foreign music, food, and fashion.", "J"],
 ["A2", "retain", "retain the original shape", "유지하다", "This plastic can [[retain]] its original shape even after being heated. Engineers use it to make parts that must not bend.", ""],
 ["A2", "organ", "organ donation", "장기", "[[Organ]] donation can save many lives. A single donor may give a heart, a liver, and two kidneys to patients in need.", ""],
 ["A2", "vandalism", "mindless act of vandalism", "기물 파손", "Spray-painting the school walls was a mindless act of [[vandalism]]. The damage cost thousands of dollars to repair.", "P"],
 ["A2", "segregation", "racial segregation", "분리", "Under racial [[segregation]], Black and white Americans had to use separate schools and buses. The law kept the two groups apart for decades.", ""],
-["A2", "deter", "deter crime", "막다", "Bright lights and cameras help [[deter]] crime in parking lots. Thieves are less likely to act if they think they are being watched.", "P"],
+["A2", "deter", "deter crime", "막다", "Bright lights and cameras help [[deter]] crime in parking lots. Thieves are less likely to act if they think they are being watched.", "J"],
 ["A2", "statistics", "official statistics", "통계", "Official [[statistics]] show that the birth rate has dropped for ten years in a row. The numbers worry government planners.", "L"],
 ["A2", "dense", "dense substance", "밀도가 높은", "Lead is a [[dense]] substance, so even a small piece feels surprisingly heavy. Its particles are packed tightly together.", ""],
 ["A2", "overstate", "overstate the benefits", "과장하다", "Advertisers often [[overstate]] the benefits of their products. A cream may claim to remove wrinkles in a week, but rarely does.", "L"],
@@ -1415,7 +1417,7 @@ const RAW = [
 ["A2", "absence", "absence of proof", "부재", "In the [[absence]] of proof, the judge had to release the suspect. Without evidence, the court could not convict him.", "C"],
 ["A2", "recurring", "recurring nightmares", "되풀이되는", "She suffered from [[recurring]] nightmares about falling. The same frightening dream came back again and again.", "C"],
 ["A2", "emit", "emit steam", "내뿜다", "The old train would [[emit]] steam as it pulled out of the station. White clouds filled the platform.", "T"],
-["A2", "detect", "detect a fire", "탐지하다", "Smoke alarms are designed to [[detect]] a fire in its earliest stage. They sound an alarm before the flames grow large.", "T"],
+["A2", "detect", "detect a fire", "탐지하다", "Smoke alarms are designed to [[detect]] a fire in its earliest stage. They sound an alarm before the flames grow large.", "J"],
 ["A2", "sanitation", "poor sanitation", "위생 설비", "Modern [[sanitation]] systems carry waste safely away from homes. Before they existed, diseases spread rapidly in crowded cities.", ""],
 ["A2", "healthcare", "healthcare facility", "의료", "Access to [[healthcare]] is limited in remote mountain villages. Residents must travel for hours to see a doctor.", "M"],
 ["A2", "unauthorized", "unauthorized building", "무허가의", "Security guards stopped the [[unauthorized]] visitor at the gate. He did not have a pass to enter the building.", ""],
@@ -1426,7 +1428,7 @@ const RAW = [
 ["A3", "obvious", "obvious fact", "명백한", "It is an [[obvious]] fact that the Earth goes around the sun. Yet for centuries, most people believed the opposite.", "L"],
 ["A3", "impulse", "impulse buying", "충동", "Seeing the sale sign, she made an [[impulse]] buying decision and bought three jackets. Later, she regretted spending money she had planned to save.", "V"],
 ["A3", "complicated", "complicated math problem", "복잡한", "The [[complicated]] math problem took him nearly an hour to solve. It required five different steps and several formulas.", "L"],
-["A3", "anxiety", "anxiety about exams", "불안", "Many students feel [[anxiety]] about exams in the weeks before finals. Some cannot sleep or eat because they worry about their grades.", "F"],
+["A3", "anxiety", "anxiety about exams", "불안", "Many students feel [[anxiety]] about exams in the weeks before finals. Some cannot sleep or eat because they worry about their grades.", "J"],
 ["A3", "attribute", "divine attribute", "속성", "Ancient philosophers argued that perfect knowledge was a divine [[attribute]]. Only the gods, not humans, could know everything.", "L"],
 ["A3", "acceptance", "acceptance from peers", "인정, 받아들임", "Teenagers often seek [[acceptance]] from peers more than praise from adults. Being included by friends matters deeply at that age.", "F"],
 ["A3", "bring about", "bring about disaster", "재앙을 초래하다", "Scientists warn that ignoring climate change could [[bring about disaster]]. Rising seas may flood coastal cities within a century.", ""],
@@ -1476,7 +1478,7 @@ const RAW = [
 ["L01", "frequently", "frequently visit", "자주", "My grandparents [[frequently]] visit the park near their home. They go there almost every morning for a walk.", "D"],
 ["L01", "inflict", "inflict harm", "끼치다", "Strong storms can [[inflict]] serious harm on coastal towns. Last year, one typhoon destroyed hundreds of homes.", "V"],
 ["L01", "expand", "expand business", "확장하다", "The owner plans to [[expand]] his business by opening three new stores. Sales have grown so much that the first shop is no longer big enough.", "H"],
-["L01", "seize", "seize control of the country", "장악하다", "The army tried to [[seize]] control of the country by force. Soldiers surrounded the palace and arrested the president.", "H"],
+["L01", "seize", "seize control of the country", "장악하다", "The army tried to [[seize]] control of the country by force. Soldiers surrounded the palace and arrested the president.", "J"],
 ["L01", "acquire", "acquire information", "얻다", "Reading newspapers is a good way to [[acquire]] information about the world. You can learn what is happening in other countries every day.", "SE"],
 ["L01", "purchase", "purchase a product", "구매하다", "Before you [[purchase]] a used car, ask a mechanic to inspect it. A low price is not a good deal if the engine fails a month later.", "SE"],
 ["L01", "undeveloped", "undeveloped land", "미개발의", "The company bought a large piece of [[undeveloped]] land outside the city. There are no buildings or roads on it yet.", "H"],
@@ -1596,7 +1598,7 @@ const RAW = [
 ["L03", "claw", "crab's claw", "집게발", "The crab grabbed the fish with its powerful [[claw]]. Its pincer was strong enough to crack a shell.", "V"],
 ["L03", "carnivore", "carnivore such as a lion", "육식동물", "A [[carnivore]] such as a lion hunts other animals for food. Its sharp teeth are designed for tearing meat, not chewing plants.", "N"],
 ["L03", "detoxify", "detoxify chemicals", "해독하다", "The liver works to [[detoxify]] chemicals that enter the body. It removes harmful substances before they can cause damage.", "M"],
-["L03", "poisonous", "poisonous gas", "독이 있는", "Miners carried birds underground to warn them of [[poisonous]] gas. If the bird stopped singing, the miners knew the air was dangerous.", "N"],
+["L03", "poisonous", "poisonous gas", "독이 있는", "Miners carried birds underground to warn them of [[poisonous]] gas. If the bird stopped singing, the miners knew the air was dangerous.", "J"],
 ["L03", "spew", "spew smoke and ashes", "내뿜다", "The volcano began to [[spew]] smoke and ashes into the sky. Nearby villages were quickly covered in gray dust.", "W"],
 ["L03", "alert", "flood alert", "경보", "The government issued a flood [[alert]] after three days of heavy rain. Residents near the river were told to move to higher ground.", "W"],
 ["L03", "outage", "power outage", "공급 중단", "A power [[outage]] left the whole neighborhood in darkness. Without electricity, people used candles until it was restored.", "T"],
@@ -1609,11 +1611,11 @@ const RAW = [
 ["L03", "syndrome", "Down's syndrome", "증후군", "Children with Down's [[syndrome]] often share certain physical features. The condition is caused by an extra chromosome.", "M"],
 ["L03", "condition", "heart condition", "질환", "Because of his heart [[condition]], he cannot play intense sports. His doctor told him to avoid activities that raise his heart rate too quickly.", "M"],
 ["L03", "constant", "constant rain", "끊임없는", "The [[constant]] rain lasted for two weeks without a break. Rivers overflowed, and many roads were closed.", "C"],
-["L03", "exertion", "physical exertion", "힘씀", "Climbing the steep mountain required great physical [[exertion]]. By the time they reached the top, the hikers were out of breath.", "M"],
+["L03", "exertion", "physical exertion", "힘씀", "Climbing the steep mountain required great physical [[exertion]]. By the time they reached the top, the hikers were out of breath.", "J"],
 ["L03", "refresh", "refresh the skin", "상쾌하게 하다", "This cream is designed to [[refresh]] the skin after a long day. It leaves your face feeling cool, clean, and renewed.", "M"],
 ["L03", "symptom", "flu symptom", "증상", "A high fever is a common flu [[symptom]]. If you also have a sore throat and body aches, you should see a doctor.", "M"],
-["L03", "muscle", "muscle pain", "근육", "After lifting heavy boxes all day, he suffered from [[muscle]] pain in his back. Stretching helped relax the tight tissue.", "M"],
-["L03", "sensitivity", "sensitivity to light", "민감함", "People with migraines often have [[sensitivity]] to light. Even a normal lamp can feel painfully bright to them.", "M"],
+["L03", "muscle", "muscle pain", "근육", "After lifting heavy boxes all day, he suffered from [[muscle]] pain in his back. Stretching helped relax the tight tissue.", "J"],
+["L03", "sensitivity", "sensitivity to light", "민감함", "People with migraines often have [[sensitivity]] to light. Even a normal lamp can feel painfully bright to them.", "J"],
 ["L03", "depressed", "depressed housewife", "우울한", "The [[depressed]] housewife felt sad and lonely every day. Talking with a counselor slowly helped her feel hopeful again.", "F"],
 ["L03", "indicative", "indicative of future success", "보여주는", "Strong reading habits in childhood are often [[indicative]] of future success. Children who read a lot usually perform better in school later.", "L"],
 ["L03", "rule out", "rule out the proposed solution", "배제하다", "The committee decided to [[rule out]] the proposed solution because it was too expensive. They removed it from the list of options.", "L"],
@@ -1647,7 +1649,7 @@ const RAW = [
 ["L04", "intermission", "intermission of a concert", "중간 휴식 시간", "During the [[intermission]] of the concert, the audience went out to buy drinks. Twenty minutes later, the orchestra returned to play the second half.", "A"],
 ["L04", "up-and-coming", "up-and-coming artist", "전도유망한", "Critics call him an [[up-and-coming]] artist whose paintings will soon be famous. Galleries are already competing to show his work.", "A"],
 ["L04", "applause", "thunderous applause", "박수", "When the play ended, the theater filled with thunderous [[applause]]. The actors bowed again and again as the crowd clapped loudly.", "A"],
-["L04", "accustomed", "accustomed to using a computer", "익숙한", "Most children today are [[accustomed]] to using a computer from an early age. Typing and clicking feel completely natural to them.", "F"],
+["L04", "accustomed", "accustomed to using a computer", "익숙한", "Most children today are [[accustomed]] to using a computer from an early age. Typing and clicking feel completely natural to them.", "J"],
 ["L04", "donate", "donate an organ", "기증하다", "She decided to [[donate]] an organ to save her brother's life. After the surgery, both of them recovered well.", ""],
 ["L04", "auction", "art auction", "경매", "The painting was sold at an art [[auction]] for ten million dollars. Collectors raised their paddles again and again until only one buyer remained.", "SE"],
 ["L04", "bid", "bid at an auction", "가격을 부르다", "Collectors began to [[bid]] at the auction for the rare coin. Each new price was higher than the last until the hammer finally fell.", "SE"],
@@ -1660,7 +1662,7 @@ const RAW = [
 ["L04", "emit", "emit steam", "내뿜다", "The old train would [[emit]] steam as it pulled out of the station. White clouds filled the platform.", ""],
 ["L04", "pigment", "skin pigment", "색소", "Skin [[pigment]] protects the body from the sun's harmful rays. People with darker skin have more of this natural coloring.", "T"],
 ["L04", "toxin", "deadly toxin", "독소", "Some mushrooms contain a deadly [[toxin]]. Eating even a small piece can poison a person within hours.", "N"],
-["L04", "paralyze", "paralyze the body", "마비시키다", "The spider's bite can [[paralyze]] the body of a small insect. Unable to move, the prey becomes an easy meal.", "M"],
+["L04", "paralyze", "paralyze the body", "마비시키다", "The spider's bite can [[paralyze]] the body of a small insect. Unable to move, the prey becomes an easy meal.", "J"],
 ["L04", "immune", "immune system", "면역의", "A healthy diet keeps your [[immune]] system strong. It helps your body fight off colds and other infections.", "M"],
 ["L04", "poison", "poison animals with chemicals", "중독시키다", "Some farmers accidentally [[poison]] animals with chemicals sprayed on their fields. Birds that eat the treated seeds can become sick and die.", "M"],
 ["L04", "infected", "infected wound", "감염된", "The cut on his leg became an [[infected]] wound because he did not clean it. It turned red and swollen, and he needed antibiotics.", "M"],
@@ -1696,8 +1698,8 @@ const RAW = [
 ["L05", "utilize", "utilize solar energy", "활용하다", "Many homes now [[utilize]] solar energy to produce electricity. Panels on the roof turn sunlight into power for lights and appliances.", "C"],
 ["L05", "warfare", "naval warfare", "전투", "Naval [[warfare]] changed completely with the invention of submarines. Ships could now be attacked by enemies hidden beneath the waves.", "H"],
 ["L05", "attire", "formal attire", "복장", "Guests were asked to wear formal [[attire]] to the wedding. Men wore suits and ties, and women wore elegant dresses.", "A"],
-["L05", "withstand", "withstand hunger", "견디다", "Camels can [[withstand]] hunger and thirst for many days. Their bodies store fat and water, which helps them survive in the desert.", "H"],
-["L05", "prolonged", "prolonged drought", "오랜", "The [[prolonged]] drought lasted almost three years. Crops failed, and many farmers had to leave their land.", "C"],
+["L05", "withstand", "withstand hunger", "견디다", "Camels can [[withstand]] hunger and thirst for many days. Their bodies store fat and water, which helps them survive in the desert.", "J"],
+["L05", "prolonged", "prolonged drought", "오랜", "The [[prolonged]] drought lasted almost three years. Crops failed, and many farmers had to leave their land.", "J"],
 ["L05", "devote", "devote your entire life", "바치다", "She chose to [[devote]] her entire life to helping the poor. She never married and spent every day working in hospitals for those in need.", "F"],
 ["L05", "teem with", "teem with many types of bacteria", "북적거리다", "A single kitchen sponge can [[teem with]] many types of bacteria. Millions of tiny organisms crowd into its damp holes.", "N"],
 ["L05", "volcanic", "volcanic ash", "화산의", "After the eruption, [[volcanic]] ash covered the nearby towns. The gray dust made it hard to breathe and blocked out the sun.", "W"],
@@ -1713,7 +1715,7 @@ const RAW = [
 ["L05", "ensure", "ensure safety", "보장하다", "Lifeguards are on duty to [[ensure]] safety at the beach. They watch the swimmers closely and act quickly if anyone is in danger.", "L"],
 ["L05", "miserable", "miserable life", "비참한", "The orphan lived a [[miserable]] life on the streets. He was always cold, hungry, and alone.", "F"],
 ["L05", "reform", "reform the system", "개혁하다", "The new president promised to [[reform]] the education system. She wants to reduce exam pressure and give students more creative classes.", "P"],
-["L05", "forced", "forced labor", "강제적인", "During the war, prisoners were made to do [[forced]] labor in the mines. They worked long hours without pay and could not refuse.", "H"],
+["L05", "forced", "forced labor", "강제적인", "During the war, prisoners were made to do [[forced]] labor in the mines. They worked long hours without pay and could not refuse.", "J"],
 ["L05", "costume", "Halloween costume", "복장", "He wore a pirate [[costume]] to the Halloween party. His outfit included a black hat, an eye patch, and a plastic sword.", "A"],
 ["L05", "annual", "annual salary", "연간의", "Her [[annual]] salary increased after she was promoted. She now earns twenty percent more each year.", ""],
 ["L05", "oral", "oral examination", "구두의", "Instead of a written test, students had to take an [[oral]] examination. They answered the teacher's questions by speaking aloud.", "L"],
@@ -1745,7 +1747,7 @@ const RAW = [
 ["L06", "enroll", "enroll in a college", "등록하다", "After graduating from high school, she decided to [[enroll]] in a college near her home. She signed up for classes in biology and chemistry.", "D"],
 ["L06", "legislation", "gun-control legislation", "법", "The government introduced new gun-control [[legislation]] after the shooting. The law requires background checks for anyone who wants to buy a weapon.", "P"],
 ["L06", "extinction", "dinosaur extinction", "멸종", "Most scientists believe a giant asteroid caused dinosaur [[extinction]]. After the impact, the climate changed so quickly that the animals could not survive.", "N"],
-["L06", "restrict", "restrict access", "제한하다", "The museum decided to [[restrict]] access to the ancient scrolls. Only researchers with special permission may now enter the room.", "P"],
+["L06", "restrict", "restrict access", "제한하다", "The museum decided to [[restrict]] access to the ancient scrolls. Only researchers with special permission may now enter the room.", "J"],
 ["L06", "interfere with", "interfere with sleep", "방해하다", "Drinking coffee late in the evening can [[interfere with]] sleep. The caffeine keeps your brain alert long after you go to bed.", "C"],
 ["L06", "sterile", "sterile couple", "불임의", "The [[sterile]] couple had tried for years to have a baby. Eventually, they decided to adopt a child instead.", "T"],
 ["L06", "crude", "crude oil", "가공하지 않은", "[[Crude]] oil must be refined before it can be used as fuel. In its raw state, the thick black liquid cannot power a car.", "T"],
@@ -1860,7 +1862,7 @@ const RAW = [
 ["L07", "guarantee", "guarantee quality", "보장하다", "The company promises to [[guarantee]] the quality of its products. If anything breaks within a year, it will be replaced for free.", "P"],
 ["L07", "entitle", "entitle people to vote", "권리를 부여하다", "Turning eighteen will [[entitle]] people to vote in national elections. It gives them the right to choose the country's leaders.", "P"],
 ["LXX", "glorify", "glorify a hero", "찬미하다", "Some war movies [[glorify]] a hero who kills many enemies. Critics argue that these films make violence look exciting instead of tragic.", "A"],
-["LXX", "resent", "resent criticism", "~에 분개하다", "Many employees [[resent]] criticism from a boss who never praises them. They feel angry because their hard work is ignored.", "F"],
+["LXX", "resent", "resent criticism", "~에 분개하다", "Many employees [[resent]] criticism from a boss who never praises them. They feel angry because their hard work is ignored.", "J"],
 ["LXX", "embrace", "embrace new cultures", "받아들이다", "Young people often [[embrace]] new cultures more easily than their parents. They quickly adopt foreign music, food, and fashion.", ""],
 ["LXX", "depict", "depict the landscape", "묘사하다", "Impressionist painters tried to [[depict]] the landscape as it looked at a single moment. They painted the changing light on fields and rivers.", "A"],
 ["LXX", "inspire", "inspire young artists", "영감을 주다", "The famous painter's colorful works continue to [[inspire]] young artists today. Many students say his paintings gave them the courage to create.", "A"],
@@ -1896,7 +1898,7 @@ const RAW = [
 ["L08", "combat", "combat a disease", "싸우다", "Scientists are working together to [[combat]] the disease. They are testing new vaccines and teaching people how to stop the virus from spreading.", "H"],
 ["L08", "enact", "enact a law", "제정하다", "The government plans to [[enact]] a law that bans plastic bags. Once it is passed, stores will have to offer paper or cloth bags instead.", ""],
 ["L08", "reasoning", "scientific reasoning", "추론", "Scientific [[reasoning]] requires more than just a good idea. Researchers must collect evidence and think logically before reaching any conclusion.", "L"],
-["L08", "propel", "propel the team to victory", "이끌다", "Her final goal helped [[propel]] the team to victory. With only seconds left, she kicked the ball past the goalkeeper and won the championship.", "T"],
+["L08", "propel", "propel the team to victory", "이끌다", "Her final goal helped [[propel]] the team to victory. With only seconds left, she kicked the ball past the goalkeeper and won the championship.", "J"],
 ["L08", "controversy", "controversy over the death penalty", "논란", "There is ongoing [[controversy]] over the death penalty. Some people strongly support it, while others argue that it should be banned completely.", ""],
 ["L08", "oppose", "oppose the death penalty", "반대하다", "Many people [[oppose]] the death penalty because an innocent person could be executed by mistake. Others support it as a way to punish the worst crimes.", "P"],
 ["L08", "lawsuit", "lawsuit and trial", "소송", "The family filed a [[lawsuit]] against the company that made the faulty car. The case went to trial, and the judge ordered the company to pay damages.", "P"],
@@ -1923,7 +1925,7 @@ const RAW = [
 ["L08", "manipulation", "manipulation of a computer mouse", "조작", "Young children quickly learn the [[manipulation]] of a computer mouse. Within days, they can move and click it as easily as adults.", "T"],
 ["L08", "originate", "originate from some cause", "비롯되다", "Many illnesses [[originate]] from some cause in the environment, such as dirty water. Finding that source is the first step to stopping the disease.", ""],
 ["L08", "immune", "immune system", "면역의", "A healthy diet keeps your [[immune]] system strong. It helps your body fight off colds and other infections.", ""],
-["L08", "alleviate", "alleviate pain", "완화하다", "The doctor gave her medicine to [[alleviate]] the pain in her knee. It did not cure the injury, but it made walking much more comfortable.", "M"],
+["L08", "alleviate", "alleviate pain", "완화하다", "The doctor gave her medicine to [[alleviate]] the pain in her knee. It did not cure the injury, but it made walking much more comfortable.", "J"],
 ["L08", "disrupt", "disrupt sleep", "방해하다", "Using a phone in bed can [[disrupt]] sleep. The bright screen tricks the brain into thinking it is still daytime.", "C"],
 ["L08", "enforce", "enforce a law", "시행하다", "The new law will be hard to [[enforce]] without more police officers. Many drivers ignore it because they know they are unlikely to be caught.", "P"],
 ["L08", "alphabetical", "alphabetical order", "알파벳순의", "The names on the class list are arranged in [[alphabetical]] order. Students whose names start with A appear at the top.", "D"],
@@ -1949,7 +1951,7 @@ const RAW = [
 ["L09", "memorization", "memorization technique", "암기", "Repeating words out loud is a common [[memorization]] technique. However, research shows that students remember more when they use new words in real sentences.", "D"],
 ["L09", "replication", "replication of a famous painting", "복제품", "The painting in the hallway is only a [[replication]] of a famous work. The original is kept in a museum in Paris, where it is protected from light and heat.", "A"],
 ["L09", "paranoid", "paranoid about what others say", "피해망상의", "After the rumor spread, he became [[paranoid]] about what others said. Whenever classmates whispered, he was sure they were talking about him.", "F"],
-["L09", "torment", "torment your classmates", "괴롭히다", "Bullies who [[torment]] their classmates often face serious consequences. The school now suspends students who repeatedly hurt or insult others.", "F"],
+["L09", "torment", "torment your classmates", "괴롭히다", "Bullies who [[torment]] their classmates often face serious consequences. The school now suspends students who repeatedly hurt or insult others.", "J"],
 ["L09", "recess", "lunch recess", "휴식 시간", "During lunch [[recess]], the children rushed outside to play soccer. The short break gave them energy for their afternoon classes.", "D"],
 ["L09", "retaliate", "retaliate against an attack", "보복하다", "When the country was attacked, its leaders promised to [[retaliate]]. Many citizens, however, feared that striking back would only make the war longer.", "F"],
 ["L09", "detention", "stuck in detention", "방과 후에 남는 벌", "He was stuck in [[detention]] for an hour after school because he skipped class. While his friends went home, he had to sit quietly and copy the school rules.", "D"],
@@ -1964,7 +1966,7 @@ const RAW = [
 ["L09", "obese", "obese children", "비만인", "The number of [[obese]] children has risen sharply in the last thirty years. Experts blame fast food and the hours kids spend sitting in front of screens.", "M"],
 ["L09", "kidney", "kidney stone", "신장", "Drinking too little water can cause a [[kidney]] stone. This small, hard lump forms in the organ that cleans the blood and can be extremely painful.", "M"],
 ["L09", "complications", "complications from an infection", "합병증", "The patient's flu led to [[complications]] from an infection in her lungs. What began as a mild illness turned into a serious case of pneumonia.", "M"],
-["L09", "compulsive", "compulsive eating", "강박적인", "[[Compulsive]] eating is more than just enjoying food. People with this problem feel they cannot stop eating, even when they are not hungry.", "F"],
+["L09", "compulsive", "compulsive eating", "강박적인", "[[Compulsive]] eating is more than just enjoying food. People with this problem feel they cannot stop eating, even when they are not hungry.", "J"],
 ["L09", "nutrition", "food and nutrition", "영양", "The class studied food and [[nutrition]] to learn what the body needs. Students discovered that vitamins and protein are just as important as calories.", "M"],
 ["L09", "associated", "associated organizations", "관련된", "Poor sleep is closely [[associated]] with weaker memory. Students who stay up late before a test often forget what they studied.", ""],
 ["L09", "self-esteem", "lack of self-esteem", "자존감", "A lack of [[self-esteem]] can stop talented students from trying new things. They believe they will fail, so they never discover what they can really do.", "F"],
@@ -1972,7 +1974,7 @@ const RAW = [
 ["L09", "advanced", "advanced disease", "한참 진행된", "By the time the cancer was found, it was already an [[advanced]] disease. Treatment is much harder once an illness has spread through the body.", "M"],
 ["L09", "seizure", "cardiac seizure", "발작", "The runner suffered a cardiac [[seizure]] in the middle of the race. Paramedics restarted his heart just in time to save his life.", "M"],
 ["L09", "fracture", "bones fracture", "골절되다", "Older people's bones [[fracture]] more easily because they become thin and weak. Even a small fall can leave them with a broken hip.", "M"],
-["L09", "obsession", "obsession with food", "집착", "Her [[obsession]] with food made her count every calorie she ate. She could not stop thinking about meals, even during class.", "F"],
+["L09", "obsession", "obsession with food", "집착", "Her [[obsession]] with food made her count every calorie she ate. She could not stop thinking about meals, even during class.", "J"],
 ["L09", "categorize", "categorize books", "분류하다", "Librarians [[categorize]] books by subject so readers can find them easily. History books sit on one shelf, while science books sit on another.", "L"],
 ["L09", "solidify", "solidify into ice", "굳다", "When the temperature drops below zero, water begins to [[solidify]] into ice. The liquid turns hard enough for people to skate on the lake.", "T"],
 ["L09", "harden", "harden the steel", "단단하게 하다", "Blacksmiths heat and then quickly cool metal to [[harden]] the steel. This process makes swords strong enough not to bend in battle.", "T"],
@@ -1982,7 +1984,7 @@ const RAW = [
 ["L09", "navigational", "navigational skills", "항해의", "Early sailors had excellent [[navigational]] skills. They could find their way across the ocean using only the stars and the direction of the waves.", "H"],
 ["L09", "backup", "backup plan", "대체", "The team always prepared a [[backup]] plan in case the first one failed. When rain cancelled the outdoor event, they moved everything into the gym.", "T"],
 ["L09", "shipment", "shipment of products", "수송", "A [[shipment]] of products arrived at the port late because of the storm. Stores had to wait an extra week before they could restock their shelves.", "SE"],
-["L09", "abandon", "abandon your country", "버리다", "War forced millions of families to [[abandon]] their country. They left behind their homes and possessions to search for safety elsewhere.", "H"],
+["L09", "abandon", "abandon your country", "버리다", "War forced millions of families to [[abandon]] their country. They left behind their homes and possessions to search for safety elsewhere.", "J"],
 ["L09", "soar", "stock prices soar", "치솟다", "When the company announced its new invention, stock prices began to [[soar]]. Within a week, the shares were worth twice as much as before.", "V"],
 ["L09", "plummet", "share prices plummet", "급락하다", "Share prices [[plummeted]] after the scandal became public. Investors rushed to sell, and the company lost half its value in a single day.", "V"],
 ["L09", "abundance", "abundance of natural resources", "풍부함", "The country has an [[abundance]] of natural resources such as oil and gold. Yet many of its citizens remain poor.", ""],
@@ -2097,7 +2099,7 @@ const RAW = [
 ["L11", "fortify", "fortify a castle", "요새화하다", "The king ordered his soldiers to [[fortify]] the castle before the invasion. They built thicker walls and added towers so that archers could defend it.", "H"],
 ["L11", "evolutionary", "evolutionary theory", "진화론의", "According to [[evolutionary]] theory, species change slowly over many generations. Animals with useful traits survive and pass those traits to their young.", "T"],
 ["L11", "venom", "snake venom", "독", "Some snake [[venom]] can kill a person within hours. Yet scientists also use this same poison to develop medicines for heart disease.", "M"],
-["L11", "medication", "prescribe medication", "약", "The doctor prescribed [[medication]] for her high fever. She was told to take two pills every morning and to rest for a week.", "M"],
+["L11", "medication", "prescribe medication", "약", "The doctor prescribed [[medication]] for her high fever. She was told to take two pills every morning and to rest for a week.", "J"],
 ["L11", "extract", "extract minerals", "채취하다", "Mining companies [[extract]] minerals from deep underground. The process can damage the land, so many countries require them to restore the area afterward.", "M"],
 ["L11", "inject", "inject a vaccine", "주사하다", "Nurses [[inject]] the vaccine into the upper arm. The shot hurts for only a second, but it protects the body from disease for years.", "M"],
 ["L11", "dose", "dose of medicine", "복용량", "Taking more than the recommended [[dose]] of medicine can be dangerous. Always read the label to find out how much is safe to take.", "M"],
@@ -2113,7 +2115,7 @@ const RAW = [
 ["L11", "brutal", "brutal murder", "잔혹한", "The [[brutal]] murder shocked the quiet town. Police said the attacker had shown no mercy toward the victim.", "A"],
 ["L11", "validity", "validity of a claim", "타당성", "Researchers questioned the [[validity]] of the claim. The study had tested only ten people, which was too few to support such a strong conclusion.", "L"],
 ["L11", "pasture", "graze in the pasture", "초원", "Every morning, the farmer leads the cows out to graze in the [[pasture]]. The wide grassy field gives them plenty of fresh food all summer.", "N"],
-["L11", "confined", "confined cell", "비좁은", "Prisoners spent most of the day in a [[confined]] cell. The tiny room was barely large enough for a bed and a chair.", "N"],
+["L11", "confined", "confined cell", "비좁은", "Prisoners spent most of the day in a [[confined]] cell. The tiny room was barely large enough for a bed and a chair.", "J"],
 ["L11", "perspective", "historical perspective", "관점", "From a historical [[perspective]], the invention of printing changed everything. Ideas could spread across Europe in weeks instead of decades.", "L"],
 ["L11", "indifferent", "indifferent attitude", "무관심한", "Her [[indifferent]] attitude toward the project upset her teammates. She never asked questions and did not seem to care whether they succeeded.", "F"],
 ["L11", "invade", "invade the territory", "침범하다", "The army planned to [[invade]] the neighboring territory at dawn. Thousands of soldiers crossed the border before the defenders could prepare.", ""],
@@ -2155,10 +2157,10 @@ const RAW = [
 ["L12", "shortage", "food shortage", "부족", "After the drought ruined the harvest, the country faced a food [[shortage]]. Prices of rice and bread doubled within a few months.", "SE"],
 ["L12", "embargo", "arms embargo", "수출입 금지", "The United Nations placed an arms [[embargo]] on the country. No nation was allowed to sell it weapons until the war ended.", "H"],
 ["L12", "altruism", "selfishness and altruism", "이타주의", "Donating a kidney to a stranger is an act of pure [[altruism]]. The donor gains nothing except the knowledge that someone else will live.", "F"],
-["L12", "predator", "predator and prey", "포식자", "The lion is a powerful [[predator]] on the African plains. It hunts zebras and antelopes, usually attacking the weakest animals in a herd.", "N"],
+["L12", "predator", "predator and prey", "포식자", "The lion is a powerful [[predator]] on the African plains. It hunts zebras and antelopes, usually attacking the weakest animals in a herd.", "J"],
 ["L12", "alert", "alert the police", "(위험을) 알리다", "When the hiker saw smoke rising from the forest, she called to [[alert]] the park rangers. They arrived within minutes and stopped the fire before it spread.", ""],
 ["L12", "uncommon", "uncommon opportunity", "흔치 않은", "Snow is [[uncommon]] in southern Florida. When a few flakes fell in 1977, many residents saw snow for the first time in their lives.", "C"],
-["L12", "protective", "protective equipment", "보호하는", "Workers at the factory must wear [[protective]] equipment such as helmets and gloves. Without it, a small accident could cause a serious injury.", "N"],
+["L12", "protective", "protective equipment", "보호하는", "Workers at the factory must wear [[protective]] equipment such as helmets and gloves. Without it, a small accident could cause a serious injury.", "J"],
 ["L12", "civilization", "Greek civilization", "문명", "Ancient Greek [[civilization]] gave the world democracy, theater, and the Olympic Games. Many of its ideas still shape modern societies.", "H"],
 ["L12", "sparsely", "sparsely populated area", "드문드문", "Mongolia is one of the most [[sparsely]] populated countries on earth. In some regions, you can drive for hours without seeing another person.", "SE"],
 ["L12", "thriving", "thriving tourist industry", "번창하는", "The small fishing village has become a [[thriving]] tourist town. New hotels and restaurants open every year to serve the growing crowds.", "SE"],
@@ -2647,11 +2649,11 @@ const RAW = [
 ["CRE", "obstacle", "overcome an obstacle", "장애물", "The robot had to cross a room full of chairs and boxes. Whenever it met an [[obstacle]], it stopped and looked for another path.", "V"],
 ["CRE", "effortlessly", "speak effortlessly", "힘들이지 않고", "He grew up with a Korean mother and a French father. He moves [[effortlessly]] from one language to the other.", "V"],
 ["CRE", "habitually", "habitually late", "습관적으로", "She does not even notice that she is doing it. When she is thinking, she [[habitually]] turns her pencil around in her fingers.", "D"],
-["CRE", "reluctant", "be reluctant to speak", "꺼리는, 내키지 않는", "The new student knew the answer but looked down at his desk. He was [[reluctant]] to speak in front of people he had just met.", "F"],
+["CRE", "reluctant", "be reluctant to speak", "꺼리는, 내키지 않는", "The new student knew the answer but looked down at his desk. He was [[reluctant]] to speak in front of people he had just met.", "J"],
 ["CRE", "compassion", "show compassion", "연민", "She saw an old man sitting in the rain without a coat. Moved by [[compassion]], she gave him her umbrella.", "F"],
 ["CRE", "complacent", "become complacent", "현실에 안주하는, 안일한", "After ten easy wins, the team stopped practicing in the morning. They had become [[complacent]], and a much weaker team beat them.", "F"],
 ["CRE", "thrilled", "be thrilled with the gift", "몹시 기쁜, 신이 난", "He had wanted a telescope for three years. He was so [[thrilled]] when he opened the box that he shouted and jumped.", "F"],
-["CRE", "discomfort", "feel discomfort", "불편함", "The new shoes looked wonderful but were one size too small. By noon the [[discomfort]] was so great that she took them off.", "F"],
+["CRE", "discomfort", "feel discomfort", "불편함", "The new shoes looked wonderful but were one size too small. By noon the [[discomfort]] was so great that she took them off.", "J"],
 ["CRE", "awkward", "an awkward silence", "어색한", "He called his teacher \"Mom\" by mistake. There was an [[awkward]] silence, and then the whole class laughed.", "F"],
 ["CRE", "genuine", "a genuine smile", "진심의, 진짜의", "Some people smile only with their mouths. A [[genuine]] smile also reaches the eyes, and it is hard to fake.", "F"],
 ["CRE", "flattering", "a flattering comment", "기분 좋게 하는, 돋보이게 하는", "The seller told every customer that he or she looked like a movie star. His [[flattering]] words helped him sell many hats.", "F"],
@@ -2672,7 +2674,7 @@ const RAW = [
 ["CRE", "boycott", "organize a boycott", "불매 운동, 거부 운동", "The company was throwing its waste into the river. Angry customers began a [[boycott]] and stopped buying its products.", "SE"],
 ["CRE", "interdependence", "economic interdependence", "상호 의존", "One country grows the cotton, another makes the cloth, and a third sells the shirts. Such [[interdependence]] means that trouble in one place affects them all.", "SE"],
 ["CRE", "defiance", "an act of defiance", "(공공연한) 반항, 저항", "The soldiers ordered everyone to leave the square. In quiet [[defiance]], the people sat down and began to sing.", "H"],
-["CRE", "resistance", "nonviolent resistance", "저항", "Gandhi asked people not to fight back with weapons. His peaceful [[resistance]] won the support of the world.", "H"],
+["CRE", "resistance", "nonviolent resistance", "저항", "Gandhi asked people not to fight back with weapons. His peaceful [[resistance]] won the support of the world.", "J"],
 ["CRE", "galvanize", "galvanize a community", "(행동하도록) 자극하다", "For years people had complained but done nothing. The closing of the only hospital [[galvanized]] the town, and hundreds marched the next day.", "H"],
 ["CRE", "sacrifice", "make a sacrifice", "희생", "Parents gave up their own meals so that their children could eat. The children understood that [[sacrifice]] only when they were older.", "H"],
 ["CRE", "tribe", "an indigenous tribe", "부족", "Several hundred people lived together along the river. The [[tribe]] shared one language, one leader, and the same old stories.", "H"],
@@ -2682,7 +2684,7 @@ const RAW = [
 ["CRE", "collision", "avoid a collision", "충돌", "Whales often rest near the surface where ships pass. Captains now slow down to avoid a [[collision]] with them.", "W"],
 ["CRE", "solstice", "the summer solstice", "(하지·동지의) 지점", "In the far north, the sun does not set at all on some June nights. The longest day of the year is called the summer [[solstice]].", "W"],
 ["CRE", "fragmentation", "habitat fragmentation", "파편화, 조각남", "A new highway cut the forest into several small pieces. This [[fragmentation]] keeps animals from reaching food and mates.", "N"],
-["CRE", "captivity", "animals in captivity", "갇힌 상태, 포획", "There were once only about twenty-seven California condors left. Scientists raised chicks in [[captivity]] and later set them free.", "N"],
+["CRE", "captivity", "animals in captivity", "갇힌 상태, 포획", "There were once only about twenty-seven California condors left. Scientists raised chicks in [[captivity]] and later set them free.", "J"],
 ["CRE", "plentiful", "plentiful food", "풍부한", "Bears wait beside the river when the salmon return. Food is so [[plentiful]] then that they eat only the best parts.", "N"],
 ["CRE", "conserve", "conserve water", "아껴 쓰다, 보존하다", "Desert mice almost never drink. They [[conserve]] water by staying underground during the hot day.", "N"],
 ["CRE", "seasonal", "seasonal changes", "계절에 따른", "The number of birds on the lake goes up and down each year. These [[seasonal]] changes happen because many of them fly south in autumn.", "W"],
@@ -2692,12 +2694,12 @@ const RAW = [
 ["CRE", "contaminated", "contaminated water", "오염된", "Everyone who became ill had used the same well. Tests showed that its water was [[contaminated]] with bacteria.", "M"],
 ["CRE", "preservative", "a natural preservative", "방부제", "Fresh bread becomes moldy within a few days. Bread from a factory lasts longer because it contains a [[preservative]].", "M"],
 ["CRE", "additive", "a food additive", "첨가물", "The candy is bright blue, a color rarely found in real food. The color comes from an [[additive]] listed on the back of the package.", "M"],
-["CRE", "strengthen", "strengthen the muscles", "강화하다, 튼튼하게 하다", "After weeks in bed, his legs were too weak to climb stairs. The doctor gave him exercises to [[strengthen]] them.", "M"],
-["CRE", "resist", "resist disease", "저항하다, 견디다", "Sleep does more than make us feel fresh. A well-rested body can [[resist]] colds better than a tired one.", "M"],
-["CRE", "confinement", "live in confinement", "갇힘, 감금", "Astronauts must live for months in a space no larger than a house. Before the trip, doctors test how well they handle such [[confinement]].", "M"],
-["CRE", "permit", "permit photography", "허가하다, 허용하다", "Visitors may look at the old documents but may not touch them. The museum does not [[permit]] photography in that room, either.", "P"],
-["CRE", "obey", "obey the law", "(명령·법을) 따르다", "A law means little if powerful people can ignore it. Kings and farmers alike must [[obey]] it.", "P"],
-["CRE", "constraint", "a time constraint", "제약", "The council had many good ideas for the new park. Because of money [[constraints]], it could choose only two of them.", "P"],
+["CRE", "strengthen", "strengthen the muscles", "강화하다, 튼튼하게 하다", "After weeks in bed, his legs were too weak to climb stairs. The doctor gave him exercises to [[strengthen]] them.", "J"],
+["CRE", "resist", "resist disease", "저항하다, 견디다", "Sleep does more than make us feel fresh. A well-rested body can [[resist]] colds better than a tired one.", "J"],
+["CRE", "confinement", "live in confinement", "갇힘, 감금", "Astronauts must live for months in a space no larger than a house. Before the trip, doctors test how well they handle such [[confinement]].", "J"],
+["CRE", "permit", "permit photography", "허가하다, 허용하다", "Visitors may look at the old documents but may not touch them. The museum does not [[permit]] photography in that room, either.", "J"],
+["CRE", "obey", "obey the law", "(명령·법을) 따르다", "A law means little if powerful people can ignore it. Kings and farmers alike must [[obey]] it.", "J"],
+["CRE", "constraint", "a time constraint", "제약", "The council had many good ideas for the new park. Because of money [[constraints]], it could choose only two of them.", "J"],
 ["CRE", "implement", "implement a plan", "시행하다, 실행하다", "Writing a new rule takes only an afternoon. To [[implement]] it in every school in the country may take years.", "P"],
 ["CRE", "respond", "respond to an emergency", "대응하다, 대답하다", "A woman called to say that smoke was coming from her roof. The fire department [[responded]] within four minutes.", "P"],
 ["CRE", "standardize", "standardize the test", "표준화하다", "Each town used to measure weight in its own way, which confused traders. The government [[standardized]] the system so that a kilogram was the same everywhere.", "P"],
@@ -2726,7 +2728,7 @@ const RAW = [
 ["CRE", "synchronized", "synchronized movement", "동시에 움직이는, 동기화된", "A hundred drones rose into the night sky without touching. Their [[synchronized]] flight was controlled by a single computer.", "T"],
 ["CRE", "bionic", "a bionic arm", "생체공학의", "He lost his right hand in an accident. With a new [[bionic]] hand, he can hold an egg without breaking it.", "T"],
 ["CRE", "byproduct", "an accidental byproduct", "부산물", "Computers do not try to make rooms warm. Heat is simply a [[byproduct]] of all their work.", "T"],
-["CRE", "compressed", "compressed air", "압축된", "A diver can breathe underwater for an hour from one small tank. The [[compressed]] air inside would fill a large closet at normal pressure.", "T"],
+["CRE", "compressed", "compressed air", "압축된", "A diver can breathe underwater for an hour from one small tank. The [[compressed]] air inside would fill a large closet at normal pressure.", "J"],
 ["CRE", "reliable", "a reliable source", "믿을 수 있는", "The old machine stops working whenever it rains. The new one is so [[reliable]] that it has not failed once in two years.", "T"],
 ["CRE", "analyze", "analyze data", "분석하다", "The telescope sends back thousands of pictures every night. Computers [[analyze]] them and mark anything that has moved.", "T"],
 ["CRE", "estimate", "estimate the cost", "추산하다, 어림잡다", "No one can count every star in our galaxy. Astronomers [[estimate]] that there are at least a hundred billion.", "T"],
@@ -2771,6 +2773,7 @@ const JAXON_STAGES = [
   {id:"SB04",sub:"SE",boss:"👑",name:"말을 황금으로 바꾸는 파라오",skin:"EGY",dname:"황금 피라미드",field:"사회·경제"},
   {id:"SB05",sub:"H",boss:"🐉",name:"조약을 불태운 드래곤",skin:"WAR",dname:"불타는 평화의 성채",field:"역사·전쟁"},
   {id:"SB06",sub:"N",boss:"🐵",name:"이름을 훔치는 원숭이왕",skin:"JUN",dname:"이름을 잃은 정글",field:"자연·생물"},
+  {id:"SB15",sub:"J",boss:"🐍",name:"안고 놓아주지 않는 파이톤",skin:"AMZ",dname:"해 지는 아마존",field:"힘·자유"},
   {id:"SB13",sub:"W",boss:"🦕",name:"배를 돌려보내지 않는 네시",skin:"LAK",dname:"안개 낀 깊은 호수",field:"물·지구"},
   {id:"SB07",sub:"M",boss:"🦄",name:"병을 퍼뜨리는 유니콘",skin:"SPR",dname:"병든 치유의 샘",field:"몸·건강"},
   {id:"SB08",sub:"P",boss:"🦁",name:"자기 말만 듣는 사자왕",skin:"CRT",dname:"귀를 닫은 왕궁 법정",field:"정치·법"},
@@ -2857,6 +2860,7 @@ const THEME = {
   EGY:{sky:["#e08a3c","#ffe0a0"],mt:"#d9a05a",mt2:"#c2843e",gnd:["#d8a860","#8a5a2c"],prop:"cactus",amb:"dust",boss:"pharaoh",c:["#2f6fb0","#f0c040"]},
   WAR:{sky:["#2a0e16","#a83a24"],mt:"#3a1820",mt2:"#280f16",gnd:["#5a3a34","#2c1a18"],prop:"rock",amb:"ember",boss:"wyrm",c:["#8f1d2a","#f0a53a"]},
   JUN:{sky:["#1c5a44","#b8e08a"],mt:"#2f7a52",mt2:"#20603f",gnd:["#4f8a3a","#24481f"],prop:"tree",amb:"leaf",boss:"monkey",c:["#a8622a","#f6c860"]},
+  AMZ:{sky:["#5a3a6a","#ffd27a"],mt:"#b8685a",mt2:"#6a4252",gnd:["#b8705a","#3a2a44"],prop:"tree",amb:"bubble",boss:"python",c:["#e0a03a","#5a2a14"]},
   SWP:{sky:["#12302f","#9ac088"],mt:"#4a8068",mt2:"#2c5a4a",gnd:["#4f8a62","#122c26"],prop:"tree",amb:"bubble",boss:"croc",c:["#7fb85c","#1f4632"]},
   LAK:{sky:["#16264a","#8ab8cc"],mt:"#3c5f80",mt2:"#2a4766",gnd:["#2f7a9c","#0f3050"],prop:"pine",amb:"bubble",boss:"nessie",c:["#4fb3ae","#3a2a6a"]},
   SPR:{sky:["#2a4a5a","#a8d8b0"],mt:"#4a7a72",mt2:"#35605a",gnd:["#5a8a62","#2c4a3a"],prop:"pine",amb:"bubble",boss:"unicorn",c:["#e8e2f4","#8a5cc0"]},
@@ -2935,6 +2939,76 @@ const Kit=(()=>{
   const heart=(c,x,y,s)=>{ c.beginPath(); c.moveTo(x,y+s); c.bezierCurveTo(x-s*1.6,y-s*.2,x-s*.8,y-s*1.3,x,y-s*.5); c.bezierCurveTo(x+s*.8,y-s*1.3,x+s*1.6,y-s*.2,x,y+s); };
   const puff=(c,x,y,s)=>{ c.beginPath(); c.arc(x-s*.9,y,s*.55,0,7); c.arc(x-s*.35,y-s*.35,s*.7,0,7); c.arc(x+s*.4,y-s*.25,s*.62,0,7); c.arc(x+s*.95,y+s*.02,s*.48,0,7); c.rect(x-s*.95,y-s*.05,s*1.95,s*.55); c.fill(); };
   return {mix,sheet,clear,rr,ease,fresh,step,ev,word,throwAll,sky,put,shadeDown,star,heart,puff,FONT};
+})();
+
+/* ===== 8번 스테이지: 아마존 =====
+   커다란 연잎 위에 선 용사를 파이톤이 한 바퀴씩 감는다. 맞히면 풀리고, 틀리면 한 바퀴 더 감긴다.
+   s.A 감긴 정도 (0 자유 ~ 1 목까지), s.y 따라가는 값, s.sqz 꽉 조인 때 */
+SCENES.SB15=(()=>{
+  const {mix,ease,put}=Kit, cl=(x,a,b)=>Math.max(a,Math.min(b,x)), TURNS=4, STEP=14.5, GRAB=1.5, SQ=1.5;
+  const ink=(g,w,c)=>{ g.strokeStyle=c||"rgba(40,18,14,.75)"; g.lineWidth=w||1.6; g.stroke(); };
+  const late=()=>{ try{ return state.answered||!(state.tMax>0)||document.body.classList.contains("tk-wait")||document.body.classList.contains("tk-end")?0:cl(1-state.tLeft/state.tMax,0,1); }catch(e){ return 0; } };
+  const place=v=>v.port?{h:.3,b:.78}:{h:.36,b:.36+Math.min(.36,190/v.W)};
+  function set(s,t){ if(s.t0!=null) return; s.t0=t; s.A=0; s.y=0; s.vy=0; s.pull=0; }
+  function ev(name,d,s){ const t=s.evT; set(s,t);
+    if(name==="ok"){ s.A=Math.max(0,s.A-.22); s.slip=t; }
+    else if(name==="bad"){ s.A=Math.min(1,s.A+(s.storm?.36:.3)); s.grip=t; if(s.A>.97) s.sqz=t+.35; }
+    else if(name==="threat") s.pulse=t+(d||1.25);
+    else if(name==="rage"){ s.storm=t; s.A=Math.min(.8,s.A+.12); }
+    else if(name==="down"){ s.loose=t; s.A=0; }
+    else if(name==="p3"){ s.p3T=t; s.A=0; s.sqz=0; s.held=1; }
+    else if(name==="win"){ s.wonT=t; s.A=0; s.sqz=0; s.held=1; }
+    else if(name==="lose"){ s.A=1; s.lost=t; } }
+  function stand(v){ const s=v.s, t=v.t, dt=Math.min(.04,v.dt||.016); set(s,t); const a=t-s.t0;
+    if(!s.held&&a>GRAB){ s.held=1; s.A=.34; s.vy=.6; s.grip=t; }
+    s.vy+=((s.A-s.y)*42-s.vy*9)*dt; s.y=cl(s.y+s.vy*dt,0,1.03); s.pull+=(((s.p3T||s.wonT)?0:late())-s.pull)*Math.min(1,dt*3);
+    let q=0; if(s.sqz&&t>s.sqz){ const k=t-s.sqz; if(k<SQ) q=Math.min(1,k*6)*(k<1.05?1:1-(k-1.05)/.45); else { s.sqz=0; } if(k>1.05&&s.A>.5) s.A=.45; }
+    if(s.pulse){ const k=t-s.pulse; if(k>-.4&&k<.25) q=Math.max(q,.4*(1-Math.abs(k+.07)/.33)); if(k>.4) s.pulse=0; } if(s.lost) q=Math.max(q,.8); s.q=Math.max(0,q);
+    return {h:-Math.sin(t*1.5)*1.6-s.q*7,b:(1-ease(cl((a-.25)/1.1,0,1)))*200+Math.sin(t*1.2)*2}; }
+  const sq=s=>s.q||0;
+  /* 뱀의 몸통: 점들을 이어 비늘 무늬를 입힌다. off 가 흐르면 미끄러지는 것처럼 보인다 */
+  function skin(c,p,w,off,R){ if(p.length<2) return; const q=()=>{ c.beginPath(); c.moveTo(p[0][0],p[0][1]); for(let i=1;i<p.length;i++) c.lineTo(p[i][0],p[i][1]); }; c.save(); c.lineJoin="round"; c.lineCap="round"; q(); c.strokeStyle="#2a120c"; c.lineWidth=w+5; c.stroke(); q(); c.strokeStyle=R>.4?"#b8641e":"#cf8c2c"; c.lineWidth=w; c.stroke(); c.lineCap="butt"; c.setLineDash([w*.5,w*.75]); c.lineDashOffset=off; q(); c.strokeStyle="#5a2a14"; c.lineWidth=w*.58; c.stroke(); c.setLineDash([w*.2,w*1.05]); c.lineDashOffset=off-w*.15; q(); c.strokeStyle="#f4c85e"; c.lineWidth=w*.26; c.stroke(); c.setLineDash([]); c.translate(0,-w*.3); q(); c.strokeStyle="rgba(255,246,196,.5)"; c.lineWidth=w*.13; c.stroke(); c.restore(); }
+  function tail(c,p,w,off,R){ const n=p.length; if(n<8) return skin(c,p,w*.6,off,R); const k=n-7; for(let i=6;i>=1;i--) skin(c,p.slice(k+i-1,k+i+1),w*(1-i*.13),off,R); skin(c,p.slice(0,k+1),w,off,R); }
+  /* 용사를 감은 고리. half=1 뒤쪽 반, 0 앞쪽 반 */
+  function coil(v,half){ const s=v.s, c=v.cx, t=v.t, R=ease(s.rage), N=s.y*TURNS, out=Math.abs(v.hero.x-v.hero.base)>26; if(!(N>.03)) return; const x0=out?v.hero.base:v.hero.x, y0=(out?v.G:v.hero.y)-7, rx=(out?37:32)-(s.q||0)*6-s.pull*2, ry=8.5, w=17+(s.q||0)*2, off=-s.y*150+Math.sin(t*1.1)*2;
+    for(let i=0;i<Math.ceil(N);i++){ const f=cl(N-i,0,1), a=half?0:Math.PI, b=half?Math.min(Math.PI,f*6.283):f*6.283; if(b<=a+.05) continue; const last=i===Math.ceil(N)-1&&(half?f<=.5:f>.5), p=[], n=Math.max(3,Math.ceil((b-a)/.21)); for(let j=0;j<=n;j++){ const q=a+(b-a)*j/n, sg=1+Math.sin(t*2.3-i*.9)*.025; p.push([x0+Math.cos(q)*rx*sg,y0-(i+q/6.283)*STEP-Math.sin(q)*ry]); } last?tail(c,p,w,off,R):skin(c,p,w,off,R); } }
+  const kapok=g=>{ const k=g.createLinearGradient(-20,0,20,0); k.addColorStop(0,"#7a4a34"); k.addColorStop(1,"#3a2028"); g.fillStyle=k; g.beginPath(); g.moveTo(-58,0); g.quadraticCurveTo(-20,-30,-15,-120); g.lineTo(-13,-250); g.lineTo(13,-250); g.lineTo(15,-120); g.quadraticCurveTo(22,-30,60,0); g.quadraticCurveTo(28,-22,22,0); g.quadraticCurveTo(8,-40,2,0); g.quadraticCurveTo(-10,-36,-20,0); g.quadraticCurveTo(-30,-20,-58,0); g.fill(); for(const [x,y,rx,ry,col] of [[-44,-262,62,20,"#2f5a3a"],[46,-270,66,22,"#28503a"],[0,-290,78,26,"#3c7042"],[-22,-300,40,14,"#5a9048"],[34,-296,30,11,"#5a9048"]]){ g.fillStyle=col; g.beginPath(); g.ellipse(x,y,rx,ry,0,0,7); g.fill(); } g.strokeStyle="#3a6a3a"; g.lineWidth=2.6; for(const [x,l] of [[-76,60],[-40,92],[36,74],[78,50]]){ g.beginPath(); g.moveTo(x,-256); g.quadraticCurveTo(x+5,-256+l*.5,x,-256+l); g.stroke(); } };
+  const vlily=g=>{ g.fillStyle="#2f6a3a"; g.beginPath(); g.ellipse(0,3,62,15,0,0,7); g.fill(); g.fillStyle="#8a3a4a"; g.beginPath(); g.ellipse(0,1,62,14.4,0,0,7); g.fill(); ink(g,2); g.fillStyle="#6ab04a"; g.beginPath(); g.ellipse(0,-3,57,11.6,0,0,7); g.fill(); g.strokeStyle="rgba(40,90,40,.6)"; g.lineWidth=1.4; for(let i=0;i<12;i++){ const a=i*.5236; g.beginPath(); g.moveTo(0,-3); g.lineTo(Math.cos(a)*54,-3+Math.sin(a)*10.6); g.stroke(); } g.strokeStyle="rgba(210,250,160,.5)"; g.beginPath(); g.ellipse(0,-3,44,8.6,0,3.3,6); g.stroke(); };
+  const flower=g=>{ for(let r=0;r<2;r++) for(let i=0;i<7;i++){ g.fillStyle=r?"#fff0f4":"#ff9ac0"; g.beginPath(); g.ellipse(-12+i*4,-6-r*2-(3-Math.abs(i-3))*1.6,3.6,9-r*2,(-3+i)*.3,0,7); g.fill(); ink(g,1); } };
+  const macaw=(c,x,y,t,s,col)=>{ const f=Math.sin(t*11); c.save(); c.translate(x,y); c.scale(s,s); c.lineCap="round"; c.fillStyle=col[1]; c.beginPath(); c.moveTo(8,0); c.lineTo(30,5); c.lineTo(28,-1); c.closePath(); c.fill(); c.fillStyle=col[0]; c.beginPath(); c.ellipse(0,0,11,5.4,.08,0,7); c.fill(); c.beginPath(); c.arc(-11,-3,5.4,0,7); c.fill(); c.fillStyle="#fff4d8"; c.beginPath(); c.arc(-13,-3,2.6,0,7); c.fill(); c.fillStyle="#2a1a1a"; c.beginPath(); c.moveTo(-16,-5); c.quadraticCurveTo(-22,-2,-17,2); c.fill(); c.fillStyle=col[2]; c.beginPath(); c.moveTo(-5,-2); c.quadraticCurveTo(0,-20*f,14,-17*f); c.quadraticCurveTo(10,-3,7,0); c.fill(); c.restore(); };
+  function back(v){ const c=v.cx, s=v.s, t=v.t, W=v.W, G=v.G, port=v.port, by=v.H+v.ext, up=v.up; set(s,t); const D=ease(s.dawn), R=ease(s.rage)*(1-D), hz=G-(port?44:54);
+    Kit.sky(v,[mix(mix("#5a3a6a","#2a1a34",R),"#7ad0ec",D),mix(mix("#e07a5a","#7a2f3a",R),"#c8f0dc",D),mix(mix("#ffd27a","#d8743a",R),"#fff4c0",D)]);
+    { const x=W*(port?.62:.6), y=hz-(port?46:58), g=c.createRadialGradient(x,y,8,x,y,port?110:170); g.addColorStop(0,"rgba(255,244,190,.95)"); g.addColorStop(.22,"rgba(255,226,140,.5)"); g.addColorStop(1,"rgba(255,200,110,0)"); c.fillStyle=g; c.fillRect(x-180,y-180,360,360); c.fillStyle=mix(mix("#fff0b0","#ff9a5a",R),"#fffbe0",D); c.beginPath(); c.arc(x,y,port?25:36,0,7); c.fill(); }
+    for(const [k,col,h] of [[0,mix(mix("#b8685a","#5a2a3a",R),"#a0d8b8",D),port?62:74],[1,mix(mix("#6a4252","#341a2c",R),"#68b088",D),port?34:42]]){ c.fillStyle=col; c.beginPath(); c.moveTo(-30,hz+4); for(let i=0;i<=26;i++){ const x=-30+i*(W+60)/26; c.quadraticCurveTo(x-(W+60)/52,hz-h-14-((i*7+k*3)%5)*5,x,hz-h-((i*5+k)%4)*6); } c.lineTo(W+30,hz+4); c.fill(); }
+    // 물 위의 집
+    for(const [f,z] of port?[[.86,.72]]:[[.47,.8],[.84,1]]){ const x=W*f-v.cam*.3; c.save(); c.translate(x,hz+3); c.scale(z,z); c.strokeStyle="#3a1c20"; c.lineWidth=3; for(const q of [-16,-5,6,17]){ c.beginPath(); c.moveTo(q,0); c.lineTo(q,-20); c.stroke(); } c.fillStyle="#8a5038"; c.fillRect(-20,-40,40,21); c.fillStyle=D>.3||R<.5?"#ffe08a":"#3a1c20"; c.fillRect(-5,-35,10,12); c.fillStyle="#c08a4a"; c.beginPath(); c.moveTo(-28,-38); c.lineTo(0,-58); c.lineTo(28,-38); c.closePath(); c.fill(); ink(c,1.6); c.restore(); }
+    const T=port?[[.0,1.05],[1.02,.95]]:[[.03,1.22],[.22,.8],[.985,1.2]]; T.forEach(([f,z],i)=>put(v,"am_tree",300,350,kapok,W*f-v.cam*(.3+i*.1),hz+9,0,z));
+    // 물
+    const wg=c.createLinearGradient(0,hz,0,by); wg.addColorStop(0,mix(mix("#ffcf8a","#c8603a",R),"#d8f8e0",D)); wg.addColorStop(.16,mix(mix("#b8705a","#6a2c34",R),"#7ad0c0",D)); wg.addColorStop(1,mix(mix("#3a2a44","#1c0f20",R),"#2a8a8a",D)); c.fillStyle=wg; c.fillRect(-30,hz,W+60,by-hz+10);
+    { const x=W*(port?.62:.6); c.strokeStyle=`rgba(255,244,190,${.6-R*.2})`; c.lineCap="round"; for(let i=0;i<8;i++){ const y=hz+4+i*7, w=(port?16:26)*(1-i*.07)+Math.sin(t*2+i*1.7)*6; c.lineWidth=2.4; c.beginPath(); c.moveTo(x-w,y); c.lineTo(x+w,y); c.stroke(); } }
+    c.strokeStyle="rgba(255,226,180,.24)"; for(let i=0;i<(port?9:16);i++){ const q=(i*.37)%1, x=(i*113)%(W+40)-20+Math.sin(t*.7+i)*8, y=hz+6+q*(G+12-hz); c.lineWidth=1+q; c.beginPath(); c.moveTo(x-12-q*16,y); c.quadraticCurveTo(x,y-2,x+12+q*16,y); c.stroke(); }
+    for(const [f,q,z] of port?[[.93,.18,.42]]:[[.1,.35,.62],[.5,.12,.46],[.93,.3,.6]]){ const x=W*f-v.cam*.6, y=hz+8+q*(G-hz); put(v,"am_vl",150,44,g=>{ g.translate(0,-18); vlily(g); },x,y+14*z,Math.sin(t*.9+f*9)*.02,z); put(v,"am_fl",40,34,flower,x+20*z,y-2,0,z*1.3); }
+    // 앵무새: 풀려나면 날아오른다
+    const M=[["#e23a3a","#2a6ae0","#ffc83a"],["#2a8ae0","#ffc83a","#1a5ab0"],["#3ab05a","#e23a3a","#ffd84a"]]; for(let i=0;i<(D>.2?6:2);i++){ const x=W+60-((t*(34+i*6)+i*190)%(W+160)), y=-up*.2+(port?20:34)+i*(port?26:17)+Math.sin(t*1.3+i)*9; if(R<.6) macaw(c,x,y,t+i,port?.8:1,M[i%3]); }
+    Kit.word(v,{fill:"#fff4c8",edge:"#5a2418",glow:"#ffd27a",win:"꼭 다시 만나!",wob:.05});
+    // 용사가 선 연잎
+    { const x=v.hero.base, y=G+6+Math.sin(t*1.5)*1.6; put(v,"am_vl",150,44,g=>{ g.translate(0,-18); vlily(g); },x,y+18,Math.sin(t*1.1)*.012,port?.98:1.12); }
+    // 강바닥에서 이어지는 몸통
+    if(!s.wonT&&!(s.loose&&t>s.loose+1.2)){ const a=t-s.t0, k=ease(cl((a-.6)/.9,0,1)), x1=v.hero.base+(port?31:33), x0=v.boss.base-24, y1=G-7+Math.sin(t*1.5)*-1.6, y0=G+8, p=[], n=16, m=Math.max(2,Math.round(n*k)); if(k>0){ for(let i=0;i<=m;i++){ const q=i/n; p.push([x0+(x1-x0)*q,y0+(y1-y0)*q*q+Math.sin(q*9.4-t*2.2)*(5-q*4)]); } (s.y*TURNS>.03&&k>=1)?skin(c,p,18,-s.y*150-t*2,R):tail(c,p,18,-t*30,R); } }
+    coil(v,1);
+    if(s.grip&&s.gT!==s.grip){ s.gT=s.grip; drops(v,v.hero.base+20,G+6,14,120); }
+    if(s.slip&&s.sT!==s.slip){ s.sT=s.slip; for(let i=0;i<10;i++) v.parts.push({x:v.hero.base+(v.rnd()-.5)*60,y:G-30-v.rnd()*40,vx:(v.rnd()-.5)*90,vy:-40-v.rnd()*60,life:.8,max:.8,col:"#ffe9a0",size:2+v.rnd()*2.4,g:160}); }
+    if(R>.3&&v.rnd()<.7) v.parts.push({x:v.rnd()*(W+60)-20,y:-up,vx:-50,vy:430,life:.9,max:.9,col:"#ffc8a0",size:1.5,g:0}); else if(v.rnd()<.05) v.parts.push({x:v.rnd()*W,y:G-v.rnd()*110,vx:(v.rnd()-.5)*14,vy:-7,life:2.2,max:2.2,col:"#fff0a0",size:1.8,g:0});
+  }
+  function drops(v,x,y,n,h){ for(let i=0;i<n;i++) v.parts.push({x:x+(v.rnd()-.5)*90,y,vx:(v.rnd()-.5)*130,vy:-h*(.4+v.rnd()*.7),life:.7,max:.7,col:i%3?"#ffd8a8":"#c8806a",size:2+v.rnd()*3.4,g:420}); }
+  function front(v){ const c=v.cx, s=v.s, t=v.t, W=v.W, G=v.G, port=v.port, by=v.H+v.ext, D=ease(s.dawn), R=ease(s.rage)*(1-D); if(s.t0==null) return; coil(v,0);
+    const w=(y,p,col,col2)=>{ const f=x=>y+Math.sin(x*.045+t*1.4+p)*(2.2+R*2.4)+Math.sin(x*.02-t+p)*2; c.beginPath(); c.moveTo(-30,by+12); for(let x=-30;x<=W+30;x+=12) c.lineTo(x,f(x)); c.lineTo(W+30,by+12); c.closePath(); const g=c.createLinearGradient(0,y,0,by); g.addColorStop(0,col); g.addColorStop(1,col2); c.fillStyle=g; c.fill(); c.strokeStyle=`rgba(255,236,190,${.6-p*.1})`; c.lineWidth=2.2; c.beginPath(); for(let x=-30;x<=W+30;x+=12) c[x>-30?"lineTo":"moveTo"](x,f(x)); c.stroke(); };
+    w(G+20,0,mix(mix("#a8645a","#6a2c38",R),"#74d0c0",D),mix(mix("#4a3048","#241226",R),"#2f949a",D)); if(!port) for(const [f,z] of [[.1,.7],[.62,.55],[.93,.8]]) put(v,"am_vl",150,44,g=>{ g.translate(0,-18); vlily(g); },W*f-v.cam,G+40,Math.sin(t*1.2+f*7)*.03,z); w(G+36,1.9,mix(mix("#7a4654","#4a2030",R),"#56b4b4",D),mix(mix("#2c1c34","#180c1c",R),"#237a86",D));
+    const dg=cl((s.y-.66)*3,0,1); if(dg>0&&!s.wonT&&!s.p3T&&!s.q){ c.save(); c.globalAlpha=dg*(.5+.3*Math.sin(t*8)); c.fillStyle="#ff3a3a"; c.font=`900 ${port?17:22}px ${Kit.FONT}`; c.textAlign="center"; c.fillText("위험!",v.hero.base+(port?48:64),v.hero.y-86); c.restore(); }
+    if(s.q>.5&&!s.lost){ c.save(); c.translate(v.hero.x,v.hero.y-126); c.rotate(Math.sin(t*30)*.06); c.font=`900 ${port?24:32}px ${Kit.FONT}`; c.textAlign="center"; c.lineWidth=6; c.strokeStyle="#3a1410"; c.strokeText("꽈악!",0,0); c.fillStyle="#ffd24a"; c.fillText("꽈악!",0,0); c.restore(); }
+    Kit.throwAll(v,shot); Kit.shadeDown(v,"40,16,30",.3*(1-D*.8)); }
+  function shot(v,x,y,i){ const c=v.cx, t=v.t, k=(i||0)%3; c.save(); c.translate(x,y); c.rotate(t*6); if(k===1){ c.fillStyle="#fff4dc"; c.beginPath(); c.ellipse(0,0,9,12,0,0,7); c.fill(); ink(c,2); c.fillStyle="#d8a86a"; for(const [a,b] of [[-3,-4],[3,1],[-2,6]]){ c.beginPath(); c.arc(a,b,1.7,0,7); c.fill(); } } else { c.fillStyle="#7ac83a"; c.beginPath(); c.moveTo(-13,0); c.quadraticCurveTo(0,-13,14,0); c.quadraticCurveTo(0,12,-13,0); c.fill(); ink(c,2,"#1f4a24"); c.beginPath(); c.moveTo(-9,0); c.lineTo(10,0); c.stroke(); } c.restore(); }
+  return {back,front,shot,ev,stand,place,sq,restB:()=>0,rise:true,solo:true};
 })();
 
 /* 검은 기사단. 네 종족의 기사가 모두 있다. o={h:키, kneel:0~1, free:풀려남, sword}. 왼쪽을 본다, 발이 (0,0) */
@@ -3963,6 +4037,7 @@ const PERILS=(()=>{
       front(v,d){ const k=d*(1-v.s.dawn), c=v.cx, x=v.hero.x, y=v.G, t=v.t, L=me(), left=L.length-Math.floor(k*L.length+.05); c.save(); c.lineCap="round"; const n=Math.ceil(k*5); for(let i=0;i<n;i++){ const g=Math.min(1,k*5-i), yy=y-8-i*15; for(const [w,col] of [[8,"#16351c"],[5,i%2?"#4fa03e":"#3a8a3a"]]){ c.strokeStyle=col; c.lineWidth=w; c.beginPath(); c.moveTo(x-34,y+8); c.quadraticCurveTo(x-40,yy+8,x-26,yy); c.quadraticCurveTo(x,yy+13,x-26+54*g,yy-5+Math.sin(t*2+i)*1.5); c.stroke(); } c.fillStyle="#74c850"; for(const q of [.3,.75]) if(g>q){ c.save(); c.translate(x-26+54*q,yy+6-q*5); c.rotate(-.6+q+Math.sin(t*2+i)*.15); c.beginPath(); c.ellipse(0,-7,3.6,7.5,0,0,7); c.fill(); c.restore(); } }
         const w=L.length*12+20, px=x, py=y+(v.port?36:27); c.fillStyle="#5a3820"; rr(c,px-w/2-2,py-12,w+4,24,6); c.fill(); c.fillStyle="#ffe9b0"; rr(c,px-w/2,py-10,w,20,4); c.fill(); c.font="900 14px "+Kit.FONT; c.textAlign="center"; c.textBaseline="middle"; L.forEach((ch,i)=>{ c.fillStyle=i<left?"#7a2a1a":"rgba(90,60,30,.3)"; c.fillText(i<left?ch:"_",px+(i-(L.length-1)/2)*12,py+1); }); c.restore(); } },
     /* 7 호수: 배에 물이 찬다 (scenes/lake.js, STAKES.SB13) */
+    SB15:{tip:"틀리면 뱀이 한 바퀴씩 감고, 맞히면 풀려나요!",tip2:"더 세게 조여 와요! 목까지 감기면 꽈악!"},
     SB13:{tip:"맞히면 괴물이 풍덩! 틀리면 배에 물이 차요",tip2:"폭풍이에요! 배에 물이 가득 차면 가라앉아요"},
     /* 8 샘: 독물 */
     SB07:{tip:"틀릴 때마다 오염된 샘물이 차올라요",
@@ -4396,6 +4471,7 @@ const Gfx = (()=>{
     const P=heroPose(a,h,k,t), x=h.x+P.x, y=h.y-(h.lift||0), air=Math.max(0,h.y-y-P.y);
     const calm=h.state==="idle"||h.state==="run"||h.state==="back"||h.state==="win"||h.state==="dodge", fierce=!calm&&h.state!=="hurt", glow=a.cls==="mage"&&fierce?14:0;
     const hang=stg&&stg.def.hang&&stg.def.hang(stg.s)&&!Gfx.previewMode&&h===hero&&!h.small; if(hang){ const s=Math.sin(t*2.6), H=heroScale(); if(h.state==="idle"||h.state==="hurt"||h.state==="win") Object.assign(P,{y:0,cr:0,l:-.13+s*.04,aim:0,fx:9+s*4,fy:3+s*3,gx:-11+s*3,gy:9-s*3,wd:.2}); if(Math.abs(h.x-h.base)<26&&!P.aim) Object.assign(P,{one:1,bx:-27,by:-68}); Gfx.grip={x:x-31*H,y:y-64*H}; }
+    if(stg&&stg.def.sq&&h===hero&&!Gfx.previewMode){ const q=stg.def.sq(stg.s); if(q>0){ P.sx*=1-.2*q; P.sy*=1+.13*q; P.x+=Math.sin(t*46)*1.6*q; } }
     if(!hang){ cx.save(); cx.globalAlpha*=.25*P.al+(h.state==="dodge"&&a.cls==="ninja"?.2:0); cx.fillStyle="#000"; cx.beginPath(); cx.ellipse(x,h.y+2,Math.max(9,23*(1-air/190)),5,0,0,7); cx.fill(); cx.restore(); }
     cx.save(); cx.translate(x,y);
     if(h.state==="dodge"&&a.cls==="ninja"&&k<.8) drawLog(k/.8);
@@ -5232,6 +5308,36 @@ const Gfx = (()=>{
       cx.restore(); },
     min(m,t){ // 알에서 못 나온 병아리
       cx.save(); cx.rotate(Math.sin(t*5+m.ph)*.13); cx.beginPath(); cx.moveTo(-15,-14); cx.bezierCurveTo(-15,-44,15,-44,15,-14); cx.fillStyle="#8f7a84"; cx.fill(); outline(); cx.fillStyle=Math.sin(t*4+m.ph)>0?"#ff8a2a":"#ff5a1e"; cx.beginPath(); cx.moveTo(-6,-35); cx.quadraticCurveTo(-7,-46,0+Math.sin(t*9)*2,-52); cx.quadraticCurveTo(7,-45,6,-35); cx.fill(); ol2(); cx.beginPath(); cx.moveTo(-18,-20); for(let i=0;i<=6;i++) cx.lineTo(-18+i*6,-20+(i%2)*6); cx.bezierCurveTo(20,4,-20,4,-18,-20); cx.closePath(); cx.fillStyle="#e8dcd4"; cx.fill(); outline(); cx.strokeStyle="#ff8a2a"; cx.lineWidth=1.8; cx.beginPath(); cx.moveTo(-8,-10); cx.lineTo(-3,-6); cx.lineTo(2,-10); cx.stroke(); cx.fillStyle="#1c0f1c"; cx.beginPath(); cx.arc(-7,-28,2.6,0,7); cx.arc(4,-28,2.6,0,7); cx.fill(); cx.beginPath(); cx.moveTo(-5,-25); cx.lineTo(2,-25); cx.lineTo(-3,-20); cx.closePath(); cx.fillStyle="#f6b53a"; cx.fill(); ol2(); cx.restore(); }
+  };
+
+  /* ===== 8번 보스: 안고 놓아주지 않는 파이톤. 몸통은 장면이 이어 그린다 (scenes/amazon.js) ===== */
+  BX.python={
+    p2:{name:"조여드는 강",col:"255,150,70",filter:"saturate(1.35) brightness(1.06)",fx:"fire"},
+    draw(t,alpha,b){ const m=bxMode(b), calm=m==="calm", mad=m==="mad", A=calm?"#e0a03a":mad?"#b8641e":"#cf8c2c", B=calm?"#ffe08a":"#f4c85e", K="#5a2a14", BL="#fff2c8", o=()=>outline(), sw=Math.sin(t*1.7), hx=-14+sw*5+(b.state==="lunge"?-26:0), hy=-112+Math.cos(t*1.7)*3+(b.state==="wind"?-10:0);
+      const tube=(p,w,belly)=>{ const q=()=>{ cx.beginPath(); cx.moveTo(p[0],p[1]); cx.bezierCurveTo(p[2],p[3],p[4],p[5],p[6],p[7]); }; cx.lineCap="round"; cx.lineJoin="round"; q(); cx.strokeStyle="#2a120c"; cx.lineWidth=w+6; cx.stroke(); q(); cx.strokeStyle=A; cx.lineWidth=w; cx.stroke(); if(belly){ cx.save(); cx.translate(-w*.24,w*.1); q(); cx.strokeStyle=BL; cx.lineWidth=w*.42; cx.stroke(); cx.setLineDash([2,7]); q(); cx.strokeStyle="rgba(150,90,40,.55)"; cx.lineWidth=w*.42; cx.lineCap="butt"; cx.stroke(); cx.restore(); cx.lineCap="round"; } cx.save(); cx.translate(belly?w*.24:0,-w*.06); cx.setLineDash([7,13]); q(); cx.strokeStyle=K; cx.lineWidth=w*(belly?.4:.56); cx.lineCap="butt"; cx.stroke(); cx.setLineDash([3,17]); cx.lineDashOffset=-2; q(); cx.strokeStyle=B; cx.lineWidth=w*(belly?.18:.26); cx.stroke(); cx.restore(); cx.save(); cx.translate(0,-w*.33); q(); cx.strokeStyle="rgba(255,246,196,.5)"; cx.lineWidth=w*.1; cx.stroke(); cx.restore(); };
+      cx.save(); cx.lineJoin="round";
+      // 똬리
+      tube([-44,10,-30,24,86,26,98,6],30); tube([98,6,104,-22,-26,-24,-36,-6],28); tube([-36,-6,-26,8,70,8,80,-14],26);
+      // 목
+      tube([80,-14,98,-62,40,-58,34,-82],28,1); tube([34,-82,30,-104,hx+36,hy+18,hx+14,hy+6],27,1);
+      // 머리
+      cx.save(); cx.translate(hx,hy); cx.rotate(sw*.05+(mad?-.08:0)+(b.state==="wind"?.16:0)); const op=b.state==="wind"||b.state==="lunge"?1:mad?.45:0;
+      if(!calm&&(t%2.2)<.9){ const f=Math.sin((t%2.2)/.9*3.14); cx.strokeStyle="#e0304a"; cx.lineWidth=3; cx.lineCap="round"; cx.beginPath(); cx.moveTo(-54,15); cx.quadraticCurveTo(-64-f*10,14,-62-f*22,18+Math.sin(t*30)*3); cx.moveTo(-62-f*16,16); cx.lineTo(-64-f*26,10); cx.stroke(); }
+      cx.save(); cx.translate(30,14); cx.rotate(-op*.42); cx.beginPath(); cx.moveTo(6,-4); cx.quadraticCurveTo(-30,4,-84,0); cx.quadraticCurveTo(-90,10,-66,15); cx.quadraticCurveTo(-24,22,8,10); cx.closePath(); cx.fillStyle=shade(BL,"#fffbe8",-40,4,50); cx.fill(); o(); if(op){ cx.fillStyle="#7a1a30"; cx.beginPath(); cx.moveTo(0,-4); cx.quadraticCurveTo(-30,2,-78,0); cx.quadraticCurveTo(-30,8,0,4); cx.fill(); cx.fillStyle="#fffbe8"; for(const x of [-74,-64]){ cx.beginPath(); cx.moveTo(x-3,1); cx.lineTo(x,-10); cx.lineTo(x+3,1); cx.fill(); ol2(); } } cx.restore();
+      if(op){ cx.fillStyle="#8a1e36"; cx.beginPath(); cx.moveTo(30,10); cx.lineTo(-54,10); cx.lineTo(-40,14+op*12); cx.lineTo(24,18); cx.fill(); cx.fillStyle="#fffbe8"; for(const x of [-52,-40]){ cx.beginPath(); cx.moveTo(x-4,9); cx.lineTo(x-1,26); cx.lineTo(x+4,9); cx.fill(); ol2(); } }
+      cx.beginPath(); cx.moveTo(42,-4); cx.bezierCurveTo(44,-34,16,-44,-8,-39); cx.bezierCurveTo(-32,-33,-60,-20,-66,-2); cx.bezierCurveTo(-68,12,-54,17,-38,15); cx.bezierCurveTo(-10,14,20,24,36,14); cx.quadraticCurveTo(43,8,42,-4); cx.closePath(); cx.fillStyle=shade(A,B,-20,-20,64); cx.fill(); o();
+      cx.save(); cx.clip(); cx.fillStyle=K; cx.beginPath(); cx.moveTo(44,-34); cx.quadraticCurveTo(10,-34,-10,-46); cx.lineTo(10,-52); cx.lineTo(50,-46); cx.fill(); cx.beginPath(); cx.moveTo(48,-8); cx.quadraticCurveTo(26,-16,14,-10); cx.quadraticCurveTo(24,2,46,6); cx.fill(); cx.beginPath(); cx.moveTo(-20,-44); cx.quadraticCurveTo(-36,-24,-54,-20); cx.quadraticCurveTo(-46,-32,-34,-42); cx.fill(); cx.fillStyle="rgba(255,244,190,.55)"; cx.beginPath(); cx.ellipse(-4,-34,16,3.4,.05,0,7); cx.fill(); cx.restore();
+      cx.fillStyle="#2a120c"; for(const [x,y,r] of [[-60,-4,2.4],[-52,5,1.9],[-45,7,1.9],[-38,8,1.9]]){ cx.beginPath(); cx.ellipse(x,y,r,r*.8,0,0,7); cx.fill(); }
+      cx.strokeStyle="#2a120c"; cx.lineWidth=2.6; cx.lineCap="round"; if(!op){ cx.beginPath(); cx.moveTo(-60,11); cx.quadraticCurveTo(-24,calm?22:13,26,calm?4:12); cx.stroke(); }
+      bxEyes([-34,-2],-13,11.5,m,"#d86a10",t,K); if(!calm&&m!=="hurt"){ cx.fillStyle="#140810"; for(const x of [-36.3,-4.3]){ cx.beginPath(); cx.ellipse(x,-12.4,1.7,6.6,0,0,7); cx.fill(); } }
+      cx.strokeStyle="#2a120c"; cx.lineWidth=2.2; for(const x of [-34,-2]) for(const d of calm?[-1,0,1]:[]){ cx.beginPath(); cx.moveTo(x+d*7,-11-Math.abs(d)*2); cx.lineTo(x+d*10,-6-Math.abs(d)*3); cx.stroke(); }
+      if(calm){ bxCheek([-44,10],0,6); cx.save(); cx.translate(18,-40); for(let i=0;i<6;i++){ cx.fillStyle=i%2?"#ff7a9a":"#ff9ab4"; cx.beginPath(); cx.ellipse(Math.cos(i*1.047)*8,Math.sin(i*1.047)*8,7,5,i*1.047,0,7); cx.fill(); ol2(); } cx.fillStyle="#ffe07a"; cx.beginPath(); cx.arc(0,0,4.6,0,7); cx.fill(); ol2(); cx.restore(); }
+      else { cx.strokeStyle="rgba(120,60,170,.7)"; cx.lineWidth=2.4; cx.beginPath(); cx.moveTo(20,-30); cx.lineTo(26,-22); cx.lineTo(19,-15); cx.lineTo(25,-8); cx.stroke(); }
+      cx.restore();
+      if(calm) for(const [x,y,d] of [[52,-34,1],[-20,-26,-1]]){ cx.save(); cx.translate(x,y); cx.scale(.62,.62); BX.python.min({ph:x},t); cx.restore(); }
+      cx.restore(); },
+    min(m,t){ // 새끼 뱀
+      cx.save(); const s=Math.sin(t*4+m.ph)*3, L=(w,c,d)=>{ cx.beginPath(); cx.moveTo(24,0); cx.quadraticCurveTo(30,-14,8,-13); cx.quadraticCurveTo(-22,-12,-16,-2); cx.quadraticCurveTo(-6,6,12,-4); cx.quadraticCurveTo(22,-20,2+s*.4,-26); cx.quadraticCurveTo(-8,-30,-8+s,-38); cx.lineWidth=w; cx.strokeStyle=c; cx.setLineDash(d||[]); cx.stroke(); cx.setLineDash([]); }; cx.lineCap="round"; cx.lineJoin="round"; L(16,"#2a120c"); L(11,"#e8b04a"); cx.lineCap="butt"; L(6,"#6a3216",[5,7]); cx.beginPath(); cx.ellipse(-12+s,-44,17,13,-.08,0,7); cx.fillStyle=shade("#e0a03a","#ffe08a",-16+s,-48,18); cx.fill(); outline(); for(const x of [-20,-6]){ cx.fillStyle="#fff"; cx.beginPath(); cx.arc(x+s,-46,5.4,0,7); cx.fill(); ol2(); cx.fillStyle="#1c0f1c"; cx.beginPath(); cx.arc(x-1.3+s,-45.6,2.7,0,7); cx.fill(); } if((t+m.ph)%1.8<.7){ cx.strokeStyle="#e0304a"; cx.lineWidth=2; cx.beginPath(); cx.moveTo(-28+s,-39); cx.lineTo(-37+s,-37); cx.moveTo(-33+s,-38); cx.lineTo(-37+s,-41); cx.stroke(); } cx.restore(); }
   };
 
   /* ===== 7번 보스: 병을 퍼뜨리는 유니콘 의사 ===== */
@@ -6325,7 +6431,7 @@ const TALKS={
     fight:{en:"I won't [[ignore]] your pain. Let's go!",ko:"네 아픔을 무시하지 않을 거야. 가자! (싸우기)",a:"내 아픔…? 냐하하, 이상한 애네! 그럼 놀아 보자!"},
     rage:{t:"그만, 그만! 머릿속에서 네 가지 마음이 한꺼번에 소리쳐!",qs:[
         {en:"Breathe. You can [[regulate]] it.",ko:"숨을 쉬어 봐. 조절할 수 있어.",a:"조절…? 그게 됐으면 내가 이러고 있겠어? 크아앙!"},
-        {en:"Don't let [[anxiety]] win!",ko:"불안에 지지 마!",a:"불안… 그래, 그게 제일 쓴맛이었어. 으으, 뱉고 싶어!"}]},
+        {en:"Don't let anxiety win!",ko:"불안에 지지 마!",a:"불안… 그래, 그게 제일 쓴맛이었어. 으으, 뱉고 싶어!"}]},
     free:[{en:"Did you eat all those nightmares?",ko:"그 악몽들을 다 네가 먹은 거야?",a:"응. 아이들이 푹 자라고. 그런데 너무 많이 먹어서, 어느 게 내 마음인지 잊어버렸지 뭐야."}],
     small:[{en:"Are you happy or sad?",ko:"기쁜 거야, 슬픈 거야?",a:"둘 다! 아니, 지금은 화났나? 네가 대답할 때마다 바뀐단 말이야!"},
         {en:"What does [[confusion]] taste like?",ko:"혼란은 무슨 맛이야?",a:"솜사탕에 고춧가루를 뿌린 맛. 궁금하면 한 입 줄까?"},
@@ -6443,6 +6549,7 @@ const PAL_THREAT={
   SB05:"인질이다! 더 다가오면 이 작은 불씨를 꺼 버리겠다!",
   SB06:"우끼끼! 이 반짝이도 이름이 있어? 그 이름, 내가 가질래!",
   SB14:"한입 거리도 안 되는 게 반짝거리는군. 이 요정은 내 이빨 사이에 끼워 두마!",
+  SB15:"요정이구나. 이 아이도 추워 보이네. 꼭 안아 줄게, 아무 데도 못 가게.",
   SB13:"반짝이는 게 하나 더 왔네. 이 요정은 내 등불 속에 넣어 둘 거야. 그럼 못 가겠지?",
   SB07:"어머, 이 아이도 아파 보이네요. 제 샘물에 푹 담가 드릴까요?",
   SB08:"짐의 허락 없이 날아다닌 죄! 이 요정을 당장 가두어라!",
@@ -6747,20 +6854,28 @@ SB05:{go:"파라오의 약속을 태운 드래곤이 사는 성이야. '모은 �
   accuse:{en:"You burned the Pharaoh's promise.",ko:"당신이 파라오의 약속을 태웠죠?",a:"그래, 내가 태웠다. 자기 이름도 모르는 용이 무슨 약속을 지킨단 말이냐!"}},
 SB06:{go:"드래곤의 이름표를 떼어 간 원숭이가 사는 숲이야. 이상하다, 다들 자기가 누군지 모르는 얼굴이야.",
   npc:{k:"tiger",who:"이름 잃은 호랑이",hi:"어흥… 아니, 야옹인가? 나는 뭐지? 혹시 내 이름 알아?",q:[
-    {en:"Who took your name?",ko:"누가 네 이름을 가져갔어?",a:"원숭이왕. 달콤한 호수 물을 마신 뒤로 이름만 보면 뺏어 가."},
+    {en:"Who took your name?",ko:"누가 네 이름을 가져갔어?",a:"원숭이왕. 강가에서 커다란 뱀한테 꽉 안긴 뒤로 이름만 보면 뺏어 가."},
     {en:"Was he always a thief?",ko:"원래 도둑이었어?",a:"아니야! 나한테 제일 멋진 이름을 지어 준 왕이야. 그게 뭐였더라…."}],give:"조금 기억나! 원숭이왕은 제일 큰 나무 밑에 이름표를 산처럼 쌓아 두고 있어."},
   trace:{at:"bigtree",t:"나뭇가지에 이름표가 주렁주렁 걸려 있어. 드래곤 것도 있을까? 그런데 글자가 전부 하얗게 지워졌어."},
   seal:{t:"덩굴이 네 이름을 잡아당겨! 용의 비늘을 뒤집어 봐. 뒷면에 네 이름을 새겨 줬잖아.",done:"비늘이 번쩍하니까 덩굴이 놀라서 도망갔어!"},
   found:"쉿, 저기! 이름표를 잔뜩 모아 둔 원숭이왕이야.",
   accuse:{en:"Give the dragon his name back.",ko:"드래곤의 이름을 돌려줘.",a:"우끼? 그 반짝이는 이름? 싫어! 아무리 모아도 모자란단 말이야!"}},
-SB13:{dock:1,go:"원숭이왕이 물을 떠 마셨다는 호수야. 여기로 간 배는 한 척도 안 돌아왔대. 안개가 엄청 짙다….",
+SB15:{raft:1,go:"원숭이왕을 꽉 껴안았다는 뱀이 사는 강이야. 와, 연잎이 배만 해! 그런데 이상하게 새소리가 하나도 안 들려….",
+  npc:{k:"kid",who:"강가 마을 아이",hi:"쉿! 크게 말하면 뱀 아줌마가 안아 주러 와. 한번 안기면 안 놔줘.",q:[
+    {en:"Is she a bad snake?",ko:"나쁜 뱀이야?",a:"아니야. 홍수 났을 때 우리 마을 아기들을 밤새 안아 줬어. 그때는 아침이 되면 놓아줬는데."},
+    {en:"How did you escape?",ko:"너는 어떻게 빠져나왔어?",a:"버둥거리면 더 조여. 맞는 말을 하나씩 또박또박 했더니 깜짝 놀라서 풀렸어!"}],give:"그 말 좋다! 뱀 아줌마 귀에도 들리면 좋겠어. 저기 큰 연잎을 타면 건너갈 수 있어."},
+  trace:{at:"bigtree",t:"나무줄기에 빙글빙글 눌린 자국이 있어. 그런데 안쪽의 새 둥지는 하나도 안 다쳤어. 부수려던 게 아니라… 지켜 준 걸까?"},
+  seal:{t:"커다란 연잎이 있는데, 아무리 불러도 안 와. 이름이 없어서 그런가 봐. 원숭이왕이 준 이름표에 이름을 적어 주자!",done:"'둥실이'! 이름을 불러 주니까 이쪽으로 둥둥 떠 와!"},
+  found:"타자! 옆에 통나무가 있으니까 조심…. 잠깐, 방금 통나무가 눈을 떴어!",
+  accuse:{en:"You squeezed the monkey king.",ko:"원숭이왕을 꽉 조였죠!",a:"조이다니, 안아 준 거란다. 꽉 안으면 아무 데도 안 가잖니. 너도 이리 오렴, 쉬이…."}},
+SB13:{dock:1,go:"파이톤의 새끼들이 배를 타고 떠났다는 호수야. 여기로 간 배는 한 척도 안 돌아왔대. 안개가 엄청 짙다….",
   npc:{k:"sailor",who:"배를 기다리는 뱃사공",hi:"쉿. 저기 노 젓는 소리 안 들리니? …아니구나. 오늘도 안 오는구나.",q:[
     {en:"Who are you waiting for?",ko:"누구를 기다려요?",a:"우리 딸. 고기 잡으러 나갔는데 한 달째야. 호수에서 노랫소리는 들리는데, 배는 안 보여."},
     {en:"Is there a monster in the lake?",ko:"호수에 괴물이 있어요?",a:"어릴 때 안개 속에서 길을 잃었는데, 커다란 등불이 나를 물가까지 데려다줬어. 어른들은 안 믿더라."}],give:"그 말, 딸이 자주 하던 말이야! 고맙다. 부두에 빈 배가 한 척 있어. 이름도 없는 배지만 타고 가렴."},
   trace:{at:"skiff",t:"뒤집힌 배야. 바닥에 커다란 지느러미 자국이 있는데… 부순 게 아니라 뒤에서 밀어 준 자국 같아. 물가 쪽으로."},
-  seal:{t:"안개 속에 배가 있는데, 아무리 불러도 안 와. 이름이 없어서 그런가 봐. 원숭이왕이 준 이름표에 배 이름을 적어 주자!",done:"'돌아오는 호'! 꼭 돌아온다는 뜻이야. 봐, 배가 이쪽으로 와!"},
+  seal:{t:"안개 속에 빈 배가 떠 있는데 너무 멀어. 파이톤이 준 허물 밧줄을 던져서 당겨 오자! 너무 꽉은 말고.",done:"끌려온다! 이름 없는 배네. 우리가 지어 주자. '돌아오는 호'! 꼭 돌아온다는 뜻이야."},
   found:"타자! 노는 네가 저어. 등불은 내가 비출게. 물 밑에 뭔가 커다란 게 지나갔어….",
-  accuse:{en:"The monkey king drank your water.",ko:"원숭이왕이 이 호수 물을 마셨어요.",a:"아, 그 원숭이? 내가 물속에서 말해 줬지. 놓으면 다 잊힌다고. 틀린 말이야? 너도 곧 갈 거잖아."}},
+  accuse:{en:"The python's children never came home.",ko:"파이톤의 새끼들이 집에 못 갔어요.",a:"그 꼬물이들? 나를 보고 꼬리를 흔들어 줬어. 처음이었어. 그러니까 못 보내. 너도 곧 갈 거잖아."}},
 SB07:{go:"네시한테 '없는 괴물은 진료하지 않아요'라고 했던 의사 선생님의 샘이야. 병든 물이 여기서 호수까지 흘러갔대. 목말라도 마시면 안 돼!",
   npc:{k:"patient",who:"기침하는 환자",hi:"콜록… 약을 먹을수록 더 아파. 그런데 아프다고 말하면 안 된대.",q:[
     {en:"Who made that rule?",ko:"누가 그런 규칙을 만들었어요?",a:"왕의 명령이래. 그 뒤로 선생님도 '어디가 아파요?'라고 안 물어보셔."},
@@ -6818,6 +6933,7 @@ SB14:{who:"늪의 사공 악어",duel:"크하하! 이번엔 일부러 다리를 
 SB04:{who:"말을 돌려주는 파라오",duel:"좋도다! 그날의 저울을 다시 세우노라. 이번에는 더 무거울 것이다!",hi:"오, 나의 벗이여! 이제 황금은 나누어 주려고 쌓는다. 맞히면 가져가거라.",ok:["네 말이 금보다 무겁도다!","정답이로다!"],no:"괜찮도다. 잃어버린 말은 다시 배우면 되느니라."},
 SB05:{who:"약속을 지키는 드래곤",duel:"하하, 배짱이 좋구나! 그날의 불길을 다시 피워 주마. 물러서지 마라!",hi:"왔느냐. 오늘은 성 대신 마시멜로를 굽고 있다. 퀴즈 하나 어떠냐?",ok:["훌륭하다!","조약에 적어 둘 만한 답이다."],no:"불을 조금 줄여 주마. 천천히 다시 보아라."},
 SB06:{who:"이름을 지어 주는 원숭이왕",duel:"우끼! 숲에서 한판 더! 이번에는 이름을 두 배로 숨길 거다!",hi:"우끼! 숲의 친구다! 이름을 되찾은 단어들이랑 놀자!",ok:["우끼끼! 그거야!","바나나 하나 추가!"],no:"이름을 헷갈렸네! 다시 불러 주자, 우끼."},
+SB15:{who:"살며시 안아 주는 파이톤",duel:"쉬이, 운동이 필요했단다. 그날처럼 감아 볼 테니 힘껏 빠져나와 보렴!",hi:"어머, 정말 다시 왔네! 느슨하게 한 번만 안아 보자. 자, 퀴즈도 풀고 가렴.",ok:["옳지, 정답이란다!","쉬이, 똑똑하기도 하지!"],no:"괜찮아, 아가. 천천히 숨 쉬고 다시 해 보자."},
 SB13:{who:"길을 밝히는 호수지기 네시",duel:"좋아! 그날의 안개를 다시 불러 줄게. 이번 파도는 더 높아. 배 꽉 잡아!",hi:"푸하! 정말 다시 왔네! 네가 돌아올 줄 알았어. 물속에서 건진 단어들로 퀴즈 하자!",ok:["첨벙! 정답!","등불처럼 환한 답이야!"],no:"괜찮아, 길을 잃어도 내가 데려다줄게."},
 SB07:{who:"치유의 의사 유니콘",duel:"운동은 건강에 좋죠! 그날의 샘으로 돌아가요. 이번 처방은 조금 세답니다.",hi:"어서 와요. 이제는 안 아파도 놀러 와도 돼요! 두뇌 비타민 퀴즈 드실래요?",ok:["아주 건강한 정답이에요!","효과가 바로 나타나네요!"],no:"괜찮아요. 이 단어는 하루 세 번 복용하세요."},
 SB08:{who:"귀 기울이는 사자왕",duel:"좋다, 재심이니라! 그날의 법정을 다시 열라! 이번에는 네 목소리를 더 크게 들려 다오.",hi:"오, 왔느냐! 짐이 귀를 활짝 열고 기다렸노라. 네 답을 들려 다오.",ok:["잘 들었다! 정답이니라!","짐의 귀가 즐겁구나!"],no:"괜찮다. 짐도 자주 틀린다. 다시 들려 다오."},
@@ -6878,6 +6994,7 @@ const Field=(()=>{
     SB04:{g:"#ecc983",p:"#f7e2ac",d:"#cfa456",deco:["palm","pyramid","pot","column"],amb:"#fff2c4"},
     SB05:{g:"#6a4540",p:"#93685a",d:"#4c2e2c",deco:["ruin","torch","flag","rock"],amb:"#ff9a4a"},
     SB06:{g:"#4a9a55",p:"#8fbb69",d:"#2f7a42",deco:["bigtree","fern","mushroom","rock"],amb:"#d8ff9a"},
+    SB15:{g:"#7a9a4a",p:"#d8a868",d:"#587a3a",deco:["bigtree","fern","pond","flower"],amb:"#ffe49a"},
     SB13:{g:"#4f8f86",p:"#d3c69c",d:"#377068",deco:["reed","pond","rock","skiff"],amb:"#e8f8ff"},
     SB07:{g:"#93dcbb",p:"#e2f7ea",d:"#62bd97",deco:["column","flower","spring","bush"],amb:"#ffffff"},
     SB08:{g:"#d9b57c",p:"#efd7a6",d:"#b98f56",deco:["column","flag","ruin","pot"],amb:"#fff2c4"},
@@ -6965,7 +7082,7 @@ const Field=(()=>{
     for(const o of w.coin){ const b=Math.abs(Math.sin(t*5+o.p))*5; c.save(); c.translate(o.x,o.y-o.z-6-b); c.fillStyle="rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(0,o.z+8+b,7,2.6,0,0,7); c.fill(); c.scale(Math.max(.25,Math.abs(Math.cos(t*4+o.p))),1); c.fillStyle="#ffd34a"; c.strokeStyle="#8a5a10"; c.lineWidth=2; c.beginPath(); c.arc(0,0,7.5,0,7); c.fill(); c.stroke(); c.restore(); }
     const list=[]; c.lineJoin="round";
     for(const o of w.deco) if(vis(o.x,o.y,90)) list.push([o.y,()=>{ c.save(); c.translate(o.x,o.y); c.scale(o.s,o.s); c.strokeStyle=INK; c.lineWidth=2.4; const hide=!OB[o.k]&&h.y<o.y&&h.y>o.y-104*o.s&&Math.abs(h.x-o.x)<44*o.s; if(hide) c.globalAlpha=.5; D[o.k](c,t+o.p,L); c.restore(); }]);
-    for(const o of w.poi) if(o.n!=="seal"&&vis(o.x,o.y,170)) list.push([o.y,()=>{ if(o.boss){ if(w.fog>.9) return; if(w.st.final&&w.mode==="quest") door(c,o,t); else if(w.mode==="quest"&&w.A.dock) dock(c,o,t,w); else if(w.mode==="quest"&&w.A.bridge) bridge(c,o,t,w); else { if(w.st.skin==="LAK"||w.st.skin==="SWP") pool(c,o.x,o.y,t,1); c.save(); c.globalAlpha=1-w.fog; Gfx.bossAt(c,w.skin,o.x,o.y,.8,t,w.mode==="home",h.x>o.x); c.restore(); } if(w.mode==="home") bang(c,o.x,o.y-158+Math.sin(t*3)*3,"?"); return; } if(o.gone&&!o.npc) return; c.save(); c.translate(o.x,o.y); c.strokeStyle=INK; c.lineWidth=2.4; if(o.npc) fieldNpc(c,t,o.npc); else { c.save(); c.globalCompositeOperation="lighter"; const g=c.createRadialGradient(0,-24,4,0,-24,80); g.addColorStop(0,`rgba(255,226,130,${.5+.2*Math.sin(t*3)})`); g.addColorStop(1,"rgba(255,200,80,0)"); c.fillStyle=g; c.fillRect(-84,-108,168,168); c.restore(); D[o.deco](c,t,L); } c.restore(); if(!o.gone) bang(c,o.x,o.y-(o.npc?104:o.deco==="bigtree"?166:98)+Math.sin(t*3)*3,"!"); }]);
+    for(const o of w.poi) if(o.n!=="seal"&&vis(o.x,o.y,170)) list.push([o.y,()=>{ if(o.boss){ if(w.fog>.9) return; if(w.st.final&&w.mode==="quest") door(c,o,t); else if(w.mode==="quest"&&w.A.dock) dock(c,o,t,w); else if(w.mode==="quest"&&w.A.bridge) bridge(c,o,t,w); else if(w.mode==="quest"&&w.A.raft) raft(c,o,t,w); else { if(w.st.skin==="LAK"||w.st.skin==="SWP"||w.st.skin==="AMZ") pool(c,o.x,o.y,t,1); c.save(); c.globalAlpha=1-w.fog; Gfx.bossAt(c,w.skin,o.x,o.y,.8,t,w.mode==="home",h.x>o.x); c.restore(); } if(w.mode==="home") bang(c,o.x,o.y-158+Math.sin(t*3)*3,"?"); return; } if(o.gone&&!o.npc) return; c.save(); c.translate(o.x,o.y); c.strokeStyle=INK; c.lineWidth=2.4; if(o.npc) fieldNpc(c,t,o.npc); else { c.save(); c.globalCompositeOperation="lighter"; const g=c.createRadialGradient(0,-24,4,0,-24,80); g.addColorStop(0,`rgba(255,226,130,${.5+.2*Math.sin(t*3)})`); g.addColorStop(1,"rgba(255,200,80,0)"); c.fillStyle=g; c.fillRect(-84,-108,168,168); c.restore(); D[o.deco](c,t,L); } c.restore(); if(!o.gone) bang(c,o.x,o.y-(o.npc?104:o.deco==="bigtree"?166:98)+Math.sin(t*3)*3,"!"); }]);
     for(const o of w.sign) if(vis(o.x,o.y,70)) list.push([o.y,()=>{ c.save(); c.translate(o.x,o.y); sign(c,o,t); c.restore(); }]);
     for(const o of w.chest) if(vis(o.x,o.y,60)) list.push([o.y,()=>{ c.save(); c.translate(o.x,o.y); if(o.open) c.globalAlpha=Math.max(0,1-Math.max(0,t-o.open-1.4)/.6); chest(c,o,t); c.restore(); }]);
     for(const m of w.mon) if(vis(m.x,m.y,70)) list.push([m.y,()=>{ const a=Math.min(1,(t-m.born)/.4), hit=m.hit&&t-m.hit<.5?(t-m.hit)/.5:0; c.save(); if(m.red){ c.globalAlpha=.55+.2*Math.sin(t*5); c.strokeStyle="#ff3a4a"; c.lineWidth=3; c.beginPath(); c.ellipse(m.x,m.y+1,26,9,0,0,7); c.stroke(); c.globalAlpha=1; } c.globalAlpha=a*(m.dead?1-hit:1); Gfx.minionAt(c,w.skin,m.x+(hit?Math.sin(hit*20)*4+hit*22*(m.kb||1):0),m.y-(hit?Math.sin(hit*3.14)*18:0),1.22*(1+(hit?.12:0)),t,m,m.x>h.x?1:-1); c.restore(); if(m.rest>t){ c.save(); c.translate(m.x,m.y-52); c.fillStyle="#ffd34a"; for(let i=0;i<3;i++){ const q=t*4+i*2.1; c.beginPath(); c.arc(Math.cos(q)*15,Math.sin(q)*5,3,0,7); c.fill(); } c.restore(); } }]);
@@ -6988,6 +7105,9 @@ const Field=(()=>{
   /* 마지막 성문 */
   function door(c,o,t){ c.save(); c.translate(o.x,o.y); c.strokeStyle=INK; c.lineWidth=3; for(const s of [-1,1]){ c.fillStyle="#3a3050"; rr(c,s*66-22,-170,44,172,3); c.fill(); c.stroke(); c.fillStyle="#2a2240"; c.beginPath(); c.moveTo(s*66-28,-168); c.lineTo(s*66,-216); c.lineTo(s*66+28,-168); c.closePath(); c.fill(); c.stroke(); } c.fillStyle="#4a3e64"; c.fillRect(-46,-138,92,140); c.strokeRect(-46,-138,92,140); c.fillStyle="#12081c"; c.beginPath(); c.moveTo(-32,2); c.lineTo(-32,-72); c.quadraticCurveTo(0,-122,32,-72); c.lineTo(32,2); c.closePath(); c.fill(); c.stroke(); c.save(); c.globalCompositeOperation="lighter"; const g=c.createRadialGradient(0,-40,4,0,-40,90); g.addColorStop(0,`rgba(200,60,110,${.6+.2*Math.sin(t*2)})`); g.addColorStop(1,"rgba(120,20,80,0)"); c.fillStyle=g; c.fillRect(-92,-132,184,150); c.restore(); c.restore(); }
   function pool(c,x,y,t,s){ c.save(); c.translate(x,y-6); c.scale(s,s); c.strokeStyle=INK; c.lineWidth=3; c.fillStyle="#2f7a94"; c.beginPath(); c.ellipse(0,0,128,46,0,0,7); c.fill(); c.stroke(); c.fillStyle="#58b4cc"; c.beginPath(); c.ellipse(0,-3,114,37,0,0,7); c.fill(); c.strokeStyle="rgba(255,255,255,.7)"; c.lineWidth=2; for(let i=0;i<3;i++){ const q=(t*.3+i/3)%1; c.globalAlpha=1-q; c.beginPath(); c.ellipse(0,-3,40+q*70,12+q*23,0,0,7); c.stroke(); } c.restore(); }
+  /* 연잎 배. 옆의 통나무는 사실 뱀이다 */
+  function raft(c,o,t,w){ pool(c,o.x+20,o.y-6,t,1.9); c.save(); c.translate(o.x,o.y); c.globalAlpha=1-w.fog; c.strokeStyle=INK; c.lineWidth=2.6; const E=(x,y,a,b,col)=>{ c.beginPath(); c.ellipse(x,y,a,b,0,0,7); c.fillStyle=col; c.fill(); c.stroke(); }, b=Math.sin(t*2)*2; E(-52,4+b,58,26,"#8a3a4a"); E(-52,-1+b,53,22,"#6ab04a"); c.strokeStyle="rgba(40,90,40,.6)"; c.lineWidth=1.6; for(let i=0;i<10;i++){ c.beginPath(); c.moveTo(-52,-1+b); c.lineTo(-52+Math.cos(i*.628)*50,-1+b+Math.sin(i*.628)*20); c.stroke(); } c.fillStyle="#fff0cf"; c.strokeStyle=INK; c.lineWidth=1.8; rr(c,-74,-9+b,44,16,3); c.fill(); c.stroke(); c.fillStyle="#7a2a1a"; c.font='900 10px "Pretendard Variable",Pretendard,sans-serif'; c.textAlign="center"; c.textBaseline="middle"; c.fillText("둥실이",-52,-.6+b);
+    c.lineCap="round"; const L=()=>{ c.beginPath(); c.moveTo(150,-22); c.quadraticCurveTo(110,4,74,-24); c.quadraticCurveTo(48,-44,26,-34); }; L(); c.strokeStyle=INK; c.lineWidth=33; c.stroke(); L(); c.strokeStyle="#cf8c2c"; c.lineWidth=28; c.stroke(); c.lineCap="butt"; c.setLineDash([12,17]); L(); c.strokeStyle="#5a2a14"; c.lineWidth=16; c.stroke(); c.setLineDash([]); const bl=(t%3.4)<.16?.15:1; for(const x of [18,36]){ c.beginPath(); c.ellipse(x,-40,6.6,6.6*bl,0,0,7); c.fillStyle="#ffe46a"; c.fill(); c.strokeStyle=INK; c.lineWidth=2.2; c.stroke(); c.fillStyle=INK; c.fillRect(x-1.4,-40-5*bl,2.8,10*bl); } c.restore(); }
   /* 악어가 숨어 있는 낡은 다리 */
   function bridge(c,o,t,w){ pool(c,o.x+20,o.y-10,t,1.9); c.save(); c.translate(o.x,o.y-22); c.globalAlpha=1-w.fog; c.strokeStyle="#5a3a20"; c.lineWidth=5; const y=x=>Math.sin((x+190)/420*3.14)*16; for(const d of [-20,16]){ c.beginPath(); c.moveTo(-190,d+y(-190)); for(let x=-180;x<=230;x+=20) c.lineTo(x,d+y(x)); c.stroke(); } c.strokeStyle=INK; c.lineWidth=2.4; for(let i=0;i<17;i++){ if(i===8||i===12) continue; const x=-186+i*25; c.fillStyle=i%3?"#a8743f":"#8a5a30"; c.save(); c.translate(x,y(x)-2); c.rotate(i===7?.2:i===9?-.16:0); rr(c,-10,-19,20,36,2); c.fill(); c.stroke(); c.restore(); } for(const s of [0,1]){ const bl=(t%3.4)<.16?.15:1; c.fillStyle="#3f8a46"; c.beginPath(); c.arc(14+s*24,62,12,0,7); c.fill(); c.stroke(); c.fillStyle="#ffd84a"; c.beginPath(); c.ellipse(14+s*24,61,7,7*bl,0,0,7); c.fill(); c.stroke(); c.fillStyle=INK; c.fillRect(12.6+s*24,61-5*bl,3,10*bl); } c.restore(); }
   /* 배가 기다리는 부두 */
@@ -7615,7 +7735,7 @@ function talkWrong(){
 }
 
 /* ===== 지형 지도 (캔버스로 지형을 직접 그린다) ===== */
-const BIOME_OF={FIN:"night",L01:"jungle",L02:"ice",L03:"sea",L04:"lab",L05:"volcano",L06:"desert",L07:"farm",L08:"city",L09:"island",L10:"castle",L11:"swamp",L12:"town",LXX:"night",CAT:"night",PENG:"shrine",EGY:"desert",WAR:"volcano",JUN:"jungle",LAK:"sea",SWP:"swamp",SPR:"swamp",CRT:"castle",ASH:"volcano",JDG:"island",LAB:"tech",T12:"school",A1:"volcano",A2:"shrine",A3:"tech"};
+const BIOME_OF={FIN:"night",L01:"jungle",L02:"ice",L03:"sea",L04:"lab",L05:"volcano",L06:"desert",L07:"farm",L08:"city",L09:"island",L10:"castle",L11:"swamp",L12:"town",LXX:"night",CAT:"night",PENG:"shrine",EGY:"desert",WAR:"volcano",JUN:"jungle",LAK:"sea",AMZ:"jungle",SWP:"swamp",SPR:"swamp",CRT:"castle",ASH:"volcano",JDG:"island",LAB:"tech",T12:"school",A1:"volcano",A2:"shrine",A3:"tech"};
 const BIOME_COL={jungle:"#86c46c",ice:"#d9ebf6",sea:"#78c1d9",lab:"#bcd6cb",volcano:"#b98a66",desert:"#ecd290",farm:"#bcd982",city:"#b6bdca",island:"#e9d9a0",castle:"#b4a6d2",swamp:"#78a367",town:"#c9bba6",night:"#8d86b8",school:"#f0deb0",tech:"#a8b6c9",shrine:"#c99aab"};
 function paintTerrain(cv,nodes,W,H,seed0,rmax,rev){
   const r=Math.min(rmax||2,window.devicePixelRatio||1,4000/H,4000/W); cv.width=Math.round(W*r); cv.height=Math.round(H*r);
@@ -9011,11 +9131,17 @@ SB05:{q:[
   pal:"이름을 잃는다는 거, 나는 알아. 네가 내 이름을 지어 주기 전까지 나도 그랬거든.",
   gift:["식은 용의 비늘","내 비늘이다. 뒷면에 네 이름을 새겨 두었다. 숲에서 이름을 빼앗기거든 뒤집어 보아라."]},
 SB06:{q:[
-  {en:"What was in the water?",ko:"호수 물에 뭐가 있었어요?",a:"처음엔 달았어! 그런데 마실수록 목이 말랐어. 물을 마셔도, 이름을 뺏어도 계속 모자랐어, 우끼."},
-  {en:"Who lives in that lake?",ko:"그 호수에는 누가 살아요?",a:"네시! 길 잃은 배를 물가까지 데려다주던 등불지기야. 그런데 요즘은 호수에 간 배가 한 척도 안 돌아와."},
+  {en:"What did the snake whisper?",ko:"뱀이 뭐라고 속삭였어요?",a:"'꽉 잡아. 놓으면 다 잊혀.' 따뜻한 목소리인데 등이 오싹했어. 그 뒤로 이름을 손에서 놓을 수가 없었어, 우끼."},
+  {en:"Who lives by the river?",ko:"그 강가에는 누가 살아요?",a:"파이톤 아줌마! 홍수가 나면 새끼 동물들을 몸으로 감싸 줬어. 나도 어릴 때 안겨 봤는데 엄청 포근했어."},
   {en:"Can I play here a little?",ko:"여기서 조금 놀아도 돼요?",a:"우끼끼! 놀자는 말 제일 좋아! 덩굴 그네 태워 줄게!"}],
-  pal:"배를 데려다주던 친구가 왜 배를 붙잡고 있을까? 혹시… 헤어지는 게 싫었던 걸까?",
+  pal:"포근하게 안아 주던 뱀이 왜 놓아주지 않게 됐을까? 꼭 안아 주는 거랑 꽉 붙잡는 건 다른 건데.",
   gift:["이름표 목걸이","빈 이름표야. 이름이 없는 친구나 물건을 만나면 네가 이름을 적어 줘. 이름이 생기면 부를 수 있고, 부르면 돌아와!"]},
+SB15:{q:[
+  {en:"Why did your children leave?",ko:"새끼들은 왜 떠났어요?",a:"다 컸으니까. 넓은 물을 보고 싶다고 했지. '꼭 돌아올게요' 하고 갔는데, 안개 낀 호수에서 배가 돌아오지 않았단다."},
+  {en:"Who keeps the boats there?",ko:"거기서 누가 배를 붙잡고 있어요?",a:"네시라는 등불지기란다. 원래는 길 잃은 배를 물가까지 데려다주던 아이였어. 그 애도 기다리다 지친 걸까."},
+  {en:"Can I have a gentle hug?",ko:"살살 안아 주실래요?",a:"그럼. 이번에는 네가 팔을 풀면 나도 바로 풀게. 자, 포근하지?"}],
+  pal:"배를 데려다주던 네시가 왜 배를 붙잡고 있을까? 혹시… 헤어지는 게 싫었던 걸까?",
+  gift:["파이톤의 허물 밧줄","벗어 둔 허물을 꼬아 만든 밧줄이란다. 아주 질겨. 멀어진 것을 당겨 올 때 쓰렴. 단, 너무 꽉은 말고."]},
 SB13:{q:[
   {en:"Why didn't the doctor help you?",ko:"의사는 왜 안 도와줬어요?",a:"하얀 유니콘 의사야. 원래는 누구한테나 '어디가 아파요?' 하고 물어 줬대. 그런데 나한테는 눈도 안 마주치더라."},
   {en:"Does it still hurt?",ko:"아직도 아파요?",a:"아니! 네가 '믿는다'고 했을 때 다 나았어. 그 의사한테도 그런 말을 해 주는 사람이 필요할지 몰라."},
@@ -9192,7 +9318,7 @@ TALKS.SB05={
   qs:[{en:"Who are you?",ko:"당신은 누구예요?",a:"약속을 태우는 용이다. 예전에는… 약속을 지키는 용이었던 것 같기도 하군."},
       {en:"Why are they ready for [[combat]]?",ko:"저들은 왜 싸우려고 해요?",a:"서로의 말을 못 알아들으니까. '안녕'이라 했는데 '덤벼라'로 들었다더군. 전쟁은 그렇게 시작된다."},
       {en:"Why did you burn the treaty?",ko:"왜 조약을 태웠어요?",a:"모두가 같은 문장을 다르게 읽었다. 그럴 바엔 없는 게 낫다고, 안개가 속삭였지."}],
-  fight:{en:"I will [[withstand]] your fire.",ko:"당신의 불을 견뎌 낼게요. (싸우기)",a:"좋다, 작은 통역자. 네 말이 불보다 강한지 보자!"},
+  fight:{en:"I will withstand your fire.",ko:"당신의 불을 견뎌 낼게요. (싸우기)",a:"좋다, 작은 통역자. 네 말이 불보다 강한지 보자!"},
   rage:{t:"크아아! 비석의 글자들이 왜 다시 빛나는 거냐!",qs:[
       {en:"A promise is our [[legacy]].",ko:"약속은 우리의 유산이에요.",a:"유산…? 그 말, 조약문 첫 줄에 있었다. 왜 내가 그걸 외우고 있지?"},
       {en:"There is still time to [[retreat]].",ko:"아직 물러설 시간이 있어요.",a:"용은 물러서지 않는다! 하지만… 두 군대도 아무도 먼저 물러서지 않더군."}]},
@@ -9231,7 +9357,7 @@ TALKS.SB06={
   small:[{en:"Can I have a banana?",ko:"바나나 하나 줄래요?",a:"한 개에 이름 두 개! 비싸다고? 파라오한테 배운 장사야."},
       {en:"Which animal is the most [[docile]]?",ko:"어떤 동물이 제일 온순해요?",a:"코끼리! 제일 무서운 건 벌. 이름표 떼다가 열두 번 쏘였어."},
       {en:"Who is the best climber?",ko:"나무는 누가 제일 잘 타요?",a:"당연히 나지! 어제 떨어진 건 나무가 미끄러운 거야."}],
-  end:{fall:"우끼… 내가 졌어. 너, 단어를 훔치는 게 아니라 진짜로 아는구나.",freed:"봐, 색이 돌아온다! 호랑이야! 앵무새야! 다들 자기 이름을 듣고 웃고 있어!",thanks:"고마워! 너한테는 '숲의 친구'라는 이름을 줄게. ",blame:(n,b)=>`나를 이렇게 만든 건 ${n}${b?"이야":"야"}!`,stop:"호수 물을 떠 마셨는데, 물속에서 누가 속삭였어. '꽉 잡아. 놓으면 다 잊혀.' 그 뒤로 자꾸 뺏고 싶어졌어, 우끼."},
+  end:{fall:"우끼… 내가 졌어. 너, 단어를 훔치는 게 아니라 진짜로 아는구나.",freed:"봐, 색이 돌아온다! 호랑이야! 앵무새야! 다들 자기 이름을 듣고 웃고 있어!",thanks:"고마워! 너한테는 '숲의 친구'라는 이름을 줄게. ",blame:(n,b)=>`나를 이렇게 만든 건 ${n}${b?"이야":"야"}!`,stop:"강가에서 자는데, 커다란 뱀이 꽉 껴안고 속삭였어. '꽉 잡아. 놓으면 다 잊혀.' 그 뒤로 자꾸 뺏고 싶어졌어, 우끼."},
   call:"우끼? 싸우다 말고 수다야? 좋아, 나 수다 제일 좋아해!",
   hint:["바나나 하나 값에 알려 준다!","훔친 이름표 뒤에 이렇게 적혀 있어.","우끼, 딱 한 번만 보여 줄게."]
 };
@@ -9569,6 +9695,48 @@ Music.add("SB14",{bpm:104,wave:"triangle",vol:.06,bassStep:2,bell:false,kick:tru
   mel:[62,null,null,65,64,null,62,null, 57,null,null,null,60,null,null,null, 62,null,null,65,67,null,65,null, 69,null,68,null,67,null,null,null, 70,null,null,69,67,null,65,null, 64,null,65,null,62,null,null,null, 60,null,62,null,65,null,64,null, 62,null,null,null,null,null,57,null],
   bass:[38,38,41,38,38,38,36,36,38,38,41,38,43,43,45,45], ch:[[50,53,57],[50,53,57],[50,53,57],[48,52,55],[55,58,62],[50,53,57],[48,52,55],[50,53,57]]},
   {boss:{mel:[74,null,74,77,76,null,74,72, 74,null,69,null,72,null,null,null, 74,null,74,77,79,null,77,76, 81,null,80,null,79,null,76,null, 82,null,81,79,81,null,77,null, 79,77,76,74,76,null,72,null, 74,77,81,86,84,null,81,null, 80,null,81,null,74,null,null,null],bass:[38,38,38,41,38,38,36,36,38,38,41,43,45,44,43,41]}});
+
+/* ===== 안고 놓아주지 않는 파이톤 (원숭이왕과 네시 사이) ===== */
+STORY.SB15={self:"나는 이 강의 어미 뱀이란다. 홍수가 나면 어린것들을 이 몸으로 감싸 지켜 주었지."};
+P3NAME.python="새끼 뱀들";
+BOSS_ASK.SB15={type:"slither",tag:"🐍 똬리 질문",start:"🐍 필살 질문! 뱀이 보기 위를 기어 다녀요. 지나간 틈에 읽으세요!",next:"마지막에는 답도 꼭 감싸 주마. 틈이 보일 때 얼른 읽으렴, 쉬이…"};
+VOICE.SB15={all:{
+  ask:[w=>`쉬이… <b>${w}</b>. 무슨 뜻이지?`,w=>`꼭 안긴 채로 말해 보렴. <b>${w}</b>의 뜻은?`,w=>`틀리면 한 바퀴 더란다. <b>${w}</b>!`],
+  k:[w=>`<b>${w}</b>. 영어로는 뭐라고 하니?`,w=>`귀에 대고 속삭여 보렴. <b>${w}</b>, 영어로.`],
+  tw:[w=>`쉬이익… <b>${w}</b>의 뜻은?`,w=>`틈이 보이니? <b>${w}</b>!`],
+  bad:["옳지, 한 바퀴 더.","쉬이, 버둥거리지 마렴."],late:"너무 늦었구나. 이제 못 놔줘.",ok:["앗, 미끄러졌네!","안 돼, 풀리잖니!","어째서 자꾸 빠져나가니?"]}};
+TALKS.SB15={
+  hello:"쉬이… 작은 손님이네. 춥지? 이리 오렴. 꼭 안아 줄게. 아주, 아주 꼭.",
+  qs:[{en:"Please don't [[embrace]] me so tightly!",ko:"그렇게 꽉 껴안지 마세요!",a:"꽉 안아야 안 떠나지. 느슨하게 안았더니 다들 가 버리더라, 쉬이."},
+      {en:"Why is everyone in [[captivity]] here?",ko:"왜 다들 여기 갇혀 있어요?",a:"가둔 게 아니란다. 지켜 주는 거야. 밖은 위험하잖니. …그런데 왜 아무도 웃지 않을까."},
+      {en:"Are you a [[predator]]?",ko:"당신은 포식자예요?",a:"나는 어미란다. 이 품에서 알을 깨고 나온 아이가 서른셋이야. 지금은… 하나도 없지."}],
+  fight:{en:"I will [[resist]]. Let me go!",ko:"버텨 낼 거예요. 놓아줘요! (싸우기)",a:"쉬이, 버둥거릴수록 더 감긴단다. 시작해 볼까."},
+  rage:{t:"가지 마! 너마저 떠나면 나는… 안 돼! 더 꽉, 더 꽉 안을 거야!",qs:[
+      {en:"A hug should not hurt.",ko:"안아 주는 건 아프면 안 돼요.",a:"…아프다고? 내 품이? 아니야, 다들 포근하다고 했어. 포근하다고 했단 말이야!"},
+      {en:"Did someone [[abandon]] you?",ko:"누가 당신을 버리고 갔어요?",a:"버린 게 아니야! 돌아온다고 했어. 돌아온다고… 그랬는데…."}]},
+  free:[{en:"Let go. I'll come back to see you.",ko:"놓아주세요. 다시 보러 올게요.",a:"…다시 온다고? 그 아이들도 그렇게 말했지. 이번 한 번만 믿어 볼까. …자, 풀었단다."}],
+  small:[{en:"Are you cold?",ko:"추워요?",a:"뱀은 늘 춥단다. 누군가를 안고 있으면 조금 살 것 같지."},
+      {en:"How long is your body?",ko:"몸이 얼마나 길어요?",a:"글쎄, 꼬리를 본 지가 오래됐구나. 지난주에 인사는 했는데."},
+      {en:"I feel [[anxiety]] sometimes, too.",ko:"나도 가끔 불안해요.",a:"그럴 때 너는 어떻게 하니? …천천히 숨을 쉰다고? 쉬이… 이렇게?"}],
+  end:{fall:"쉬이… 힘이 풀린다. 이상하지, 팔도 없는데 팔이 저렸어.",freed:"다들 돌아가는구나. 그런데… 뒤돌아서 손을 흔들어 주네. 떠나면서도 웃어 주는구나!",thanks:"고맙다, 아가. 느슨하게 안아도 따뜻하다는 걸 잊고 있었어. ",blame:(n,b)=>`나를 이렇게 만든 건 ${n}${b?"이란다":"란다"}.`,stop:"내 새끼들이 배를 타고 호수로 놀러 갔는데, 아무도 돌려보내 주지 않았어. 그날부터 무엇도 놓아줄 수가 없었지."},
+  call:"쉬이… 감긴 채로 수다라니, 귀엽구나. 말해 보렴.",
+  hint:["어미가 아는 건 이 정도란다.","강가의 아이들이 이렇게 말했지.","쉬이, 특별히 하나만."]
+};
+/* 똬리 질문: 뱀이 보기 위를 기어 다니며 둘씩 가린다 */
+TWIST.slither={time:.95,
+  go(o){ o.querySelectorAll(".opt").forEach(e=>e.classList.add("snk")); },
+  tick(k,o,q){ const n=Math.floor(Math.max(0,1-k-.1)*state.tMax/1.25); if(q.twN===n) return; q.twN=n; const L=[...o.querySelectorAll(".opt")], P=[[0,1],[1,3],[3,2],[2,0]][n%4]; if(1-k<.1) return; L.forEach((e,i)=>e.classList.toggle("on",P.includes(i))); tone([[260,0,.1],[210,.07,.1]],"sine",.035); },
+  end(o){ o.querySelectorAll(".opt").forEach(e=>e.classList.remove("snk","on")); }};
+/* 감기는 위기: 목까지 감기면 꽉 조여 하트를 잃는다 */
+STAKES.SB15=ok=>{ const s=Gfx.sceneState(), here=()=>state.stage&&state.stage.id==="SB15"&&!state.over; if(!s||s.t0==null||state.bossDown) return;
+  if(ok){ tone([[392,.1,.08],[523,.18,.08],[659,.26,.14]],"triangle",.08); if(s.A<.03&&!s.safe){ s.safe=1; setTimeout(()=>{ if(!here()) return; state.guard=Math.min(3,(state.guard||0)+1); skUpdate(); fx("skill","🐍 완전히 풀려났다! 방어막 +1"); },900); } }
+  else { s.safe=0; tone([[220,.1,.16],[165,.24,.2]],"sawtooth",.07); vib([60,30,60]);
+    if(s.sqz) setTimeout(()=>{ if(!here()) return; const lose=state.hearts>1; if(lose){ state.hearts--; rtRefreshHearts(); } vib([220]); tone([[110,0,.4],[92,.2,.4]],"sawtooth",.1); fx("skill",`🐍 꽈악! 숨이 막혔어요${lose?" 하트 -1":""}`); },520);
+    else if(s.A>.62) setTimeout(()=>{ if(here()) fx("skill","⚠️ 거의 다 감겼어요! 맞히면 풀려나요"); },1300); } };
+Music.add("SB15",{bpm:88,wave:"sine",vol:.075,bassStep:2,bell:true,kick:true,arp:.012,
+  mel:[64,null,65,null,68,null,65,64, 62,null,null,64,null,null,null,null, 64,null,65,null,68,null,69,68, 71,null,null,69,null,null,68,null, 72,null,71,null,69,null,68,null, 69,68,65,null,64,null,null,null, 62,null,64,65,64,null,62,null, 59,null,null,null,64,null,null,null],
+  bass:[40,40,41,40,40,40,38,38,40,40,41,41,45,45,40,40], ch:[[52,56,59],[53,57,60],[52,56,59],[50,53,57],[57,60,64],[53,57,60],[50,53,57],[52,56,59]]},
+  {boss:{mel:[76,77,80,77,76,null,74,null, 76,null,71,null,76,null,null,null, 76,77,80,81,83,null,81,80, 81,null,80,null,77,null,76,null, 84,null,83,81,80,null,81,null, 80,77,76,74,76,null,71,null, 74,76,77,80,81,80,77,76, 77,null,76,null,76,null,null,null],bass:[40,40,41,41,40,40,38,38,40,40,41,41,45,44,41,40]}});
 
 </script>
 </body>
