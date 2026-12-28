@@ -983,6 +983,18 @@ body.tk.tk-def .skbar #sk_ult{display:none}
 body.tk .fx.skill{top:auto;bottom:calc(118px + env(safe-area-inset-bottom))}
 @media (orientation:landscape){ body.tk .skbar{width:min(560px,56vw)} }
 @media (orientation:landscape) and (max-height:520px){ body.tk .skbar{width:min(400px,46vw);left:auto;right:12px;transform:none} body.tk .skbar .sk{height:38px!important} body.tk .skbar{gap:2px} }
+/* 가로로 든 휴대폰: 단추는 맨 윗줄로, 말풍선은 그 아래 넓은 띠로. 보스와 용사 얼굴을 가리지 않는다 */
+@media (orientation:landscape) and (max-height:520px){
+  body.w2.tk[data-ui=battle] .scene .top{right:calc(190px + env(safe-area-inset-right))}
+  body.w2.tk[data-ui=battle] .scene .bsnd,body.w2.tk-hunt[data-ui=battle] .scene .bsnd{left:auto;right:calc(104px + env(safe-area-inset-right));top:calc(38px + env(safe-area-inset-top))}
+  body.tk .tkp .quitB,body.tk-hunt .tkp .quitB{left:auto;right:calc(12px + env(safe-area-inset-right));top:calc(39px + env(safe-area-inset-top));padding:0 10px}
+  body.tk .tk-b{padding:5px 14px 6px;border-width:2.5px;border-radius:17px}
+  body.tk .tk-b .tk-q{font-size:1rem;line-height:1.3}
+  body.tk .tk-b .ctx{font-size:.86rem!important;line-height:1.34!important;margin-top:1px!important}
+  body.tk .tk-o .opts{gap:5px}
+  body.tk .tk-o .opt{min-height:36px;padding:3px 9px!important;gap:6px;font-size:.88rem!important;line-height:1.22}
+  body.tk .tk-o .opt b{width:21px;min-width:21px;height:21px;line-height:21px;font-size:.78rem}
+}
 @media (prefers-reduced-motion:reduce){.tk-b,.tk-o .opt{animation:none}}
 /* v44 3단계: 제자들 */
 .scene .bossbar.p3{background:rgba(90,0,40,.62);box-shadow:0 0 0 2px rgba(255,90,122,.65)}
@@ -10199,7 +10211,7 @@ const Gfx = (()=>{
     dpr=qDpr(RW,RH); const pw=Math.round(RW*dpr), ph=Math.round(RH*dpr); if(cv.width!==pw||cv.height!==ph){ cv.width=pw; cv.height=ph; } cv.style.width=RW+"px"; cv.style.height=RH+"px";
     cx.setTransform(dpr*S,0,0,dpr*S,0,dpr*S*up);
     hero.base=Gfx.previewMode?W*.3:W*((Gfx.talk?.22:.2)+({mage:-.03,archer:-.02,pirate:-.01,ninja:.01,fist:.03}[(Gfx.avatar||{}).cls]||0)); hero.b0=hero.base; hero.y=H-50; if(!hero.x||hero.state==="idle") hero.x=hero.base;
-    hudU=((document.querySelector(".bsnd")||{getBoundingClientRect:()=>({bottom:RH>RW?0:96})}).getBoundingClientRect().bottom+6)/S; boss.home=bossHome(); if(!Gfx.combat||boss.state==="intro"||!boss.base) boss.base=boss.home; else boss.base=Math.min(boss.home,boss.base); boss.y=H-50; if(!boss.x||boss.state==="idle") boss.x=boss.base;
+    const lowT=RW>RH&&RH<521&&!Gfx.previewMode&&document.querySelector(".scene .top"); hudU=(lowT?lowT.getBoundingClientRect().bottom+52:(document.querySelector(".bsnd")||{getBoundingClientRect:()=>({bottom:RH>RW?0:96})}).getBoundingClientRect().bottom+6)/S; /* 가로로 든 휴대폰은 말풍선 띠 아래부터가 보스 자리 */ boss.home=bossHome(); if(!Gfx.combat||boss.state==="intro"||!boss.base) boss.base=boss.home; else boss.base=Math.min(boss.home,boss.base); boss.y=H-50; if(!boss.x||boss.state==="idle") boss.x=boss.base;
   }
   let rzT=0; window.addEventListener("resize",()=>{ cancelAnimationFrame(rzT); rzT=requestAnimationFrame(()=>{ if(cv&&cv.isConnected){ resize(); if(!Gfx.previewMode&&raf){ cancelAnimationFrame(raf); raf=0; loop(performance.now()); } } }); });
   function stop(){ if(raf) cancelAnimationFrame(raf); raf=0; }
@@ -13963,7 +13975,7 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
     else if(!boss.dead){
       const free=roFree(), M=RO.m;
       if(M&&!free){ RO.cut={from:RO.p||POSE0,st:t,d:BM.cur?Math.min(.34,(BM.cur.hit-BM.cur.st)*.45):.26}; RO.m=null; }
-      if(RO.m){ const k=(t-RO.st)/RO.m.d; if(k>=1){ if(RO.m.at&&RO.m.at.some(a=>a>.98)) thud(boss.x,boss.y); RO.m=null; RO.back=t; RO.next=t+K.gap[0]+rnd()*(K.gap[1]-K.gap[0]); } else { p=RO.m.f(k,t,E); if(RO.m.at) for(const a of RO.m.at) if(a<.98&&RO.k0<a&&k>=a) thud(boss.x+p.x,boss.y,RO.m.big); if(RO.m.fx&&p.al>.05) RO.m.fx(p,t,E,k); const b=1-clamp01(k*12), e=clamp01((k-.92)*12.5); if(b>0||e>0){ const i=I(), w=Math.max(b,e); p.x+=i.x*w; p.y+=i.y*w; p.r+=i.r*w; } if(p.c&&RO.m.wat){ const dp=p.y>E.h*.3; if(RO.dp!==dp){ RO.dp=dp; if(k>.02) splash(boss.x+p.x,boss.y+2,26); } } RO.k0=k; } }
+      if(RO.m){ const k=(t-RO.st)/RO.m.d; if(k>=1){ if(RO.m.at&&RO.m.at.some(a=>a>.98)) thud(boss.x,boss.y); RO.m=null; RO.back=t; RO.next=t+K.gap[0]+rnd()*(K.gap[1]-K.gap[0]); } else { p=RO.m.f(k,t,E); if(Gfx.midO&&p.x<0) p={...p,x:p.x*.3}; /* 선택지가 둘 사이에 있는 화면(가로로 든 휴대폰)에서는 그 뒤로 숨지 않게 조금만 다가온다 */ if(RO.m.at) for(const a of RO.m.at) if(a<.98&&RO.k0<a&&k>=a) thud(boss.x+p.x,boss.y,RO.m.big); if(RO.m.fx&&p.al>.05) RO.m.fx(p,t,E,k); const b=1-clamp01(k*12), e=clamp01((k-.92)*12.5); if(b>0||e>0){ const i=I(), w=Math.max(b,e); p.x+=i.x*w; p.y+=i.y*w; p.r+=i.r*w; } if(p.c&&RO.m.wat){ const dp=p.y>E.h*.3; if(RO.dp!==dp){ RO.dp=dp; if(k>.02) splash(boss.x+p.x,boss.y+2,26); } } RO.k0=k; } }
       if(!RO.m){ const w=free||boss.state==="idle"&&!BM.cur&&!BM.hold?1:0; RO.iw=(RO.iw||0)+(w-(RO.iw||0))*Math.min(1,dt*6); const i=I(); p={}; for(const n in POSE0) p[n]=POSE0[n]+(i[n]-POSE0[n])*RO.iw;
         const c=RO.cut; if(c){ const u=ease(clamp01((t-c.st)/c.d)); p=mixP(c.from,p,u); if(c.from.c&&u<1) p.c=c.from.c; if(u>=1){ RO.cut=null; if(c.from.c) splash(boss.x,boss.y+2,20); RO.next=Math.max(RO.next,t+1.1); } }
         else if(free&&t>RO.next&&chargeK(t)<.62&&!state.story){ const L=K.L.filter(m=>m.n!==RO.last&&(!m.if||m.if(E))); RO.m=(Gfx.roPick!=null?K.L[Gfx.roPick%K.L.length]:!RO.n&&L.find(m=>m.open)||L[Math.floor(rnd()*L.length)])||K.L[0]; RO.n=(RO.n||0)+1; RO.st=t; RO.k0=0; RO.bi=null; RO.dp=false; RO.last=RO.m.n; if(Gfx.onRoam) Gfx.onRoam(T.boss,RO.m); }
@@ -17552,6 +17564,7 @@ function talkPlace(){
   const vw=innerWidth, vh=innerHeight, port=vh>vw, short=!port&&vh<521, m=port?10:18;
   const top=(document.querySelector(".bsnd")||{getBoundingClientRect:()=>({bottom:108})}).getBoundingClientRect().bottom+8;
   document.body.classList.remove("tk-2","tk-s");
+  Gfx.midO=false; if(short){ placeLow(b,o,a,vw,vh); return; }
   let tight=false; /* 묻는 적이 가까이 있어 말풍선과 선택지가 겹치면 좌우로 나눠 놓는다 */
   const place=()=>{
     const mid=short&&a.hx>vw*.4&&a.hx<vw*.6?a.hx+44:0; /* 가로 휴대폰에서 용사가 가운데 있으면(덩굴, 배) 말풍선을 그 오른쪽에 */ const bw=port?vw-2*m:mid?vw-m-mid:tight?Math.min(620,vw*.5):Math.min(short?vw*.56:620,vw*.6); b.style.width=bw+"px";
@@ -17575,6 +17588,16 @@ function talkPlace(){
     else { const y1=Math.min(ob.top,bb.top); Gfx.spot(!short&&y1-top>44?{x:vw*.485,y:(top+y1)/2,w:vw*.36,b:y1}:null); } }
   Gfx.skyTop=a.s?(b.offsetTop+b.offsetHeight)/a.s-(a.gy-a.hg*a.s)/a.s:null; /* 말풍선 아래 빈 하늘 */
   talkTail();
+}
+/* 가로로 든 휴대폰: 말풍선은 맨 위 넓은 띠, 선택지는 용사와 보스 사이나 용사 뒤 빈자리 */
+function placeLow(b,o,a,vw,vh){
+  const m=18, bar=document.querySelector(".scene .top"), top=(bar?bar.getBoundingClientRect().bottom:76)+4, cl=document.body.classList;
+  cl.add("tk-s"); const high=a.hy<top+44, bx=high?Math.min(vw*.56,a.hx+46):m, bw=vw-m-bx; /* 용사가 높이 매달린 맵은 그 오른쪽부터 */
+  b.classList.remove("tk-side"); b.style.left=bx+"px"; b.style.width=bw+"px"; const bh=b.offsetHeight; b.style.top="auto"; b.style.bottom=vh-top-bh+"px";
+  const y=high?top:top+bh+8, x1=a.hx+46, x2=a.bl==null?a.bx-64:a.bl, back=a.hx-48-m, set=(x,w,two)=>{ cl.toggle("tk-2",two); o.style.left=x+"px"; o.style.width=w+"px"; };
+  if(back>=190&&(high||x2-x1<250)){ const two=back>=290; set(m,Math.min(back,two?330:250),two); if(y+o.offsetHeight>vh-56&&!two) set(m,Math.min(back+30,300),true); Gfx.midO=false; }
+  else { const w=Math.max(250,Math.min(340,x2-x1)); set(Math.min(x1+Math.max(0,(x2-x1-w)/2),vw-m-w),w,true); Gfx.midO=true; }
+  o.style.top=y+"px"; Gfx.spot(null); Gfx.skyTop=a.s?(top+bh)/a.s-(a.gy-a.hg*a.s)/a.s:null; talkTail();
 }
 function talkTail(){
   const b=document.getElementById("tkB"), o=document.getElementById("tkO"), a=Gfx.anchor(); if(!b||!a) return;
