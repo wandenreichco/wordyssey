@@ -20298,11 +20298,20 @@ function talkPlace(){
   if(r.free<0&&port){ document.body.classList.add("tk-2"); r=place(); }
   if(short||(!port&&r.free<0)){ document.body.classList.add("tk-s"); r=place(); }
   if(!port&&r.free<0){ tight=true; r=place(); }
+  if(!port&&!short&&r.free<0) talkBand(b,o,a,vw,vh);
   { const R=e=>({left:e.offsetLeft,top:e.offsetTop,right:e.offsetLeft+e.offsetWidth,height:e.offsetHeight}), ob=R(o), bb=R(b); /* 튀어나오는 애니메이션 중에도 제자리 크기로 잰다 */ /* 말풍선·선택지가 가리지 않는 배경 빈자리 */
     if(port){ const gap=a.by-ob.top; /* 단어는 보스 머리 위에 자리가 있을 때만 */ Gfx.spot(vw-ob.right<=90?null:a.bl==null?{x:(ob.right+vw)/2,y:ob.top+ob.height*.36,w:vw-ob.right-34}:gap>46?{x:(ob.right+vw)/2,y:ob.top+gap*.5,w:vw-ob.right-34}:null); } else if(!short&&bb.top<ob.top&&bb.top-top<vh*.2&&bb.left-vw*.28>150) Gfx.spot({x:(vw*.28+bb.left)/2,y:(top+ob.top)/2,w:bb.left-vw*.28-20,b:ob.top}); /* 말풍선이 길면 단어를 왼쪽 빈자리에 */
     else { const y1=Math.min(ob.top,bb.top); Gfx.spot(!short&&y1-top>44?{x:vw*.485,y:(top+y1)/2,w:vw*.36,b:y1}:null); } }
   Gfx.skyTop=a.s?(b.offsetTop+b.offsetHeight)/a.s-(a.gy-a.hg*a.s)/a.s:null; /* 말풍선 아래 빈 하늘 */
   talkTail();
+}
+/* 화면이 낮은 노트북, 말을 탄 맵: 말풍선과 선택지가 겹치면 말풍선을 단추 옆 맨 윗줄의 넓은 띠로 올리고 선택지를 그 바로 아래에 둔다 */
+function talkBand(b,o,a,vw,vh){
+  const edge=(s,k,d)=>{ const e=document.querySelector(s), r=e&&e.getBoundingClientRect(); return r&&r.width?r[k]:d; };
+  const top=edge(".scene .top","bottom",78)+6, x0=Math.max(edge(".quitB","right",178),edge(".bsnd","right",92))+14, x1=Math.min(vw-18,edge("#hintBtn","left",vw-18)-14);
+  b.classList.remove("tk-side"); const wide=w=>{ b.style.left=x0+"px"; b.style.width=Math.min(x1-x0,w)+"px"; return b.offsetHeight; };
+  let bh=wide(780); if(bh>82) bh=wide(1100); b.style.top="auto"; b.style.bottom=vh-top-bh+"px";
+  o.style.left=Math.max(18,Math.min(parseFloat(o.style.left),vw-18-o.offsetWidth))+"px"; o.style.top=Math.max(top+bh+10,a.hy-12-o.offsetHeight)+"px";
 }
 /* 가로로 든 휴대폰: 말풍선은 맨 위 넓은 띠, 선택지는 용사와 보스 사이나 용사 뒤 빈자리 */
 function placeLow(b,o,a,vw,vh){
