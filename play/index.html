@@ -1025,12 +1025,12 @@ body.tk-p3 .skbar .gauge,body.tk-p3 .skbar #sk_ult{display:none}
 .atlas{background:#2c2a5a} .atlas .at-bg{position:absolute;left:0;top:0;width:100%;display:block}
 .at-n{position:absolute;display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;color:#3b1410;font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .at-n .tm-w{transition:transform .16s cubic-bezier(.3,1.5,.5,1)} .at-n:hover .tm-w{transform:translateY(-4px) scale(1.03)} .at-n:active .tm-w{transform:scale(.97)} .at-n:focus-visible{outline:3px solid #ffe08a;outline-offset:4px;border-radius:16px}
-.at-l{position:relative;box-sizing:border-box;display:block;width:100%;margin-top:-8px;padding:8px 10px 9px;border-radius:12px;background:linear-gradient(#fff8e4,#f0dcae);box-shadow:0 0 0 1.5px #c9973e,0 0 0 4px #3a1420,0 6px 0 3px #240a14,0 12px 16px rgba(20,4,16,.4)}
+.at-l{position:relative;box-sizing:border-box;display:block;width:100%;margin-top:-8px;padding:8px var(--pad,10px) 9px;border-radius:12px;background:linear-gradient(#fff8e4,#f0dcae);box-shadow:0 0 0 1.5px #c9973e,0 0 0 4px #3a1420,0 6px 0 3px #240a14,0 12px 16px rgba(20,4,16,.4)}
 .at-l b{display:block;font-size:1.05rem;font-weight:900;line-height:1.2;letter-spacing:-.02em;word-break:keep-all} .at-l small{display:block;margin-top:3px;font-size:.8rem;font-weight:600;line-height:1.35;color:#6b3f24;word-break:keep-all}
-.at-l i{display:flex;align-items:center;gap:7px;margin-top:6px;font-style:normal;font-weight:800;font-size:.8rem;white-space:nowrap} .at-l i u{flex:1;height:7px;border-radius:9px;text-decoration:none;background:linear-gradient(90deg,#b5182c var(--k),rgba(90,40,20,.2) var(--k))} .at-n.done .at-l i u{background:#3f9a4a} .at-n.done .at-l i{color:#2f7a3a}
+.at-t{display:flex;align-items:center;justify-content:center;gap:7px} .at-t i{font-style:normal;font-weight:800;font-size:.8rem;white-space:nowrap;color:#9a2230} .at-n.done .at-t i{color:#2f7a3a} .at-fs{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g,4px);margin:7px auto 0} .at-t .at-fs{margin:0;flex:none} .at-f{width:var(--f,28px);height:var(--f,28px);display:block}
 .at-n>em{position:absolute;z-index:1;left:50%;top:-12px;transform:translateX(-50%);padding:4px 11px;border-radius:99px;background:#ffe08a;color:#3a2400;font-style:normal;font-weight:900;font-size:.8rem;white-space:nowrap;box-shadow:0 0 0 2px #3a1420}
 .cst .at-l{background:linear-gradient(#4a3060,#2c1840);color:#fff;box-shadow:0 0 0 1.5px #9a7cc0,0 0 0 4px #1c0c28,0 6px 0 3px #12061c,0 12px 16px rgba(12,4,24,.5)} .cst .at-l small{color:#e6d8f2} .cst.go .at-l{box-shadow:0 0 0 2px #ffb04a,0 0 0 5px #1c0c28,0 6px 0 4px #12061c,0 0 26px rgba(255,160,60,.6)}
-.atlas.big .at-l{padding:10px 14px 11px} .atlas.big .at-l b{font-size:1.2rem} .atlas.big .at-l small{font-size:.86rem} .atlas.strip .at-l{padding:6px 8px 7px} .atlas.strip .at-l b{font-size:.95rem} .atlas.strip .at-n:not(.cst) .at-l small{display:none}
+.atlas.big .at-l{padding:10px var(--pad,14px) 12px} .atlas.big .at-l b{font-size:1.2rem} .atlas.big .at-l small{font-size:.86rem} .atlas.strip .at-l{padding:6px var(--pad,7px) 7px} .atlas.strip .at-l b{font-size:.92rem} .atlas.strip .at-n:not(.cst) .at-t i{display:none} .atlas.strip .at-fs{margin-top:4px} .atlas.strip .at-t .at-fs{margin:0}
 .atlas.zoom{transition:transform .43s cubic-bezier(.5,0,.8,.4),opacity .43s ease-in;transform:scale(2.5);opacity:0;pointer-events:none}
 .at-k{margin:4px 0 10px;text-align:center}
 .tmap.came{animation:enFade .45s both}
@@ -16762,30 +16762,56 @@ const Atlas=(()=>{
     if(P.cols===3){ compass(c,W-m*1.15,H-m*1.15,Math.min(26,m*.62)); wreck(c,m*1.3,H-m*.95,Math.min(.9,m/52)); }
   }
 
+  /* ---- 보스 얼굴 ---- 그 세상에서 만날 보스를 이름표에 모두 늘어놓는다. 초상(200 눈금)에서 얼굴만 오린다: 옷 이름 → [가운데 x, y, 반지름] */
+  const FACE={T12:[104,70,52],PENG:[98,78,46],LAB:[104,54,42],MSL:[104,44,48],PAR:[74,62,52],CAT:[112,84,54],WAR:[104,74,52],LAK:[80,46,44],SPR:[74,68,50],GLN:[86,92,48],ASH:[98,50,46],GMH:[52,92,48],DRG:[80,92,58],HEL:[78,100,60],EGY:[104,72,52],CRT:[104,66,46],QIN:[104,54,48],KHN:[116,56,42],SWP:[88,118,82],JUN:[104,82,50],AMZ:[80,88,48],SAN:[58,92,52],WND:[74,74,48],BLY:[68,118,66],SAV:[62,108,58],GOR:[58,66,50],ELE:[58,116,58],HVN:[66,96,42],OLY:[102,62,52],JDG:[104,74,44],FIN:[104,50,50]};
+  const HEADS=new Map(); let fjob=0;
+  /* 얼굴 원판 하나. 한 번 그린 것은 HEADS 에 두고 다시 쓴다 */
+  function head(st,q){
+    const id=skinOf(st), key=id+q, hit=HEADS.get(key); if(hit) return hit; const [x,y,r]=FACE[id]||[104,84,72], k=q/(2*r), s=document.createElement("canvas"), o=document.createElement("canvas"); s.width=s.height=Math.ceil(200*k); o.width=o.height=q; Gfx.bossSprite(s,id);
+    const c=o.getContext("2d"), sky=(THEME[id]||THEME.L01).sky, g=c.createLinearGradient(0,0,0,q); g.addColorStop(0,sky[0]); g.addColorStop(1,sky[1]); c.fillStyle=g; c.fillRect(0,0,q,q); c.drawImage(s,(r-x)*k,(r-y)*k); s.width=s.height=0; HEADS.set(key,o); return o;
+  }
+  function coin(cv,st){
+    const q=cv.width, c=cv.getContext("2d"), won=stageStars(st.id)>0, w=q*.052, m=q/2; c.clearRect(0,0,q,q); c.save(); c.beginPath(); c.arc(m,m,m-w,0,7); c.clip(); c.drawImage(head(st,q),0,0); c.restore();
+    for(const [a,b] of [[INK,w*1.9],[won?"#ffc83a":"#c9973e",w]]){ c.beginPath(); c.arc(m,m,m-w,0,7); c.lineWidth=b; c.strokeStyle=a; c.stroke(); }
+    if(won){ const r=q*.17, x=q-r-1, y=q-r-1; c.beginPath(); c.arc(x,y,r,0,7); c.fillStyle="#3f9a4a"; c.fill(); c.lineWidth=q*.035; c.strokeStyle="#fff"; c.stroke(); c.lineCap=c.lineJoin="round"; c.lineWidth=q*.075; c.beginPath(); c.moveTo(x-r*.45,y+r*.02); c.lineTo(x-r*.08,y+r*.4); c.lineTo(x+r*.48,y-r*.36); c.stroke(); }
+  }
+  /* 이미 그려 둔 얼굴은 바로, 나머지는 한 번에 하나씩 채워서 화면이 멈추지 않게 한다 */
+  function faces(box){
+    const my=++fjob, d=Math.min(2,window.devicePixelRatio||1), todo=[]; box.querySelectorAll(".at-f").forEach(cv=>{ const st=stageOf(cv.dataset.s), q=Math.round((parseFloat(cv.parentNode.style.getPropertyValue("--f"))||28)*d); if(cv.width!==q) cv.width=cv.height=q; if(HEADS.has(skinOf(st)+q)) coin(cv,st); else todo.push([cv,st]); });
+    const next=()=>{ if(my!==fjob||!todo.length||!box.isConnected||document.body.dataset.ui==="battle") return; const [cv,st]=todo.shift(); try{ coin(cv,st); }catch(e){ console.warn("atlas face",st.id,e.message); } setTimeout(next,10); }; setTimeout(next,40);
+  }
+  const row=L=>`<span class="at-fs">${L.map(s=>`<canvas class="at-f" data-s="${s.id}" width="1" height="1" title="${esc(s.boss||s.name||"")}"></canvas>`).join("")}</span>`;
+
   /* ---- 화면 ---- o = {room, top, bottom, pick(id)} ---- */
   function html(){
     const fin=JAXON_STAGES.find(s=>s.final), lit=Worlds.litNow(), due=endingDue(), go=isOpen(fin), none=!JAXON_STAGES.some(s=>stageStars(s.id)>0);
     const cs=stageStars(fin.id)>0?"구한 곳이에요. 다시 가 볼 수 있어요":due?"새 결말이 열렸어요":go?"성문이 열렸어요!":`등불 ${lit.length} / ${THEMES.length} · 세상을 모두 구하면 열려요`;
-    return '<canvas class="at-bg"></canvas>'+THEMES.map((t,i)=>{ const n=Worlds.saved(t), N=t.ids.length; return `<button type="button" class="at-n ${n===N?"done":""}" data-w="${t.id}" style="--c:${t.c}" aria-label="${esc(t.name)}, ${N}곳 가운데 ${n}곳 구함"><span class="tm-w"></span>${none&&!i?"<em>처음이라면 여기</em>":""}<span class="at-l"><b>${esc(t.name)}</b><small>${esc(t.sub)}</small><i style="--k:${Math.round(n/N*100)}%"><u></u><span>${n===N?"모두 구함":n+" / "+N}</span></i></span></button>`; }).join("")+`<button type="button" class="at-n cst ${go?"go":""}" data-w="castle"><span class="tm-w"></span><span class="at-l"><b>검은 성</b><small>${cs}</small></span></button><canvas class="tm-hr"></canvas>`;
+    return '<canvas class="at-bg"></canvas>'+THEMES.map((t,i)=>{ const n=Worlds.saved(t), N=t.ids.length; return `<button type="button" class="at-n ${n===N?"done":""}" data-w="${t.id}" style="--c:${t.c}" aria-label="${esc(t.name)}, ${N}곳 가운데 ${n}곳 구함"><span class="tm-w"></span>${none&&!i?"<em>처음이라면 여기</em>":""}<span class="at-l"><span class="at-t"><b>${esc(t.name)}</b><i>${n} / ${N}</i></span>${row(t.ids.map(stageOf))}</span></button>`; }).join("")+`<button type="button" class="at-n cst ${go?"go":""}" data-w="castle"><span class="tm-w"></span><span class="at-l"><span class="at-t">${row([fin])}<b>검은 성</b></span><small>${cs}</small></span></button><canvas class="tm-hr"></canvas>`;
   }
   function mount(box,o){
     box.innerHTML=html(); box.classList.add("atlas"); lay(box,o);
     box.onclick=e=>{ const b=e.target.closest("[data-w]"); if(b&&!box.classList.contains("zoom")) o.pick(b.dataset.w,b,box); };
     box.onkeydown=e=>{ const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(!d) return; const L=[...box.querySelectorAll(".at-n")].sort((a,b)=>a.offsetTop-b.offsetTop||a.offsetLeft-b.offsetLeft), i=L.indexOf(document.activeElement); L[(i+d+L.length)%L.length].focus(); e.preventDefault(); };
   }
+  /* 얼굴 크기: 자리가 넉넉하면(P.few) 한 줄에 셋씩 큼직하게, 한 화면에 맞춰야 하면 다섯씩 작게 */
+  function size(b,P){
+    const f=b.querySelector(".at-fs"), n=f.children.length, k=P.few?(n===4?2:n>9?4:3):Math.max(5,Math.ceil(n/2)), g=P.strip?2:P.few?6:4, pad=P.strip?7:P.cols===3?12:8, q=n===1?(P.strip?22:32):Math.min(P.few?54:42,Math.floor((P.pw-2*pad-((P.few?3:k)-1)*g)/(P.few&&n<10?3:k)));
+    b.style.setProperty("--pad",pad+"px"); f.style.setProperty("--g",g+"px"); f.style.setProperty("--f",q+"px"); f.style.maxWidth=k*q+(k-1)*g+1+"px";
+  }
   function lay(box,o){
     const W=Math.max(280,box.clientWidth), top=o.top||0, bottom=o.bottom||0, P=plan(W,o.room||0), S=slots(P), el=id=>box.querySelector(`[data-w="${id}"]`); box.classList.toggle("strip",P.strip); box.classList.toggle("big",P.cols===3);
-    const pad=P.strip?6:o.room?10:P.cols===3?34:24; let rh=[], need=0;
-    for(let i=0;i<4;i++){
-      for(const s of S){ const b=s.el=el(s.id), w=b.querySelector(".tm-w"); b.style.width=P.pw+"px"; w.style.width=(s.id==="castle"?P.pw:P.w+16)+"px"; w.style.height=P.h+20+"px"; }
+    const pad=P.strip?6:o.room?10:P.cols===3?34:24, h0=P.h, w0=P.w; let rh=[], need=0; P.few=!P.strip;
+    for(let i=0;i<8;i++){
+      for(const s of S){ const b=s.el=el(s.id), w=b.querySelector(".tm-w"); b.style.width=P.pw+"px"; size(b,P); w.style.width=(s.id==="castle"?P.pw:P.w+16)+"px"; w.style.height=P.h+20+"px"; }
       rh=[]; for(const s of S){ s.bh=s.el.offsetHeight; rh[s.row]=Math.max(rh[s.row]||0,s.bh+s.dy); } need=rh.reduce((a,b)=>a+b,0);
-      const over=o.room?need+2*pad+10*(rh.length-1)-o.room:0; if(over<=0||P.h<=72) break; const h=Math.max(72,P.h-over/rh.length-1); P.w*=h/P.h; P.h=h;
+      const over=o.room?need+2*pad+10*(rh.length-1)-o.room:0; if(over<=0) break; if(P.few&&P.h-over/rh.length<h0*.8){ P.few=false; P.h=h0; P.w=w0; continue; } if(P.h<=72) break; const h=Math.max(72,P.h-over/rh.length-1); P.w*=h/P.h; P.h=h;
     }
     const gap=o.room?Math.max(P.strip?0:10,Math.min(46,(o.room-2*pad-need)/Math.max(1,rh.length-1))):18, body=need+gap*(rh.length-1), H=Math.max(top+bottom+body+2*pad,o.room?top+bottom+o.room:0), y0=top+Math.max(pad,(H-top-bottom-body)/2);
     const N=S.map(s=>{ const t=y0+rh.slice(0,s.row).reduce((a,b)=>a+b,0)+gap*s.row+s.dy, th=THEMES.find(t=>t.id===s.id); s.el.style.left=s.x-P.pw/2+"px"; s.el.style.top=t+"px"; return {...s,top:t,cy:t+P.h/2+4,L:th?Field.land(stageOf(th.cover)):NIGHT,done:th?themeDone(th):stageStars(JAXON_STAGES.find(q=>q.final).id)>0}; });
     if(box.id==="tmap") box.style.height=H+"px"; const bg=box.querySelector(".at-bg"); bg.style.height=H+"px"; try{ paint(bg,W,H,N,P); }catch(e){ console.warn("atlas",e.message); }
     MapArt.fill(box,N.filter(n=>n.id!=="castle").map(n=>({el:n.el.querySelector(".tm-w"),st:stageOf(THEMES.find(t=>t.id===n.id).cover),L:n.L,n:"",k:n.id,state:n.done?"clear":"open"})),W,{w:P.w,h:P.h});
     { const n=N.find(n=>n.id==="castle"); n.el.querySelector(".tm-w").replaceChildren(Worlds.castleCanvas(P.pw,P.h+20)); }
+    faces(box);
     const here=N.find(n=>n.id===(Worlds.cur()||THEMES[0]).id); MapArt.walker(box.querySelector(".tm-hr"),{right:here.x>W/2,fx:here.x+(here.x>W/2?-1:1)*(P.w/2+(P.pw-P.w)*.22),fy:here.cy+P.h/2+3},{w:P.w,h:P.h,s:P.cols===3?.62:.5});
   }
   /* 고른 세상 속으로 빨려 들어간다 */
