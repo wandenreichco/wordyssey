@@ -1416,6 +1416,17 @@ body.prOn{overflow:hidden}
 #ending .fin-s b{color:#ffd76a} #ending .fin-s u{text-decoration:none;border-bottom:3px solid rgba(255,255,255,.4);opacity:.6} #ending .fin-s u.on{border-color:#ffd76a;color:#ffd76a;opacity:1}
 #ending .fin-s em{display:block;margin-top:6px;font-style:normal;font-weight:600;font-size:1rem;color:#f0dcc8;word-break:keep-all}
 #ending .fin-s.done{box-shadow:0 0 90px rgba(255,214,120,.85)}
+/* 세상별 이야기: 조각 카드, 조약 읽기, 지도 위의 수수께끼 칸, 모은 조각 */
+#ending .en-card.sg-p{top:34%;transition:transform .38s,opacity .38s;gap:3px;padding-bottom:16px}#ending .en-card.sg-p.put{transform:translate(-50%,-120%) scale(.4);opacity:0}#ending .en-card.sg-p small{color:#8a5a12}#ending .en-card.sg-p b{color:#a3142f;font-size:1.5rem}#ending .en-card.sg-p span{font-size:1.08rem;color:#3a2e50}#ending .en-card.sg-p em{font-style:normal;font-weight:800;font-size:.95rem;color:#6b4a12;background:#fff0c4;border-radius:12px;padding:3px 12px;margin-top:4px}
+#ending .en-card.sg-c small{color:#8a5a12}#ending .en-card.sg-c b{text-wrap:balance}
+#ending .pr-tap.sg-tap{top:auto;bottom:12%}#ending .sg-read{position:absolute;left:50%;top:62px;transform:translateX(-50%);z-index:3;width:min(560px,calc(100vw - 24px));box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:14px;background:#f8eac6;border:3px solid #2a1a20;box-shadow:0 16px 44px rgba(0,0,0,.45);color:#3a2418;cursor:default}
+#ending .sg-read p{margin:0;opacity:.13;transition:opacity .5s;line-height:1.3;padding:3px 0}#ending .sg-read p.on{opacity:1}#ending .sg-read p.top{order:-1;border-bottom:2px solid #c8a468;padding-bottom:8px;margin-bottom:4px}#ending .sg-read b{display:block;font-size:1.02rem;font-weight:800}#ending .sg-read small{font-size:.88rem;font-weight:600;color:#7a5638}#ending .sg-read p.top b{color:#a3142f;font-size:1.15rem}
+@media (max-height:520px){#ending .fin-s.sg-bl{left:auto;right:12px;transform:none;width:50vw}#ending .sg-read{width:min(700px,calc(100vw - 210px));top:6px;padding:6px 16px}#ending .sg-read p{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:1px 0}#ending .sg-read b{font-size:.95rem}#ending .en-card.sg-p,#ending .en-card.sg-c{top:50%}}
+.sg-b{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:4px 0 10px;padding:8px 14px 8px 10px;border-radius:16px;border:2px solid #c99a3f;background:#fff8e2;color:#3a2418;font-family:inherit;text-align:left;cursor:pointer}.sg-b i{flex:none;width:76px;height:76px}.sg-b span{display:flex;flex-direction:column;gap:2px;min-width:0}.sg-b small{font-weight:700;font-size:.88rem;color:#8a5a12}.sg-b b{font-size:1.1rem;font-weight:900;line-height:1.3;word-break:keep-all}.sg-b em{font-style:normal;font-weight:700;font-size:.92rem;color:#a3142f}.sg-b.due{border-color:#a3142f;background:#fff0e4}.sg-b:hover{background:#fff2cc}
+.w-saga{position:absolute;left:50%;top:calc(132px + env(safe-area-inset-top));transform:translateX(-50%);width:min(92vw,400px);z-index:2}.w-saga:empty,#world.hub .w-saga{display:none}.w-saga .sg-b{margin:0;padding:5px 12px 5px 6px;gap:8px;box-shadow:0 4px 12px rgba(20,4,20,.35)}.w-saga .sg-b i{width:54px;height:54px}.w-saga .sg-b i canvas{width:54px!important;height:54px!important}.w-saga .sg-b b{font-size:.98rem}.w-saga .sg-b small{font-size:.8rem}.w-saga .sg-b em{font-size:.84rem}@media (max-height:520px){.w-saga{left:12px;top:calc(72px + env(safe-area-inset-top));transform:none;width:min(40vw,330px)}}
+#sagaA{position:fixed;inset:0;z-index:90;background:rgba(16,8,22,.72);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}.sa-c{width:min(560px,100%);max-height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:#fffaf0;border:3px solid #2a1a20;border-radius:20px;padding:14px 18px;color:#3a2418}.sa-h{display:flex;align-items:center;gap:12px}.sa-h canvas{flex:none}.sa-h small{font-weight:700;color:#8a5a12;font-size:.92rem}.sa-h h3{margin:2px 0 0;font-size:1.2rem;line-height:1.35;word-break:keep-all}
+.sa-c ol{list-style:none;margin:10px 0;padding:0;overflow:auto;min-height:0;flex:1 1 auto}.sa-c li{padding:8px 4px;border-top:1px solid #e8d8b8;display:grid;grid-template-columns:1fr auto;gap:0 10px;opacity:.72}.sa-c li.on{opacity:1}.sa-c li b{font-size:1.06rem;font-weight:800;grid-column:1/3}.sa-c li.on b{color:#a3142f}.sa-c li span{font-weight:600;font-size:.98rem}.sa-c li small{color:#7a6248;font-size:.86rem;font-weight:600;align-self:center;text-align:right}
+.sa-f{display:flex;gap:8px;flex-wrap:wrap}.sa-f button{flex:1 1 auto;min-height:46px;border-radius:13px;border:2px solid #c99a3f;background:#fff3d0;color:#5a3410;font:800 1rem inherit;font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer}.sa-f .x{background:#a3142f;border-color:#a3142f;color:#fff}
 #ending .fin-c strong{color:#a3142f}
 @media (min-height:521px){#ending .en-card.fin-c{top:30%}}
 @media (max-height:520px){#ending .fin-s{top:8px;padding:6px 14px 8px;width:min(620px,calc(100vw - 190px))}#ending .fin-s em{font-size:.88rem;margin-top:2px}#ending .fin-s p{margin-top:0;font-size:1.05rem}}
@@ -24921,8 +24932,8 @@ if(eye){ const q=p(.8), q2=p(.93); cx.strokeStyle=P.eye1; cx.lineWidth=w*.34; cx
         const t=o.t||7; for(let i=0;i<N;i++){ pc.setTransform(1,0,0,1,0,0); pc.clearRect(0,0,c.width,c.height); pc.setTransform(dpr,0,0,dpr,0,dpr*up); pc.save(); drawBG(t+i*.05); pc.restore(); if(i<N-1) continue; boss.y=H-50; if(o.boss!==false){ pc.save(); drawBoss(t+i*.05); pc.restore(); } if(stg){ pc.save(); stg.def.front(sceneV(t+i*.05)); pc.restore(); } } }
       catch(e){ ok=false; console.warn("sceneShot",o.id,e.message); }
       finally{ [cx,W,H,up,ext,T,stg,boss,hero,parts,minions,dpr,SS,stageId,lastDt,EX]=K0; Object.assign(Gfx,G0); Kit.clear(); } return ok; },
-    bossSprite(c,skin,dark){ let pc=null; try{ pc=c.getContext("2d"); }catch(e){} if(!pc) return; const s0=cx,T0=T,b0=boss,p0=parts,g0=stg,ch=Gfx.charge,tk=Gfx.talk,ar=Gfx.art,m0=minions; const K=c.width/200;
-      try{ cx=pc; T=THEME[skin]||THEME.L01; stg=null; Gfx.charge=null; Gfx.art=null; minions=[]; boss={mood:0,x:104,y:186,base:104,state:"idle",st:0,dur:1,flashT:0,face:-1,hp:1}; pc.setTransform(K,0,0,K,0,0); pc.save(); const fit=FIT[T.boss]; if(fit){ pc.translate(fit[1],fit[2]); pc.scale(fit[0],fit[0]); } drawBoss(1.3); pc.restore(); }catch(e){ console.warn("sprite",e.message); } finally{ cx=s0; T=T0; boss=b0; parts=p0; stg=g0; Gfx.charge=ch; Gfx.talk=tk; Gfx.art=ar; minions=m0; }
+    bossSprite(c,skin,dark,calm){ let pc=null; try{ pc=c.getContext("2d"); }catch(e){} if(!pc) return; const s0=cx,T0=T,b0=boss,p0=parts,g0=stg,ch=Gfx.charge,tk=Gfx.talk,ar=Gfx.art,m0=minions; const K=c.width/200;
+      try{ cx=pc; T=THEME[skin]||THEME.L01; stg=null; Gfx.charge=null; Gfx.art=null; minions=[]; boss={mood:0,x:104,y:186,base:104,state:"idle",st:0,dur:1,flashT:0,face:-1,hp:1,freeT:calm?-9:0}; pc.setTransform(K,0,0,K,0,0); pc.save(); const fit=FIT[T.boss]; if(fit){ pc.translate(fit[1],fit[2]); pc.scale(fit[0],fit[0]); } drawBoss(1.3); pc.restore(); }catch(e){ console.warn("sprite",e.message); } finally{ cx=s0; T=T0; boss=b0; parts=p0; stg=g0; Gfx.charge=ch; Gfx.talk=tk; Gfx.art=ar; minions=m0; }
       if(dark){ pc.setTransform(1,0,0,1,0,0); pc.globalCompositeOperation="source-atop"; pc.fillStyle="rgba(16,4,24,.80)"; pc.fillRect(0,0,c.width,c.height); pc.globalCompositeOperation="source-over"; } },
     /* 장면(scenes)에서 말 한 마리와 여포의 자세를 빌려 쓴다. dir 1 오른쪽, -1 왼쪽 */
     horseAt(c,x,y,s,t,o,dir,rider){ const s0=cx; c.save(); c.translate(x,y); c.scale(dir<0?-s:s,s); try{ cx=c; Horse.draw(0,0,1,t,o,rider); } finally{ c.restore(); cx=s0; } },
@@ -26140,7 +26151,7 @@ const Worlds=(()=>{
   let hub=true, who=null, came=false;
   const isHub=()=>{ if(who!==CUR){ who=CUR; hub=true; } return on()&&(hub||!cur()); };
   const open=()=>{ hub=true; renderMap(); };
-  function go(id){ store.set("vt_theme",id); who=CUR; hub=false; came=true; renderMap(); }
+  function go(id){ store.set("vt_theme",id); who=CUR; hub=false; came=true; if(Saga.greet(id)) Saga.open(id).catch(e=>console.warn("scene",e.message)).then(renderMap); else renderMap(); } /* 처음 들어가는 세상이면 여는 장면부터 */
   function pick(id,el,box){
     beep(true); if(id!=="castle") return Atlas.zoom(box,el,()=>go(id));
     const fin=castle(); if(endingDue()) watchEnding(); else if(isOpen(fin)){ state.mode="adv"; enterStage(fin); } else stagePeek(fin);
@@ -26916,7 +26927,7 @@ function culpritCanvas(nx,px,dark){ const c=document.createElement("canvas"); c.
 function stageNo(st){ return st.field?setLabel(st.id):`${stageK(st)+1}. ${st.label||setLabel(st.id).replace(/^(\S+ )?\d+\.\s*/,"")}`.trim(); }
 function travelTo(nx,R){
   const o=document.createElement("div"); o.id="travel";
-  o.innerHTML=`<div class="tv-top"><b>${/^TF/.test(nx.id)?"사슬을 끊었어요!":esc(dungeonName(state.stage))+" 정화 완료!"}</b><div class="tv-st">${[0,1,2].map(i=>`<span class="${i<R.got?"":"off"}">⭐</span>`).join("")}</div><div class="tv-r">${R.story?"<span>🎬 스토리 보기</span>":`<span>✨ EXP +${R.xp}</span><span>💰 +${R.gold}G</span>`}${R.lv?`<span class="lv">LEVEL UP! Lv.${R.lv}</span>`:""}</div></div><canvas></canvas><div class="tv-bot"><small>${/^TF/.test(nx.id)?"다음 사슬을 향해":"범인을 쫓아서"}</small><b>${esc(dungeonName(nx))}</b><span>${esc(stageNo(nx))} · ${esc(nx.name)}</span></div>`;
+  o.innerHTML=`<div class="tv-top"><b>${/^TF/.test(nx.id)?"사슬을 끊었어요!":esc(dungeonName(state.stage))+" 정화 완료!"}</b><div class="tv-st">${[0,1,2].map(i=>`<span class="${i<R.got?"":"off"}">⭐</span>`).join("")}</div><div class="tv-r">${R.story?"<span>🎬 스토리 보기</span>":`<span>✨ EXP +${R.xp}</span><span>💰 +${R.gold}G</span>`}${R.lv?`<span class="lv">LEVEL UP! Lv.${R.lv}</span>`:""}</div></div><canvas></canvas><div class="tv-bot"><small>${/^TF/.test(nx.id)?"다음 사슬을 향해":"다음 조각을 찾아서"}</small><b>${esc(dungeonName(nx))}</b><span>${esc(stageNo(nx))} · ${esc(nx.name)}</span></div>`;
   document.body.appendChild(o); const cv=o.querySelector("canvas"), boss=culpritCanvas(nx,150,true), t0=performance.now(); let raf=0, gone=false, c=null; try{ c=cv.getContext("2d"); }catch(e){}
   const fin=()=>{ if(gone) return; gone=true; cancelAnimationFrame(raf); clearTimeout(tm); o.classList.add("out"); enterStage(nx); setTimeout(()=>o.remove(),420); };
   const tm=setTimeout(fin,3400); o.addEventListener("click",()=>{ if(performance.now()-t0>500) fin(); });
@@ -26950,17 +26961,20 @@ async function playEnding(done){
   Gfx.purify(); if(!T.skipped) tone([[523,0,.3],[659,.14,.3],[784,.28,.35],[1047,.44,.7]],"sine",.12);
   await T.say("boss",E.freed,{hold:650});
   await Epi.fin(T);
-  /* 범인은 직접 물어야 알려 준다 */
-  const who=await T.hub([{en:"Who were you before?",ko:"원래는 누구였어요?",a:E.thanks+t.self},...t.free],[{cls:"key",en:"Who did this to you?",ko:"누가 이렇게 만들었어요?"}]);
+  /* 어쩌다 이렇게 됐는지 듣고, 이 세상의 수수께끼를 물어 조각을 얻는다 (stages/95_saga.js). 이야기가 없는 스테이지는 예전처럼 범인을 묻는다 */
+  const SG=!!nx&&Saga.has(st);
+  const who=await T.hub([{en:"Who were you before?",ko:"원래는 누구였어요?",a:E.thanks+t.self},...t.free],[SG?{cls:"key",en:"How did this happen to you?",ko:"어쩌다 이렇게 된 거예요?"}:{cls:"key",en:"Who did this to you?",ko:"누가 이렇게 만들었어요?"}]);
   if(T.closed) return;
   if(who){
-    if(nx){ showCul(); Gfx.quake(.4); tone([[98,0,.5],[92,.3,.6],[69,.7,.9]],"sawtooth",.1); vib([50,60,120]); await T.say("boss",(E.blame?E.blame(`「${nx.name}」`,hasBatchim(nx.name)):`나를 타락시킨 건 「${nx.name}」${hasBatchim(nx.name)?"이야":"야"}.`)+" "+E.stop,{hold:650}); }
+    if(SG) await T.say("boss",Saga.G(st).how||E.stop,{hold:500});
+    else if(nx){ showCul(); Gfx.quake(.4); tone([[98,0,.5],[92,.3,.6],[69,.7,.9]],"sawtooth",.1); vib([50,60,120]); await T.say("boss",(E.blame?E.blame(`「${nx.name}」`,hasBatchim(nx.name)):`나를 타락시킨 건 「${nx.name}」${hasBatchim(nx.name)?"이야":"야"}.`)+" "+E.stop,{hold:650}); }
     else await T.say("boss",E.last||"나를 이렇게 만든 게 누구였는지… 얼굴이 떠오르지 않는구나.");
     /* 바로 떠밀지 않는다: 캐묻고, 요정과 마음을 나누고, 스스로 정한다 */
     const C=chaseOf(st), n=courseOf(st).findIndex(x=>x.id===st.id);
     if(nx&&!T.closed&&!T.skipped){
-      T.el.querySelector(".en-cul").classList.add("low");
-      if(await T.hub(C.q,[{cls:"key",en:"Now I understand.",ko:"이제 알겠어요."}])){
+      const low=()=>{ showCul(); cul.classList.add("low"); }; if(!SG) low();
+      if(await T.hub(C.q,[SG?Object.assign({cls:"key"},Saga.ask(st)):{cls:"key",en:"Now I understand.",ko:"이제 알겠어요."}])){
+        if(SG&&await Saga.tell(st,T,low)){ await Saga.close(st,T); if(!T.closed&&!T.skipped) low(); }
         const next=async()=>{ await T.say("pal",C.pal); if(last) await T.say("pal",state.story||themeDone(themeOf(st.id),st.id)?castleLine(Worlds.litNow(st.id).length):"그런데 이 세상에 아직 안개에 갇힌 수호자가 남아 있어. 지도에서 같이 찾아보자!"); await T.say("pal","너는 어떻게 하고 싶어?",{hold:250}); const f=await T.ask(FEEL); if(f!=null){ mood=FEEL[f].k; await T.say("pal",FEEL[f].r[Math.max(0,n+f)%4]); } }, due=After.due(st);
         if(!due) await next();
         if(C.gift){ gift=C.gift[0]; tone([[784,0,.12],[988,.1,.12],[1319,.2,.3]],"triangle",.1); await T.say("boss",C.gift[1],{hold:300}); } /* 작은 단서 */ for(const l of C.clue||[]) await T.say(l.who,l.t,{hold:300});
@@ -26988,8 +27002,8 @@ async function storyRun(){
 }
 function storyMenu(){
   const old=document.getElementById("storyMenu"); if(old){ old.remove(); return; }
-  const o=document.createElement("div"); o.id="storyMenu"; o.innerHTML=`<div class="sm-c"><h3>🎬 스토리 보기</h3><p>문제 없이 이야기만 이어서 봐요. 기록과 보상에는 영향이 없어요.</p><div class="sm-l"><button type="button" data-i="pro"><b>✨</b><span>첫 이야기<small>안개 속에 쓰러진 요정과의 만남</small></span><em>▶</em></button><button type="button" data-i="bet"><b>🌑</b><span>배신의 밤<small>시즌 1의 결말과 봉인</small></span><em>▶</em></button>${STAGES.map((s,i)=>{ const w=themeOf(s.id), k=w?w.ids.indexOf(s.id):i; return `${w&&!k?`<h4>${esc(w.name)}</h4>`:""}<button type="button" data-i="${i}"><b>${s.final?"끝":k+1}</b><span>${esc(s.name)}<small>${esc(s.field||s.label||"")} · ${esc(dungeonName(s))}</small></span><em>▶</em></button>`; }).join("")}</div><button type="button" class="sm-x">닫기</button></div>`;
-  o.addEventListener("click",e=>{ const b=e.target.closest("[data-i]"), back=()=>{ if(CUR==="__admin"&&document.getElementById("tmap")) renderMap(); }; if(b&&b.dataset.i==="pro"){ o.remove(); Prologue.play(back,{replay:true}); } else if(b&&b.dataset.i==="bet"){ o.remove(); Betrayal.play(back,{replay:true}); } else if(b){ const st=STAGES[+b.dataset.i]; if(CUR!=="__admin") adminPlay(); startStory(st); } else if(e.target===o||e.target.closest(".sm-x")) o.remove(); });
+  const o=document.createElement("div"); o.id="storyMenu"; o.innerHTML=`<div class="sm-c"><h3>🎬 스토리 보기</h3><p>문제 없이 이야기만 이어서 봐요. 기록과 보상에는 영향이 없어요.</p><div class="sm-l"><button type="button" data-i="pro"><b>✨</b><span>첫 이야기<small>안개 속에 쓰러진 요정과의 만남</small></span><em>▶</em></button><button type="button" data-i="bet"><b>🌑</b><span>배신의 밤<small>시즌 1의 결말과 봉인</small></span><em>▶</em></button>${STAGES.map((s,i)=>{ const w=themeOf(s.id), k=w?w.ids.indexOf(s.id):i; return `${w&&!k?`<h4>${esc(w.name)}</h4><button type="button" data-i="o:${w.id}"><b>🎬</b><span>여는 장면<small>${esc(WORLD[w.id].q)}</small></span><em>▶</em></button><button type="button" data-i="f:${w.id}"><b>🏁</b><span>완결 장면<small>${esc(WORLD[w.id].end)}</small></span><em>▶</em></button>`:""}<button type="button" data-i="${i}"><b>${s.final?"끝":k+1}</b><span>${esc(s.name)}<small>${esc(s.field||s.label||"")} · ${esc(dungeonName(s))}</small></span><em>▶</em></button>`; }).join("")}</div><button type="button" class="sm-x">닫기</button></div>`;
+  o.addEventListener("click",e=>{ const b=e.target.closest("[data-i]"), back=()=>{ if(CUR==="__admin"&&document.getElementById("tmap")) renderMap(); }; if(b&&b.dataset.i==="pro"){ o.remove(); Prologue.play(back,{replay:true}); } else if(b&&b.dataset.i==="bet"){ o.remove(); Betrayal.play(back,{replay:true}); } else if(b&&/^[of]:/.test(b.dataset.i)){ o.remove(); const [k,w]=b.dataset.i.split(":"); Saga[k==="o"?"open":"fin"](w,{replay:true}).then(back); } else if(b){ const st=STAGES[+b.dataset.i]; if(CUR!=="__admin") adminPlay(); startStory(st); } else if(e.target===o||e.target.closest(".sm-x")) o.remove(); });
   document.body.appendChild(o);
 }
 /* ===== 편지: 배가 가라앉던 밤 끝까지 품고 있던 것 =====
@@ -28134,7 +28148,7 @@ const Field=(()=>{
     const st=typeof k==="number"?STAGES[k]:k; k=rankOf(st); mode=mode||(stageStars(st.id)>0?"home":"hunt"); close(); ui("sheet"); state.mode="free"; state.stage=Object.assign({},st,{hunt:true,huntK:k,name:"자유 사냥터 · "+dungeonName(st)}); Object.assign(state,{retry:false,over:false,qs:[],i:0,reN:0,reOk:0,correct:0,wrong:[],combo:0,maxCombo:0,pts:0,hunt:{kills:0,exp:0,gold:0,startLv:heroLevel(getHero().xp)}}); Gfx.avatar=avatarOf(); Skill.sync(); Music.stage(st.id,"map");
     el=document.createElement("div"); el.id="field"; el.innerHTML=`<canvas aria-label="사냥터"></canvas><div class="fd-hud"><div class="fh-a"><b class="fh-lv"></b><span class="fh-x"><i></i></span></div><span class="fh-t fh-g"></span><span class="fh-t fh-k"></span><span class="fh-t fh-c" hidden></span></div><button type="button" class="fd-out">나가기</button>${mode==="quest"?`<button type="button" class="fd-go">보스에게 바로 가기</button>`:""}<div class="fd-say" hidden></div><div class="fd-sign" hidden></div><div class="fd-tip"></div><div class="fd-q" hidden></div>`; document.body.appendChild(el); document.body.classList.add("infield");
     const w=S=build(st,mode); w.cv=el.firstChild; w.cx=w.cv.getContext("2d"); w.touch=matchMedia("(pointer:coarse)").matches; fit(); hud();
-    el.querySelector(".fd-tip").textContent=mode==="quest"?(w.touch?"화면을 끌어 걸어 다녀요. 노란 화살표를 따라가 보세요":"화살표 키로 걸어 다녀요. 노란 화살표를 따라가 보세요"):w.touch?"화면을 끌어 걸어 다니고, 몬스터에게 다가가면 싸워요":"화살표 키로 걸어 다니고, 몬스터에게 다가가면 싸워요"; setTimeout(()=>{ if(S===w) el.querySelector(".fd-tip").classList.add("off"); },6500); if(mode==="quest"){ w.dlg={press(){}}; setTimeout(async()=>{ if(S!==w) return; if(w.prog&4) palTalk("저기 있어! 준비되면 가까이 가자. 더 강해지고 싶으면 몬스터를 잡아도 돼."),w.dlg=null; else { if(!w.prog){ await talk(fairyName(),w.A.go,null,{pal:1}); } if(S===w) endTalk(); } },900); }
+    el.querySelector(".fd-tip").textContent=mode==="quest"?(w.touch?"화면을 끌어 걸어 다녀요. 노란 화살표를 따라가 보세요":"화살표 키로 걸어 다녀요. 노란 화살표를 따라가 보세요"):w.touch?"화면을 끌어 걸어 다니고, 몬스터에게 다가가면 싸워요":"화살표 키로 걸어 다니고, 몬스터에게 다가가면 싸워요"; setTimeout(()=>{ if(S===w) el.querySelector(".fd-tip").classList.add("off"); },6500); if(mode==="quest"){ w.dlg={press(){}}; setTimeout(async()=>{ if(S!==w) return; if(w.prog&4) palTalk("저기 있어! 준비되면 가까이 가자. 더 강해지고 싶으면 몬스터를 잡아도 돼."),w.dlg=null; else { if(!w.prog){ await talk(fairyName(),w.A.go,null,{pal:1}); { const a=Saga.arrive(st.id); if(a&&S===w) await talk(fairyName(),a,null,{pal:1}); } } if(S===w) endTalk(); } },900); }
     else setTimeout(()=>{ if(S===w&&mode==="home"&&!w.q&&!w.dlg) palTalk((homeOf(st).who||st.name)+"도 여기 살아! 가까이 가서 말을 걸어 봐."); else if(S===w&&!w.q&&!w.dlg&&!w.say) palTalk(w.mon.some(m=>m.red)?"빨간 이름표는 네가 틀렸던 단어야. 잡으면 보상이 두 배!":"표지판에서 단어를 먼저 읽고 가면 쉬워!"); },1500);
     const cv=w.cv; cv.addEventListener("pointerdown",e=>{ if(w.q||w.joy||w.dlg) return; w.joy={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY}; if(e.pointerType!=="mouse") w.touch=true; try{ cv.setPointerCapture(e.pointerId); }catch(x){} });
     cv.addEventListener("pointermove",e=>{ const J=w.joy; if(!J||J.id!==e.pointerId) return; J.x=e.clientX; J.y=e.clientY; const dx=J.x-J.x0, dy=J.y-J.y0, l=Math.hypot(dx,dy); if(l>70){ J.x0=J.x-dx/l*70; J.y0=J.y-dy/l*70; } });
@@ -28370,6 +28384,7 @@ const World=(()=>{
         <div class="w-res"><span class="w-pill" id="wGold"></span><span class="w-pill" id="wStar"></span><button class="w-icon" id="wSet" aria-label="설정">⚙️</button></div>
       </div>
       <button class="w-course" id="wCourse"></button>
+      <div class="w-saga" id="wSaga"></div>
       <div class="w-card" id="wCard"></div>
       <nav class="w-nav">
         <button data-w="daily"><span>📅</span><small>퀘스트</small></button>
@@ -28496,6 +28511,7 @@ const World=(()=>{
     root.querySelector("#wGold").textContent=`💰 ${h.gold.toLocaleString()}`;
     root.querySelector("#wStar").textContent=`⭐ ${total}/${V.length*3}`;
     WSet.pill(root);
+    { const e=root.querySelector("#wSaga"); e.innerHTML=Saga.badge(); Saga.wire(e,renderMap); }
     root.querySelector("#wCourse").innerHTML=hub?`${Crest.svg()}<small>코스 바꾸기</small>`:c.id==="jaxon"?`◀ 로고리아 지도 <small>${esc(Worlds.label())}</small>`:`${c.em} ${esc(c.label)} <span>▾</span>`;
     const pc=root.querySelector(".w-prof .pcv"); try{ Gfx.portrait(pc, avatarOf(), s.weaponEm); }catch(e){}
   }
@@ -28907,11 +28923,11 @@ function renderMap(){
   app.innerHTML = `${heroCard()}${dailyStrip()}${WSet.strip()}${endingDue()?'<button type="button" id="endB"><b>새 결말이 열렸어요</b><span>검은 성 뒤에 무슨 일이 있었는지 보러 가기 ▶</span></button>':""}
     <div class="mapHead${hub?" hubHead":""}">${jail||hub?"":'<button type="button" id="wdB">◀ 로고리아 지도</button>'}${hub?`<h2 aria-label="로고리아 지도">${Crest.svg()}</h2>`:`<h2>${jail?"⛓️ 지옥의 감옥":esc(Worlds.label())}</h2>`}<label class="crsSel">${course.em} <select id="crsSel" aria-label="코스 바꾸기">${COURSES.filter(c=>!c.soon).map(c=>`<option value="${c.id}" ${c.id===course.id?"selected":""} ${courseLocked(c)?"disabled":""}>${courseLocked(c)?"🔒 "+c.label+" (검은 성을 깨면 열려요)":c.label}</option>`).join("")}</select></label><span class="chip">${hub?`구한 세상 ${Worlds.lit()} / ${THEMES.length}`:`⭐ ${total} / ${V.length*3}`}</span>${hub?'<p class="hub-g">가고 싶은 세상을 누르면 그 안으로 들어가요</p>':""}</div>
     ${jail?`<div class="jail"><canvas id="jailCv"></canvas><div><b>${left?`남은 사슬 ${left}개`:"사슬을 모두 끊었어요!"}</b><span>${left?"간수를 한 명 이길 때마다 사슬이 하나씩 끊어져요":"시즌 2에서 지옥을 올라가요"}</span></div></div>
-    <p class="hint" style="margin-bottom:8px"><button type="button" class="proB" id="betB">🎬 배신의 밤 다시 보기</button></p>`:hub?"":`<p class="hint" style="margin-bottom:8px">문장 속 단어를 맞혀 보스의 HP를 깎아요. 하트를 다 잃기 전에 쓰러뜨리면 클리어! ${links}</p>`}
+    <p class="hint" style="margin-bottom:8px"><button type="button" class="proB" id="betB">🎬 배신의 밤 다시 보기</button></p>`:hub?"":`${Saga.badge()}<p class="hint" style="margin-bottom:8px">문장 속 단어를 맞혀 보스의 HP를 깎아요. 하트를 다 잃기 전에 쓰러뜨리면 클리어! ${links}</p>`}
     <div class="tmap" id="tmap">${hub?"":`<canvas class="tm-bg"></canvas>${html}<canvas class="tm-hr" id="tmHr"></canvas>`}</div>
     ${hub?`<p class="hint at-k">${links}</p>`:""}${jail||hub?"":`<button type="button" class="wdOut" id="wdO">◀ 로고리아 지도로 나가기<small>${THEMES.length-Worlds.lit()?`안개에 갇힌 세상이 ${THEMES.length-Worlds.lit()}곳 있어요`:"검은 성의 문이 열려 있어요"}</small></button>`}
     <button class="teacher" id="allopen" style="display:none">${allOpen()?'🔒 스테이지 잠금 다시 켜기':'🔓 선생님용: 모든 스테이지 열기'}</button>`;
-  paintPortraits();
+  paintPortraits(); Saga.wire(app,renderMap);
   /* 황금 문양과 안내가 지도 위로 얼마나 내려와 있는지 */
   const hang=()=>{ const h=app.querySelector(".hubHead"), tm=document.getElementById("tmap"); return h&&tm?Math.max(0,h.getBoundingClientRect().bottom-tm.getBoundingClientRect().top):0; };
   const layoutMap=()=>{ const tm=document.getElementById("tmap"); if(!tm||!tm.isConnected) return; if(hub) return Atlas.lay(tm,{crest:hang()}); const W=Math.max(280,tm.clientWidth), L=MapArt.layout(V.length,W);
@@ -29840,7 +29856,7 @@ function renderResult(){
       ${Kick.result()}
       ${got>prev && prev ? `<div class="record">⭐ 별 기록 갱신! (${prev} → ${got})</div>` : ""}
       ${ws ? (s=>s?`<p>「${esc(s.title)}」 ${s.words.length}개 가운데 ${WSet.known(s)}개를 되찾았어요</p>`:"")(WSet.list.find(s=>s.id===ws)) : win && got<3 ? `<p>정답률 90% 이상이면 ⭐⭐⭐</p>` : ""}`;
-    stageBtns = `${win && nxt ? `<button class="btn" id="nextStage">${shut?"다음 세상 고르기 ▶":`${/^TF/.test(nxt.id)?"다음 사슬":"범인 쫓아가기"} ▶ ${esc(nxt.name)}`}</button>` : ""}
+    stageBtns = `${win && nxt ? `<button class="btn" id="nextStage">${shut?"다음 세상 고르기 ▶":`${/^TF/.test(nxt.id)?"다음 사슬":"다음 조각 찾으러 가기"} ▶ ${esc(nxt.name)}`}</button>` : ""}
       ${state.over&&state.p3?`<button class="btn" id="againP3">${state.turn?state.turn.again:'똘마니들부터 다시 도전'}</button>`:''}
       <button class="btn ghost" id="again">${state.over&&state.p3?'보스부터 다시':'다시 도전'}</button>
       ${!win&&!state.p3?'<button class="btn ghost" id="toHunt">🏹 사냥터에서 강해지기</button>':''}
@@ -30762,7 +30778,7 @@ TWIST.glitch={time:1.05,
    clue = 요정의 배신을 암시하는 아주 작은 단서. 셋뿐이고(SB02, SB07, SB10) 배신 장면에서 되살아난다(93_betrayal.js 의 CLUE) */
 const CHASE={
 SB01:{q:[
-  {en:"How did it happen, teacher?",ko:"어쩌다 그렇게 되셨어요?",a:"아이들이 하나둘 축제에 가더니 돌아오지 않았단다. 밤새 터지는 불꽃 소리에 내 종소리가 묻혀 버린 게지. 남은 아이들마저 놓칠까 봐 수업을 끝내지 못했더니, 어느새 유령이 되어 있었어."},
+  {en:"Why didn't you just ring the bell?",ko:"그냥 종을 치면 되잖아요?",a:"쳤단다. 백 번도 넘게. 그런데 학교 종은 시계탑의 저녁 종이 울려야 따라 울리거든. 위에서 조용하니 아래도 조용할 수밖에. 그러다 어느새 나는 유령이 되어 있었지."},
   {en:"Is the penguin a bad guy?",ko:"그 펭귄은 나쁜 펭귄이에요?",a:"아니. 예전에는 운동회마다 불꽃을 쏘아 주던 유쾌한 친구였어. 그 아이도 나처럼 안개에 갇혀 울고 있을 거란다."},
   {en:"Do I have to go right now?",ko:"지금 바로 가야 해요?",a:"아니란다. 숙제도 쉬어 가며 하는 거야. 가고 싶을 때 가면 돼."}],
   pal:"선생님이 웃으시는 거 봤어? 네가 한 말 덕분이야. 그런데… 저 멀리서 펑펑 소리 들려? 백 일째 저러고 있대.",
@@ -31304,9 +31320,11 @@ const Betrayal=(()=>{
       await T.wait(500); S.hxT=pos(L()).h1; await T.say("boss","자, 어서 가. 나는 네 바로 뒤에 있을게.",{auto:900}); hush(); to("paper",1,700); await T.wait(1100);
       /* 편지를 알아보는 기사왕 */
       S.worry=1; await king("잠깐. …그 편지, 어디서 났느냐?",{hold:400});
-      await T.ask([{en:"It's a letter from my family.",ko:"우리 가족이 보낸 편지야."},{en:"The captain gave it to me.",ko:"선장님이 주신 거야."}]);
+      const tr=Saga.traces(); /* 세상마다 남아 있던 여행자의 글씨를 따라온 학생 */
+      await T.ask(tr?[{en:"A kind traveler wrote it. I followed the handwriting.",ko:"다정한 여행자가 쓴 거야. 그 글씨를 따라왔어."},{en:"I don't know. I came to find the writer.",ko:"몰라. 이걸 쓴 사람을 찾으러 왔어."}]:[{en:"It's a letter from my family.",ko:"우리 가족이 보낸 편지야."},{en:"The captain gave it to me.",ko:"선장님이 주신 거야."}]);
       if(!T.skipped) tone([[147,0,1.4],[220,.02,1.4],[262,.3,1.2]],"triangle",.1); await king("아니다. 그 편지는… 내가 썼다.",{hold:900});
       await me("You wrote it?","당신이 썼다고?");
+      if(tr){ await me("Then the writing in every world… it was all you?","그럼 세상마다 있던 그 글씨도… 전부 당신이었어?"); await king("그래. 다음에 올 아이가 외롭지 않기를 바랐다.",{hold:500}); }
       await king("이 갑옷에 갇히기 전날 밤이었다. 유리병에 넣어 바다에 띄웠지. 나처럼 이곳에 오게 될, 다음 용사에게.");
       S.mood="calm"; await T.say("boss","…편지? 그런 건 집에 가서 읽자. 문이 닫히겠어. 어서!");
       await king("있는 그대로 쓸 수는 없었다. 그것이 읽을까 봐 두려웠으니까. 그래서 숨겼다.");
@@ -31519,6 +31537,361 @@ const After=(()=>{
   return {play,due,R:null};
 })();
 
+/* ===== 세상별 이야기 =====
+   세상(THEMES)마다 수수께끼가 하나 있다. 처음 들어갈 때 여는 장면이 나오고, 보스를 구할 때마다 답의 조각(영어 한 줄)을 하나씩 얻고, 마지막 보스 뒤에 완결 장면이 나온다.
+   SAGA[보스]  = how 어쩌다 이렇게 됐는지(없으면 TALKS.end.stop) · tell 조각을 떠올리는 말 · en, ko 조각 · lead 다음 조각이 있는 곳 · at 다음 맵에 도착했을 때 요정의 말 · mid 중간의 반전 [누가, 말(, 우리말)]
+   WORLD[세상] = name 조각을 담는 것 · q 수수께끼 · ask 보스에게 묻는 말 · open 여는 장면 · fin 완결 장면 · trace 편지를 쓴 사람이 남긴 흔적 · end 완결의 이름
+   스테이지를 새로 끼우면 SAGA 에 한 줄을 쓰고, 앞 스테이지의 lead 와 뒤 스테이지의 at 을 고친다.
+   편지를 쓴 사람이 기사왕이라는 것, 요정의 비밀은 여기서 말하지 않는다 */
+const SAGA={
+/* ---- 오늘의 세상: 저녁 종에 새겨진, 하루를 끝내는 말 여덟 줄 ---- */
+SB01:{how:"아이들이 하나둘 밤 축제에 가더니 돌아오지 않았단다. 펑펑 터지는 폭죽 소리에 아무것도 들리지 않았지. 남은 아이들마저 잃을까 봐, 나는 수업을 끝내지 않기로 했단다.",
+  tell:"시계탑의 저녁 종 말이구나. 거기에는 하루를 끝내는 말이 여덟 줄 새겨져 있었단다. 첫 줄은 내가 날마다 교문에서 하던 말이지. 그 쉬운 말을, 어째서 잊고 있었을까.",en:"See you tomorrow.",ko:"내일 또 보자.",
+  lead:"둘째 줄은 축제의 펭귄이 잘 알 거다. 마지막 폭죽이 꺼지면 꼭 하던 말이 있었거든."},
+SB03:{at:"종의 둘째 줄을 아는 친구가 여기 있댔지. '내일 또 보자' 다음에는 무슨 말이었을까?",
+  how:"연구소의 커다란 기계가 내 관객들의 '우와!' 소리를 뜻 없는 소리라면서 전부 지워 버렸어, 펭….",
+  tell:"둘째 줄? 당연히 알지! 불꽃이 다 꺼져서 깜깜해지면, 누가 제일 먼저 그 말을 하고 다 같이 웃었어. 나는 끝나는 게 무서워서, 아무도 그 말을 못 하게 했던 거야.",en:"That was so much fun!",ko:"정말 재미있었어!",
+  lead:"셋째 줄은 번역 기계가 제일 잘했어. 어느 나라 손님이든 헤어질 때 꼭 하는 말이거든. 지금은 그 말까지 지워 버렸겠지만, 펭."},
+SB11:{at:"어느 나라 손님이든 헤어질 때 하는 말, 그게 종의 셋째 줄이래. 이 기계 속에 아직 남아 있으면 좋겠다.",
+  tell:"검색 중. …지운 말 목록의 맨 위에서 찾았습니다. 하루에 만 번씩 번역하던 말입니다. 어느 나라 말로 옮겨도 뜻이 상한 적이 없습니다.",en:"Thank you, my friend.",ko:"고마워, 친구야.",
+  lead:"넷째 줄은 박사의 말버릇이었습니다. 실험이 터진 날 저녁마다, 박사는 머리에 묻은 재를 털면서 같은 말을 했습니다."},
+SB25:{at:"문마다 '실패 금지'라니 이상하다. 박사님은 망한 날 저녁마다 무슨 말을 하면서 퇴근했댔는데. 그게 종의 넷째 줄이야.",
+  tell:"아, 그 말! 냄비가 터지고 눈썹이 타도, 그 말만 하면 발을 뻗고 잘 수 있었지. 실패를 금지한 뒤로는 하루도 편히 못 잤네.",en:"We can try again.",ko:"다시 해 보면 돼.",
+  lead:"다섯째 줄은 그 대장이 밤마다 막사를 돌며 하던 말이라네. 대답이 아무리 길어도 끝까지 듣고 나서야 불을 껐다더군."},
+SB26:{at:"막사에 불이 전부 켜져 있어. 대장이 밤마다 대원들에게 묻던 말, 그게 다섯째 줄이래. …아, 질문을 금지해서 그 말도 못 하게 된 거구나.",
+  tell:"첫 막사부터 끝 막사까지, 한 명도 빼놓지 않고 물었다. 대답을 다 들어야 하루가 끝났지. 그 말도 질문이었으니… 내 명령이 내 입부터 막은 거다.",en:"How was your day?",ko:"오늘 하루 어땠어?",
+  mid:[["boss","그런데 통역자, 그 종은 고장 난 게 아니다. 낙하산을 타고 시계탑 옆을 지날 때 똑똑히 봤다. 종에 쇠사슬이 감겨 있었고, 빨간 도장이 찍힌 종이가 붙어 있었다."],["me","So someone stopped it on purpose!","그럼 누가 일부러 멈춘 거잖아!"],["pal","빨간 도장이라…. 도장은 누가 찍는 거지? 우리, 잘 기억해 두자."]],
+  lead:"여섯째 줄은 경기장에서 들을 수 있다. 시합이 끝나면 이긴 쪽도 진 쪽도 똑같이 하던 말이지."},
+SB39:{at:"이긴 팀도 진 팀도 똑같이 하던 말이 여섯째 줄이래. 그런데 저 둘은 같은 편이면서 한마디도 안 하네.",
+  tell:"지그: 골목에서 깡통 찰 때는 맨날 했지! 해가 져서 공이 안 보이면, 붐이 먼저 손을 내밀었어. 붐: …네가 먼저였다. 지그: 그럼 둘 다 먼저!",en:"Good game!",ko:"좋은 경기였어!",
+  lead:"붐: 일곱째 줄은 막차 기사가 하던 말이다. 깜깜해질 때까지 공을 차도 집에 갈 수 있었던 건, 그 한마디 덕분이었지."},
+SB40:{at:"일곱째 줄은 막차 기사님이 하던 말이래. 그런데 저 차는 한 번도 안 멈추는데… 우리 목소리가 들릴까?",
+  tell:"저쪽에서 누가 헐레벌떡 뛰어오면, 문을 열어 둔 채로 창밖에 대고 외쳤어요. 그 한마디면 아무도 안 넘어졌거든요.",en:"Don't run. I'll wait for you.",ko:"뛰지 마세요. 기다릴게요.",
+  lead:"마지막 줄은 시계탑지기가 종을 치고 나서 읽어 주던 말이에요. 그런데 어느 날 시계탑지기도 저처럼 법정에 불려 갔어요. 1초 만에 땅! 그날부터 종이 안 울렸죠."},
+SB41:{at:"종에 감긴 쇠사슬, 빨간 도장, 그리고 1초 만에 땅! …알겠다. 저녁 종을 멈춘 사람이 여기 있어.",
+  tell:"찾았다. 내가 내린 첫 번째 1초 판결이다. '저녁 종. 온 도시를 멈추게 한 죄. 유죄.' 시계탑지기가 뭐라고 말하는데, 나는 입만 봤다. …그가 하려던 말이, 종의 마지막 줄이었구나.",en:"Let's go home.",ko:"집에 가자.",
+  lead:"종은 멈추게 하는 게 아니라 돌려보내는 것이었다. 판결을 뒤집겠다! 가자, 시계탑으로!"},
+/* ---- 환상의 동물: 아홉 증인이 한 줄씩 외운 평화 조약 ---- */
+SB02:{how:"밤마다 저쪽 성에서 빨간 불이 번쩍였어. 그때마다 아이들 꿈이 뜨거워져서, 나쁜 꿈이 산더미처럼 쌓였지. 걔도 원래는 안 그랬는데….",
+  tell:"냐, 조약? 나 그거 증인이었어! 아홉 마리가 빙 둘러앉아서 한 줄씩 외웠거든. 내가 맡은 건 첫 줄이야. …그런데 내가 제일 먼저 어겼네. 배가 아픈데도 안 아픈 척했으니까.",en:"We will not hide our pain.",ko:"아프면 아프다고 말한다.",
+  lead:"둘째 줄은 드래곤이 알아. 조약을 품에 안고 지키던 애거든. 밤마다 빨갛게 번쩍이는 그 성에 살아."},
+SB05:{at:"여기가 조약을 지키던 성이래. 그런데 종이 탄 냄새가 나. …설마, 아니겠지?",
+  tell:"내가 지키던 조약을, 내 손으로 태웠다. 재를 뒤지고 또 뒤져서 겨우 읽은 줄이 하필 이것이구나. 내가 외우기로 했던 줄이다.",en:"We will keep our promises.",ko:"약속을 지킨다.",
+  lead:"두 군대가 아홉 줄이 다 모일 때까지만 기다리겠다고 했다. 셋째 줄의 증인은 호수의 네시다. 서둘러 다오."},
+SB13:{at:"두 군대가 기다려 주는 건 아홉 줄이 다 모일 때까지야. 셋째 줄을 아는 네시가 이 호수에 있어. 서두르자!",
+  tell:"내 줄은 노래로 만들어서, 배를 보낼 때마다 불렀어. 그런데 언제부턴가 앞부분만 부르고 있었네. 그러니까 슬픈 노래가 됐지. 원래는 뒷부분도 있는 노래야.",en:"We will say goodbye, and welcome you back.",ko:"잘 보내 주고, 다시 반긴다.",
+  lead:"넷째 줄은 치유의 샘에 사는 유니콘 선생님 거야. 그런데 나한테 약을 붓던 날, 선생님은 자기 줄을 까먹은 얼굴이었어."},
+SB07:{at:"넷째 줄의 증인이 자기 줄을 까먹은 것 같댔지. 그래서 네시한테 묻지도 않고 약을 부은 걸까?",
+  tell:"제 줄은 진찰실 벽에도 붙여 두었답니다. 너무 바빠서 쳐다볼 틈도 없었지만요. 네시에게 꼭 사과해야겠어요.",en:"We will ask before we help.",ko:"돕기 전에 먼저 묻는다.",
+  lead:"다섯째 줄의 증인은 골짜기의 메아리, 히드라예요. 누가 말을 틀려도 다정하게 고쳐 주던 친구였죠."},
+SB16:{at:"다섯째 줄의 증인은 메아리래. 메아리니까, 물어보면 그대로 따라 말해 주지 않을까?",
+  how:"불사조가 날아와서 속삭였어. '줄어들면 사라진단다.' 그래서 말 한 마디도, 머리 하나도 놓을 수가 없었지… 없었지….",
+  tell:"우리 줄은 짧아… 짧아…. 그런데 머리가 늘어날수록 저마다 딴소리를 해서 못 외웠어. 이제 하나로 들려… 들려….",en:"We will forgive mistakes.",ko:"실수를 용서한다.",
+  mid:[["pal","잠깐만, 뭔가 이상해. 고양이는 아픈 걸 숨겼고, 드래곤은 약속을 태웠고, 네시는 보내 주지 못했고, 선생님은 안 물어봤고, 히드라는 틀린 걸 안 놓아줬잖아."],["me","Everyone broke their own line!","다들 자기가 맡은 줄을 어긴 거야!"],["boss","맞아… 맞아…. 종이가 타서 싸움이 난 게 아니야. 우리가 한 줄씩 잊어버려서, 종이가 타도 다시 써 줄 이가 없었던 거야… 거야…."]],
+  lead:"여섯째 줄은 불사조야. 아마 그 새도… 자기 줄을 잊었을 거야… 거야…."},
+SB09:{at:"불사조가 잊어버린 여섯째 줄은 뭘까? 저렇게 자꾸 커지기만 하는 걸 보면, 조금 알 것 같기도 해.",
+  how:"달밤의 이야기꾼 여우가 온 마을에 이야기를 퍼뜨렸단다. '불사조는 다시 태어나지 못하고 재가 되었답니다.' 어찌나 그럴듯한지, 나까지 믿어 버렸지.",
+  tell:"천 번을 다시 태어나면서, 눈을 뜰 때마다 제일 먼저 외우던 줄이란다. 천한 번째가 무서워서 그만 잊고 말았구나.",en:"We will not be afraid to start again.",ko:"다시 시작하기를 겁내지 않는다.",
+  lead:"일곱째 줄은 바로 그 여우가 맡았단다. 이야기꾼에게 꼭 맞는 줄이었지. 그걸 어겼다면… 무슨 사정이 있었을 게야."},
+SB22:{at:"일곱째 줄은 이야기꾼이 맡았대. 그런데 여기 사람들, 진짜 얼굴이 하나도 없는 것 같아….",
+  how:"비 오는 밤, 하늘의 흑룡님이 저잣거리 한복판에 벼락을 내리치며 '여우의 말은 모두 거짓이다!' 하고 소리쳤지요. 그날부터 아무도 내 이야기를 듣지 않았답니다.",
+  tell:"제 줄이요? 부끄러워서 원. 들어 주는 이가 없으니까 자꾸 솔깃한 거짓말만 하게 됐답니다. 이제 다시 외울게요.",en:"We will tell true stories.",ko:"참된 이야기를 들려준다.",
+  lead:"여덟째 줄은 그 흑룡님이에요. 소원을 듣고 뜻을 모르겠으면, 꼭 한 번 더 물어보던 분이었지요."},
+SB21:{at:"못 알아들으면 꼭 한 번 더 물어보던 용이래. 여덟째 줄이 여기 있어. 이제 두 줄만 남았다!",
+  tell:"뒤집혀 들리거든 다시 물었어야 했다. 그것이 내가 맡은 줄이었거늘. 벼락은, 묻지도 않고 내린 대답이었구나.",en:"We will ask again when we don't understand.",ko:"못 알아들으면 다시 묻는다.",
+  lead:"아홉째 줄은 조약의 맨 위에 적힌 줄이다. 재 속에 반만 남아 있던 그 줄이지. 지옥문의 세 머리가 한목소리로 외우던 것이다. 그것이 없으면 나머지 여덟 줄도 소용이 없다."},
+SB17:{at:"'우리는 서로의 말을 끝까지…' 그 뒤를 아는 문지기가 여기 있어. 빨리 물어보자. 아래에서 두 군대가 다시 줄을 서고 있어!",
+  tell:"낑: 우리가 맡은 줄은… 컹: 셋이 함께 외워야 하는 줄이었다. 으르: 백 년 동안 같이 말을 안 했으니 못 외울 수밖에! 하나, 둘, 셋!",en:"We will listen to each other until the end.",ko:"우리는 서로의 말을 끝까지 듣는다.",
+  lead:"'싸운다'도 '버틴다'도 아니고, '듣는다'였어! 얼른 두 군대한테 알려 주자. 늦기 전에!"},
+/* ---- 역사: 왕의 이름에 가려진 사람들 ---- */
+SB04:{how:"로마의 황제가 그러더구나. '백성의 말은 시끄러우니 금으로 바꾸어 쌓아 두라.' 나는 그것이 지혜인 줄 알았노라.",
+  tell:"그 책에는 '파라오가 피라미드를 세웠다'고 적혀 있을 것이다. …나는 돌을 하나도 나르지 않았노라. 돌을 나른 이는 네페르였다. 노래를 잘하던 일꾼이었지. 이제야 그 이름이 떠오르는구나.",en:"Nefer carried the stones.",ko:"돌을 나른 사람은 네페르.",
+  lead:"로마 황제의 쪽도 펼쳐 보거라. 아마 거기에도 황제의 이름만 커다랗게 있을 것이다."},
+SB08:{at:"역사책에는 '황제가 콜로세움에서 경기를 열었다'고만 적혀 있어. 그럼 저 많은 자리에 앉아 있던 사람들은 누구였을까?",
+  tell:"짐의 이름 옆이 비어 있다고? …그렇구나. 맨 꼭대기 자리에서 날마다 소리치던 꼬마가 있었느니라. '황제님, 제 말 들리세요?' 이름이 마르쿠스였지. 귀를 막은 뒤로, 짐은 한 번도 대답하지 않았다.",en:"Marcus spoke up every day.",ko:"날마다 목소리를 낸 사람은 마르쿠스.",
+  lead:"동쪽의 황제는 흙으로 사람을 수천이나 빚었다더구나. 그 얼굴들에게도 이름이 있을 터. 짐 대신 물어봐 다오."},
+SB29:{at:"역사책에는 '진시황이 무덤을 지었다'래. 그런데 이 병사들, 얼굴이 하나하나 다 달라. 이건 누가 빚었을까?",
+  tell:"짐이 빚은 것은 하나도 없다. 병사의 발밑을 보아라. 빚은 이가 제 이름을 새겨 두었지. 이것도, 저것도 샤오란이구나. 저 작은 손으로 이 많은 얼굴을.",en:"Xiaolan made every face.",ko:"얼굴을 빚은 사람은 샤오란.",
+  lead:"칸의 쪽에는 '징기스칸이 세상을 이었다'고 적혀 있겠지. 그러나 한 사람이 말 만 마리를 탈 수는 없는 법이다."},
+SB30:{at:"'징기스칸이 세상을 이었다.' 여기에도 이름은 하나뿐이네. 그럼 밤새 말을 달린 사람은 누구였을까?",
+  tell:"편지는 내가 썼다. 그러나 나른 것은 내가 아니다. 사르나이는 눈보라 속에서 사흘 밤을 달렸지. 그 이름을 적지 않은 책은 반쪽이다.",en:"Sarnai rode through the night.",ko:"밤새 달린 사람은 사르나이.",
+  mid:[["boss","잠깐, 그 책을 이리 다오. …이건 지운 자국이 아니다. 잘 보아라. 큰 글씨로 그 위를 덮어쓴 자국이다."],["me","The kings' names are covering them!","왕들의 이름이 다른 이름을 덮고 있었어!"],["pal","그럼 누가 훔쳐 간 게 아니네. 너무 크게 써서, 밑에 있는 이름이 안 보였던 거야!"]],
+  lead:"동쪽 끝의 검객은 문을 꼭 닫았다고 했다. 그 문밖에 서 있는 이의 이름이, 그 쪽에 가려진 이름일 것이다."},
+SB32:{at:"역사책에는 '사무라이가 봄을 지켰다'래. 그런데 문밖에 주먹밥이 잔뜩 쌓여 있어. 저건 책에 안 적혀 있네.",
+  tell:"봄을 지킨 것은 내가 아니오. 나는 멈춰 세웠을 뿐. 문을 두드려서 봄을 다시 데려온 것은 하루였소. 이 이름을 적어 주시오. 크지 않아도 되오. 보이기만 하면 되오.",en:"Haru knocked for ninety-nine nights.",ko:"아흔아홉 밤을 두드린 사람은 하루.",
+  lead:"서쪽의 그 도시에는 창문이 없다 들었소. 안이 보이지 않으면, 그 안에 사는 이의 이름도 보이지 않는 법이오."},
+SB35:{at:"1789년 쪽에는 왕의 이름만 커다랗게 있어. 그런데 빗속에 사람이 이렇게나 많잖아! 이 사람들 이름은 다 어디 갔지?",
+  tell:"그 날짜 밑에 내 이름만 있느냐. 지우거라. 비를 맞으며 제일 먼저 걷기 시작한 이는 빵집의 마리였다. 한 사람이 걷자, 모두가 걸었지.",en:"Marie walked first in the rain.",ko:"빗속을 맨 먼저 걸은 사람은 마리.",
+  lead:"그런데 다음 쪽이 이상하구나. 온통 한 사람 이름뿐이다. N, N, N…. 잉크가 아직도 안 말랐어."},
+SB36:{at:"이 쪽에는 이름이 딱 하나야. 나폴레옹, 나폴레옹, 나폴레옹…. 글씨가 너무 커서 밑에 뭐가 있는지 하나도 안 보여!",
+  tell:"내 이름 좀 줄여 주세요. 아니, 아예 뒤로 보내 주세요! 눈보라 속에서 길을 잃었을 때, 북을 쳐서 우리를 불러 모은 건 피프였어요. 나는 고맙다는 말도 안 했는데요.",en:"Pip's drum brought us together.",ko:"우리를 불러 모은 것은 피프의 북소리.",
+  lead:"마지막 쪽은 바닷가예요. 강철로 꽉 잠겨 있어서, 거기 누구 이름이 있는지 아무도 못 읽었대요."},
+SB37:{at:"역사책의 마지막 쪽이 왜 안 펼쳐지나 했더니, 이렇게 잠겨 있었구나. 저 문 안쪽에 아직 이름을 못 적은 사람들이 있어.",
+  tell:"안에서 문을 민 건 작은 손이었어요. 사 년 동안 이불 속에 라디오를 숨긴 아이, 뤼시요. 밖에서 문을 연 사람은… 너무 많아서 셀 수가 없어요. 저도 이름을 다 몰라요. 그래서 더 잊으면 안 돼요.",en:"Lucie kept the radio safe.",ko:"라디오를 지킨 사람은 뤼시.",
+  lead:"이제 마지막 문장을 읽을 수 있을 것 같아요. 제가 불을 비출게요. 맨 앞의 가려진 낱말이 뭐였는지, 같이 봐요."},
+/* ---- 야수들의 왕: 왕의 바위에 새겨진 열한 줄 ---- */
+SB14:{how:"정글의 원숭이왕이 내 이름표를 떼어 가면서 '이름값이다, 우끼!' 하고 금화를 던졌어. 깨물어 보니 이빨에 박혀 버렸지. 그 뒤로 '아프다'는 말조차 할 수 없었다.",
+  tell:"왕의 바위 말이냐. 해마다 나는 다리 짧은 녀석들을 등에 태우고 거기까지 갔다. 바위에 새겨진 첫 줄이 바로 그 말이었지. 날마다 하던 일이라 따로 외울 것도 없었다.",en:"A king carries others.",ko:"왕은 남을 태워 준다.",
+  lead:"둘째 줄은 원숭이왕이 안다. 누구보다 이름 짓기를 좋아하던 녀석이니, 이름에 대한 줄이겠지."},
+SB06:{at:"바위의 둘째 줄을 원숭이왕이 안댔지. 이름표가 저렇게나 많은데, 정말 하나하나 다 기억할까?",
+  tell:"이름표를 제일 많이 가지면 왕인 줄 알았어, 우끼. 그런데 바위에는 '가진다'가 아니라 다른 말이 새겨져 있었어. 이제 생각났다!",en:"A king remembers every name.",ko:"왕은 모두의 이름을 기억한다.",
+  lead:"셋째 줄은 파이톤 아줌마 거야. 홍수가 끝난 아침마다 그 말을 하면서 우리를 풀어 줬거든."},
+SB15:{at:"홍수가 끝난 아침마다 하던 말이 셋째 줄이래. 그런데 여기는 아무도 아직 못 풀려난 것 같은데…?",
+  tell:"꽉 안는 쪽이 왕인 줄 알았단다. 그런데 바위에는 그 반대가 새겨져 있었지. 내가 제일 잘하던 일이었는데 말이야.",en:"A king knows when to let go.",ko:"왕은 놓아줄 때를 안다.",
+  lead:"넷째 줄은 산군의 것이란다. 그이는 자기 줄을 한 번도 소리 내어 읽지 않았어. 부끄러움이 많거든."},
+SB20:{at:"넷째 줄의 주인은 부끄러움이 많대. 호랑이가 부끄러움이라니! …그런데 이렇게 캄캄해서 어떻게 찾지?",
+  tell:"말하지 않으려 했다만…. 왕은 맨 앞에 서는 자라고들 하지. 바위에는 그렇게 새겨져 있지 않았다. 나는 그 줄이 퍽 마음에 들었다.",en:"A king protects without being seen.",ko:"왕은 보이지 않게 지킨다.",
+  lead:"다섯째 줄은 독수리다. 그 친구는 제 줄을 싫어했지. 하늘의 왕이 왜 그런 말을 해야 하느냐고."},
+SB18:{at:"독수리 아저씨는 자기가 맡은 다섯째 줄을 싫어했대. 하늘의 왕이 하기 싫은 말이 뭘까?",
+  tell:"그래, 싫어했다. 하늘의 왕은 틀리는 법이 없다고 믿었으니까. 오늘 처음으로 그 줄을 소리 내어 읽는다.",en:"A king says sorry.",ko:"왕은 미안하다고 말한다.",
+  lead:"여섯째 줄은 바다의 고래왕이다. 몸이 커서 바위까지 올 수 없으니, 늘 바다에서 크게 외쳤지. 요즘은 그 입이 꾹 닫혀 있다만."},
+SB19:{at:"여섯째 줄은 고래왕의 꾹 닫힌 입 안에 있겠네. …설마 들어가서 물어봐야 하는 건 아니겠지?",
+  tell:"지켜 주겠다고 삼키기 전에, 이 한 줄만 떠올렸어도 좋았을 것을. 이제 바다 끝까지 들리게 외치마.",en:"A king asks first.",ko:"왕은 먼저 물어본다.",
+  mid:[["pal","여섯 줄이나 모았는데, 이상하지 않아? '힘이 세다'가 없어. '제일 크다'도 없고."],["me","Maybe the king isn't the strongest one.","왕은 제일 힘센 동물이 아닌지도 몰라."],["boss","허허. 그러고 보니 그 바위의 자리는, 내 눈곱보다도 작았단다. 왕의 자리인데 말이다."]],
+  lead:"일곱째 줄은 사자왕이 안단다. 물웅덩이 옆에서 날마다 몸으로 보여 주던 줄이지."},
+SB27:{at:"사자왕은 일곱째 줄을 물웅덩이 옆에서 날마다 몸으로 보여 줬대. 물가에서 뭘 했던 걸까?",
+  tell:"내 꽃 왕관은 힘이 세서 받은 게 아니었다. 모두가 마실 때까지 기다렸기 때문에 받은 것이지. 그걸 잊고, 먼저 마시는 자가 왕이라고 우겼구나.",en:"A king drinks last.",ko:"왕은 맨 마지막에 마신다.",
+  lead:"여덟째 줄은 숲의 수호신이다. 북이 울리면 꼬박꼬박 답하던 녀석이니, 그 줄도 북소리만큼 짧다."},
+SB28:{at:"여덟째 줄은 북소리만큼 짧대. 둥, 하면 두둥! …그런데 이 숲은 아무 대답이 없어.",
+  tell:"둥, 하고 부르면 두둥, 하고 답한다. 그게 내 줄이다. 화가 난 날에도 대답은 했어야 했다.",en:"A king answers.",ko:"왕은 대답한다.",
+  lead:"아홉째 줄은 그 코끼리 것이다. 제 이름을 잊었으니 줄도 잊었겠지. 불러 주는 이가 있으면 떠올릴 거다."},
+SB31:{at:"이 코끼리는 뭐든 다 기억하는데 자기 이름만 잊었대. 바위의 아홉째 줄은 기억하고 있을까?",
+  tell:"보석을 제일 많이 두르면 왕인 줄 알았다. 그런데 바위에는 보석 이야기가 없었지. 다야가 내 귀를 씻기면서 읽어 주던 줄이 이제 떠오른다.",en:"A king needs a friend.",ko:"왕에게는 친구가 필요하다.",
+  lead:"열째 줄은 북쪽 끝에 있다. 뒤를 한 번만 돌아보면 떠오를 줄인데, 그 왕은 절대로 돌아보지 않는다더구나."},
+SB33:{at:"열째 줄은 뒤를 한 번만 돌아보면 떠오른대. 그런데 저 할아버지, 진짜로 앞만 보고 걷네.",
+  tell:"맨 앞에서 걸으면 왕이라고 생각했다. 그런데 바위의 줄은 앞이 아니라 뒤에 관한 것이었지. 솜이가 방금 내 귀에 대고 읽어 주더구나.",en:"A king looks back.",ko:"왕은 뒤를 돌아본다.",
+  lead:"마지막 줄은 별이 떨어진 섬에 있다. 제일 큰 왕이 맡은, 제일 낮은 줄이다."},
+SB34:{at:"제일 큰 왕이 맡은, 제일 낮은 줄이래. 수수께끼 같지? 그런데 톡이는 벌써 아는 눈치야.",
+  tell:"톡이를 안고 나서야 알았다. 내 팔이 짧은 게 아니라, 내가 너무 높이 서 있었던 거다. 바위의 마지막 줄이 바로 그 말이었지.",en:"A king bends down.",ko:"왕은 몸을 낮춘다.",
+  lead:"열한 줄이 다 모였다. 가자, 왕의 바위로. 그 자리에 누가 앉아야 하는지… 나는 이제 알 것 같다."},
+/* ---- 신화와 옛이야기: 사라진 결말 ---- */
+SB23:{how:"하늘에서 제우스가 벼락을 쾅쾅 치더라. 그 소리에 놀라서, 길동무들을 두고 혼자 와 버렸어.",
+  tell:"내 이야기의 끝? 그게 이상해. 분명히 알고 있었는데, 어느 날 눈을 떠 보니 깜깜했어. 그래서 빨리 달리면 끝이 나올 줄 알았지! …어? 방금 생각났다! 스승님이랑 다 같이 도착하는 장면이었어!",en:"And they arrived together.",ko:"그리고 모두 함께 도착했습니다.",
+  lead:"제우스네 이야기도 끝이 사라졌대. 그래서 저렇게 화가 난 거 아닐까? 약속을 하는 장면만 있고, 지키는 장면이 없으면 말이야."},
+SB24:{at:"제우스의 이야기도 마지막 쪽이 하얘. '모두가 약속을 했습니다. 그리고…' 그 뒤가 없어. 그러니 화가 날 만도 하지.",
+  tell:"그랬구나. 약속이 깨진 것이 아니라, 지켜지는 장면이 사라진 것이었어. 나는 끝까지 보지도 않고 벌부터 내린 셈이로구나.",en:"And every promise was kept.",ko:"그리고 모든 약속은 지켜졌습니다.",
+  lead:"미카엘의 책도 마지막 쪽이 없다더구나. 재판은 시작됐는데 판결이 없다고 했지. 그 아이를 부탁한다."},
+SB10:{at:"미카엘의 재판 이야기도 마지막 쪽이 하얘. 끝을 모르니까, 무조건 거짓말이라고 정해 버린 걸까?",
+  tell:"나는 끝이 없는 이야기는 믿을 수 없다고 했다. 거꾸로였구나. 믿고 기다려 주어야, 끝이 오는 것이었다.",en:"And he believed them.",ko:"그리고 그는 그들을 믿었습니다.",
+  mid:[["boss","통역자여. 사라진 결말들에는 공통점이 하나 있다. 모두 같은 밤, 같은 시각에 지워졌다. 마치… 누군가의 소원이 이루어진 것처럼."],["me","Did someone wish for this?","누가 이걸 소원으로 빌었다고요?"],["pal","이야기의 끝을 없애 달라고? 왜 그런 소원을 빌었을까?"]],
+  lead:"소원을 글자 그대로 들어주는 이가 사막에 있다. 그날 밤의 장부에, 소원을 빈 이가 적혀 있을 것이다."},
+SB38:{at:"이야기의 끝을 없애 달라고 빈 사람이 있어. 램프 거인의 장부를 보면 누군지 알 수 있을 거야.",
+  tell:"그날 밤의 소원이요? 여기 있네요. '이 이야기가 안 끝났으면 좋겠어.' 할머니 무릎에서 졸던 아이가 빌었어요. 그래서 세상 모든 이야기의 끝을 지워 드렸죠. 글자 그대로요. …그런데 이제는 들려요. 그 아이가 정말로 하고 싶었던 말이요.",en:"Tell me another story tomorrow.",ko:"내일 또 이야기해 주세요.",
+  lead:"그 아이를 만나러 가요. 이번에는 글자 말고, 마음을 들어줄래요."}
+};
+/* 말하는 이: nar 이야기 · pal 요정 · me 나 · SBxx 보스 · 그 밖의 이름은 아래 cast 의 사람. 네모 괄호 대신 객체면 장면의 일 */
+const WORLD={
+now:{name:"저녁 종",unit:"줄",q:"왜 이 도시에는 저녁이 오지 않을까?",ask:{en:"Do you remember the words on the bell?",ko:"종에 새겨진 말, 기억나요?"},end:"저녁이 돌아온 도시",
+  cast:{kid:["하교하지 못한 아이","kid"]},
+  open:[["nar","시계탑의 바늘이 다섯 시 오십구 분에서 멈춘 도시가 있었다. 해는 지지 않았고, 아무도 집에 가지 않았다."],
+    ["pal","이상해. 학교도, 축제도, 시합도… 여기서는 아무것도 끝나지 않아. 다들 졸린 얼굴이야."],
+    ["kid","저녁 종이 안 울려서 그래. 종이 울려야 하루가 끝나고, 하루가 끝나야 집에 가거든."],
+    {ask:[{en:"I know how you feel. I want to go home, too.",ko:"그 마음 알아. 나도 집에 가고 싶어."},{en:"Who stopped the bell?",ko:"누가 종을 멈췄어?"}]},
+    ["kid","나도 몰라. 어느 날부터 종에 새겨진 글씨가 하나도 안 보여. 하루를 끝내는 말이 여덟 줄이나 있었는데."],
+    ["pal","그럼 그 여덟 줄을 되찾자! 줄이 다 돌아오면 저녁도 돌아올 거야. 그런데… 정말로, 누가 종을 멈춘 걸까?"]],
+  fin:[["nar","여덟 줄의 말이 종 위에 다시 새겨졌다."],["SB41","판결을 고친다. 저녁 종은 무죄! …이 말을 하는 데 너무 오래 걸렸구나."],{chain:1},["nar","철커덩. 쇠사슬이 풀렸다. 이제 종을 칠 사람만 있으면 된다."],["kid","네가 쳐 줘. 네가 다 모았잖아!"],{tap:["종을 눌러서 울려요!","한 번 더! 더 크게!","마지막으로 한 번 더!"]},
+    {done:1},["nar","멈춰 있던 바늘이 여섯 시를 가리켰다. 그리고 아주 오랜만에, 해가 졌다."],
+    ["SB01","얘들아, 오늘 수업은 여기까지. 내일 또 보자!"],["SB03","마지막 폭죽이야, 펭! 정말 재미있었어!"],["SB40","막차 떠나요! 뛰지 마세요. 기다릴게요."],["kid","선생님, 안녕히 계세요! 나 집에 간다!"],
+    {empty:1},["nar","창문마다 불이 켜졌다. 온 도시가 집으로 돌아갔다. 단 두 사람만 빼고."],{ask:[{en:"Everyone is going home… except us.",ko:"다들 집에 가는데… 우리만 남았네."},{en:"One day, I'll go home, too.",ko:"언젠가 나도 꼭 집에 갈 거야."}]},["pal","응. 저 불빛들 잘 봐 둬. 네가 켠 거야."]],
+  trace:"종을 올려다보니, 안쪽에 작은 글씨가 있었다. 「종소리가 참 좋다. 이 소리를 들으며 집에 가는 사람들이 부럽다. ― 지나가던 여행자」"},
+myth:{name:"평화 조약",unit:"줄",q:"불에 탄 평화 조약에는 뭐라고 적혀 있었을까?",ask:{en:"Which line did you promise to keep?",ko:"조약의 어느 줄을 맡았어요?"},end:"아홉 줄의 약속",
+  cast:{sol:["동쪽 병사","soldier"],sol2:["서쪽 병사","soldier",1]},
+  open:[["nar","언덕 두 개를 사이에 두고 두 군대가 마주 보고 있었다. 왜 싸우는지는 아무도 기억하지 못했다."],
+    ["sol","원래는 평화 조약이 있었어. 그런데 그게 타 버렸지. 뭐라고 적혀 있었는지 아무도 몰라."],
+    ["nar","병사가 내민 재 속에서, 겨우 반 줄을 읽을 수 있었다. 「우리는 서로의 말을 끝까지…」"],
+    {ask:[{en:"Until the end… and then what?",ko:"끝까지… 그다음은 뭐야?"},{en:"Someone must remember it.",ko:"누군가는 기억하고 있을 거야."}]},
+    ["pal","조약을 쓰던 날 신비한 동물 아홉이 증인이었대. 종이가 없어져도 잊지 않으려고, 한 줄씩 나눠서 외웠다는 거야!"],
+    ["pal","그럼 아홉을 다 만나면 되겠다. 그런데 이상하지? 다들 외우고 있었다면, 왜 아무도 다시 써 주지 않았을까?"]],
+  fin:[{horn:1},["nar","뿔피리가 울렸다. 기다림이 끝났다. 두 군대가 다시 칼을 뽑아 들었다."],["SB05","멈춰라! 조약이 돌아왔다!"],["sol","거짓말! 조약은 타 버렸잖아!"],{ask:[{en:"Then listen! We will read it to you.",ko:"그럼 들어 봐! 우리가 읽어 줄게."},{en:"Nine friends remember every word.",ko:"아홉 친구가 한 글자도 안 빼고 기억해."}]},
+    {read:1},["nar","마지막 줄은 아홉 증인과 내가 다 함께 읽었다."],{done:1},["sol","…있잖아. 나, 저쪽에 물어보고 싶은 게 있었어."],["sol2","나도. 먼저 말해. 끝까지 들을게."],
+    ["nar","칼이 하나둘 땅에 내려졌다. 말소리가 밤새 이어졌다."],["SB05","이번에는 태우려 해도 소용없다. 종이가 아니라 모두가 외웠으니까."],["SB02","냐아, 오늘은 다들 좋은 꿈 꾸겠다. 나는 배 안 아파. 진짜로!"]],
+  trace:"재를 쓸어 담다가 타지 않은 귀퉁이를 찾았다. 거기 작은 글씨로 한 줄이 덧붙어 있었다. 「저도 끝까지 듣겠습니다. ― 지나가던 여행자」"},
+hist:{name:"역사책",unit:"사람",q:"역사책에서 누구의 이름이 사라졌을까?",ask:{en:"Whose name is missing in the book?",ko:"이 책에 빠진 이름은 누구예요?"},end:"우리가 쓴 책",cast:{},
+  open:[["nar","바람 부는 들판에, 세상에서 가장 큰 책이 펼쳐져 있었다. 「세상의 역사」."],
+    ["pal","우아! 그런데 왕들 이름만 커다랗게 있고, 그 옆은 다 비어 있어. 꼭 사람 모양으로."],
+    ["nar","마지막 쪽에는 짧은 문장이 하나 있었다. 맨 앞의 낱말은 보이지 않았다. 「____ made history.」"],
+    {ask:[{en:"Who made history?",ko:"누가 역사를 만들었지?"},{en:"Maybe the answer is 'Kings.'",ko:"답은 '왕들' 아닐까?"}]},
+    ["pal","글쎄, 왕 혼자서 이걸 다 했을까? 책에 나오는 왕들한테 직접 물어보자. 빠진 이름을 찾을 때마다 우리가 적어 넣는 거야!"]],
+  fin:[["nar","등대의 불빛이 책의 마지막 쪽을 환하게 비췄다."],["SB04","나는 이제 글씨를 작게 쓰노라. 네페르의 이름 밑에."],["SB36","보세요, 이름이 이렇게 많아요! 이제 첫 낱말을 알 것 같지 않아요?"],{blank:1},
+    {done:1},["nar","왕들의 커다란 글씨가 흐려지고, 그 밑에 덮여 있던 이름들이 별처럼 떠올랐다. 셀 수도 없이 많았다."],["SB36","우리! 거봐요, 우리라니까요!"],["SB30","사르나이, 네 이름이 저기 있다. 내 이름보다 밝구나."],
+    ["nar","그중에는 집에 돌아가지 못한 이름들도 있었다. 그 앞에서는 모두가 잠시 조용히 서 있었다."],{ask:[{en:"I will remember you.",ko:"기억할게요."},{en:"Thank you, everyone.",ko:"모두 고마워요."}]}],
+  trace:"맨 마지막에 한 줄이 비어 있었다. 그 옆에 작은 글씨가 있었다. 「다음에 올 사람을 위해 한 줄 남겨 둔다. ― 지나가던 여행자」 나는 그 줄에 내 이름을 적었다."},
+beast:{name:"왕의 바위",unit:"줄",q:"비어 있는 왕의 자리는 누구의 것일까?",ask:{en:"What does your line on the rock say?",ko:"바위에 새겨진 당신의 줄은 뭐예요?"},end:"가장 작은 왕",
+  cast:{tur:["바위를 지키는 거북","turtle"],toki:["아기 티라노 톡이","toki"],somi:["아기 맘모스 솜이","somi"],eleph:["아기 코끼리","eleph"]},
+  open:[["nar","대륙 한가운데에 커다란 바위가 있었다. 해마다 온 짐승이 여기 모여 왕의 첫 울음을 들었다. 그런데 올해는 아무도 오지 않았다."],
+    ["tur","다들 자기가 왕이라고 우기느라 못 온단다. 늪에서도, 바다에서도, 초원에서도 말이다."],
+    ["pal","바위 꼭대기에 '왕의 자리'라고 적혀 있어! 그런데 텅 비었네."],
+    {ask:[{en:"Who is the real king?",ko:"진짜 왕은 누구예요?"},{en:"That seat looks very small.",ko:"자리가 아주 작아 보여요."}]},
+    ["tur","바위 둘레에 답이 새겨져 있었지. 왕이란 무엇인가, 모두 열한 줄. 안개가 지워 버렸지만 짐승들이 한 줄씩 기억하고 있을 게다."],
+    ["pal","열한 줄을 다 모으면 저 자리의 주인을 알 수 있겠다. 나는 사자에 한 표! 아니, 고래? 음… 가 보자!"]],
+  fin:[["nar","열한 마리의 왕이 처음으로 한자리에 모였다. 바위는 여전히 비어 있었다."],["tur","자, 누가 앉겠느냐?"],["SB27","나는 아니다. 내가 앉기에는 자리가 너무 작다."],["SB34","나는 발가락 하나도 안 들어간다."],
+    {ask:[{en:"This seat was never made for a king.",ko:"이건 처음부터 왕이 앉는 자리가 아니었어요."},{en:"Who is small enough to sit there?",ko:"저기 앉을 만큼 작은 친구가 누구지?"}]},{kids:1},["nar","그때 톡이가 쪼르르 올라가 앉았다. 자리가 꼭 맞았다."],["toki","우아! 여기 올라오니까 다 보여! 바다도 보이고, 아빠 정수리도 보여!"],
+    ["tur","그래. 거기는 왕이 앉는 자리가 아니란다. 왕들이 가장 작은 아이를 올려 주는 자리지."],{kids:3},["nar","솜이도, 아기 코끼리도 올라갔다. 열한 왕은 몸을 낮추고 바위를 빙 둘러쌌다."],["SB27","올해의 첫 울음은 너희가 울어라. 우리가 따라 울겠다."],
+    {tap:["눌러서 같이 울어요! 어흥!","더 크게! 어흥!","온 대륙에 들리게!"]},{done:1},["nar","아주 작은 울음이었다. 그리고 온 대륙이 대답했다."],["SB20","…좋은 아침이로구나."]],
+  trace:"바위 옆면에 누가 키를 잰 금이 있었다. 그 밑의 작은 글씨. 「여기 앉은 아이가 나보다 멀리 보기를. ― 지나가던 여행자」"},
+tale:{name:"이야기책",unit:"결말",q:"옛이야기의 결말은 왜 모두 사라졌을까?",ask:{en:"How does your story end?",ko:"당신의 이야기는 어떻게 끝나요?"},end:"내일 또 이어지는 이야기",
+  cast:{nuri:["책을 좋아하는 누리","pj"],gran:["누리의 할머니","granny"]},
+  open:[["nar","옛날 옛적에, 한 아이가 이야기책을 읽고 있었다. 그런데 마지막 쪽을 펼치자 하얀 종이뿐이었다."],
+    ["nuri","전부 다 이래. '그래서 그들은…' 하고 끊겨. 자고 일어나니까, 세상 모든 이야기의 끝이 사라졌어."],
+    ["pal","그래서 손오공은 아직도 달리고 있고, 제우스는 아직도 화를 내고 있는 거구나. 이야기가 안 끝나니까!"],
+    {ask:[{en:"Every story needs an ending.",ko:"이야기에는 끝이 있어야지."},{en:"I don't like endings, either.",ko:"사실 나도 끝나는 건 싫어."}]},
+    ["nuri","…끝이 나면, 할머니가 불을 끄고 나가시거든."],["pal","응? 뭐라고?"],["nuri","아, 아무것도 아니야! 잃어버린 끝을 꼭 찾아 줘."]],
+  fin:[["nar","달밤의 작은 방. 누리가 하얀 마지막 쪽을 가만히 들여다보고 있었다."],["nuri","…알아 버렸구나. 내가 그랬어. 이야기가 끝나면 할머니가 불을 끄고 나가시니까. 안 끝나면, 안 나가실 줄 알았어."],
+    {ask:[{en:"You just didn't want to say good night.",ko:"그냥 헤어지기 싫었던 거구나."},{en:"An ending is not a goodbye forever.",ko:"끝난다고 영영 헤어지는 건 아니야."}]},["SB38","누리 손님, 다시 여쭐게요. 이번에는 마음으로 들을게요. 진짜 소원이 뭐예요?"],["nuri","…내일도, 할머니랑 이야기하고 싶어."],{gran:1},["gran","아이고, 그 말이면 되는 걸. 내일은 더 재미있는 이야기를 들려주마."],
+    {done:1},["nar","사라졌던 결말들이 책으로 날아와 앉았다. 손오공은 친구들과 함께 도착했고, 약속은 지켜졌고, 재판은 믿음으로 끝났다."],["nuri","'그리고 모두 행복하게 살았습니다. 끝.' …끝이다! 할머니, 안녕히 주무세요. 내일 또 이야기해 주세요!"],["SB23","봤지? 끝이 있어야 다음 이야기도 시작하는 거야!"]],
+  trace:"램프 거인이 오래된 종이 한 장을 내밀었다. 소원을 적는 종이였다. 「제 소원은 됐습니다. 다음에 올 아이가 무사히 집에 가게 해 주세요. ― 지나가던 여행자」"}
+};
+/* 편지를 쓴 사람의 흔적을 찾은 뒤: 몇 번째 세상인지에 따라 조금씩 알아 간다. 이름과 정체는 검은 성에서만 밝혀진다 */
+const TRAIL=[
+ [["me","This handwriting… It looks just like my letter!","이 글씨… 내 편지랑 똑같아!"],["nar","가방 속의 편지를 꺼내 나란히 놓아 보았다. 같은 사람의 글씨였다. 집에서 온 편지가 아니었을까?"]],
+ [["me","It's the same traveler again.","또 그 여행자야."],["nar","누군가 나보다 먼저 이 길을 걸었다. 그리고 나에게 편지를 보냈다. 왜 나였을까?"]],
+ [["me","Everywhere I go, this person was kind.","가는 곳마다 다정한 말을 남겼어."],["nar","글씨 옆에 작은 화살표가 있었다. 이곳을 떠나 어디로 갔는지 알려 주는 것 같았다. 화살표는 검은 성 쪽을 가리켰다."]],
+ [["me","This traveler wanted to go home, too.","이 사람도 집에 가고 싶어 했어."],["nar","글씨 밑에 날짜를 센 금이 여러 개 그어져 있었다. 그 사람도 집에 갈 날을 세고 있었던 것이다."]],
+ [["me","Did this traveler ever get home?","이 사람은 집에 돌아갔을까?"],["nar","화살표는 검은 성의 문 앞에서 끝나 있었다. 돌아 나오는 화살표는 어디에도 없었다. 이제 직접 가서 물어볼 차례다."]]
+];
+
+/* ===== 세상별 이야기를 보여 주는 쪽 (대사는 95_saga.js) =====
+   Saga.open/fin 여는 장면과 완결 장면 · piece 보스를 구한 뒤의 조각 카드 · badge 지도 위의 수수께끼 칸 · album 모은 조각 보기
+   기록: vt_saga = 본 장면들 "now:o,now:f,…". 조각은 따로 적지 않고 별(vt_stage_)로 센다 → 예전 학생도 그대로 이어진다 */
+const SAGA_TRACE=true; /* 편지를 쓴 사람의 흔적을 완결마다 보여 줄지 */
+const Saga=(()=>{
+  const {mix,rr,ease}=Kit, K="#2a1a20", en=()=>TALK_LANG==="en", ord=["첫","둘","셋","넷","다섯","여섯","일곱","여덟","아홉","열","열한"];
+  const list=()=>(store.get("vt_saga")||"").split(",").filter(Boolean), seen=k=>list().includes(k), mark=k=>{ if(CUR==="__admin") return; const L=list(); if(!L.includes(k)) store.set("vt_saga",[...L,k].join(",")); };
+  const worldOf=id=>{ const t=themeOf(id); return t&&WORLD[t.id]?t:null; }, got=(w,plus)=>w.ids.filter(id=>id===plus||stageStars(id)>0), full=(w,plus)=>got(w,plus).length>=w.ids.length;
+  const lineName=(w,i)=>WORLD[w.id].unit==="줄"?`${ord[i]}째 줄`:`${ord[i]==="첫"?"첫 번째":{둘:"두",셋:"세",넷:"네"}[ord[i]]?({둘:"두",셋:"세",넷:"네"})[ord[i]]+" 번째":ord[i]+" 번째"} ${WORLD[w.id].unit==="사람"?"이름":WORLD[w.id].unit}`;
+
+  /* ---- 조각을 담는 것: 가운데가 (0,0), 너비 약 120. f(i)=i번째 조각이 빛나는 정도 0~1 ---- */
+  const P=(c,fill,lw)=>{ if(fill){ c.fillStyle=fill; c.fill(); } if(lw!==0){ c.lineWidth=lw||2.6; c.strokeStyle=K; c.stroke(); } };
+  const glint=(c,x,y,w,h,k,on,off)=>{ rr(c,x,y,w,h,h/2); c.fillStyle=off; c.fill(); if(k>0){ c.save(); c.globalAlpha=k; c.shadowColor=on; c.shadowBlur=8; rr(c,x,y,w,h,h/2); c.fillStyle=on; c.fill(); c.restore(); } };
+  const ART={
+    now(c,n,f,t,S){ c.save(); c.translate(0,-54); c.rotate((S.swing||0)*Math.sin(t*5.2)*.34); c.translate(0,54);
+      c.beginPath(); c.moveTo(0,-64); c.lineTo(0,-48); c.lineWidth=7; c.strokeStyle=K; c.stroke(); c.beginPath(); c.arc(0,45,10,0,7); P(c,"#b8862e");
+      c.beginPath(); c.moveTo(-19,-46); c.bezierCurveTo(-42,-38,-36,10,-58,38); c.quadraticCurveTo(0,54,58,38); c.bezierCurveTo(36,10,42,-38,19,-46); c.quadraticCurveTo(0,-58,-19,-46); c.closePath(); const g=c.createLinearGradient(-50,0,50,0); g.addColorStop(0,"#c8902c"); g.addColorStop(.35,"#ffe08a"); g.addColorStop(.7,"#e0a83c"); g.addColorStop(1,"#a8701e"); P(c,g,3);
+      for(let i=0;i<n;i++){ const r=i>>1, l=i%2, w=[17,20,23,28][r]; glint(c,l?2.5:-w-2.5,-31+r*14,w,6,f(i),"#fffbe0","rgba(90,50,10,.42)"); }
+      c.beginPath(); c.moveTo(-57,38); c.quadraticCurveTo(0,54,57,38); c.lineWidth=7; c.strokeStyle="#8a5a18"; c.stroke(); c.lineWidth=2.6; c.strokeStyle=K; c.beginPath(); c.moveTo(-58,42); c.quadraticCurveTo(0,58,58,42); c.stroke();
+      if(S.chain>0){ c.globalAlpha=Math.min(1,S.chain*1.4); const d=(1-S.chain)*70; Jail.chain(c,-60,-26+d,60,10+d*1.4,6,1,0); Jail.chain(c,60,-30+d*1.2,-60,14+d,6,1,0); rr(c,-13,-14+d*1.3,26,30,3); P(c,"#fff6e0",2); c.beginPath(); c.arc(0,4+d*1.3,7,0,7); c.fillStyle="#d8303a"; c.fill(); c.globalAlpha=1; } c.restore(); },
+    myth(c,n,f){ c.beginPath(); c.moveTo(-48,-58); c.lineTo(48,-58); c.lineTo(50,44); const q=[[38,52],[30,45],[20,56],[9,47],[-2,57],[-13,48],[-24,57],[-34,47],[-44,54],[-50,42]]; q.forEach(p=>c.lineTo(...p)); c.closePath(); P(c,"#f6e7c0",3); c.save(); c.clip(); const g=c.createLinearGradient(0,20,0,58), all=f(n-1); g.addColorStop(0,"rgba(80,30,10,0)"); g.addColorStop(1,`rgba(60,20,10,${.75-.6*all})`); c.fillStyle=g; c.fillRect(-60,10,120,60); c.restore();
+      for(let i=0;i<n;i++){ const k=i===n-1?0:i+1, w=k?62-(i*13%18):78; glint(c,-w/2,-47+k*10,w,k?4.4:5.6,f(i),k?"#b8581e":"#c82a3a","rgba(120,80,40,.2)"); }
+      c.beginPath(); c.arc(36,40,10,0,7); P(c,"#c8303a",2); },
+    hist(c,n,f,t,S){ for(const s of [-1,1]){ c.beginPath(); c.moveTo(0,-38); c.bezierCurveTo(s*22,-52,s*46,-46,s*66,-40); c.lineTo(s*66,42); c.bezierCurveTo(s*46,34,s*22,32,0,46); c.closePath(); P(c,"#fdf3d8",3); }
+      c.save(); c.globalAlpha=.2*(1-(S.done||0)*.85); c.fillStyle="#2a1a20"; c.font=`900 50px ${Kit.FONT}`; c.textAlign="center"; c.fillText("王",-34,16); c.fillText("王",34,16); c.restore();
+      for(let i=0;i<n;i++){ const s=i<n/2?-1:1, r=i%Math.ceil(n/2), k=f(i), x=s*34, y=-29+r*16; c.beginPath(); c.arc(x-20,y+1,4,0,7); c.fillStyle="rgba(120,90,60,.3)"; c.fill(); if(k>0){ c.globalAlpha=k; c.fillStyle="#d8862a"; c.fill(); c.globalAlpha=1; } glint(c,x-12,y-2,34-(i*7%9),5,k,"#b8481e","rgba(120,90,60,.2)"); }
+      c.beginPath(); c.moveTo(0,-38); c.lineTo(0,46); c.lineWidth=2.4; c.strokeStyle=K; c.stroke(); },
+    beast(c,n,f){ c.beginPath(); c.moveTo(-64,48); c.quadraticCurveTo(-60,10,-40,-8); c.lineTo(-22,-34); c.quadraticCurveTo(-14,-46,-9,-38); c.quadraticCurveTo(0,-31,9,-38); c.quadraticCurveTo(14,-46,24,-32); c.lineTo(44,-4); c.quadraticCurveTo(62,14,64,48); c.closePath(); const g=c.createLinearGradient(-40,-40,40,50); g.addColorStop(0,"#c8a888"); g.addColorStop(1,"#7a5a4e"); P(c,g,3); c.beginPath(); c.ellipse(0,-34,9,3.6,0,0,7); c.fillStyle="#f0d8a8"; c.fill();
+      for(let i=0;i<n;i++){ const r=i<2?0:i<6?1:2, k=i<2?i:i<6?i-2:i-6, m=[2,4,5][r], w=[17,16,18][r]; glint(c,(k-(m-1)/2)*(w+5)-w/2,[-14,6,26][r],w,6,f(i),"#ffe27a","rgba(40,20,20,.35)"); } },
+    tale(c,n,f){ for(const s of [-1,1]){ c.beginPath(); c.moveTo(0,-34); c.bezierCurveTo(s*20,-46,s*42,-42,s*60,-36); c.lineTo(s*60,38); c.bezierCurveTo(s*42,30,s*20,30,0,42); c.closePath(); P(c,s<0?"#fff3e4":"#ffffff",3); } c.beginPath(); c.arc(-32,-8,14,0,7); c.fillStyle="#8a9ae0"; c.fill(); c.beginPath(); c.arc(-27,-12,12,0,7); c.fillStyle="#fff3e4"; c.fill(); for(const y of [18,25]){ c.fillStyle="rgba(120,90,120,.3)"; c.fillRect(-48,y,34,3); }
+      for(let i=0;i<n;i++) glint(c,10,-26+i*14,42-(i*9%14),7,f(i),["#e0588a","#e0a02a","#5a8ae0","#5ab07a"][i%4],"rgba(120,100,140,.16)"); c.beginPath(); c.moveTo(0,-34); c.lineTo(0,42); c.lineWidth=2.4; c.strokeStyle=K; c.stroke(); }
+  };
+  const relic=(c,w,x,y,s,n,f,t,S)=>{ c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin="round"; c.lineCap="round"; ART[w](c,n,f,t,S||{}); c.restore(); };
+  function relicCanvas(w,px,have,fresh){ const c=document.createElement("canvas"), d=Math.min(2,window.devicePixelRatio||1); c.width=c.height=px*d; c.style.width=c.style.height=px+"px"; try{ const x=c.getContext("2d"); x.setTransform(d,0,0,d,0,0); relic(x,w.id,px/2,px/2+2,px/142,w.ids.length,i=>have.includes(w.ids[i])?(fresh!=null&&i!==fresh?.75:1):0,.6,{}); }catch(e){} return c; }
+
+  /* ---- 장면의 배경. S.done 0~1 = 이야기가 풀린 정도 ---- */
+  const sky=(c,L,a,b)=>{ const g=c.createLinearGradient(0,0,0,L.gy); g.addColorStop(0,a); g.addColorStop(1,b); c.fillStyle=g; c.fillRect(-20,-20,L.W+40,L.H+40); }, floor=(c,L,a,b)=>{ const g=c.createLinearGradient(0,L.gy-6,0,L.H); g.addColorStop(0,a); g.addColorStop(1,b); c.fillStyle=g; c.fillRect(-20,L.gy-6,L.W+40,L.H-L.gy+40); };
+  const starry=(c,L,t,a)=>{ if(a<=0) return; for(let i=0;i<46;i++){ c.globalAlpha=a*(.45+.4*Math.sin(t*1.7+i*2.1)); c.fillStyle="#fff6d8"; c.beginPath(); c.arc((i*97.3)%L.W,(i*53.7)%(L.gy*.62),.8+(i%3)*.5,0,7); c.fill(); } c.globalAlpha=1; };
+  const hill=(c,L,y,a,col,ph)=>{ c.beginPath(); c.moveTo(-20,L.H); for(let x=-20;x<=L.W+20;x+=18) c.lineTo(x,y+Math.sin(x/L.W*5+ph)*a+Math.sin(x/L.W*11+ph*2)*a*.3); c.lineTo(L.W+20,L.H); c.closePath(); c.fillStyle=col; c.fill(); };
+  const rl=L=>({x:L.W*.5,y:L.gy*(L.port?.36:.34),s:L.port?L.s*.95:L.s*.78});
+  const BG={
+    now(c,L,t,S){ const k=S.done, {W,gy,s}=L; sky(c,L,mix("#ff9a6a","#101a48",k),mix("#ffe0a0","#5a4a8a",k)); starry(c,L,t,k); { const y=gy*(.5+k*.6); glowAt(c,W*.8,y,90*s,.8*(1-k),"255,240,190"); c.globalAlpha=1-k; c.fillStyle="#fff4c8"; c.beginPath(); c.arc(W*.8,y,22*s,0,7); c.fill(); c.globalAlpha=k; c.fillStyle="#fff4d0"; c.beginPath(); c.arc(W*.84,gy*.16,17*s,0,7); c.fill(); c.globalAlpha=1; }
+      for(let l=0;l<2;l++) for(let i=0,x=-10;x<W+20;i++){ const w=(30+((i*37+l*11)%26))*s, h=gy*(l?.2:.34)*(.6+((i*53+l*7)%10)/14); c.fillStyle=mix(l?"#a8566a":"#d8808a",l?"#1c1838":"#2e2a58",k); c.fillRect(x,gy-h,w-2,h+4); for(let a=0;a<3;a++) for(let b=0;b<Math.floor(h/(15*s));b++){ const on=((i*7+a*3+b*5)%4)>0; c.fillStyle=on&&k>0?`rgba(255,226,140,${Math.max(0,Math.min(.95,k*2.2-((i+b)%5)*.24))})`:"rgba(255,255,255,.08)"; c.fillRect(x+w*(.14+a*.28),gy-h+(7+b*15)*s,w*.15,7*s); } x+=w; }
+      const r=rl(L), w=66*r.s, top=r.y-86*r.s; c.lineWidth=3; c.strokeStyle=K; c.lineJoin="round"; c.fillStyle=mix("#c88a6a","#4a3e6a",k); c.fillRect(W/2-w,r.y-70*r.s,w*2,gy-r.y+72*r.s); c.strokeRect(W/2-w,r.y-70*r.s,w*2,gy-r.y+72*r.s); c.beginPath(); c.moveTo(W/2-w*1.22,r.y-68*r.s); c.lineTo(W/2,top-46*r.s); c.lineTo(W/2+w*1.22,r.y-68*r.s); c.closePath(); c.fillStyle=mix("#a84a4a","#3a2450",k); c.fill(); c.stroke();
+      rr(c,W/2-w*.94,r.y-62*r.s,w*1.88,124*r.s,26*r.s); c.fillStyle=mix("#7a4a4a","#1e1836",k); c.fill(); c.stroke(); if(S.ring>0) glowAt(c,W/2,r.y,w*2.6,.5*S.ring,"255,226,140");
+      { const y=r.y+102*r.s, q=32*r.s; c.beginPath(); c.arc(W/2,y,q,0,7); c.fillStyle="#fff8e4"; c.fill(); c.stroke(); c.lineWidth=1.6; for(let i=0;i<12;i++){ const a=i*Math.PI/6; c.beginPath(); c.moveTo(W/2+Math.cos(a)*q*.82,y+Math.sin(a)*q*.82); c.lineTo(W/2+Math.cos(a)*q*.94,y+Math.sin(a)*q*.94); c.stroke(); } const m=k>0?0:-.105+Math.sin(t*3)*.012, hand=(a,l,lw)=>{ c.lineWidth=lw*r.s; c.beginPath(); c.moveTo(W/2,y); c.lineTo(W/2+Math.sin(a)*q*l,y-Math.cos(a)*q*l); c.stroke(); }; hand(Math.PI+m/12,.5,4.4); hand(m,.74,3); }
+      floor(c,L,mix("#e8b088","#3a3058",k),mix("#b87a6a","#1c1630",k)); },
+    myth(c,L,t,S){ const k=S.done, {W,gy,s}=L; sky(c,L,mix("#5a4a66","#6aa8e0",k),mix("#d88a6a","#ffe8b8",k)); glowAt(c,W*.5,gy*.95,W*.6,.5,"255,220,150"); hill(c,L,gy*.8,gy*.03,mix("#6a5468","#8ab890",k),1); 
+      for(const q of [-1,1]){ const x0=q<0?-W*.05:W*1.05, col=q<0?"#4a5a8a":"#8a4a4a"; c.beginPath(); c.moveTo(q<0?-20:W+20,L.H); c.lineTo(q<0?-20:W+20,gy*.68); c.quadraticCurveTo(x0-q*W*.3,gy*.66,x0-q*W*.52,gy+6); c.closePath(); c.fillStyle=mix("#4e3e50","#5a8a62",k); c.fill();
+        for(let r=0;r<3;r++) for(let i=0;i<(L.port?5:8);i++){ const x=x0-q*(W*.035+i*17*s+r*7*s), u=Math.abs(x-x0)/(W*.52), y=gy*(.68+.3*u*u)+r*11*s; if(u>.93) continue; c.fillStyle=mix(col,"#2a2030",.25+r*.1); c.beginPath(); c.arc(x,y-13*s,4*s,0,7); c.fill(); c.fillRect(x-4*s,y-10*s,8*s,12*s); c.strokeStyle="#d8d0c0"; c.lineWidth=1.4*s; const down=k*1.4; c.beginPath(); c.moveTo(x-q*5*s,y-4*s); c.lineTo(x-q*(5+13*Math.sin(Math.min(1.4,down)))*s,y-4*s-17*s*Math.cos(Math.min(1.4,down))); c.stroke(); }
+        for(let i=0;i<2;i++){ const x=x0-q*W*(.09+i*.15), y=gy*(.69+i*.06); c.strokeStyle=K; c.lineWidth=2.4; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y-46*s); c.stroke(); c.beginPath(); c.moveTo(x,y-46*s); c.quadraticCurveTo(x-q*12*s,y-(50+Math.sin(t*3+i)*4)*s,x-q*25*s,y-43*s); c.lineTo(x-q*24*s,y-30*s); c.quadraticCurveTo(x-q*12*s,y-(36+Math.sin(t*3+i)*3)*s,x,y-29*s); c.closePath(); c.fillStyle=q<0?"#6a8ad8":"#d86a5a"; c.fill(); c.stroke(); } }
+      floor(c,L,mix("#8a6a5e","#8ac08a",k),mix("#4a3640","#4a7a5a",k)); },
+    hist(c,L,t,S){ const k=S.done, {W,gy,s}=L; sky(c,L,mix("#c8a070","#141a44",k),mix("#f8e4b8","#5a4a78",k)); starry(c,L,t,k); hill(c,L,gy*.86,gy*.025,mix("#c89a5a","#3a3460",k),.6); hill(c,L,gy*.93,gy*.02,mix("#a87a42","#2a2448",k),2.4);
+      if(S.kind==="f"){ const a=-.5+Math.sin(t*.5)*.1, x=W*.94, y=gy*.3; c.save(); c.translate(x,y); c.globalAlpha=.35; c.fillStyle="#fff0b0"; c.beginPath(); c.moveTo(0,0); c.lineTo(-W,gy*.1+a*40); c.lineTo(-W,gy*.48+a*40); c.closePath(); c.fill(); c.restore(); c.lineWidth=2.8; c.strokeStyle=K; c.beginPath(); c.moveTo(x-13*s,y+10*s); c.lineTo(x+13*s,y+10*s); c.lineTo(x+21*s,gy); c.lineTo(x-21*s,gy); c.closePath(); c.fillStyle="#f4ece0"; c.fill(); c.stroke(); rr(c,x-11*s,y-11*s,22*s,21*s,4); c.fillStyle="#ffe27a"; c.fill(); c.stroke(); c.beginPath(); c.moveTo(x-16*s,y-10*s); c.lineTo(x,y-26*s); c.lineTo(x+16*s,y-10*s); c.closePath(); c.fillStyle="#c8413a"; c.fill(); c.stroke(); }
+      for(let i=0;i<7;i++){ const u=(t*.07+i/7)%1, x=u*(W+80)-40, y=gy*(.25+((i*37)%50)/100)+Math.sin(t*2+i)*14; c.save(); c.translate(x,y); c.rotate(Math.sin(t*2+i)*.6); c.fillStyle="rgba(255,248,226,.8)"; c.fillRect(-6*s,-8*s,12*s,16*s); c.restore(); }
+      floor(c,L,mix("#d8b070","#4a4070",k),mix("#8a6238","#1e1838",k));
+      if(k>0){ c.textAlign="center"; c.textBaseline="middle"; const N=["Nefer","Marcus","Xiaolan","Sarnai","Haru","Marie","Pip","Lucie"]; for(let i=0;i<34;i++){ const u=Math.min(1,Math.max(0,k*1.7-(i%9)*.08)); if(u<=0) continue; const nm=i<8, x=nm?W*(.13+(i%4)*.245):(i*83.7)%W, y0=rl(L).y, y=nm?gy*(L.port?.105:.17)+(i>>2)*gy*(L.port?.055:.1):(i*41.3)%(gy*.6); c.globalAlpha=u*(nm?1:.7+.3*Math.sin(t*2+i)); const X=W/2+(x-W/2)*ease(u), Y=y0+(y-y0)*ease(u); if(nm){ c.font=`900 ${Math.round((L.port?12:12)*s)}px ${Kit.FONT}`; c.fillStyle="#ffe9a8"; c.shadowColor="#ffb84a"; c.shadowBlur=10; c.fillText(N[i],X,Y); c.shadowBlur=0; } else { c.fillStyle="#fff2c0"; c.beginPath(); c.arc(X,Y,1.6*s,0,7); c.fill(); } } c.globalAlpha=1; c.textBaseline="alphabetic"; } },
+    beast(c,L,t,S){ const k=S.done, {W,gy,s}=L; sky(c,L,mix("#4a5a8a","#ff9a5a",k),mix("#c8a0a0","#ffe9a0",k)); const y=gy*(1.02-k*.34); glowAt(c,W*.5,y,150*s,.5+k*.4,"255,230,150"); c.fillStyle=mix("#f0b080","#fff6c8",k); c.beginPath(); c.arc(W*.5,y,40*s,0,7); c.fill(); hill(c,L,gy*.84,gy*.03,mix("#5a4a6a","#c87a4a",k),.4);
+      for(const [x,z] of [[.08,1],[.93,.8]]){ c.strokeStyle=mix("#3a2c40","#6a3a2a",k); c.lineWidth=6*s*z; c.lineCap="round"; c.beginPath(); c.moveTo(W*x,gy); c.quadraticCurveTo(W*x+6*s,gy-40*s*z,W*x-4*s,gy-76*s*z); c.stroke(); c.fillStyle=mix("#3e4a50","#8a7a3a",k); for(const [a,b] of [[0,-82],[-20,-74],[20,-76]]){ c.beginPath(); c.ellipse(W*x+a*s*z,gy+b*s*z,30*s*z,9*s*z,0,0,7); c.fill(); } }
+      floor(c,L,mix("#8a7068","#e0a858",k),mix("#4a3a48","#9a6238",k)); },
+    tale(c,L,t,S){ const k=S.done, {W,H,gy,s}=L; sky(c,L,mix("#2a2650","#5a3a5a",k),mix("#4a3e74","#a86a6a",k)); { const q=26*s; c.fillStyle="rgba(255,255,255,.035)"; for(let x=0;x<W;x+=q*2) c.fillRect(x,-20,q,gy+20); }
+      const wx=W*(L.port?.5:.5), wy=gy*(L.port?.34:.33), ww=(L.port?92:84)*s, wh=(L.port?104:74)*s; rr(c,wx-ww,wy-wh,ww*2,wh*2,ww*.5); c.fillStyle="#141a44"; c.fill(); c.save(); c.clip(); for(let i=0;i<24;i++){ c.globalAlpha=.5+.4*Math.sin(t*2+i); c.fillStyle="#fff6d8"; c.beginPath(); c.arc(wx-ww+(i*47.3)%(ww*2),wy-wh+(i*31.7)%(wh*2),1.3,0,7); c.fill(); } c.globalAlpha=1; glowAt(c,wx+ww*.52,wy-wh*.5,46*s,.6,"255,240,190"); c.fillStyle="#fff4d0"; c.beginPath(); c.arc(wx+ww*.52,wy-wh*.5,17*s,0,7); c.fill(); c.restore(); rr(c,wx-ww,wy-wh,ww*2,wh*2,ww*.5); c.lineWidth=7*s; c.strokeStyle="#7a4a3a"; c.stroke();
+      floor(c,L,"#8a5a48","#4a2c34"); { const x=W*(L.port?.78:.78), w=(L.port?78:96)*s; c.lineWidth=2.8; c.strokeStyle=K; rr(c,x-w,gy-58*s,12*s,62*s,4); c.fillStyle="#7a4a3a"; c.fill(); c.stroke(); rr(c,x-w,gy-26*s,w*2+30*s,28*s,8); c.fillStyle="#e8d8f0"; c.fill(); c.stroke(); } glowAt(c,W*.12,gy*.72,110*s,.35+.25*k,"255,200,120"); }
+  };
+  /* 안개가 걷힌 보스의 그림 */
+  const calmOne=(st,px)=>{ const c=document.createElement("canvas"); c.width=c.height=px*Math.min(2,window.devicePixelRatio||1); Gfx.bossSprite(c,skinOf(st),false,true); return c; };
+  /* 장면 하나. kind = "o" 여는 장면, "f" 완결 */
+  function stage(w,kind,plus){
+    const D=WORLD[w.id], n=w.ids.length, have=state.story||kind==="f"?w.ids:got(w,plus), S={kind,done:0,chain:kind==="f"&&w.id==="now"?1:0,ring:0,swing:0,sp:"",kids:0,gran:0,empty:0,lit:kind==="f"?-1:-2,mood:"calm",gone:false}, spr={}, big={};
+    const boss=id=>/^SB/.test(id), img=id=>spr[id]||(spr[id]=calmOne(stageOf(id),150));
+    const X=openScene(D.name,paint), T=X.T; T.palName=fairyName();
+    const hx=L=>L.W*(L.port?.17:.25), sx=L=>L.W*(L.port?.77:.74);
+    function paint(c,L,t,dt){ BG[w.id](c,L,t,S); S.ring=Math.max(0,S.ring-dt*.5); S.swing=Math.max(0,S.swing-dt*.3); const r=rl(L), f=i=>kind==="o"?(have.includes(w.ids[i])&&!S.fresh?1:0):1;
+      const rx=r.x, ry=w.id==="beast"?L.gy-44*L.s*1.05:w.id==="tale"?L.gy-92*L.s:r.y, rs=w.id==="beast"?L.s*1.05:w.id==="tale"?L.s*.62:w.id==="hist"?r.s*1.2:r.s;
+      /* 뒤에 모인 보스들 */
+      if(kind==="f"&&w.id!=="tale"){ const m=w.ids.length, z=(L.port?62:78)*L.s*(m>9?.94:1); w.ids.forEach((id,i)=>{ if(S.sp===id||S.empty>=1) return; const u=(i+.5)/m, x=L.W*(.02+u*.96), y=L.gy-(Math.abs(u-.5)<.16&&w.id==="beast"?16:4)*L.s-(i%2)*9*L.s; c.globalAlpha=1-S.empty; c.drawImage(img(id),x-z/2+(u<.5?-1:1)*S.empty*60*L.s,y-z*.97+Math.sin(t*2+i)*1.5,z,z); }); c.globalAlpha=1; }
+      if(w.id!=="beast"&&w.id!=="tale"&&w.id!=="now") glowAt(c,rx,ry,105*rs,.4+.4*S.done,"255,240,190");
+      relic(c,w.id,rx,ry+(w.id==="myth"||w.id==="tale"?Math.sin(t*1.4)*4:0),rs,n,f,t,S);
+      const npc=(k,x,y,z,joy,fl)=>{ c.save(); c.translate(x,y); c.scale(fl?-z:z,z); try{ k==="turtle"?turtle(c,t):fieldNpc(c,t,k,joy); }catch(e){} c.restore(); };
+      if(w.id==="beast"&&S.kids){ npc("toki",rx,ry-36*rs,.62*L.s,true); if(S.kids>1){ npc("somi",rx-40*rs,ry-4*rs,.62*L.s,true); npc("eleph",rx+40*rs,ry-2*rs,.62*L.s,true); } }
+      /* 말하는 이 */
+      const who=S.sp, C=D.cast[who], z=L.s*(L.port?.86:.95);
+      if(C&&!(w.id==="beast"&&C[1]!=="turtle")) npc(C[1],sx(L),L.gy,z*1.06,S.done>.3,C[2]); else if(boss(who)){ const q=(L.port?150:170)*L.s*.96; if(!big[who]) big[who]=calmOne(stageOf(who),300); c.drawImage(big[who],sx(L)-q/2,L.gy+6*L.s-q*.98-Math.abs(Math.sin(t*3))*2,q,q); }
+      if(w.id==="tale"&&kind==="f"){ if(who!=="nuri") npc("pj",L.W*(L.port?.93:.9),L.gy,z*.92,S.done>.3); if(S.gran&&who!=="gran"&&!boss(who)) npc("granny",L.W*(L.port?.62:.63),L.gy,z*.98,true,1); }
+      if(w.id==="tale"&&S.done>0) for(let i=0;i<14;i++){ const u=(t*.35+i/14)%1, a=i*2.4; if(S.done>=1&&i>5) break; c.globalAlpha=Math.sin(u*Math.PI); c.fillStyle=["#ffb0cc","#ffe27a","#a8c8ff","#a8e8c0"][i%4]; c.save(); c.translate(rx+Math.cos(a)*(1-u)*L.W*.5,ry-(1-u)*L.gy*.5); c.rotate(t*2+i); c.fillRect(-5*L.s,-7*L.s,10*L.s,13*L.s); c.restore(); } c.globalAlpha=1;
+      Gfx.drawHeroAt(c,hx(L),L.gy,L.s*1.0,"idle",t,false); drawFairy(c,hx(L)+(L.port?50:58)*L.s,L.gy-74*L.s+Math.sin(t*2.3)*5*L.s,(L.port?.9:.95)*L.s,t,{mood:S.mood}); }
+    T.anchor=()=>{ const L=X.L=X.layout(), hgt={SB05:134,SB34:140,SB27:120,SB41:128,SB38:130}[S.sp]||(boss(S.sp)?118:100), kid=w.id==="beast"&&D.cast[S.sp]&&S.sp!=="tur"; return {hx:hx(L),hy:L.gy-92*L.s,px:hx(L)+(L.port?50:58)*L.s,py:L.gy-84*L.s,s:L.s,bx:kid?L.W*.5:sx(L),by:L.gy-(kid?128:hgt)*L.s}; };
+    const anim=(k,to,ms)=>new Promise(r=>{ const a=S[k]; if(T.skipped||T.closed){ S[k]=to; return r(); } const t0=performance.now(), iv=setInterval(()=>{ const u=T.skipped||T.closed?1:Math.min(1,(performance.now()-t0)/ms); S[k]=a+(to-a)*ease(u); if(u>=1){ clearInterval(iv); r(); } },16); });
+    const hide=()=>{ T.el.querySelector(".en-b").hidden=true; };
+    const tap=L=>new Promise(r=>{ if(T.skipped||T.closed) return r(); hide(); const h=document.createElement("button"); h.type="button"; h.className="pr-tap sg-tap"; h.textContent=L[0]; T.el.appendChild(h); let n=0, at=performance.now()+250, end=false; const fin=()=>{ if(end) return; end=true; clearInterval(iv); T.onKey=null; h.remove(); T.el.removeEventListener("click",hit,true); r(); };
+      const hit=e=>{ if(e&&e.target.closest&&e.target.closest(".en-skip")) return; if(e) e.stopPropagation(); if(end||performance.now()<at||n>=L.length) return; at=performance.now()+420; n++; S.ring=1; S.swing=Math.min(1.3,S.swing+.55); X.shake=Math.max(X.shake,.25+n*.12); const q=rl(X.L); X.spark(q.x,w.id==="beast"?X.L.gy-90*X.L.s:q.y,16+n*12,["#ffe9a0","#fff","#ffc46a"],150+n*50); if(w.id==="now") tone([[[392,440,523][n-1],0,1.6],[[784,880,1047][n-1],.01,1.1],[[1186,1330,1580][n-1],.02,.7]],"sine",.16); else tone([[[180,150,120][n-1],0,.35],[[120,100,80][n-1],.12,.6]],"sawtooth",.13); vib([40,30,60]); if(n>=L.length){ h.hidden=true; setTimeout(fin,900); } else h.textContent=L[n]; };
+      const iv=setInterval(()=>{ if(T.skipped||T.closed) fin(); },120); T.el.addEventListener("click",hit,true); T.onKey=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); hit(); return true; } return false; }; });
+    /* 조약을 함께 읽는다: 한 줄씩 불이 켜진다 */
+    async function read(){ if(T.skipped||T.closed) return; hide(); const e=document.createElement("div"); e.className="sg-read"; e.innerHTML=w.ids.map((id,i)=>`<p class="${i===n-1?"top":""}"><b>${esc(SAGA[id].en)}</b><small>${esc(SAGA[id].ko)}</small></p>`).join(""); T.el.appendChild(e); const L=[...e.children]; for(let i=0;i<n&&!T.skipped&&!T.closed;i++){ if(i===n-1) await T.wait(500); L[i].classList.add("on"); tone([[[392,440,494,523,587,659,698,784,1047][i],0,i===n-1?1.2:.35]],"triangle",.11); await T.wait(i===n-1?1900:1050); } e.remove(); }
+    /* 마지막 문장의 가려진 낱말 */
+    async function blank(){ const e=document.createElement("div"); e.className="fin-s sg-bl"; e.innerHTML='<small>역사책의 마지막 문장</small><p><u class="sg-w">____</u> made history.</p><em>(　　) 역사를 만들었다.</em>'; if(!T.skipped) T.el.appendChild(e); const A=[["Kings","왕들이","왕 혼자서는 돌 하나도 못 날랐댔잖아. 우리가 찾은 이름들을 떠올려 봐!"],["Nobody","아무도","아니야, 분명히 누군가 있었어! 돌을 나르고, 밤새 달리고, 문을 두드린 사람들 말이야."],["We","우리가",""],["Heroes","영웅들이","음, 네페르도 피프도 영웅이라고는 안 불렸어. 그냥 우리 같은 사람들이었잖아."]]; let left=A.slice();
+      while(!T.skipped&&!T.closed){ hide(); const i=await T.ask(left.map(a=>({en:a[0]+" made history.",ko:a[1]+" 역사를 만들었다."}))); if(i==null) break; const a=left[i]; if(a[0]==="We") break; beep(false); await T.say("pal",a[2]); left.splice(i,1); }
+      if(!T.skipped&&!T.closed){ hide(); const u=e.querySelector(".sg-w"); u.textContent="We"; u.classList.add("on"); e.querySelector("em").textContent="우리가 역사를 만들었다."; e.classList.add("done"); X.flash=.5; X.flashC="255,240,190"; tone([[523,0,.3],[659,.12,.3],[784,.24,.3],[1047,.36,1.2]],"triangle",.13); await T.wait(1500); } setTimeout(()=>e.remove(),T.skipped?0:900); }
+    async function run(L){ for(const l of L){ if(T.closed) return;
+      if(Array.isArray(l)){ const [who,t,sub]=l; if(who==="nar"){ await T.say("nar",t,{hold:250}); } else if(who==="me") await T.say("me",en()?t:sub,{sub,hold:300}); else if(who==="pal") await T.say("pal",t,{hold:200}); else { S.sp=who; T.name(D.cast[who]?D.cast[who][0]:homeOf(stageOf(who)).who||stageOf(who).name); await T.say("boss",t,{hold:200}); } }
+      else if(l.ask){ await T.ask(l.ask); }
+      else if(l.tap) await tap(l.tap);
+      else if(l.read) await read();
+      else if(l.blank) await blank();
+      else if(l.kids) { S.kids=l.kids; if(!T.skipped) tone([[784,0,.1],[988,.09,.1],[1175,.18,.2]],"triangle",.1); }
+      else if(l.gran) S.gran=1;
+      else if(l.empty){ S.sp=""; hide(); await anim("empty",1,1100); }
+      else if(l.horn){ if(!T.skipped){ tone([[196,0,.9],[294,.5,1.2]],"sawtooth",.09); X.shake=.4; } }
+      else if(l.chain){ hide(); if(!T.skipped){ tone([[1760,0,.06],[1175,.05,.1],[880,.12,.14],[440,.24,.2]],"square",.1); X.shake=.5; } await anim("chain",0,900); }
+      else if(l.done){ hide(); S.mood="joy"; if(!T.skipped){ X.flash=.45; X.flashC="255,244,210"; const q=rl(X.L); X.spark(q.x,q.y,50,["#ffe9a0","#fff","#ffc0d8"],240); tone([[523,0,.5],[659,.16,.5],[784,.32,.5],[1047,.5,1.4]],"sine",.13); } await anim("done",1,1900); } } }
+    return {X,T,S,run,hide};
+  }
+  /* 장면 끝의 카드 */
+  const endCard=(A,cv,html,btn)=>new Promise(r=>{ const {T}=A; if(T.closed) return r(); A.hide(); T.skipped=false; T.card=true; T.el.querySelector(".en-skip").hidden=true; const d=document.createElement("div"), rdy=performance.now()+450; d.className="en-card sg-c"; d.innerHTML=`${html}<button type="button" class="go">${btn}</button>`; d.insertBefore(cv,d.firstChild); T.el.appendChild(d); let out=false; const go=()=>{ if(out||performance.now()<rdy) return; out=true; beep(true); r(); }; d.querySelector(".go").addEventListener("click",go); T.onKey=e=>{ if(e.key==="Enter"||e.key===" "||e.key==="Escape"){ e.preventDefault(); go(); } return true; }; });
+  let busy=false;
+  async function open(id,opt){ const w=THEMES.find(t=>t.id===id), D=WORLD[id]; if(!w||!D||busy) return; busy=true; let A=null; try{ Music.play("ending"); A=stage(w,"o"); await A.run(D.open); mark(id+":o"); const g=state.story?[]:got(w), m=w.ids.length; await endCard(A,relicCanvas(w,128,g),`<small>「${esc(w.name)}」의 수수께끼</small><b>${esc(D.q)}</b><span>${esc(D.name)}의 ${D.unit==="사람"?"이름을":D.unit+"을"} ${g.length} / ${m} 찾았어요</span>`,opt&&opt.replay?"닫기":"찾으러 가자 ▶"); }finally{ busy=false; if(A) A.X.end(); } }
+  async function fin(id,opt){ const w=THEMES.find(t=>t.id===id), D=WORLD[id]; if(!w||!D||busy) return; busy=true; opt=opt||{}; let A=null; try{ Music.play("ending"); A=stage(w,"f",opt.plus); await A.run(D.fin);
+      if(SAGA_TRACE&&!A.T.skipped){ A.S.sp=""; const F=list().filter(k=>/:f$/.test(k)).map(k=>k.slice(0,-2)), k=CUR==="__admin"?THEMES.indexOf(w):F.includes(id)?F.indexOf(id):F.length; await A.run([["nar",D.trace],...TRAIL[Math.min(TRAIL.length-1,k)]]); }
+      mark(id+":f"); await endCard(A,relicCanvas(w,128,w.ids),`<small>「${esc(w.name)}」 이야기 완결</small><b>${esc(D.end)}</b><span>${esc(D.q)}<br>그 답을 찾아냈어요.</span>`,opt.replay?"닫기":"계속 ▶"); }finally{ busy=false; if(A) A.X.end(); } }
+
+  /* ---- 보스를 구한 뒤: 조각 카드. T = 결말의 대화창 ---- */
+  const piece=(st,T)=>new Promise(r=>{ const w=worldOf(st.id), G=SAGA[st.id]; if(!w||T.skipped||T.closed) return r(); const i=w.ids.indexOf(st.id), have=state.story?w.ids.slice(0,i+1):got(w,st.id), d=document.createElement("div"); T.el.querySelector(".en-b").hidden=true; d.className="en-card sg-p"; d.innerHTML=`<small>${esc(WORLD[w.id].name)}의 ${lineName(w,i)}</small><b lang="en">${esc(G.en)}</b><span>${esc(G.ko)}</span><em>${have.length} / ${w.ids.length}</em><button type="button" class="go">조각 되돌려 놓기</button>`; d.insertBefore(relicCanvas(w,132,have,i),d.firstChild); T.el.appendChild(d); tone([[784,0,.15],[988,.12,.15],[1319,.24,.2],[1568,.36,.7]],"triangle",.12); vib([20,30,40]); const card=T.card, key=T.onKey, rdy=performance.now()+400; T.card=true; let out=false;
+    const go=e=>{ if(e) e.stopPropagation(); if(out||performance.now()<rdy) return; out=true; clearInterval(iv); T.card=card; T.onKey=key; d.classList.add("put"); tone([[1047,0,.1],[1568,.08,.3]],"sine",.1); setTimeout(()=>{ d.remove(); r(); },380); }; const iv=setInterval(()=>{ if(T.closed){ out=true; clearInterval(iv); r(); } },200); d.addEventListener("click",go); T.onKey=e=>{ if(e.key==="Enter"||e.key===" "||e.key==="Escape"){ e.preventDefault(); go(); } return true; }; });
+  /* 결말의 가운데 토막: 조각을 떠올리고, 반전이 있으면 이야기하고, 다음 조각이 있는 곳을 알려 준다 */
+  async function tell(st,T,showNext){ const G=SAGA[st.id], w=worldOf(st.id), last=w.ids[w.ids.length-1]===st.id; await T.say("boss",G.tell,{hold:400}); await piece(st,T); for(const l of G.mid||[]){ if(l[0]==="me") await T.say("me",en()?l[1]:l[2],{sub:l[2],hold:300}); else await T.say(l[0],l[1],{hold:300}); } if(!last&&!T.skipped&&!T.closed){ showNext(); tone([[392,0,.3],[494,.16,.3],[587,.32,.6]],"sine",.08); } await T.say("boss",G.lead,{hold:350}); return last; }
+  /* 마지막 보스라면 여기서 완결 장면으로 간다 */
+  async function close(st,T){ const w=worldOf(st.id); if(!w||T.skipped||T.closed||!(state.story||full(w,st.id)&&!seen(w.id+":f"))) return; const card=T.card; T.el.querySelector(".en-b").hidden=true; T.card=true; try{ await fin(w.id,{plus:st.id}); }catch(e){ console.warn("scene",e.message); } T.card=card; document.body.classList.add("tk-end"); }
+
+  /* ---- 지도: 이 세상의 수수께끼와 모은 조각 ---- */
+  const due=w=>full(w)&&!seen(w.id+":f"), cur=()=>{ if(STAGES!==JAXON_STAGES||Worlds.hub()) return null; const w=Worlds.cur()||THEMES[0]; return WORLD[w.id]?w:null; };
+  function badge(){ const w=cur(); if(!w) return ""; const D=WORLD[w.id], g=got(w), m=w.ids.length; return `<button type="button" id="sgB" class="sg-b${due(w)?" due":""}"><i></i><span><small>${due(w)?"마지막 장면이 기다리고 있어요":g.length>=m?"이 세상의 이야기 완결":"이 세상의 수수께끼"}</small><b>${esc(g.length>=m&&!due(w)?D.end:D.q)}</b><em>${esc(D.name)} ${g.length} / ${m} · ${due(w)?"완결 보러 가기":"모은 조각 보기"} ▶</em></span></button>`; }
+  function wire(root,again){ const b=root.querySelector("#sgB"), w=cur(); if(!b||!w) return; b.querySelector("i").appendChild(relicCanvas(w,76,got(w))); b.addEventListener("click",e=>{ e.stopPropagation(); beep(true); if(due(w)) fin(w.id).then(again); else album(w,again); }); }
+  function album(w,again){ const old=document.getElementById("sagaA"); if(old) old.remove(); const D=WORLD[w.id], g=got(w), o=document.createElement("div"); o.id="sagaA"; o.innerHTML=`<div class="sa-c" role="dialog" aria-modal="true" aria-label="${esc(D.name)}"><div class="sa-h"><div><small>${esc(w.name)}</small><h3>${esc(D.q)}</h3></div></div><ol>${w.ids.map((id,i)=>g.includes(id)?`<li class="on"><b lang="en">${esc(SAGA[id].en)}</b><span>${esc(SAGA[id].ko)}</span><small>${esc(homeOf(stageOf(id)).who||stageOf(id).name)}</small></li>`:`<li><b>· · ·</b><span>${i===g.length?`다음 조각: ${esc(stageOf(id).name)}`:"아직 찾지 못했어요"}</span></li>`).join("")}</ol><div class="sa-f"><button type="button" data-k="o">🎬 처음 장면</button>${g.length>=w.ids.length?'<button type="button" data-k="f">🎬 완결 장면</button>':""}<button type="button" class="x" data-k="x">닫기</button></div></div>`; o.querySelector(".sa-h").prepend(relicCanvas(w,92,g)); document.body.appendChild(o);
+    const close=()=>{ document.removeEventListener("keydown",key,true); o.remove(); }, key=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } }; document.addEventListener("keydown",key,true); o.addEventListener("click",e=>{ const b=e.target.closest("button"); if(e.target===o||b&&b.dataset.k==="x") return close(); if(!b) return; beep(true); close(); (b.dataset.k==="o"?open:fin)(w.id,{replay:true}).then(again); }); o.querySelector(".x").focus({preventScroll:true}); }
+  /* 세상에 처음 들어갈 때. 이미 다 구한 세상이면 여는 장면은 건너뛴다(앨범에서 볼 수 있다) */
+  const greet=id=>{ const w=THEMES.find(t=>t.id===id); return !!(w&&WORLD[id]&&CUR&&CUR!=="__admin"&&STAGES===JAXON_STAGES&&!seen(id+":o")&&!full(w)); };
+  function turtle(c,t){ const b=Math.sin(t*2)*1.2; c.lineWidth=2.6; c.strokeStyle=K; c.lineJoin="round"; for(const x of [-26,20]){ rr(c,x-8,-14,17,15,5); c.fillStyle="#8aa86a"; c.fill(); c.stroke(); } c.beginPath(); c.moveTo(-30,-16); c.quadraticCurveTo(-50,-22+b,-52,-42+b); c.quadraticCurveTo(-54,-58+b,-38,-58+b); c.quadraticCurveTo(-24,-56+b,-24,-40+b); c.lineTo(-16,-18); c.closePath(); c.fillStyle="#9ab87a"; c.fill(); c.stroke(); c.beginPath(); c.moveTo(-36,-14); c.quadraticCurveTo(-34,-62,4,-62); c.quadraticCurveTo(42,-60,42,-14); c.closePath(); c.fillStyle="#7a6a4a"; c.fill(); c.stroke(); c.lineWidth=2; c.strokeStyle="#4a3a2a"; for(const [x,y] of [[-14,-36],[6,-42],[24,-34],[-4,-24],[16,-22]]){ c.beginPath(); for(let i=0;i<6;i++){ const a=i*1.047; c.lineTo(x+Math.cos(a)*9,y+Math.sin(a)*7.4); } c.closePath(); c.fillStyle="#9a8a5a"; c.fill(); c.stroke(); } c.fillStyle="#6a9a4a"; for(const [x,y] of [[-6,-62],[4,-64],[14,-61]]){ c.beginPath(); c.arc(x,y,5,0,7); c.fill(); } c.fillStyle=K; c.beginPath(); c.ellipse(-44,-46+b,2.2,2.8,0,0,7); c.fill(); c.strokeStyle="#f4f0e4"; c.lineWidth=3; c.lineCap="round"; c.beginPath(); c.moveTo(-49,-53+b); c.lineTo(-41,-54+b); c.stroke(); for(const x of [-48,-43,-38]){ c.beginPath(); c.moveTo(x,-36+b); c.lineTo(x+1,-26+b); c.stroke(); } }
+  /* 여행자의 흔적을 본 적이 있는지 */
+  const traces=()=>SAGA_TRACE&&(CUR==="__admin"||list().some(k=>/:f$/.test(k)));
+  return {traces,open,fin,tell,close,piece,badge,wire,greet,album,seen,due,has:st=>!!SAGA[st.id]&&!!worldOf(st.id),G:st=>SAGA[st.id],ask:st=>WORLD[worldOf(st.id).id].ask,arrive:id=>SAGA[id]&&SAGA[id].at||""};
+})();
+
 /* 2번 꿈고양이: 이미 악몽 속에서 시작하고, 마지막 질문 앞에서 한 번 가짜로 깨어난다 */
 TALKS.SB02.open=[
   {who:"nar",t:"눈을 감은 기억이 없는데… 발밑에서 구름이 출렁인다."},
@@ -31654,7 +32027,7 @@ TALKS.SB05={
   small:[{en:"Is it hard to read with claws?",ko:"발톱으로 책 읽기 힘들어요?",a:"책장을 넘기다 찢는다. 그래서 돌에 새겼지. 돌은 안 찢어진다."},
       {en:"Do you like marshmallows?",ko:"마시멜로 좋아하세요?",a:"…한 봉지 있다. 전투가 끝나면 구워 주마. 비밀이다."},
       {en:"Are you the [[ancestor]] of those little lizards?",ko:"저 꼬마 도마뱀들의 조상이세요?",a:"조상이라니! 심부름꾼들이다. 어제는 불 대신 딸꾹질을 뿜더군."}],
-  end:{fall:"훌륭하다, 통역자. 내 불이 네 말 한마디를 태우지 못했다.",freed:"조약의 글자들이 돌아온다… 들어라, 두 군대가 서로에게 '안녕'이라 말하고 있다!",thanks:"고맙다. 네가 전쟁을 막았다. ",blame:(n,b)=>`나를 타락시킨 것은 ${n}${b?"이다":"다"}.`,stop:"밤마다 호수에서 노래가 들려왔다. '돌아온다던 배는 아무도 안 돌아와.' 백 밤을 듣고 나니 약속이란 게 다 거짓말 같더구나. 그래서 조약을 태웠다."},
+  end:{fall:"훌륭하다, 통역자. 내 불이 네 말 한마디를 태우지 못했다.",freed:"목에 걸려 있던 재가 사라진다… 들어라, 두 군대가 처음으로 칼을 내리고 귀를 기울인다!",thanks:"고맙다. 네가 전쟁을 멈춰 세웠다. ",blame:(n,b)=>`나를 타락시킨 것은 ${n}${b?"이다":"다"}.`,stop:"밤마다 호수에서 노래가 들려왔다. '돌아온다던 배는 아무도 안 돌아와.' 백 밤을 듣고 나니 약속이란 게 다 거짓말 같더구나. 그래서 조약을 태웠다."},
   call:"싸움 중에 말을 걸다니. 좋다, 예의는 지키마. 불을 잠시 끄지.",
   hint:["재 속에서 이런 이야기가 보이는군.","옛 조약의 예문을 들려주마.","용의 기억력을 얕보지 마라."]
 };
@@ -31931,6 +32304,7 @@ const Finale=(()=>{
     await T.say("pal","듣지 마! 저런 말에 속으면 안 돼! 저 녀석이 안개를 퍼뜨린 거야!");
     const l=await T.hub([
       {en:"Who are you?",ko:"당신은 누구야?",a:"이름은… 잊었다. 오래전, 나도 너처럼 말을 모으며 여기까지 왔다."},
+      ...(Saga.traces()?[{en:"Did a traveler come here before me?",ko:"나보다 먼저 온 여행자를 봤어?",a:"…왔었다. 그리고 나가지 못했다."}]:[]),
       {en:"Why should I go back?",ko:"왜 돌아가야 해?",a:"모든 말이 한곳에 모이면, 그때 그 문이… 크윽, 목소리가 나오지 않는다."},
       {en:"Who are these knights?",ko:"이 기사들은 누구야?",a:"말을 빼앗긴 자들이다. 저들도 나도, 제 뜻대로 움직이지 못한다."}],[{cls:"key",en:"I came here to finish this.",ko:"끝내러 왔어. (싸우기)"}]);
     if(l&&state.stage===stage){ await T.say("pal","가자! 이것만 이기면 「마지막 문장」이 완성돼. 그럼 너는 집에 갈 수 있어!"); await T.say("boss","…그렇다면 힘으로라도 막을 수밖에. 기사단이여, 검을 들어라!",{auto:1200}); }
